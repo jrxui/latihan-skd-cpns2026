@@ -26811,6 +26811,219 @@ function prakNext() {
   if (prakStep < 5) { prakStep++; renderPrak(); }
 }
 
+// ---------- LATIH MENGETIK >=40 WPM ----------
+const TYPING_TARGET = 40;      // WPM target (standar latihan praktik kerja)
+const TYPING_SECONDS = 60;     // durasi satu tes
+const TYPING_KEY = 'skd2026_typing_v1';
+const TYPING_TEXTS = [
+  'Yang bertanda tangan di bawah ini menerangkan bahwa nama tersebut benar adalah pegawai di lingkungan kantor ini. Surat keterangan ini dibuat dengan sebenar-benarnya untuk keperluan persyaratan administrasi. Apabila di kemudian hari terdapat data yang tidak sesuai dengan keadaan sebenarnya, kami bersedia mempertanggungjawabkannya sesuai ketentuan peraturan perundang-undangan yang berlaku.',
+  'Rapat dimulai pada pukul sembilan pagi oleh pemimpin rapat. Hadirin yang terdata berjumlah dua puluh empat orang dari enam bidang. Agenda hari ini mencakup evaluasi layanan publik dan rencana kerja triwulan berikutnya. Setiap bagian menyampaikan laporan singkat selama lima menit. Rapat ditutup dengan kesimpulan bahwa perbaikan prioritas adalah kecepatan respons pelayanan kepada warga.',
+  'Setiap surat dinas harus memuat kop surat, nomor surat, tanggal pembuatan, nama pengirim, tujuan surat, perihal, serta isi yang jelas. Surat keluar wajib dicatat dalam buku agenda keluar sebelum dikirim. Salinan surat disimpan sebagai arsip dinamis selama masa retensi tertentu sesuai jadwal yang telah disahkan oleh kepala kantor.',
+  'Surat masuk dari kabupaten diteruskan kepada kepala bidang untuk dikaji. Kepala bidang memberikan disposisi kepada staf yang bertanggung jawab menyiapkan bahan tanggapan. Bahan disusun paling lambat dua hari kerja sebelum tenggat pengiriman. Setelah staf selesai menyusun bahan, disposisi dikembalikan untuk pemeriksaan dan penandatanganan oleh kepala bidang.',
+  'Operator data diminta memasukkan seratus baris data penduduk ke dalam lembar kerja. Kolom pertama berisi nomor induk, kolom kedua nama lengkap, dan kolom ketiga alamat tempat tinggal. Data diperiksa ulang sebelum disimpan karena kesalahan satu sel dapat mengganggu hasil rekapitulasi. Cadangkan berkas setiap tiga puluh menit untuk berjaga-jaga.',
+  'Kantor ini menggunakan sistem kearsipan berdasarkan subyek, sedangkan berkas yang sering digunakan disimpan dekat dengan meja kerja. Setiap bulan petugas menyusun daftar arsip serta memeriksa kondisi penyimpanan. Arsip yang rusak ringan diperbaiki, sedangkan yang rusak berat dialihkan ke dalam bentuk salinan digital agar informasinya tetap terlindungi.',
+  'Petugas piket menyambut warga tepat waktu dan memproses permohonan dengan ramah. Jika berkas kurang lengkap, warga dibantu untuk melengkapinya tanpa merasa dirugikan. Setiap keluhan dicatat dalam buku pengaduan dan diteruskan kepada atasan langsung. Kualitas pelayanan menjadi ukuran keberhasilan tugas administrasi kantor pada masa yang akan datang.',
+  'Kami mengundang Bapak atau Ibu untuk menghadiri sosialisasi pelayanan publik pada hari Senin, tanggal enam belas, pukul sepuluh pagi di aula kantor. Acara mencakup penyampaian standar pelayanan, pelatihan penggunaan aplikasi, dan sesi tanya jawab. Konfirmasi kehadiran dapat disampaikan paling lambat tiga hari sebelum pelaksanaan acara.'
+];
+
+let typingTimer = null, typingStart = 0, typingText = '', typingIdx = -1, typingEnded = false;
+
+function typingStorageOK() { return typeof localStorage !== 'undefined'; }
+function typingLoad() {
+  if (!typingStorageOK()) return { best: null, attempts: 0, history: [] };
+  try {
+    const d = JSON.parse(localStorage.getItem(TYPING_KEY));
+    return (d && typeof d === 'object') ? d : { best: null, attempts: 0, history: [] };
+  } catch (e) { return { best: null, attempts: 0, history: [] }; }
+}
+function typingSave(d) { if (typingStorageOK()) { try { localStorage.setItem(TYPING_KEY, JSON.stringify(d)); } catch (e) {} } }
+
+function updateTypingStat() {
+  const el = document.getElementById('typingStat');
+  if (!el) return;
+  const d = typingLoad();
+  el.textContent = d.best
+    ? `Terbaik: ${d.best.wpm} WPM · akurasi ${d.best.acc}% · target ${TYPING_TARGET}`
+    : `Target ${TYPING_TARGET} WPM · ${TYPING_SECONDS} detik`;
+}
+
+function startTypingPractice() {
+  document.getElementById('menuPage').classList.add('hidden');
+  document.getElementById('subPage').classList.add('hidden');
+  document.getElementById('quizPage').classList.add('hidden');
+  document.getElementById('resultPage').classList.add('hidden');
+  document.getElementById('catIntro').classList.add('hidden');
+  document.getElementById('catExam').classList.add('hidden');
+  document.getElementById('prakPage').classList.add('hidden');
+  document.getElementById('analyticsPage').classList.add('hidden');
+  document.getElementById('typingPage').classList.remove('hidden');
+  if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+  renderTypingStart();
+}
+
+function renderTypingStart() {
+  const box = document.getElementById('typingContent');
+  const d = typingLoad();
+  const hist = (d.history || []).slice(-5).reverse();
+  box.innerHTML = `
+    <div class="prak-card">
+      <h3>⌨️ Petunjuk Latihan</h3>
+      <ul>
+        <li>Ketik ulang teks administrasi yang tampil dalam <strong>${TYPING_SECONDS} detik</strong>.</li>
+        <li>Kecepatan dihitung dari <strong>karakter yang benar</strong>: WPM = karakter benar ÷ 5 ÷ menit.</li>
+        <li>Target lulus: <strong>≥${TYPING_TARGET} WPM</strong> (akurasi tinggi tetap dinilai — jangan mengorbankan ketepatan).</li>
+        <li>Menyalin-tempel (paste) dinonaktifkan — ketik manual seperti ujian praktik sungguhan.</li>
+      </ul>
+      <div class="typing-stats">
+        <div class="typing-stat">🏆 Terbaik: <strong>${d.best ? d.best.wpm + ' WPM' : '—'}</strong></div>
+        <div class="typing-stat">🔁 Percobaan: <strong>${d.attempts || 0}</strong></div>
+        ${d.best ? `<div class="typing-stat ${d.best.wpm >= TYPING_TARGET ? 'ok' : 'warn'}">${d.best.wpm >= TYPING_TARGET ? '✅ Target tercapai' : '🎯 Belum capai target'}</div>` : ''}
+      </div>
+      ${hist.length ? `<div style="color:#666;font-size:.88em;">Riwayat terakhir: ${hist.map(h => `${h.wpm} WPM (${h.acc}%)`).join(' · ')}</div>` : ''}
+      <div class="prak-actions">
+        <button class="btn btn-primary" onclick="beginTypingTest(-1)">Mulai Tes ${TYPING_SECONDS} Detik →</button>
+      </div>
+    </div>`;
+}
+
+function beginTypingTest(idx) {
+  if (idx < 0) idx = Math.floor(Math.random() * TYPING_TEXTS.length);
+  typingIdx = idx;
+  typingText = TYPING_TEXTS[idx];
+  typingEnded = false;
+  typingStart = Date.now();
+  const box = document.getElementById('typingContent');
+  box.innerHTML = `
+    <div class="prak-card">
+      <h3>Ketik teks berikut secepat &amp; seakurat mungkin</h3>
+      <div class="typing-stats">
+        <div class="typing-stat" id="typingTime">⏱ ${TYPING_SECONDS} dtk</div>
+        <div class="typing-stat" id="typingWpm">⚡ 0 WPM</div>
+        <div class="typing-stat" id="typingAcc">🎯 100%</div>
+        <div class="typing-stat">🏁 Target ${TYPING_TARGET} WPM</div>
+      </div>
+      <div class="typing-prog"><div id="typingProgBar"></div></div>
+      <div class="prak-target typing-target" id="typingTarget"></div>
+      <textarea id="typingInput" class="prak-textarea" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+        oninput="typingHandleInput()" onpaste="return false" placeholder="Mulai mengetik di sini…" style="min-height:110px;"></textarea>
+      <div class="prak-actions">
+        <span style="color:#888;font-size:.85em;align-self:center;">Teks ${idx + 1}/${TYPING_TEXTS.length} · fokus ke layar, bukan keyboard.</span>
+        <button class="btn btn-secondary" onclick="finishTypingTest(true)">Selesaikan</button>
+      </div>
+    </div>`;
+  typingRenderTarget();
+  if (typingTimer) clearInterval(typingTimer);
+  typingTimer = setInterval(() => {
+    const left = TYPING_SECONDS - Math.floor((Date.now() - typingStart) / 1000);
+    const el = document.getElementById('typingTime');
+    if (el) {
+      el.textContent = `⏱ ${Math.max(0, left)} dtk`;
+      if (left <= 10) el.classList.add('warn');
+    }
+    typingLiveStats();
+    if (left <= 0) finishTypingTest(false);
+  }, 250);
+  setTimeout(() => { const t = document.getElementById('typingInput'); if (t) t.focus(); }, 60);
+}
+
+function typingCount() {
+  const el = document.getElementById('typingInput');
+  const typed = el ? el.value : '';
+  let correct = 0;
+  const n = Math.min(typingText.length, typed.length);
+  for (let i = 0; i < n; i++) if (typed[i] === typingText[i]) correct++;
+  return { typed, correct, n };
+}
+
+function typingLiveStats() {
+  const { typed, correct, n } = typingCount();
+  const menit = Math.max(1 / 60, (Date.now() - typingStart) / 60000);
+  const wpm = Math.round((correct / 5) / menit);
+  const acc = typed.length ? Math.round((correct / typed.length) * 100) : 100;
+  const w = document.getElementById('typingWpm');
+  const a = document.getElementById('typingAcc');
+  if (w) { w.textContent = `⚡ ${wpm} WPM`; w.classList.toggle('ok', wpm >= TYPING_TARGET); }
+  if (a) { a.textContent = `🎯 ${acc}%`; a.classList.toggle('warn', acc < 90); }
+  const bar = document.getElementById('typingProgBar');
+  if (bar) bar.style.width = Math.min(100, Math.round((n / typingText.length) * 100)) + '%';
+  return { wpm, acc };
+}
+
+function typingHandleInput() {
+  typingRenderTarget();
+  const { n } = typingCount();
+  typingLiveStats();
+  if (n >= typingText.length && !typingEnded) finishTypingTest(false);
+}
+
+function typingRenderTarget() {
+  const box = document.getElementById('typingTarget');
+  const el = document.getElementById('typingInput');
+  if (!box || !el) return;
+  const typed = el.value;
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let html = '';
+  for (let i = 0; i < typingText.length; i++) {
+    const raw = typingText[i];
+    const ch = raw === ' ' ? '&nbsp;' : esc(raw);
+    if (i < typed.length) {
+      html += typed[i] === raw ? `<span class="typ-ok">${ch}</span>` : `<span class="typ-bad">${ch}</span>`;
+    } else if (i === typed.length) {
+      html += `<span class="typ-cur">${ch}</span>`;
+    } else {
+      html += `<span class="typ-todo">${ch}</span>`;
+    }
+  }
+  box.innerHTML = html;
+}
+
+function finishTypingTest(manual) {
+  if (typingEnded) return;
+  typingEnded = true;
+  if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+  const { typed, correct } = typingCount();
+  const wrong = typed.length - correct;
+  const menit = Math.max(1 / 60, (Date.now() - typingStart) / 60000);
+  const wpm = Math.round((correct / 5) / menit);
+  const acc = typed.length ? Math.round((correct / typed.length) * 100) : 0;
+  const lulus = wpm >= TYPING_TARGET;
+  const d = typingLoad();
+  d.attempts = (d.attempts || 0) + 1;
+  d.history = (d.history || []);
+  d.history.push({ d: new Date().toISOString().slice(0, 10), wpm, acc, pass: lulus });
+  d.history = d.history.slice(-10);
+  if (!d.best || wpm > d.best.wpm || (wpm === d.best.wpm && acc > d.best.acc)) d.best = { wpm, acc };
+  typingSave(d);
+  updateTypingStat();
+  const tips = lulus
+    ? (acc >= 95 ? 'Luar biasa — kecepatan dan akurasi sudah seimbang. Pertahankan dengan 10 menit latihan setiap hari.'
+                 : 'Target kecepatan tercapai; jaga akurasi di atas 95% agar hasil tidak banyak perlu dikoreksi.')
+    : (wpm < 25 ? 'Fondasi: latih 10 menit setiap hari, fokus akurasi dulu — kecepatan menyusul sendiri. Jangan lihat keyboard.'
+                : 'Tips: mata ke teks (bukan ke tangan), jari tetap di baris home, jangan mengoreksi tiap salah — selesaikan teks dulu, perbaiki di akhir.');
+  const box = document.getElementById('typingContent');
+  box.innerHTML = `
+    <div class="prak-card" style="text-align:center;">
+      <h3>Hasil Tes Mengetik${manual ? ' (diselesaikan manual)' : ''}</h3>
+      <div style="font-size:3em;font-weight:900;color:${lulus ? '#2e7d32' : '#c62828'};">${wpm} <span style="font-size:.4em;">WPM</span></div>
+      <div style="margin:6px 0 14px;">
+        <span class="typing-badge ${lulus ? 'pass' : 'fail'}">${lulus ? `✅ LULUS TARGET ≥${TYPING_TARGET} WPM` : `❌ BELUM CAPAI ${TYPING_TARGET} WPM`}</span>
+      </div>
+      <div class="prak-score">
+        <div><span>Akurasi</span><strong>${acc}%</strong><small>${correct} benar · ${wrong} salah</small></div>
+        <div><span>Terbaik Anda</span><strong>${d.best.wpm} WPM</strong><small>${d.best.wpm >= TYPING_TARGET ? 'sudah lulus target' : 'target ' + TYPING_TARGET + ' WPM'}</small></div>
+        <div><span>Percobaan</span><strong>${d.attempts}</strong><small>total sejak pertama</small></div>
+      </div>
+      <div class="prak-tips" style="text-align:left;"><strong>${lulus ? 'Catatan:' : 'Fokus latihan:'}</strong> ${tips}</div>
+      <div class="prak-actions">
+        <button class="btn btn-secondary" onclick="beginTypingTest(${typingIdx})">🔁 Ulangi Teks Ini</button>
+        <button class="btn btn-primary" onclick="beginTypingTest(-1)">⌨️ Teks Acak Baru</button>
+        <button class="btn btn-success" onclick="goToMenu()">← Kembali ke Menu</button>
+      </div>
+    </div>`;
+}
+
+updateTypingStat();
+
 // ---------- PEMILIH SUB-KATEGORI ----------
 function showSubCategories(cat) {
   currentSubCategory = null;
