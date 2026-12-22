@@ -551,6 +551,26 @@
   .btn-peek { background:#f9a825; color:#4e342e; }
   .quiz-actions > div { flex-wrap:wrap; }
 
+  /* Baris tombol latihan yang rapi: alat → navigasi → aksi utama */
+  .practice-bar { display:block; margin-top:20px; }
+  .pb-row { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .pb-group { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn-tool { background:#fff; border:1.5px solid #f9a825; color:#8d6e0b; font-weight:700; }
+  .btn-tool:hover { background:#fff8e1; }
+  .btn-util { background:#fff; border:1.5px solid #90a4ae; color:#455a64; font-weight:700; }
+  .btn-util:hover { background:#eceff1; }
+  #navToggleBtn.on { background:#1565c0; border-color:#1565c0; color:#fff; }
+  .pb-finish { min-width:132px; font-weight:800; box-shadow:0 2px 8px rgba(46,125,50,.28); }
+  .pb-sub { margin-top:12px; }
+  .pb-back { background:none; border:none; color:#78909c; font-size:.9em; cursor:pointer; text-decoration:underline; padding:2px 4px; }
+  .pb-back:hover { color:#37474f; }
+  @media (max-width: 620px) {
+    .pb-row { justify-content:center; }
+    .pb-group { justify-content:center; }
+    .pb-finish { width:100%; }
+    .pb-sub { text-align:center; }
+  }
+
 
   /* ===== ANALITIK IRT PRIBADI ===== */
   .ana-wrap { max-width: 1020px; margin: 0 auto; }
@@ -870,14 +890,22 @@
       <p id="explanationText"></p>
     </div>
     
-    <div class="quiz-actions">
-      <button class="btn btn-secondary" onclick="goToMenu()">← Kembali ke Menu</button>
-      <div>
-        <button class="btn btn-peek" id="peekBtn" onclick="peekAnswer()">👁 Intip Jawaban</button>
-        <button class="btn btn-secondary" id="navToggleBtn" onclick="togglePracticeNav()">🔢 Nomor</button>
-        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>← Sebelumnya</button>
-        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
-        <button class="btn btn-success" id="submitBtn" onclick="askFinishPractice()">✔ Selesai</button>
+    <div class="quiz-actions practice-bar">
+      <div class="pb-row">
+        <div class="pb-group">
+          <button class="btn btn-tool" id="peekBtn" onclick="peekAnswer()">👁 Intip Jawaban</button>
+          <button class="btn btn-util" id="navToggleBtn" onclick="togglePracticeNav()">🔢 Nomor</button>
+        </div>
+        <div class="pb-group">
+          <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>← Sebelumnya</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+        </div>
+        <div class="pb-group">
+          <button class="btn btn-success pb-finish" id="submitBtn" onclick="askFinishPractice()">✔ Selesai</button>
+        </div>
+      </div>
+      <div class="pb-sub">
+        <button class="pb-back" onclick="goToMenu()">← Kembali ke Menu</button>
       </div>
     </div>
   </div>
@@ -26426,6 +26454,8 @@ function startQuiz(mode) {
   if (pfInit) pfInit.classList.add('hidden');
   const pbInit = document.getElementById('peekBanner');
   if (pbInit) pbInit.classList.add('hidden');
+  const navBtnInit = document.getElementById('navToggleBtn');
+  if (navBtnInit && navBtnInit.classList) navBtnInit.classList.remove('on');
 
   if (mode === 'FULL') {
     document.getElementById('quizPage').classList.add('cat-mode');
@@ -27091,9 +27121,17 @@ let peekedQuestions = new Set();
 
 function togglePracticeNav() {
   const p = document.getElementById('practiceNavPanel');
-  if (!p) return;
-  p.classList.toggle('hidden');
-  if (!p.classList.contains('hidden')) renderPracticeNav();
+  if (!p || !p.classList) return;
+  const isOpen = typeof p.classList.contains === 'function' && !p.classList.contains('hidden');
+  const btn = document.getElementById('navToggleBtn');
+  if (isOpen) {
+    p.classList.add('hidden');
+    if (btn && btn.classList) btn.classList.remove('on');
+  } else {
+    p.classList.remove('hidden');
+    if (btn && btn.classList) btn.classList.add('on');
+    renderPracticeNav();
+  }
 }
 
 function renderPracticeNav() {
