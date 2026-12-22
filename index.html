@@ -582,6 +582,20 @@
     .pb-sub { text-align:center; }
   }
 
+  /* ===== TARGET & STRATEGI SKD ===== */
+  .stg-wrap { max-width:900px; margin:0 auto; }
+  .stg-card { background:#fff; border:1px solid #d7dfe9; border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+  .stg-card h3 { color:#0d47a1; margin:0 0 10px; font-size:1.08em; }
+  .stg-scroll { overflow-x:auto; }
+  .stg-table { width:100%; border-collapse:collapse; font-size:.87em; margin:6px 0; min-width:540px; }
+  .stg-table th { background:#0d47a1; color:#fff; padding:8px 10px; text-align:left; font-weight:700; }
+  .stg-table td { border:1px solid #dde5ee; padding:7px 10px; vertical-align:top; }
+  .stg-table tr:nth-child(even) td { background:#f6f9fd; }
+  .stg-table .num { text-align:center; font-weight:700; color:#0d47a1; white-space:nowrap; }
+  .stg-chips { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
+  .stg-chip { background:#eef3fa; border:1px solid #d7dfe9; border-radius:999px; padding:4px 12px; font-size:.8em; font-weight:600; color:#33507a; }
+  .stg-note { background:#fff8e1; border-left:4px solid #f9a825; padding:10px 14px; border-radius:0 8px 8px 0; font-size:.88em; margin:10px 0; color:#5d4037; }
+
 
   /* ===== ANALITIK IRT PRIBADI ===== */
   .ana-wrap { max-width: 1020px; margin: 0 auto; }
@@ -706,6 +720,12 @@
         <p>Uji kecepatan &amp; akurasi mengetik teks administrasi</p>
         <div class="stat" id="typingStat">Target 40 WPM · 60 detik</div>
       </div>
+      <div class="menu-item" onclick="startStrategi()">
+        <div class="icon">🎯</div>
+        <h3>Target &amp; Strategi SKD</h3>
+        <p>KemenHAM · Pengadministrasi Perkantoran (SLTA)</p>
+        <div class="stat">425→435+ · 3 skenario · 100 menit · bobot 40:60</div>
+      </div>
       <div class="menu-item" onclick="startRollingCAT()">
         <div class="icon">🔁</div>
         <h3>CAT Rolling 10 Putaran</h3>
@@ -757,6 +777,55 @@
         <h2>✍️ Latih Mengetik — Target ≥40 WPM</h2>
       </div>
       <div id="typingContent"></div>
+    </div>
+  </div>
+
+  <!-- HALAMAN TARGET & STRATEGI SKD -->
+  <div id="strategiPage" class="card hidden">
+    <div class="stg-wrap">
+      <div class="prak-head">
+        <button class="btn btn-secondary" onclick="goToMenu()">← Kembali ke Menu</button>
+        <h2>🎯 Target &amp; Strategi SKD — KemenHAM · Pengadministrasi Perkantoran (SLTA)</h2>
+      </div>
+
+      <div class="stg-card">
+        <h3>📊 Data &amp; Asumsi Dasar</h3>
+        <div class="stg-chips">
+          <span class="stg-chip">KemenHAM: 1.000 kursi · 207.855 pelamar · 166.041 submit (21/12/2026)</span>
+          <span class="stg-chip">Rasio rata-rata instansi ± 1 : 166</span>
+          <span class="stg-chip">Admin Perkantoran SLTA: 267 kursi (245 umum + 22 khusus Putra/Putri Papua)</span>
+          <span class="stg-chip">Satu-satunya formasi SMA · tanpa syarat tinggi badan/tes fisik</span>
+          <span class="stg-chip">Estimasi rasio riil: 1 : 272 (gugur administrasi 15%) s.d. 1 : 320</span>
+          <span class="stg-chip">Lolos SKB: peringkat 3× formasi = 801 (dari 267) / 735 (dari 245)</span>
+          <span class="stg-chip">Kalibrasi 2024: maks 550 · rekor 509 · rata-rata 345 · median 360–375</span>
+          <span class="stg-chip">Distribusi miring kiri: padat di 360–400 · ekor kanan menyempit setelah 420</span>
+        </div>
+        <div class="stg-note">Zona aman lolos 3× formasi: <strong>420–425</strong> (rasio padat SLTA) · <strong>430+</strong> zona aman mutlak. Rencana ini menargetkan <strong>425</strong> (batas tembus) dan <strong>435+</strong> (zona nyaman). <em>Estimasi berbasis kalibrasi kurva 2024 + asumsi data di atas — bukan pengumuman resmi BKN/Kemenham.</em></div>
+      </div>
+
+      <div class="stg-card">
+        <h3>1️⃣ Target Skor per Subtes (425 &amp; 435+)</h3>
+        <div class="stg-scroll">
+        <table class="stg-table">
+          <tr><th>Subtes</th><th>Soal (Maks)</th><th>Passing Grade</th><th>Target 425</th><th>Target 435+</th><th>Toleransi Salah</th></tr>
+          <tr><td><strong>TWK</strong></td><td class="num">30 (150)</td><td class="num">65 = 13 benar</td><td class="num">125–130<br>(25–26 benar)</td><td class="num">130–135<br>(26–27 benar)</td><td class="num">≤ 4–5 soal</td></tr>
+          <tr><td><strong>TIU</strong></td><td class="num">35 (175)</td><td class="num">80 = 16 benar</td><td class="num">110–125<br>(22–25 benar)</td><td class="num">115–130<br>(23–26 benar)</td><td class="num">≤ 9–13 soal</td></tr>
+          <tr><td><strong>TKP</strong></td><td class="num">45 (225)</td><td class="num">166 = rata-rata 3,7</td><td class="num">175–195<br>(rata-rata 3,9–4,3)</td><td class="num">180–200<br>(rata-rata 4,0–4,4)</td><td class="num">JANGAN KOSONG (min skor 1)</td></tr>
+        </table>
+        </div>
+        <p style="font-size:.9em;color:#444;margin:8px 0 4px;"><strong>Contoh distribusi skor TKP</strong> (45 soal, skor per soal 1–5):</p>
+        <div class="stg-scroll">
+        <table class="stg-table">
+          <tr><th>Skor TKP</th><th>Rata-rata/soal</th><th>Contoh komposisi</th></tr>
+          <tr><td class="num">180</td><td class="num">4,00</td><td>15 soal×5 + 15×4 + 15×3</td></tr>
+          <tr><td class="num">190</td><td class="num">4,22</td><td>20×5 + 15×4 + 10×3</td></tr>
+          <tr><td class="num">195</td><td class="num">4,33</td><td>20×5 + 20×4 + 5×3</td></tr>
+          <tr><td class="num">200</td><td class="num">4,44</td><td>25×5 + 15×4 + 5×3</td></tr>
+        </table>
+        </div>
+        <div class="stg-note">Contoh total: 125+125+175 = <strong>425</strong> · 130+130+175 = <strong>435</strong> · 130+115+190 = <strong>435</strong> · 135+135+180 = <strong>450</strong>. Rata-rata nasional 345 — selisih +80 poin dari target 425足以...
+        </div>
+      </div>
     </div>
   </div>
 
