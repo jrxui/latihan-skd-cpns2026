@@ -11,7 +11,7 @@ $lnk = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\Aut
 $ws = New-Object -ComObject WScript.Shell
 $sc = $ws.CreateShortcut($lnk)
 $sc.TargetPath = $pyw
-$sc.Arguments = """$folder\sync-github.py"""
+$sc.Arguments = '"' + $folder + '\sync-github.py"'
 $sc.WorkingDirectory = $folder
 $sc.Description = "Auto-sync GitHub - Latihan SKD CPNS 2026"
 $sc.Save()
