@@ -822,6 +822,17 @@
     </div>
   </div>
 
+  <div id="practiceFinish" class="cat-modal hidden">
+    <div class="cat-modal-card">
+      <h3>✔ Selesaikan Latihan?</h3>
+      <p id="practiceFinishInfo"></p>
+      <div class="cat-modal-actions">
+        <button class="cat-btn-back" onclick="closeFinishPractice()">Kembali Mengerjakan</button>
+        <button class="cat-btn-yes" onclick="confirmFinishPractice()">Ya, Selesaikan</button>
+      </div>
+    </div>
+  </div>
+
     <div class="quiz-header">
       <div class="quiz-info" id="quizCategory">TWK</div>
       <div class="timer" id="timer">⏱️ 00:00</div>
@@ -26346,6 +26357,8 @@ function goToMenu() {
   document.getElementById('analyticsPage').classList.add('hidden');
   if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
   document.getElementById('typingPage').classList.add('hidden');
+  const pfMenu = document.getElementById('practiceFinish');
+  if (pfMenu) pfMenu.classList.add('hidden');
   updateTypingStat();
   if (prakTimer) { clearInterval(prakTimer); prakTimer = null; }
   stopRolling();
@@ -26406,6 +26419,13 @@ function startQuiz(mode) {
   document.getElementById('subPage').classList.add('hidden');
   document.getElementById('quizPage').classList.remove('hidden');
   document.getElementById('catFinish').classList.add('hidden');
+  peekedQuestions = new Set();
+  const navPanelInit = document.getElementById('practiceNavPanel');
+  if (navPanelInit) navPanelInit.classList.add('hidden');
+  const pfInit = document.getElementById('practiceFinish');
+  if (pfInit) pfInit.classList.add('hidden');
+  const pbInit = document.getElementById('peekBanner');
+  if (pbInit) pbInit.classList.add('hidden');
 
   if (mode === 'FULL') {
     document.getElementById('quizPage').classList.add('cat-mode');
@@ -27066,6 +27086,81 @@ function finishTypingTest(manual) {
 
 updateTypingStat();
 
+// ---------- PRAKTIK: NAVIGASI NOMOR + INTIP JAWABAN + SELESAI ----------
+let peekedQuestions = new Set();
+
+function togglePracticeNav() {
+  const p = document.getElementById('practiceNavPanel');
+  if (!p) return;
+  p.classList.toggle('hidden');
+  if (!p.classList.contains('hidden')) renderPracticeNav();
+}
+
+function renderPracticeNav() {
+  const grid = document.getElementById('practiceNavGrid');
+  if (!grid) return;
+  let html = '';
+  questions.forEach((q, i) => {
+    const answered = userAnswers[i] !== null && userAnswers[i] !== undefined;
+    const cls = [];
+    if (answered) cls.push('answered');
+    if (peekedQuestions.has(i)) cls.push('peeked');
+    if (i === currentQuestion) cls.push('active');
+    html += `<button class="${cls.join(' ')}" onclick="jumpToQuestion(${i})" title="Soal ${i + 1} — ${answered ? 'terjawab' : 'kosong'}${peekedQuestions.has(i) ? ' (dintip)' : ''}">${i + 1}</button>`;
+  });
+  grid.innerHTML = html;
+  const info = document.getElementById('practiceNavInfo');
+  if (info) {
+    const answeredCount = questions.filter((_, i) => userAnswers[i] !== null && userAnswers[i] !== undefined).length;
+    info.textContent = `${answeredCount}/${questions.length} terjawab · ${peekedQuestions.size} dintip`;
+  }
+}
+
+function jumpToQuestion(i) {
+  if (i < 0 || i >= questions.length) return;
+  currentQuestion = i;
+  renderQuestion();
+}
+
+function showPeekBanner(revisit) {
+  const q = questions[currentQuestion];
+  const banner = document.getElementById('peekBanner');
+  if (!banner || !q) return;
+  banner.classList.remove('hidden');
+  banner.innerHTML = `👁 <strong>Kunci jawaban: ${String.fromCharCode(65 + q.correct)}.</strong> ${revisit ? '(soal ini sebelumnya dintip — ' : ''}pilih opsi yang benar, atau lanjut tanpa menjawab.`;
+  const lis = document.getElementById('optionsList').children;
+  for (let i = 0; i < lis.length; i++) {
+    if (i === q.correct) lis[i].classList.add('peek-hint');
+    else lis[i].classList.remove('peek-hint');
+  }
+}
+
+function peekAnswer() {
+  if (!quizStarted || currentMode === 'FULL') return;
+  peekedQuestions.add(currentQuestion);
+  showPeekBanner(false);
+  const navPanel = document.getElementById('practiceNavPanel');
+  if (navPanel && !navPanel.classList.contains('hidden')) renderPracticeNav();
+}
+
+function askFinishPractice() {
+  const total = questions.length;
+  const answered = questions.filter((_, i) => userAnswers[i] !== null && userAnswers[i] !== undefined).length;
+  const peekInfo = peekedQuestions.size ? ` · ${peekedQuestions.size} soal digunakan intip` : '';
+  document.getElementById('practiceFinishInfo').textContent =
+    `Baru ${answered} dari ${total} soal terjawab${peekInfo}. Soal yang belum terjawab dihitung 0. Yakin ingin selesai?`;
+  document.getElementById('practiceFinish').classList.remove('hidden');
+}
+
+function closeFinishPractice() {
+  document.getElementById('practiceFinish').classList.add('hidden');
+}
+
+function confirmFinishPractice() {
+  document.getElementById('practiceFinish').classList.add('hidden');
+  showResults();
+}
+
 // ---------- PEMILIH SUB-KATEGORI ----------
 function showSubCategories(cat) {
   currentSubCategory = null;
@@ -27611,16 +27706,24 @@ function renderQuestion() {
   // Reset explanation
   document.getElementById('explanation').classList.remove('show');
   
-  // Button states
+  // Peek banner: sembunyikan; jika soal ini pernah dintip, tampilkan ulang kuncinya
+  const peekBanner = document.getElementById('peekBanner');
+  if (peekBanner) {
+    if (peekedQuestions.has(currentQuestion)) showPeekBanner(true);
+    else peekBanner.classList.add('hidden');
+  }
+
+  // Button states (Selesai kini selalu tampil + konfirmasi)
   document.getElementById('prevBtn').disabled = currentQuestion === 0;
-  
   if (currentQuestion === total - 1) {
     document.getElementById('nextBtn').classList.add('hidden');
-    document.getElementById('submitBtn').classList.remove('hidden');
   } else {
     document.getElementById('nextBtn').classList.remove('hidden');
-    document.getElementById('submitBtn').classList.add('hidden');
   }
+
+  // Perbarui panel navigasi nomor secara live (bila terbuka)
+  const navPanel = document.getElementById('practiceNavPanel');
+  if (navPanel && !navPanel.classList.contains('hidden')) renderPracticeNav();
 }
 
 function selectOption(idx) {
