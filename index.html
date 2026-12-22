@@ -513,6 +513,22 @@
   .prak-score strong { display:block; font-size:1.5em; color:#0d47a1; }
   .prak-tips { background:#e8f5e9; border-left:4px solid #4caf50; padding:10px 14px; border-radius:0 8px 8px 0; margin-top:8px; font-size:.88em; }
 
+  /* ===== LATIH MENGETIK >=40 WPM ===== */
+  .typing-target { margin:10px 0; font-size:1em; }
+  .typ-ok { color:#a5d6a7; }
+  .typ-bad { color:#ef9a9a; background:#5d4037; border-radius:2px; }
+  .typ-cur { background:#fff59d; color:#263238; border-radius:2px; }
+  .typ-todo { color:#90a4ae; }
+  .typing-stats { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .typing-stat { background:#f5f8fc; border:1px solid #d7dfe9; border-radius:8px; padding:7px 12px; font-weight:700; color:#0d47a1; font-size:.9em; }
+  .typing-stat.ok { background:#e8f5e9; color:#2e7d32; }
+  .typing-stat.warn { background:#fff3e0; color:#e65100; }
+  .typing-prog { height:8px; background:#e3e9f2; border-radius:4px; overflow:hidden; margin:10px 0; }
+  .typing-prog > div { height:100%; background:#1565c0; width:0%; transition:width .15s; }
+  .typing-badge { display:inline-block; padding:6px 16px; border-radius:999px; font-weight:800; }
+  .typing-badge.pass { background:#e8f5e9; color:#2e7d32; border:2px solid #2e7d32; }
+  .typing-badge.fail { background:#ffebee; color:#c62828; border:2px solid #c62828; }
+
 
   /* ===== ANALITIK IRT PRIBADI ===== */
   .ana-wrap { max-width: 1020px; margin: 0 auto; }
@@ -631,6 +647,12 @@
         <p>40% praktik kerja + 10% wawancara</p>
         <div class="stat">Mengetik · Excel · Urutan kerja · BerAKHLAK</div>
       </div>
+      <div class="menu-item" onclick="startTypingPractice()">
+        <div class="icon">✍️</div>
+        <h3>Latih Mengetik ≥40 WPM</h3>
+        <p>Uji kecepatan &amp; akurasi mengetik teks administrasi</p>
+        <div class="stat" id="typingStat">Target 40 WPM · 60 detik</div>
+      </div>
       <div class="menu-item" onclick="startRollingCAT()">
         <div class="icon">🔁</div>
         <h3>CAT Rolling 10 Putaran</h3>
@@ -671,6 +693,17 @@
       </div>
       <div class="prak-step" id="prakStepLabel"></div>
       <div id="prakContent"></div>
+    </div>
+  </div>
+
+  <!-- HALAMAN LATIH MENGETIK >=40 WPM -->
+  <div id="typingPage" class="card hidden">
+    <div class="prak-wrap">
+      <div class="prak-head">
+        <button class="btn btn-secondary" onclick="goToMenu()">← Kembali ke Menu</button>
+        <h2>✍️ Latih Mengetik — Target ≥40 WPM</h2>
+      </div>
+      <div id="typingContent"></div>
     </div>
   </div>
 
@@ -26271,6 +26304,9 @@ function stopRolling() {
 
 function goToMenu() {
   document.getElementById('analyticsPage').classList.add('hidden');
+  if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+  document.getElementById('typingPage').classList.add('hidden');
+  updateTypingStat();
   if (prakTimer) { clearInterval(prakTimer); prakTimer = null; }
   stopRolling();
   document.getElementById('prakPage').classList.add('hidden');
