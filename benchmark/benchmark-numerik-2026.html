@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numerik — Perkalian Setara SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --warn-bg: #fffbeb;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--accent); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .tip-banner {
+      background: var(--warn-bg);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .meta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question { font-size: 1.03rem; font-weight: 600; margin: 0 0 14px; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .opt:hover { background: #f8fafc; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .opt-key { font-weight: 700; color: var(--accent); min-width: 24px; }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      font-size: 0.92rem;
+    }
+    .explanation.show { display: block; }
+    .calc-list { margin: 8px 0 0; padding-left: 18px; }
+    .score-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .score-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Soal SKD CPNS 2026 — Numerik: Perkalian Setara</h1>
+      <p>4 Paket Soal (1 soal utama + 3 latihan/kuis) dengan verifikasi hasil perkalian penuh &amp; trik digit terakhir.</p>
+    </header>
+
+    <div class="tip-banner">
+      <strong>Cara Cepat:</strong> Abaikan nol di akhir sementara → cek digit terakhir hasil kali tiap sisi. Jika digit terakhir berbeda, langsung lewati (<em>skip</em>); jika sama, lakukan perkalian penuh untuk memastikan kesetaraan.
+    </div>
+
+    <div class="toolbar">
+      <button class="primary" id="btnToggleAll">Tampilkan Semua Kunci &amp; Pembahasan</button>
+      <button id="btnCheckScore">Hitung Skor Saya</button>
+      <button id="btnReset">Reset Pilihan</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "no": 1,
+    "judul": "Paket 1 — Perkalian Setara (Utama)",
+    "instruksi": "Manakah pasangan perkalian yang hasilnya sama?",
+    "opsi": {
+      "A": "7 × 51.000 dengan 17 × 21.300",
+      "B": "6 × 3.600 dengan 15 × 1.450",
+      "C": "3 × 1.920 dengan 16 × 360",
+      "D": "5 × 3.300 dengan 15 × 1.140",
+      "E": "7 × 68.400 dengan 19 × 25.600"
+    },
+    "matches": [
+      "C"
+    ],
+    "jawaban": "C",
+    "details": [
+      {
+        "k": "A",
+        "lhs": 357000,
+        "rhs": 362100,
+        "lhs_fmt": "357.000",
+        "rhs_fmt": "362.100",
+        "equal": false
+      },
+      {
+        "k": "B",
+        "lhs": 21600,
+        "rhs": 21750,
+        "lhs_fmt": "21.600",
+        "rhs_fmt": "21.750",
+        "equal": false
+      },
+      {
+        "k": "C",
+        "lhs": 5760,
+        "rhs": 5760,
+        "lhs_fmt": "5.760",
+        "rhs_fmt": "5.760",
+        "equal": true
+      },
+      {
+        "k": "D",
+        "lhs": 16500,
+        "rhs": 17100,
+        "lhs_fmt": "16.500",
+        "rhs_fmt": "17.100",
+        "equal": false
+      },
+      {
+        "k": "E",
+        "lhs": 478800,
+        "rhs": 486400,
+        "lhs_fmt": "478.800",
+        "rhs_fmt": "486.400",
+        "equal": false
+      }
+    ]
+  },
+  {
+    "no": 2,
+    "judul": "Paket 2 — Latihan 1",
+    "instruksi": "Manakah pasangan perkalian yang hasilnya sama?",
+    "opsi": {
+      "A": "5 × 5.610 dengan 17 × 1.660",
+      "B": "6 × 2.240 dengan 16 × 880",
+      "C": "5 × 4.900 dengan 14 × 1.850",
+      "D": "3 × 3.610 dengan 19 × 570",
+      "E": "5 × 18.200 dengan 13 × 7.300"
+    },
+    "matches": [
+      "D"
+    ],
+    "jawaban": "D",
+    "details": [
+      {
+        "k": "A",
+        "lhs": 28050,
+        "rhs": 28220,
+        "lhs_fmt": "28.050",
+        "rhs_fmt": "28.220",
+        "equal": false
+      },
+      {
+        "k": "B",
+        "lhs": 13440,
+        "rhs": 14080,
+        "lhs_fmt": "13.440",
+        "rhs_fmt": "14.080",
+        "equal": false
+      },
+      {
+        "k": "C",
+        "lhs": 24500,
+        "rhs": 25900,
+        "lhs_fmt": "24.500",
+        "rhs_fmt": "25.900",
+        "equal": false
+      },
+      {
+        "k": "D",
+        "lhs": 10830,
+        "rhs": 10830,
+        "lhs_fmt": "10.830",
+        "rhs_fmt": "10.830",
+        "equal": true
+      },
+      {
+        "k": "E",
+        "lhs": 91000,
+        "rhs": 94900,
+        "lhs_fmt": "91.000",
+        "rhs_fmt": "94.900",
+        "equal": false
+      }
+    ]
+  },
+  {
+    "no": 3,
+    "judul": "Paket 3 — Latihan 2",
+    "instruksi": "Manakah pasangan perkalian yang hasilnya sama?",
+    "opsi": {
+      "A": "5 × 3.230 dengan 17 × 970",
+      "B": "9 × 3.640 dengan 14 × 2.370",
+      "C": "6 × 2.880 dengan 16 × 1.120",
+      "D": "3 × 2.340 dengan 13 × 440",
+      "E": "3 × 49.500 dengan 15 × 9.900"
+    },
+    "matches": [
+      "E"
+    ],
+    "jawaban": "E",
+    "details": [
+      {
+        "k": "A",
+        "lhs": 16150,
+        "rhs": 16490,
+        "lhs_fmt": "16.150",
+        "rhs_fmt": "16.490",
+        "equal": false
+      },
+      {
+        "k": "B",
+        "lhs": 32760,
+        "rhs": 33180,
+        "lhs_fmt": "32.760",
+        "rhs_fmt": "33.180",
+        "equal": false
+      },
+      {
+        "k": "C",
+        "lhs": 17280,
+        "rhs": 17920,
+        "lhs_fmt": "17.280",
+        "rhs_fmt": "17.920",
+        "equal": false
+      },
+      {
+        "k": "D",
+        "lhs": 7020,
+        "rhs": 5720,
+        "lhs_fmt": "7.020",
+        "rhs_fmt": "5.720",
+        "equal": false
+      },
+      {
+        "k": "E",
+        "lhs": 148500,
+        "rhs": 148500,
+        "lhs_fmt": "148.500",
+        "rhs_fmt": "148.500",
+        "equal": true
+      }
+    ]
+  },
+  {
+    "no": 4,
+    "judul": "Paket 4 — Kuis Tambahan",
+    "instruksi": "Kalau soal ini, jawabannya yang mana yaa?",
+    "opsi": {
+      "A": "5 × 5.610 dengan 17 × 1.600",
+      "B": "6 × 2.240 dengan 16 × 820",
+      "C": "7 × 4.320 dengan 12 × 2.520",
+      "D": "4 × 7.350 dengan 14 × 2.050",
+      "E": "3 × 9.180 dengan 9 × 3.000"
+    },
+    "matches": [
+      "C"
+    ],
+    "jawaban": "C",
+    "details": [
+      {
+        "k": "A",
+        "lhs": 28050,
+        "rhs": 27200,
+        "lhs_fmt": "28.050",
+        "rhs_fmt": "27.200",
+        "equal": false
+      },
+      {
+        "k": "B",
+        "lhs": 13440,
+        "rhs": 13120,
+        "lhs_fmt": "13.440",
+        "rhs_fmt": "13.120",
+        "equal": false
+      },
+      {
+        "k": "C",
+        "lhs": 30240,
+        "rhs": 30240,
+        "lhs_fmt": "30.240",
+        "rhs_fmt": "30.240",
+        "equal": true
+      },
+      {
+        "k": "D",
+        "lhs": 29400,
+        "rhs": 28700,
+        "lhs_fmt": "29.400",
+        "rhs_fmt": "28.700",
+        "equal": false
+      },
+      {
+        "k": "E",
+        "lhs": 27540,
+        "rhs": 27000,
+        "lhs_fmt": "27.540",
+        "rhs_fmt": "27.000",
+        "equal": false
+      }
+    ]
+  }
+];
+    const userAnswers = {};
+    let showAll = false;
+
+    const quizEl = document.getElementById("quiz");
+    const scoreBox = document.getElementById("scoreBox");
+
+    function render() {
+      quizEl.innerHTML = "";
+      DATA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const optsHtml = Object.entries(item.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[item.no] === k;
+          const isMatch = item.matches.includes(k);
+          const highlightCorrect = showAll && isMatch;
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${k}" style="${isSelected && !showAll ? "border-color:#1e3a8a;background:#eff6ff;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}</span>
+            </div>
+          `;
+        }).join("");
+
+        const calcHtml = item.details.map(d =>
+          `<li><strong>${d.k}:</strong> ${d.lhs_fmt} vs ${d.rhs_fmt} → ${d.equal ? "<strong>SAMA</strong>" : "Beda"}</li>`
+        ).join("");
+
+        card.innerHTML = `
+          <div class="meta">Paket ${item.no} · ${item.judul}</div>
+          <p class="question">${item.instruksi}</p>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation ${showAll ? "show" : ""}">
+            <strong>Kunci Jawaban: ${item.jawaban}</strong>
+            <ul class="calc-list">${calcHtml}</ul>
+          </div>
+        `;
+
+        card.querySelectorAll(".opt").forEach((el) => {
+          el.addEventListener("click", () => {
+            userAnswers[item.no] = el.dataset.key;
+            render();
+          });
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      showAll = !showAll;
+      e.target.textContent = showAll
+        ? "Sembunyikan Semua Kunci & Pembahasan"
+        : "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    document.getElementById("btnCheckScore").addEventListener("click", () => {
+      let benar = 0;
+      DATA.forEach((item) => {
+        if (item.matches.includes(userAnswers[item.no])) benar++;
+      });
+      scoreBox.textContent = `Skor Anda: ${benar} / ${DATA.length} paket benar.`;
+      scoreBox.classList.add("show");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      showAll = false;
+      scoreBox.classList.remove("show");
+      document.getElementById("btnToggleAll").textContent = "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

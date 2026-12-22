@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Penalaran Induktif SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #7c3aed;
+      --accent-soft: #f5f3ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--accent); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    button:hover { opacity: 0.92; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .meta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question { font-size: 1.03rem; font-weight: 600; margin: 0 0 14px; white-space: pre-line; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover { background: #f8fafc; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .opt-key { font-weight: 700; color: var(--accent); min-width: 22px; }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      font-size: 0.94rem;
+    }
+    .explanation.show { display: block; }
+    .score-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .score-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Benchmark Penalaran Induktif SKD CPNS 2026</h1>
+      <p>3 Soal Emas: generalisasi homogen (tahap 1), dua tren + kondisi batas (tahap 2–3), konflik multi-sumber (tahap 4). Klik opsi untuk mencoba, lalu cek kunci &amp; pembahasan. Rubrik: <code>benchmark-induktif.md</code>.</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="primary" id="btnToggleAll">Tampilkan Semua Kunci &amp; Pembahasan</button>
+      <button id="btnCheckScore">Hitung Skor Saya</button>
+      <button id="btnReset">Reset Pilihan</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "no": 1,
+    "topik": "Generalisasi Homogen (Tahap 1)",
+    "soal": "Sebuah penelitian terhadap 8 koperasi desa menemukan: kelima koperasi yang menerapkan audit pembukuan bulanan mengalami penurunan kebocoran dana dalam satu tahun, sementara tiga koperasi yang tidak diaudit mengalami kebocoran yang tetap sama.\n\nSimpulan induktif yang paling tepat dari data di atas adalah ....",
+    "opsi": {
+      "A": "Semua koperasi pasti mengalami penurunan kebocoran jika menerapkan audit pembukuan bulanan",
+      "B": "Koperasi yang menerapkan audit pembukuan bulanan cenderung mengalami penurunan kebocoran dana",
+      "C": "Penurunan kebocoran dana disebabkan oleh faktor selain audit",
+      "D": "Ketiga koperasi yang tidak diaudit pasti menerapkan audit pada tahun berikutnya",
+      "E": "Kebocoran dana di koperasi yang diaudit telah hilang sepenuhnya"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Pola data: 5 dari 5 koperasi yang diaudit mengalami penurunan kebocoran; 3 dari 3 yang tidak diaudit tetap sama — korelasi konsisten antara audit dan penurunan kebocoran. (b) Kunci B proporsional: hedging 'cenderung' sesuai cakupan sampel (8 koperasi) dan tidak mengabsolutkan kesimpulan. (c) A = overgeneralisasi mutlak melampaui sampel; C = pembalikan kausal tanpa dasar (data justru mengaitkan audit dengan penurunan); D = prediksi tidak ada dalam data; E = 'hilang sepenuhnya' melampaui data ('menurun' tidak sama dengan 'hilang')."
+  },
+  {
+    "no": 2,
+    "topik": "Dua Tren + Kondisi Batas (Tahap 2–3)",
+    "soal": "Data unit BRI selama 2023–2025: jumlah pengguna transaksi digital meningkat setiap tahun (320 orang menjadi 510 orang, lalu 780 orang), sedangkan pengguna transaksi di loket menurun setiap tahun (1.450 orang menjadi 1.120 orang, lalu 900 orang). Pada periode yang sama, jam operasional kantor cabang tidak dikurangi.\n\nSimpulan induktif yang paling tepat dari data di atas adalah ....",
+    "opsi": {
+      "A": "Peningkatan pengguna transaksi digital disebabkan oleh berkurangnya jam operasional kantor cabang",
+      "B": "Transaksi loket pasti akan hilang dari unit BRI pada tahun berikutnya",
+      "C": "Transaksi digital cenderung menggantikan peran transaksi loket secara bertahap di unit BRI",
+      "D": "Unit BRI harus segera menutup seluruh loket dan beralih penuh ke layanan digital",
+      "E": "Seluruh masyarakat desa telah menggunakan transaksi digital"
+    },
+    "jawaban": "C",
+    "pembahasan": "(a) Pola data: dua tren berlawanan selama tiga tahun berturut-turut (digital naik 320 → 510 → 780; loket turun 1.450 → 1.120 → 900) ditambah kondisi batas jam operasional tidak berkurang. (b) Kunci C menyatakan tren berlawanan secara proporsional ('cenderung ... bertahap') tanpa klaim kausal maupun prediksi mutlak. (c) A = lompatan kausal yang justru bertentangan dengan data (jam operasional tidak berkurang — kondisi batas menutup kemungkinan ini); B = prediksi mutlak; D = overreach preskriptif (data mendeskripsikan keadaan, bukan memerintahkan); E = overgeneralisasi (cakupan data adalah pengguna unit BRI, bukan seluruh masyarakat desa)."
+  },
+  {
+    "no": 3,
+    "topik": "Konflik Multi-Sumber (Tahap 4)",
+    "soal": "Tiga sumber melaporkan harga beras di Kecamatan X pada kuartal lalu: badan statistik mencatat kenaikan harga 5%; asosiasi pedagang dalam survei menemukan 60% pedagang menyatakan biaya beli mereka naik lebih dari 10%; koperasi konsumen melaporkan harga eceran di kecamatan itu stabil. Ketiga data tersebut tidak sepenuhnya selaras.\n\nPenjelasan yang paling berpeluang benar dari data yang bertentangan di atas adalah ....",
+    "opsi": {
+      "A": "Data badan statistik pasti salah",
+      "B": "Perbedaan mungkin berasal dari titik ukur, waktu, dan metode masing-masing laporan, sehingga ketiga laporan tidak tentu saling bertentangan",
+      "C": "Asosiasi pedagang satu-satunya sumber yang benar",
+      "D": "Harga beras di Kecamatan X sebenarnya turun pada kuartal lalu",
+      "E": "Koperasi konsumen memiliki kepentingan tersembunyi dengan pedagang beras"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Data: tiga sumber memberi angka berbeda (kenaikan 5%; biaya beli naik lebih dari 10%; harga eceran stabil) — konflik yang membutuhkan penjelasan yang mengakomodasi semua data. (b) Kunci B = penjelasan dengan asumsi minimum: titik ukur (badan statistik vs pedagang vs eceran), waktu, dan metode yang berbeda dapat sah menghasilkan angka berbeda tanpa meniadakan kebenaran sumber mana pun. (c) A dan C = tudingan/eksklusivitas mutlak (meniadakan dua dari tiga sumber tanpa dasar); D = bertentangan dengan dua sumber; E = asumsi kepentingan tanpa dasar data."
+  }
+];
+    const userAnswers = {};
+    let showAll = false;
+
+    const quizEl = document.getElementById("quiz");
+    const scoreBox = document.getElementById("scoreBox");
+
+    function render() {
+      quizEl.innerHTML = "";
+      DATA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.no = item.no;
+
+        const optsHtml = Object.entries(item.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[item.no] === k;
+          const highlightCorrect = showAll && item.jawaban === k;
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${k}" style="${isSelected && !showAll ? "border-color:#7c3aed;background:#f5f3ff;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="meta">Soal ${item.no} · ${item.topik}</div>
+          <p class="question">${item.soal}</p>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation ${showAll ? "show" : ""}">
+            <strong>Kunci Jawaban: ${item.jawaban}</strong><br />
+            ${item.pembahasan}
+          </div>
+        `;
+
+        card.querySelectorAll(".opt").forEach((el) => {
+          el.addEventListener("click", () => {
+            userAnswers[item.no] = el.dataset.key;
+            render();
+          });
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      showAll = !showAll;
+      e.target.textContent = showAll
+        ? "Sembunyikan Semua Kunci & Pembahasan"
+        : "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    document.getElementById("btnCheckScore").addEventListener("click", () => {
+      let benar = 0;
+      DATA.forEach((item) => {
+        if (userAnswers[item.no] === item.jawaban) benar++;
+      });
+      scoreBox.textContent = `Skor Anda: ${benar} / ${DATA.length} soal benar (nilai TIU setara: ${benar * 5} poin).`;
+      scoreBox.classList.add("show");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      showAll = false;
+      scoreBox.classList.remove("show");
+      document.getElementById("btnToggleAll").textContent = "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

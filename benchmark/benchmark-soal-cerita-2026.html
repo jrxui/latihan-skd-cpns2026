@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Soal Cerita SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #15803d;
+      --accent-soft: #f0fdf4;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--accent); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    button:hover { opacity: 0.92; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .meta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question { font-size: 1.03rem; font-weight: 600; margin: 0 0 14px; white-space: pre-line; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover { background: #f8fafc; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .opt-key { font-weight: 700; color: var(--accent); min-width: 22px; }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      font-size: 0.94rem;
+    }
+    .explanation.show { display: block; }
+    .score-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .score-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Benchmark Soal Cerita SKD CPNS 2026</h1>
+      <p>5 Soal Emas <strong>terverifikasi solver model</strong> (kerja bersama, jarak-kecepatan, aritmetika sosial, campuran, umur) — setiap jawaban dihitung program dan setiap pengecoh adalah kesalahan spesifik yang dapat dinamai. Klik opsi untuk mencoba, lalu cek kunci &amp; pembahasan. Rubrik: <code>benchmark-soal-cerita.md</code>.</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="primary" id="btnToggleAll">Tampilkan Semua Kunci &amp; Pembahasan</button>
+      <button id="btnCheckScore">Hitung Skor Saya</button>
+      <button id="btnReset">Reset Pilihan</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "no": 1,
+    "topik": "Kerja Bersama — Multi-tahap (Tahap 3)",
+    "soal": "Pipa A dapat mengisi sebuah bak mandi dalam 6 jam, sedangkan Pipa B dapat mengisinya dalam 3 jam. Kedua pipa dibuka bersamaan selama 1 jam, kemudian Pipa B ditutup. Berapa jam lagi bak mandi terisi penuh?",
+    "opsi": {
+      "A": "1,5 jam",
+      "B": "2 jam",
+      "C": "3 jam",
+      "D": "4 jam",
+      "E": "6 jam"
+    },
+    "jawaban": "C",
+    "pembahasan": "(a) Model: laju kerja — A = 1/6 bak per jam, B = 1/3 bak per jam. (b) Berdua terbuka 1 jam: 1/6 + 1/3 = 1/2 bak terisi; sisa 1/2 hanya dengan A: (1/2) ÷ (1/6) = 3 jam. Solver model memverifikasi hitungan tepat 3. (c) Pengecoh: 1,5 jam = tukar laju ((1/2) ÷ (1/3)), 2 jam = waktu berdua sejak awal (mengabaikan Pipa B yang berhenti), 4 jam = pengurangan naif 6 − 1 − 1, 6 jam = mengabaikan bagian yang sudah terisi."
+  },
+  {
+    "no": 2,
+    "topik": "Jarak–Kecepatan — Berpapasan (Tahap 2–3)",
+    "soal": "Kota A dan Kota B berjarak 300 km. Pada pukul 07.00 sebuah bus berangkat dari Kota A menuju Kota B dengan kecepatan 60 km/jam, dan pada saat yang sama sebuah mobil berangkat dari Kota B menuju Kota A dengan kecepatan 40 km/jam. Kedua kendaraan berpapasan pada pukul ....",
+    "opsi": {
+      "A": "09.00",
+      "B": "10.00",
+      "C": "11.00",
+      "D": "12.00",
+      "E": "13.00"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Model: kecepatan mendekat = jumlah kedua laju = 60 + 40 = 100 km/jam; waktu berpapasan = jarak ÷ kecepatan mendekat. (b) 300 ÷ 100 = 3 jam, sehingga 07.00 + 3 jam = 10.00. (c) Pengecoh: 09.00 = salah menjumlah kecepatan (300 ÷ 150 = 2 jam), 11.00 = selisih waktu satu jam (4 jam), 12.00 = hanya memakai laju bus (300 ÷ 60 = 5 jam), 13.00 = memakai laju rata-rata (300 ÷ 50 = 6 jam) — kecepatan berpapasan harus JUMLAH laju, bukan rata-rata."
+  },
+  {
+    "no": 3,
+    "topik": "Aritmetika Sosial — Diskon Bertingkat (Tahap 2)",
+    "soal": "Sebuah toko sepatu memberikan diskon 20% untuk sepasang sepatu berharga Rp250.000. Pelanggan anggota mendapatkan tambahan diskon 10% dari harga setelah diskon. Harga yang dibayar seorang anggota adalah ....",
+    "opsi": {
+      "A": "Rp175.000",
+      "B": "Rp180.000",
+      "C": "Rp200.000",
+      "D": "Rp225.000",
+      "E": "Rp160.000"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Model: diskon bertingkat = perkalian proporsi tersisa, bukan penjumlahan persentase. (b) 250.000 × 80% = 200.000; lalu 200.000 × 90% = 180.000. (c) Pengecoh: 175.000 = menjumlahkan persentase diskon (20% + 10% = 30%), 200.000 = mengabaikan tambahan diskon anggota, 225.000 = hanya menerapkan diskon 10%, 160.000 = memakai 20% lagi pada diskon kedua."
+  },
+  {
+    "no": 4,
+    "topik": "Campuran — Kekekalan Zat Terlarut (Tahap 5)",
+    "soal": "Sebuah larutan 40 liter memiliki konsentrasi garam 15%. Agar konsentrasinya menjadi 10%, banyak air yang harus ditambahkan adalah ....",
+    "opsi": {
+      "A": "10 liter",
+      "B": "15 liter",
+      "C": "20 liter",
+      "D": "30 liter",
+      "E": "60 liter"
+    },
+    "jawaban": "C",
+    "pembahasan": "(a) Model: massa garam KEKAL saat air ditambahkan — garam = 15% × 40 = 6 liter. (b) Pada konsentrasi 10%: volume total = 6 ÷ 10% = 60 liter; air yang ditambah = 60 − 40 = 20 liter. Rute alternatif via air (34 liter menjadi 90%): (34+x)/(40+x) = 0,9 → x = 20 — solver memverifikasi kedua rute konsisten. (c) Pengecoh: 10 dan 15 liter = tertukar dengan angka persen pada soal, 30 liter = salah hitung memakai 20% alih 10% (6 ÷ 0,2), 60 liter = menjawab volume total akhir, bukan air yang ditambah."
+  },
+  {
+    "no": 5,
+    "topik": "Umur — Dua Persamaan Dua Kondisi (Tahap 4)",
+    "soal": "Lima tahun lalu, umur Om empat kali umur Budi. Sepuluh tahun yang akan datang, umur Om 2,5 kali umur Budi. Umur Om sekarang adalah ....",
+    "opsi": {
+      "A": "20 tahun",
+      "B": "50 tahun",
+      "C": "55 tahun",
+      "D": "65 tahun",
+      "E": "75 tahun"
+    },
+    "jawaban": "D",
+    "pembahasan": "(a) Model: dua persamaan dua variabel — u − 5 = 4(b − 5); u + 10 = 2,5(b + 10). (b) Dari persamaan pertama u = 4b − 15; substitusi ke persamaan kedua: 4b − 15 = 2,5b + 15 → 1,5b = 30 → b = 20 → u = 65. Verifikasi solver: 5 tahun lalu 60 = 4 × 15 ✓; 10 tahun datang 75 = 2,5 × 30 ✓. (c) Pengecoh: 20 tahun = menjawab orang yang salah (umur Budi sekarang), 50 tahun = langsung mengalikan 2,5 × umur Budi sekarang, 55 tahun = 4 × 15 dikurangi 5 lagi (pengurangan ganda), 75 tahun = menjawab umur sepuluh tahun yang akan datang."
+  }
+];
+    const userAnswers = {};
+    let showAll = false;
+
+    const quizEl = document.getElementById("quiz");
+    const scoreBox = document.getElementById("scoreBox");
+
+    function render() {
+      quizEl.innerHTML = "";
+      DATA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.no = item.no;
+
+        const optsHtml = Object.entries(item.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[item.no] === k;
+          const highlightCorrect = showAll && item.jawaban === k;
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${k}" style="${isSelected && !showAll ? "border-color:#15803d;background:#f0fdf4;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="meta">Soal ${item.no} · ${item.topik}</div>
+          <p class="question">${item.soal}</p>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation ${showAll ? "show" : ""}">
+            <strong>Kunci Jawaban: ${item.jawaban}</strong><br />
+            ${item.pembahasan}
+          </div>
+        `;
+
+        card.querySelectorAll(".opt").forEach((el) => {
+          el.addEventListener("click", () => {
+            userAnswers[item.no] = el.dataset.key;
+            render();
+          });
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      showAll = !showAll;
+      e.target.textContent = showAll
+        ? "Sembunyikan Semua Kunci & Pembahasan"
+        : "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    document.getElementById("btnCheckScore").addEventListener("click", () => {
+      let benar = 0;
+      DATA.forEach((item) => {
+        if (userAnswers[item.no] === item.jawaban) benar++;
+      });
+      scoreBox.textContent = `Skor Anda: ${benar} / ${DATA.length} soal benar (nilai TIU setara: ${benar * 5} poin).`;
+      scoreBox.classList.add("show");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      showAll = false;
+      scoreBox.classList.remove("show");
+      document.getElementById("btnToggleAll").textContent = "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

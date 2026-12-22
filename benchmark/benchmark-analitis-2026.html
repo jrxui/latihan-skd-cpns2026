@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Analitis SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--accent); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    button:hover { opacity: 0.92; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .meta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question { font-size: 1.03rem; font-weight: 600; margin: 0 0 14px; white-space: pre-line; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover { background: #f8fafc; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .opt-key { font-weight: 700; color: var(--accent); min-width: 22px; }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      font-size: 0.94rem;
+    }
+    .explanation.show { display: block; }
+    .score-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .score-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Benchmark Analitis SKD CPNS 2026</h1>
+      <p>4 Soal Emas: 2 Analitis Klasik (susun kursi &amp; jadwal — solusi terverifikasi solver) + 2 Penalaran Kritis (memperlemah kausalitas terbalik &amp; memperkuat mekanisme). Klik opsi untuk mencoba, lalu cek kunci &amp; pembahasan. Rubrik: <code>benchmark-analitis.md</code>.</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="primary" id="btnToggleAll">Tampilkan Semua Kunci &amp; Pembahasan</button>
+      <button id="btnCheckScore">Hitung Skor Saya</button>
+      <button id="btnReset">Reset Pilihan</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "no": 1,
+    "topik": "Analitis Klasik — Susun Kursi",
+    "soal": "Lima pegawai — Ana, Budi, Citra, Dedi, dan Eko — duduk berjajar pada kursi bernomor 1 sampai 5 dari kiri ke kanan. Diketahui:\n(1) Ana duduk tepat di sebelah kanan Citra.\n(2) Dedi duduk di salah satu ujung deretan.\n(3) Eko duduk di posisi 3.\n(4) Budi duduk di sebelah kiri Eko.\n\nSiapa yang menempati posisi 5?",
+    "opsi": {
+      "A": "Ana",
+      "B": "Budi",
+      "C": "Citra",
+      "D": "Dedi",
+      "E": "Eko"
+    },
+    "jawaban": "A",
+    "pembahasan": "(a) Mulai dari batasan paling absolut: Eko tetap di posisi 3 dan Dedi di ujung (posisi 1 atau 5). (b) Ana tepat di kanan Citra mengunci pasangan (Citra, Ana) pada dua kursi berurutan; posisi 3 tidak boleh ikut karena sudah Eko, sehingga pasangan hanya bisa (1,2) atau (4,5). Bila pasangan (1,2), tersisa Dedi dan Budi untuk posisi 4-5; Dedi harus di 5 (1 sudah terisi) sehingga Budi di 4 — melanggar batasan (4) karena Budi harus di kiri Eko (posisi 3), jadi cabang ini GUGUR. Maka pasangan (4,5): Citra=4, Ana=5, Dedi=1, Budi=2 — keempat batasan terpenuhi. Solusi tunggal: Dedi, Budi, Eko, Citra, Ana → posisi 5 = Ana. (c) Budi (posisi 2), Citra (4), Dedi (1), dan Eko (3) adalah hasil turunan yang tidak lengkap atau menerima cabang yang seharusnya gugur."
+  },
+  {
+    "no": 2,
+    "topik": "Analitis Klasik — Jadwal Piket",
+    "soal": "Lima pegawai — Ana, Budi, Citra, Dedi, dan Eko — bertugas di puskesmas pada hari Senin sampai Jumat, satu orang per hari. Diketahui:\n(1) Ana tidak bertugas pada hari Senin.\n(2) Budi bertugas tepat satu hari setelah Citra.\n(3) Dedi bertugas pada hari Rabu.\n(4) Eko bertugas pada hari Senin atau Jumat.\n(5) Ana tidak bertugas pada hari Kamis.\n\nSiapa yang bertugas pada hari Kamis?",
+    "opsi": {
+      "A": "Ana",
+      "B": "Budi",
+      "C": "Citra",
+      "D": "Dedi",
+      "E": "Eko"
+    },
+    "jawaban": "C",
+    "pembahasan": "(a) Mulai dari batasan absolut: Dedi tetap di Rabu; Eko di Senin atau Jumat; pasangan (Citra, Budi) berurutan dengan Budi = Citra + 1 hari. (b) Pasangan berurutan itu tidak boleh memuat Rabu (sudah Dedi) sehingga hanya bisa (Senin, Selasa) atau (Kamis, Jumat). Andaikan Eko = Jumat: pasangan harus (Senin, Selasa) → Citra=Senin, Budi=Selasa, dan Ana terpaksa di Kamis — melanggar batasan (5), cabang GUGUR. Maka Eko = Senin, pasangan (Kamis, Jumat) → Citra=Kamis, Budi=Jumat, Ana=Selasa (cek: Ana bukan Senin ✓). Solusi tunggal: Eko (Senin), Ana (Selasa), Dedi (Rabu), Citra (Kamis), Budi (Jumat) → hari Kamis = Citra. (c) Ana adalah hasil cabang Eko=Jumat yang seharusnya gugur; Budi (Jumat), Dedi (Rabu), dan Eko (Senin) salah karena tertukar perannya."
+  },
+  {
+    "no": 3,
+    "topik": "Penalaran Kritis — Memperlemah (Kausalitas Terbalik)",
+    "soal": "Sebuah survei antarkota menunjukkan kota dengan jumlah toko buku terbanyak memiliki skor minat baca masyarakat tertinggi. Seorang pejabat dinas pendidikan menyimpulkan bahwa keberadaan toko buku itulah yang menaikkan minat baca masyarakat kota. Pernyataan yang paling MEMPERLEMAH kesimpulan pejabat tersebut adalah ....",
+    "opsi": {
+      "A": "Daerah dengan minat baca tinggi justru menjadi prioritas pendirian toko buku baru",
+      "B": "Data skor minat baca dalam survei itu diambil melalui kuesioner daring",
+      "C": "Sebagian pembaca daring lebih memilih buku digital",
+      "D": "Jumlah toko buku di provinsi lain terus meningkat setiap tahun",
+      "E": "Kota dengan banyak toko buku juga memiliki lebih banyak taman kota"
+    },
+    "jawaban": "A",
+    "pembahasan": "(a) Struktur argumen: kesimpulan = toko buku menaikkan minat baca; alasan = kota dengan jumlah toko buku terbanyak berkorelasi dengan skor minat baca tinggi. (b) Opsi A menyerang logika dengan kausalitas terbalik: minat baca tinggi justru yang mendorong pendirian toko buku, sehingga korelasi dalam alasan tidak membuktikan arah sebab yang diklaim pejabat. (c) B hanya mempertanyakan cara pengambilan data dan tidak menyerang kausalitas secara khusus (data daring tetap bisa sahih), C preferensi buku digital tidak relevan, D provinsi lain di luar cakupan survei, E taman kota adalah korelasi lain yang tidak menyentuh hubungan toko buku–minat baca."
+  },
+  {
+    "no": 4,
+    "topik": "Penalaran Kritis — Memperkuat (Mekanisme Kausal)",
+    "soal": "Desa Maju memasang lampu jalan bertenaga surya pada tiang-tiang jalan utama desa. Tiga bulan kemudian, laporan kejadian malam hari di desa itu menurun. Kepala desa mengklaim lampu surya itulah yang menurunkan kejadian malam. Pernyataan yang paling MEMPERKUAT klaim kepala desa adalah ....",
+    "opsi": {
+      "A": "Desa juga menggalakkan ronda malam terjadwal pada periode yang sama",
+      "B": "Mayoritas laporan kejadian malam desa itu berkaitan dengan jalur gelap dan sudut jalan yang kurang cahaya",
+      "C": "Lampu surya lebih murah biaya perawatannya dibanding lampu jaringan",
+      "D": "Sebagian warga menilai tampilan lampu surya lebih modern",
+      "E": "Desa itu meraih penghargaan kebersihan tingkat kecamatan"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Struktur argumen: kesimpulan = lampu surya menurunkan kejadian malam; alasan = laporan kejadian menurun tiga bulan setelah pemasangan. (b) Opsi B memperkuat lewat mekanisme kausal dan konsistensi data: jenis kejadian yang menurun ternyata tepat jenis yang sanggup diatasi lampu (jalur gelap dan sudut kurang cahaya) sehingga hubungan sebab-akibat terjelaskan. (c) A adalah penyebab lain (ronda malam) yang justru MELEMAHKAN klaim, C biaya pemeliharaan tidak menyentuh kausalitas, D opini estetika, E penghargaan kebersihan tidak berkaitan dengan kejadian malam."
+  }
+];
+    const userAnswers = {};
+    let showAll = false;
+
+    const quizEl = document.getElementById("quiz");
+    const scoreBox = document.getElementById("scoreBox");
+
+    function render() {
+      quizEl.innerHTML = "";
+      DATA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.no = item.no;
+
+        const optsHtml = Object.entries(item.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[item.no] === k;
+          const highlightCorrect = showAll && item.jawaban === k;
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${k}" style="${isSelected && !showAll ? "border-color:#1e3a8a;background:#eff6ff;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="meta">Soal ${item.no} · ${item.topik}</div>
+          <p class="question">${item.soal}</p>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation ${showAll ? "show" : ""}">
+            <strong>Kunci Jawaban: ${item.jawaban}</strong><br />
+            ${item.pembahasan}
+          </div>
+        `;
+
+        card.querySelectorAll(".opt").forEach((el) => {
+          el.addEventListener("click", () => {
+            userAnswers[item.no] = el.dataset.key;
+            render();
+          });
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      showAll = !showAll;
+      e.target.textContent = showAll
+        ? "Sembunyikan Semua Kunci & Pembahasan"
+        : "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    document.getElementById("btnCheckScore").addEventListener("click", () => {
+      let benar = 0;
+      DATA.forEach((item) => {
+        if (userAnswers[item.no] === item.jawaban) benar++;
+      });
+      scoreBox.textContent = `Skor Anda: ${benar} / ${DATA.length} soal benar (nilai TIU setara: ${benar * 5} poin).`;
+      scoreBox.classList.add("show");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      showAll = false;
+      scoreBox.classList.remove("show");
+      document.getElementById("btnToggleAll").textContent = "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Bahasa Indonesia SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .meta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+      white-space: pre-line;
+    }
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover {
+      background: #f8fafc;
+    }
+    .opt.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+    .opt-key {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 22px;
+    }
+    .subq {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .sublabel {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .subtanya {
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      font-size: 0.94rem;
+    }
+    .explanation.show {
+      display: block;
+    }
+    .score-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .score-box.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Benchmark Bahasa Indonesia SKD CPNS 2026</h1>
+      <p>8 Soal Emas: 7 reguler (Gagasan Utama, Ide Pokok, Topik/Judul, Kesimpulan, Kalimat Efektif, Tanda Baca EYD V, Pengembangan Paragraf) + <strong>1 Soal Kompleks 8 Jenis</strong> (paling sulit: satu wacana, 8 sub-soal sekaligus — gagasan utama, ide pokok, kalimat efektif, tanda baca EYD V, pengembangan paragraf, kesimpulan, baku/tidak baku, topik/judul). Klik opsi untuk mencoba, lalu cek kunci &amp; pembahasan. Rubrik: <code>benchmark-bi.md</code>; istilah: <code>materi-istilah-bi.md</code>.</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="primary" id="btnToggleAll">Tampilkan Semua Kunci &amp; Pembahasan</button>
+      <button id="btnCheckScore">Hitung Skor Saya</button>
+      <button id="btnReset">Reset Pilihan</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "no": 1,
+    "topik": "Gagasan Utama",
+    "soal": "(1) Pedagang kaki lima di jalan protokol kota sering menimbulkan kemacetan. (2) Namun, keberadaan mereka juga membuka akses kebutuhan pokok yang terjangkau bagi warga berpenghasilan rendah. (3) Pemerintah kota menata ulang lokasi berdagang ke bahu jalan tanpa sekadar menyingkirkan pedagang. (4) Lewat penataan itu, arus lalu lintas tetap lancar sementara usaha kecil tetap hidup. (5) Dengan demikian, ketertiban dan perlindungan ekonomi dapat berjalan beriringan.\n\nGagasan utama paragraf di atas adalah ....",
+    "opsi": {
+      "A": "Kemacetan yang ditimbulkan pedagang kaki lima di jalan protokol kota",
+      "B": "Akses kebutuhan pokok yang terjangkau bagi warga berpenghasilan rendah",
+      "C": "Penataan ulang lokasi pedagang kaki lima agar ketertiban dan perlindungan ekonomi berjalan beriringan",
+      "D": "Niat pemerintah kota menyingkirkan pedagang kaki lima dari jalan protokol",
+      "E": "Pentingnya bahu jalan bagi kelancaran arus lalu lintas kota"
+    },
+    "jawaban": "C",
+    "pembahasan": "(a) Gagasan utama = inti permasalahan yang dibawa tulisan, letaknya dalam kalimat utama. (b) Kalimat (3) adalah kalimat utama: wacana dibangun dari masalah (1) dan sisi lain (2) menuju kebijakan penataan ulang, diperkuat hasil (4), lalu ditegaskan (5) — opsi C merangkum inti kalimat (3)–(5). (c) A dan B adalah ide pendukung (detail masalah dan manfaat), D bertentangan dengan teks ('tanpa sekadar menyingkirkan'), E distorsi — bahu jalan hanyalah sarana penataan, bukan gagasan utama."
+  },
+  {
+    "no": 2,
+    "topik": "Ide Pokok",
+    "soal": "(1) Kerusakan jalan desa bukan hanya disebabkan oleh faktor alam. (2) Penyebab utamanya adalah tidak adanya pemeliharaan preventif terjadwal. (3) Perbaikan baru dilakukan ketika kerusakan sudah parah sehingga biaya yang dibutuhkan semakin besar. (4) Saat warga melaporkan kerusakan, jawabannya selalu 'tunggu anggaran berikutnya'. (5) Akibatnya, jalan yang sama berulang kali ditambal murah lalu rusak lagi dalam setahun.\n\nIde pokok paragraf di atas adalah ....",
+    "opsi": {
+      "A": "Kerusakan jalan desa hanya disebabkan oleh faktor alam",
+      "B": "Tidak adanya pemeliharaan preventif terjadwal membuat kerusakan jalan desa terus berulang",
+      "C": "Biaya perbaikan jalan semakin besar ketika kerusakan sudah parah",
+      "D": "Laporan kerusakan warga selalu diabaikan pemerintah desa",
+      "E": "Tambalan murah yang berulang merugikan kenyamanan pengguna jalan"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Ide pokok = inti yang dinyatakan penulis tentang topik paragraf; terletak dalam kalimat utama, sedangkan ide pendukung merinci. (b) Kalimat (2) menyatakan inti dengan penanda 'Penyebab utamanya': tidak adanya pemeliharaan preventif terjadwal; kalimat (3)–(5) menguraikan akibat dan bukti — opsi B = intisari kalimat (2). (c) A bertentangan dengan kalimat (1) ('bukan hanya'), C detail akibat, D mendistorsi 'tunggu anggaran berikutnya' menjadi 'diabaikan', E inferensi melampaui teks ('kenyamanan pengguna' tidak pernah disebut)."
+  },
+  {
+    "no": 3,
+    "topik": "Topik/Judul",
+    "soal": "(1) Koperasi Desa Sukanegara menyalurkan pupuk bersubsidi kepada petani padi setiap musim tanam. (2) Pembagian pupuk dilakukan berdasarkan data kartu tani, sehingga tepat sasaran. (3) Petani tidak perlu lagi mengurus surat jatah pupuk ke kecamatan. (4) Petugas koperasi mencatat jadwal distribusi di tingkat dusun. (5) Hasilnya, penumpukan pupuk di gudang desa yang pernah terjadi kini dapat dihindari.\n\nJudul yang paling tepat untuk paragraf di atas adalah ....",
+    "opsi": {
+      "A": "Pupuk Bersubsidi untuk Ketahanan Pangan Nasional",
+      "B": "Koperasi Desa Sukanegara: Distribusi Pupuk Bersubsidi yang Tepat Sasaran",
+      "C": "Kartu Tani sebagai Syarat Mendapatkan Pupuk Subsidi",
+      "D": "Peran Kecamatan dalam Pembagian Pupuk Bersubsidi",
+      "E": "Strategi Menekan Biaya Usaha Tani di Era Modern"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Judul yang tepat mewakili SELURUH isi wacana: tidak terlalu luas (membahas hal di luar teks) dan tidak terlalu sempit (hanya satu detail). (b) Wacana membahas pelaku (Koperasi Desa Sukanegara), kegiatan (distribusi pupuk bersubsidi), dan mutu pelaksanaannya (tepat sasaran, kalimat 2–5) — opsi B mencakup ketiganya. (c) A terlalu luas (skala nasional), C terlalu sempit (hanya rincian kalimat 2), D melenceng — teks justru menyatakan petani tidak perlu lagi ke kecamatan, E meluas ke biaya usaha tani yang tidak dibahas."
+  },
+  {
+    "no": 4,
+    "topik": "Kesimpulan",
+    "soal": "(1) Pengambilan air tanah di Kota X telah mencapai 120% dari batas aman. (2) Penurunan muka tanah terjadi di beberapa kecamatan utara dengan kedalaman hingga 10 sentimeter per tahun. (3) Pemerintah kota mulai memindahkan pengguna air tanah dalam ke sumber air perpipaan. (4) Namun, jaringan perpipaan baru menjangkau 60% penduduk. (5) Warga di area yang belum terjangkau masih bergantung pada air tanah.\n\nSimpulan yang paling tepat untuk paragraf di atas adalah ....",
+    "opsi": {
+      "A": "Penurunan muka tanah di Kota X dapat dihentikan seketika dengan memindahkan seluruh pengguna air tanah dalam",
+      "B": "Ketergantungan warga Kota X pada air tanah belum terselesaikan karena jaringan perpipaan masih terbatas",
+      "C": "Pemerintah kota gagal menangani krisis air di Kota X",
+      "D": "Sebanyak 120% penduduk Kota X bergantung pada air tanah",
+      "E": "Penurunan muka tanah 10 sentimeter per tahun akan menenggelamkan kecamatan utara"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Simpulan = hasil penalaran atas keseluruhan wacana, bukan salinan satu kalimat. (b) Kalimat (3) menunjukkan bahwa pemerintah mulai beralih ke air perpipaan, kalimat (4) menunjukkan jaringan perpipaan baru menjangkau 60% penduduk, dan kalimat (5) menegaskan warga yang belum terjangkau masih bergantung pada air tanah → simpulannya: ketergantungan pada air tanah belum terselesaikan karena jaringan perpipaan masih terbatas (opsi B). (c) A adalah generalisasi berlebihan ('seketika' dan 'seluruh' bertentangan dengan cakupan 60%), C penilaian nilai tanpa dukungan teks (kalimat 3 justru menunjukkan upaya yang sudah dimulai), D distorsi angka (120% adalah volume pengambilan terhadap batas aman, bukan persentase penduduk), E inferensi melampaui teks (bahaya banjir tidak dinyatakan)."
+  },
+  {
+    "no": 5,
+    "topik": "Kalimat Efektif",
+    "soal": "Seluruh kalimat di bawah ini merupakan kalimat efektif, kecuali ....",
+    "opsi": {
+      "A": "Setiap warga dianjurkan membawa botol minum sendiri untuk mengurangi sampah plastik.",
+      "B": "Agar supaya petani tidak mengalami kerugian, pemerintah membangun reservoir pengendali air.",
+      "C": "Panitia telah menyelesaikan laporan pelaksanaan gerakan literasi desa.",
+      "D": "Karena cuaca buruk, kegiatan bazar budaya ditunda ke pekan depan.",
+      "E": "Para siswa berlatih membaca teks dengan pengucapan yang benar."
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) Kalimat efektif = tepat struktur (subjek–predikat jelas), ekonomis (tanpa pleonasme), tidak bermakna ganda, dan logis. (b) Opsi A, C, D, E memenuhi seluruh kriteria: struktur lengkap, hemat kata, dan konjungsi tepat ('Karena cuaca buruk, ...' memang perlu koma setelah anak kalimat yang mendahului induk). (c) Opsi B cacat: 'Agar supaya' adalah pleonasme konjungsi ganda — cukup 'Agar petani ...' atau 'Supaya petani ...'; contoh pleonasme lain yang sering diuji: 'para bapak-bapak', 'sangat sekali', 'naik ke atas', 'masing-masing semua'."
+  },
+  {
+    "no": 6,
+    "topik": "Tanda Baca EYD V",
+    "soal": "Kalimat yang penggunaan tanda bacanya tidak tepat adalah ....",
+    "opsi": {
+      "A": "Proposal itu sudah lengkap, tetapi lampirannya masih kurang.",
+      "B": "Peserta wajib membawa tiga barang sebagai berikut: kartu identitas, ponsel, dan alat tulis.",
+      "C": "Sekretaris panitia, bertanggung jawab menyiapkan seluruh dokumen administrasi.",
+      "D": "\"Apakah Anda sudah membaca aturan terbaru?\" tanya atasan sambil tersenyum.",
+      "E": "Materi uji kompetensi mencakup nasionalisme, integritas, dan empat konsensus kebangsaan."
+    },
+    "jawaban": "C",
+    "pembahasan": "(a) EYD V: tanda koma tidak memisahkan subjek dari predikat. (b) Opsi C menaruh koma di antara subjek 'Sekretaris panitia' dan predikat 'bertanggung jawab menyiapkan seluruh dokumen administrasi' → penggunaan tanda baca tidak tepat. (c) Opsi lain sesuai EYD V: A koma sebelum konjungsi 'tetapi'; B titik dua setelah 'sebagai berikut' lalu perincian; D kutipan langsung diakhiri tanda tanya di dalam tanda kutip, diikuti 'tanya atasan' tanpa koma tambahan; E perincian tanpa titik dua setelah 'mencakup' dengan koma sebelum 'dan'."
+  },
+  {
+    "no": 7,
+    "topik": "Pengembangan Paragraf",
+    "soal": "(1) Kunjungan ke perpustakaan desa meningkat selama enam bulan terakhir. (2) Pengunjung mencapai 1.200 orang pada November, naik dari 400 orang pada Juni. (3) Perpustakaan juga menyediakan akses internet gratis bagi warga yang ingin belajar. (4) Biaya pendidikan di tingkat sekolah menengah terus mengalami kenaikan. (5) Sebagian besar pengunjung adalah pelajar yang datang setelah jam sekolah.\n\nKalimat yang tidak mendukung gagasan utama paragraf di atas adalah ....",
+    "opsi": {
+      "A": "Kalimat (1)",
+      "B": "Kalimat (2)",
+      "C": "Kalimat (3)",
+      "D": "Kalimat (4)",
+      "E": "Kalimat (5)"
+    },
+    "jawaban": "D",
+    "pembahasan": "(a) Paragraf yang baik memiliki kesatuan: setiap kalimat harus mendukung gagasan utama — di sini kalimat (1), yaitu peningkatan kunjungan perpustakaan desa. (b) Kalimat (2) menyajikan data kenaikan kunjungan, (3) menjelaskan faktor pendukung kenaikan (internet gratis), dan (5) menguraikan komposisi pengunjung — semuanya relevan. Kalimat (4) membahas kenaikan biaya pendidikan tingkat sekolah menengah, tidak berkaitan dengan kunjungan perpustakaan → tidak mendukung gagasan utama. (c) Karena itu jawaban adalah kalimat (4)."
+  },
+  {
+    "no": 8,
+    "topik": "SOAL KOMPLEKS 8 JENIS — PALING SULIT",
+    "soal": "(1) Pelaku usaha mikro kecil menengah di Desa Sukamaju mulai memasarkan produk keripik singkong secara digital atas inisiatif koperasi desa.\n(2) Sebelumnya, penjualan terbatas pada pembeli yang datang ke desa sehingga harga kerap ditekan tengkulak.\n(3) Koperasi menyelenggarakan pelatihan foto produk berbasis ponsel dan penulisan naskah promosi bagi 30 ibu rumah tangga.\n(4) Jumlah pesanan dari luar desa, terus meningkat setiap bulan.\n(5) Kepala desa dilantik untuk periode kedua bulan lalu.\n(6) Ketua koperasi mengatakan bahwa aktifitas itu akan dilanjutkan tahun depan dengan kuota peserta yang lebih besar.\n(7) Agar supaya harga tidak lagi ditekan tengkulak, koperasi membangun pasar online tersendiri.\n(8) Digitalisasi memungkinkan ibu-ibu rumah tangga menetapkan harga jual sendiri tanpa menunggu pembeli datang.\n(9) Pendapatan rata-rata peserta meningkat 40 persen dalam tiga bulan setelah pelatihan.\n\nInstruksi: Jawablah soal 8a–8h berdasarkan paragraf di atas.",
+    "subSoal": [
+      {
+        "label": "8a · Gagasan Utama",
+        "tanya": "Gagasan utama paragraf di atas adalah ....",
+        "opsi": {
+          "A": "Peningkatan jumlah pesanan dari luar desa setiap bulan",
+          "B": "Rencana melanjutkan pelatihan dengan kuota peserta yang lebih besar",
+          "C": "Kenaikan pendapatan rata-rata peserta sebesar 40 persen",
+          "D": "Peran aktif koperasi desa dalam mendorong digitalisasi pemasaran produk keripik singkong pelaku usaha mikro kecil menengah di Desa Sukamaju",
+          "E": "Pembangunan pasar online tersendiri oleh koperasi desa"
+        },
+        "jawaban": "D",
+        "pembahasan": "(a) Gagasan utama = inti permasalahan paragraf, dibawa oleh kalimat utama. (b) Kalimat (1) adalah kalimat utama (deduktif): pelaku UMKM memasarkan keripik singkong secara digital atas inisiatif koperasi — opsi D intisari kalimat itu. (c) A, C, E = ide pendukung (hasil dan rencana), B = detail rencana pada kalimat (6); semuanya benar adanya tetapi bukan inti."
+      },
+      {
+        "label": "8b · Ide Pokok",
+        "tanya": "Ide pokok paragraf di atas adalah ....",
+        "opsi": {
+          "A": "Meningkatnya pendapatan ibu-ibu rumah tangga peserta pelatihan",
+          "B": "Rencana perluasan pasar online tersendiri oleh koperasi",
+          "C": "Jumlah pesanan dari luar desa yang terus meningkat",
+          "D": "Pelantikan kepala desa untuk periode kedua",
+          "E": "Peran koperasi desa dalam digitalisasi produk usaha mikro kecil menengah"
+        },
+        "jawaban": "E",
+        "pembahasan": "(a) Ide pokok = sinonim gagasan utama/pokok pikiran (materi-istilah-bi.md bagian 1) — intinya sama dengan soal 8a. (b) Inti kalimat utama (1): peran koperasi dalam digitalisasi produk UMKM → opsi E. (c) A, B, C = ide pendukung, D = melenceng (kalimat 5); jangan tertukar dengan topik/judul (soal 8h) yang berwujud frasa representative."
+      },
+      {
+        "label": "8c · Kalimat Efektif",
+        "tanya": "Kalimat yang tidak efektif karena pemborosan kata (pleonasme) adalah ....",
+        "opsi": {
+          "A": "Kalimat (4)",
+          "B": "Kalimat (5)",
+          "C": "Kalimat (6)",
+          "D": "Kalimat (7)",
+          "E": "Kalimat (8)"
+        },
+        "jawaban": "D",
+        "pembahasan": "(a) Pleonasme = pemborosan kata, misalnya konjungsi ganda 'agar supaya' atau majemuk bermakna ganda 'para bapak-bapak', 'sangat sekali'. (b) Kalimat (7) memakai 'Agar supaya' — cukup salah satu: 'Agar harga tidak lagi ditekan tengkulak, ...' → tidak efektif karena pleonasme. (c) A cacatnya koma subjek-predikat (ranah soal 8d), C cacatnya kata tidak baku 'aktifitas' (ranah soal 8g), B efektif secara struktur meski tidak relevan dengan paragraf (ranah soal 8e), E efektif sempurna."
+      },
+      {
+        "label": "8d · Tanda Baca EYD V",
+        "tanya": "Kalimat yang penggunaan tanda bacanya tidak tepat adalah ....",
+        "opsi": {
+          "A": "Kalimat (2)",
+          "B": "Kalimat (4)",
+          "C": "Kalimat (6)",
+          "D": "Kalimat (7)",
+          "E": "Kalimat (9)"
+        },
+        "jawaban": "B",
+        "pembahasan": "(a) EYD V: tanda koma tidak memisahkan subjek dari predikat. (b) Kalimat (4) menaruh koma di antara subjek 'Jumlah pesanan dari luar desa' dan predikat 'terus meningkat setiap bulan' → tidak tepat. (c) A tepat (koma setelah 'Sebelumnya' dan tanpa koma sebelum 'sehingga'); C tepat secara tanda baca (tanpa koma sebelum 'bahwa' — cacatnya ada pada kata, bukan tanda baca); D cacatnya pleonasme (level kata); E benar seluruhnya."
+      },
+      {
+        "label": "8e · Pengembangan Paragraf",
+        "tanya": "Kalimat yang tidak mendukung gagasan utama paragraf di atas adalah ....",
+        "opsi": {
+          "A": "Kalimat (2)",
+          "B": "Kalimat (4)",
+          "C": "Kalimat (5)",
+          "D": "Kalimat (7)",
+          "E": "Kalimat (9)"
+        },
+        "jawaban": "C",
+        "pembahasan": "(a) Paragraf yang baik bersatu: semua kalimat mendukung gagasan utama pada kalimat (1). (b) Kalimat (5) (pelantikan kepala desa) tidak berkaitan dengan digitalisasi pemasaran keripik singkong → tidak mendukung gagasan utama. (c) Kalimat (2) latar masalah, (4) hasil, (7) upaya lanjutan, (9) dampak — semua relevan; ingat: cacat tanda baca pada kalimat (4) tidak membuatnya tidak relevan (itu ranah soal 8d)."
+      },
+      {
+        "label": "8f · Kesimpulan",
+        "tanya": "Simpulan yang paling tepat untuk paragraf di atas adalah ....",
+        "opsi": {
+          "A": "Fasilitasi koperasi melalui pelatihan digital mulai membuahkan hasil nyata bagi ekonomi warga",
+          "B": "Seluruh warga Desa Sukamaju kini bergelut dalam usaha keripik singkong",
+          "C": "Pemasaran digital telah meniadakan peran tengkulak di desa tersebut",
+          "D": "Kepala desa harus menjadikan digitalisasi UMKM sebagai program prioritas",
+          "E": "Produk keripik singkong lebih laris daripada produk desa lainnya"
+        },
+        "jawaban": "A",
+        "pembahasan": "(a) Simpulan = sintesis keseluruhan wacana, bukan salinan satu kalimat. (b) Rantai (3) pelatihan → (4) pesanan meningkat → (8) otonomi harga → (9) pendapatan naik menunjukkan fasilitasi koperasi mulai membuahkan hasil ekonomi → opsi A. (c) B dan C mengandung generalisasi berlebihan ('seluruh', 'telah meniadakan'), D saran tanpa dukungan teks, E perbandingan tanpa dasar."
+      },
+      {
+        "label": "8g · Baku/Tidak Baku",
+        "tanya": "Bentuk kata tidak baku yang terdapat dalam paragraf di atas adalah ....",
+        "opsi": {
+          "A": "digitalisasi",
+          "B": "meningkat",
+          "C": "aktifitas",
+          "D": "tersendiri",
+          "E": "kuota"
+        },
+        "jawaban": "C",
+        "pembahasan": "(a) Kata baku KBBI V: aktivitas; bentuk 'aktifitas' tidak baku (daftar-kata-baku.md). (b) Kata itu terdapat dalam kalimat (6) → opsi C. (c) digitalisasi, meningkat, tersendiri, dan kuota semuanya ejaan bakunya tepat."
+      },
+      {
+        "label": "8h · Topik/Judul",
+        "tanya": "Judul yang paling tepat untuk paragraf di atas adalah ....",
+        "opsi": {
+          "A": "Tengkulak dan Harga Keripik Singkong di Desa",
+          "B": "Pelatihan Foto Produk Berbasis Ponsel untuk Ibu Rumah Tangga",
+          "C": "Desa dengan Kepala Desa Baru Periode Kedua",
+          "D": "Strategi Meningkatkan Panen Padi di Perdesaan",
+          "E": "Koperasi Desa sebagai Penggerak Pemasaran Digital Keripik Singkong"
+        },
+        "jawaban": "E",
+        "pembahasan": "(a) Judul yang baik mencakup SELURUH wacana: tidak terlalu luas, tidak terlalu sempit, tidak melenceng. (b) Wacana membahas koperasi sebagai penggerak digitalisasi pemasaran keripik singkong → opsi E. (c) A melenceng (hanya detail kalimat 2), B terlalu sempit (hanya kalimat 3), C melenceng (kalimat 5), D melenceng total (panen padi tidak dibahas); topik paragraf = 'digitalisasi pemasaran produk keripik singkong oleh pelaku UMKM Desa Sukamaju' (berwujud frasa)."
+      }
+    ]
+  }
+];
+    const userAnswers = {};
+    let showAll = false;
+
+    const quizEl = document.getElementById("quiz");
+    const scoreBox = document.getElementById("scoreBox");
+
+    function render() {
+      quizEl.innerHTML = "";
+      DATA.forEach((item) => {
+        if (item.subSoal) { renderCluster(item); return; }
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.no = item.no;
+
+        const optsHtml = Object.entries(item.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[item.no] === k;
+          const highlightCorrect = showAll && item.jawaban === k;
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${k}" style="${isSelected && !showAll ? "border-color:#1e3a8a;background:#eff6ff;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="meta">Soal ${item.no} · ${item.topik}</div>
+          <p class="question">${item.soal}</p>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation ${showAll ? "show" : ""}">
+            <strong>Kunci Jawaban: ${item.jawaban}</strong><br />
+            ${item.pembahasan}
+          </div>
+        `;
+
+        card.querySelectorAll(".opt").forEach((el) => {
+          el.addEventListener("click", () => {
+            userAnswers[item.no] = el.dataset.key;
+            render();
+          });
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    function renderCluster(item) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.no = item.no;
+      let inner = `
+        <div class="meta">Soal ${item.no} · ${item.topik}</div>
+        <p class="question">${item.soal}</p>
+      `;
+      item.subSoal.forEach((sub, idx) => {
+        const key = item.no + "." + idx;
+        const optsHtml = Object.entries(sub.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[key] === k;
+          const highlightCorrect = showAll && sub.jawaban === k;
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${key}|${k}" style="${isSelected && !showAll ? "border-color:#1e3a8a;background:#eff6ff;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}</span>
+            </div>
+          `;
+        }).join("");
+        inner += `
+          <div class="subq">
+            <div class="sublabel">${sub.label}</div>
+            <p class="subtanya">${sub.tanya}</p>
+            <div class="options">${optsHtml}</div>
+            <div class="explanation ${showAll ? "show" : ""}">
+              <strong>Kunci Jawaban: ${sub.jawaban}</strong><br />
+              ${sub.pembahasan}
+            </div>
+          </div>
+        `;
+      });
+      card.innerHTML = inner;
+      card.querySelectorAll(".opt").forEach((el) => {
+        el.addEventListener("click", () => {
+          const parts = el.dataset.key.split("|");
+          userAnswers[parts[0]] = parts[1];
+          render();
+        });
+      });
+      quizEl.appendChild(card);
+    }
+
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      showAll = !showAll;
+      e.target.textContent = showAll
+        ? "Sembunyikan Semua Kunci & Pembahasan"
+        : "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    document.getElementById("btnCheckScore").addEventListener("click", () => {
+      let benar = 0;
+      let total = 0;
+      let reguler = 0;
+      let subTotal = 0;
+      DATA.forEach((item) => {
+        if (item.subSoal) {
+          subTotal += item.subSoal.length;
+          item.subSoal.forEach((sub, idx) => {
+            total++;
+            if (userAnswers[item.no + "." + idx] === sub.jawaban) benar++;
+          });
+        } else {
+          reguler++;
+          total++;
+          if (userAnswers[item.no] === item.jawaban) benar++;
+        }
+      });
+      scoreBox.textContent = `Skor Anda: ${benar} / ${total} unit benar (${reguler} soal reguler + ${subTotal} sub-soal kompleks; nilai TWK setara: ${benar * 5} poin).`;
+      scoreBox.classList.add("show");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      showAll = false;
+      scoreBox.classList.remove("show");
+      document.getElementById("btnToggleAll").textContent = "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

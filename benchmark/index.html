@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Soal Emas — SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 20px 14px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 22px;
+      margin-bottom: 16px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.92rem; }
+    header a { color: #93c5fd; font-weight: 600; text-decoration: none; }
+    .grid { display: grid; gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .card:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+    .card h2 { margin: 0 0 4px; font-size: 1.02rem; color: var(--accent); }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+    .badge.solver { background: #ecfdf5; color: #15803d; }
+    footer { margin-top: 18px; font-size: 0.82rem; color: var(--muted); text-align: center; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Benchmark Soal Emas — SKD CPNS 2026</h1>
+      <p>54 soal emas dalam 11 benchmark — standar emas pembuatan soal (terverifikasi manual &amp; solver).
+      <br /><a href="../">← Kembali ke Aplikasi Latihan Utama</a></p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="benchmark-twk-2026.html">
+        <h2>1. TWK — Wawasan Kebangsaan</h2>
+        <p>Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan — soal "paling kuat/tepat", skenario berlapis.</p>
+        <span class="badge">5 soal</span>
+      </a>
+      <a class="card" href="benchmark-bi-2026.html">
+        <h2>2. Bahasa Indonesia</h2>
+        <p>Gagasan utama, ide pokok, topik/judul, kesimpulan, kalimat efektif, tanda baca EYD V, pengembangan paragraf + soal kompleks 8 jenis (paling sulit).</p>
+        <span class="badge">8 soal</span>
+      </a>
+      <a class="card" href="benchmark-figural-2026.html">
+        <h2>3. TIU Figural</h2>
+        <p>Serial, analogi gambar, penalaran matriks — SVG multi-elemen, tangga kesulitan bentuk &amp; dimensi.</p>
+        <span class="badge">6 soal</span>
+      </a>
+      <a class="card" href="benchmark-numerik-2026.html">
+        <h2>4. TIU Numerik — Perkalian Setara</h2>
+        <p>4 paket soal kesetaraan perkalian + trik filter digit terakhir (+ tahap logaritma di rubrik).</p>
+        <span class="badge">4 paket</span>
+      </a>
+      <a class="card" href="benchmark-analitis-2026.html">
+        <h2>5. TIU Analitis</h2>
+        <p>2 analitis klasik (solusi terverifikasi solver) + 2 penalaran kritis (memperkuat/memperlemah argumen).</p>
+        <span class="badge solver">4 soal · solver ✓</span>
+      </a>
+      <a class="card" href="benchmark-tkp-2026.html">
+        <h2>6. TKP — Karakteristik Pribadi</h2>
+        <p>Pelayanan Publik, Profesionalisme, Adaptasi TIK, Anti Radikalisme — lengkap peta skor 1–5 per opsi.</p>
+        <span class="badge">4 soal · peta skor</span>
+      </a>
+      <a class="card" href="benchmark-silogisme-2026.html">
+        <h2>7. Silogisme (Nalar Deduktif)</h2>
+        <p>Barbara 2 premis, narasi 3 premis + modus tollens, rantai hipotetis + kontrapositif.</p>
+        <span class="badge">3 soal</span>
+      </a>
+      <a class="card" href="benchmark-induktif-2026.html">
+        <h2>8. Penalaran Induktif</h2>
+        <p>Generalisasi homogen, dua tren + kondisi batas, konflik multi-sumber — simpulan proporsional.</p>
+        <span class="badge">3 soal</span>
+      </a>
+      <a class="card" href="benchmark-deret-angka-2026.html">
+        <h2>9. Deret Angka</h2>
+        <p>Selisih multilevel, perkalian campuran, selisih kuadrat, subkesipan, operasi berselang, tabel per baris &amp; X-Y.</p>
+        <span class="badge solver">7 soal · solver 13 aturan ✓</span>
+      </a>
+      <a class="card" href="benchmark-soal-cerita-2026.html">
+        <h2>10. Soal Cerita</h2>
+        <p>Kerja bersama, jarak-kecepatan, diskon bertingkat, campuran (kekekalan), umur (dua persamaan).</p>
+        <span class="badge solver">5 soal · solver model ✓</span>
+      </a>
+      <a class="card" href="benchmark-skb-2026.html">
+        <h2>11. SKB — Pengadministrasi Perkantoran</h2>
+        <p>Alur surat masuk, klasifikasi surat, dasar hukum kearsipan (UU 43/2009), VLOOKUP, dinas luar SPPD→SPJ.</p>
+        <span class="badge">5 soal · 4 sub-kategori</span>
+      </a>
+    </div>
+
+    <footer>
+      Semua halaman benchmark bersifat interaktif (klik opsi → cek kunci &amp; pembahasan 3 lapis).<br />
+      Aplikasi utama: <a href="../">Latihan SKD CPNS 2026</a> · Disinkron otomatis ke GitHub.
+    </footer>
+  </div>
+</body>
+</html>

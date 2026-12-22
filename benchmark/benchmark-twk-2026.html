@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal TWK SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .meta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover {
+      background: #f8fafc;
+    }
+    .opt.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+    .opt-key {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 22px;
+    }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      font-size: 0.94rem;
+    }
+    .explanation.show {
+      display: block;
+    }
+    .score-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .score-box.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Latihan Soal TWK SKD CPNS 2026</h1>
+      <p>5 Soal (Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, Bahasa Indonesia) — klik opsi untuk mencoba, lalu cek kunci &amp; pembahasan.</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="primary" id="btnToggleAll">Tampilkan Semua Kunci &amp; Pembahasan</button>
+      <button id="btnCheckScore">Hitung Skor Saya</button>
+      <button id="btnReset">Reset Pilihan</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "no": 1,
+    "topik": "Nasionalisme",
+    "soal": "Dalam latihan perencanaan wilayah dalam sesi pembelajaran, rute layanan antarpulau semula dinilai hanya dari jumlah pengguna. Pulau kecil selalu mendapat prioritas rendah, padahal rute itu satu-satunya penghubungnya dengan layanan dasar. Pertimbangan yang paling kuat untuk memperbaiki penilaian adalah ....",
+    "opsi": {
+      "A": "Potensi rute meningkatkan jumlah perjalanan dalam satu periode agar pemanfaatan fasilitas terus bertambah.",
+      "B": "Fungsi rute sebagai akses satu-satunya yang menghubungkan warga dengan layanan dasar nasional.",
+      "C": "Kesiapan pusat wilayah menerima tambahan pengguna agar pelayanan antarpulau dapat berlangsung lebih lancar.",
+      "D": "Peluang pemusatan rute pada kawasan ramai agar biaya setiap perjalanan menjadi lebih efisien.",
+      "E": "Proporsi penduduk setiap pulau agar pembagian layanan mengikuti jumlah calon pengguna secara terukur."
+    },
+    "jawaban": "B",
+    "pembahasan": "Nasionalisme menekankan keadilan dan pemerataan pelayanan publik di seluruh wilayah NKRI, termasuk wilayah 3T/pulau kecil. Menilai rute hanya dari volume penumpang mengabaikan hak dasar warga; fungsi rute sebagai satu-satunya akses ke layanan dasar nasional adalah pertimbangan terkuat."
+  },
+  {
+    "no": 2,
+    "topik": "Integritas",
+    "soal": "Dalam proyek kelompok peserta pelatihan, Raka terlambat mengumpulkan data, sedangkan penyunting terlambat menggabungkan laporan. Ketika diminta evaluasi, Raka ingin menjaga kekompakan tanpa mengaburkan fakta. Pernyataan yang paling tepat adalah ...",
+    "opsi": {
+      "A": "Menyampaikan rencana pembagian tugas baru agar evaluasi segera menghasilkan langkah kerja berikutnya.",
+      "B": "Mengambil seluruh tanggung jawab kelompok agar hubungan antaranggota tetap baik selama pendidikan.",
+      "C": "Menyatakan bahwa kelompok kurang kompak agar evaluasi berfokus pada pembinaan kebersamaan anggota.",
+      "D": "Menjelaskan keterlambatan datanya serta bagian proses lain berdasarkan catatan waktu yang tersedia.",
+      "E": "Menekankan keterlambatan penyunting karena tahap penggabungan merupakan bagian terakhir penyelesaian laporan kelompok."
+    },
+    "jawaban": "D",
+    "pembahasan": "Integritas menuntut kejujuran, objektivitas, dan akuntabilitas berbasis bukti. Menyampaikan keterlambatan sendiri sekaligus bagian proses lain secara proporsional berdasarkan catatan waktu menjaga fakta tanpa menyalahkan sepihak atau menutup-nutupi."
+  },
+  {
+    "no": 3,
+    "topik": "Bela Negara",
+    "soal": "Dalam pembekalan peserta pelatihan, petugas kesehatan dan pengelola pangan bekerja sesuai kompetensinya untuk menjaga kebutuhan warga ketika gangguan distribusi meluas. Seorang peserta menyebut pembagian profesi mengurangi kebersamaan. Sanggahan yang paling kuat adalah ....",
+    "opsi": {
+      "A": "Peran profesi dapat dipertukarkan sepenuhnya agar kesempatan pengalaman setiap peserta menjadi sama besar bersama.",
+      "B": "Tujuan perlindungan kebutuhan warga dapat dicapai melalui pembagian kontribusi profesional yang berbeda dan saling melengkapi.",
+      "C": "Kegiatan dengan profesi berbeda cukup disatukan melalui nama acara tanpa memerlukan koordinasi hasil bersama.",
+      "D": "Kesamaan tujuan akan lebih kuat jika seluruh tenaga terlebih dahulu menyamakan jenis keterampilannya.",
+      "E": "Kebersamaan terutama ditentukan oleh kesamaan jumlah pekerjaan yang dilaksanakan setiap tenaga selama program berlangsung."
+    },
+    "jawaban": "B",
+    "pembahasan": "Bela negara dalam konteks penanganan krisis/gangguan distribusi bertumpu pada kolaborasi lintas keahlian yang saling melengkapi (spesialisasi terkoordinasi), bukan menyeragamkan profesi atau menukar peran secara membabi buta."
+  },
+  {
+    "no": 4,
+    "topik": "Empat Konsensus Kebangsaan",
+    "soal": "Dalam forum konstitusi pelatihan, peserta menganggap alasan ketertiban dapat membenarkan pembatasan kebebasan tanpa dasar aturan. Pengajar meminta penilaian umum berdasarkan Pasal 28J ayat (2), bukan keputusan atas perkara tertentu. Penjelasan paling tepat adalah ....",
+    "opsi": {
+      "A": "Pembatasan harus mempunyai dasar undang-undang dan tujuan yang sesuai ketentuan konstitusional, bukan sekadar klaim.",
+      "B": "Kebebasan dapat dibatasi berdasarkan kebiasaan pengelola agar pelaksanaan lebih mudah diterapkan setiap saat.",
+      "C": "Pembatasan selalu dilarang sehingga alasan penghormatan hak orang lain tidak perlu dipertimbangkan bersama.",
+      "D": "Dukungan mayoritas menghapus kebutuhan memeriksa aturan karena ketertiban merupakan kepentingan seluruh peserta bersama.",
+      "E": "Setiap pembatasan dapat dibenarkan apabila pihak pelaksana menyatakan tujuannya menjaga kenyamanan bersama saja."
+    },
+    "jawaban": "A",
+    "pembahasan": "Pasal 28J ayat (2) UUD 1945 menegaskan bahwa pembatasan hak dan kebebasan harus ditetapkan dengan undang-undang dan memenuhi syarat konstitusional (pertimbangan moral, nilai agama, keamanan, dan ketertiban umum dalam masyarakat demokratis), bukan sekadar klaim atau kebiasaan sepihak."
+  },
+  {
+    "no": 5,
+    "topik": "Bahasa Indonesia",
+    "soal": "Di desa pesisir, hasil tangkapan dulu dijual pada jam yang sama sehingga harga mudah turun saat ikan melimpah. Koperasi mulai menyediakan ruang dingin dan menjadwalkan penjualan menurut permintaan. Sebagian ikan dapat disimpan sampai pembeli berikutnya datang. Dengan pengaturan ini, nelayan memiliki lebih banyak pilihan waktu menjual hasil tangkapan. Gagasan utama paragraf tersebut adalah ...",
+    "opsi": {
+      "A": "Koperasi dapat menyimpan sebagian ikan hingga pembeli berikutnya datang",
+      "B": "Harga ikan mudah turun ketika hasil tangkapan melimpah",
+      "C": "Nelayan menjadwalkan penjualan menurut jumlah ikan yang didapat",
+      "D": "Penyimpanan dan penjadwalan memberi nelayan pilihan waktu penjualan",
+      "E": "Ruang dingin membuat semua ikan terjual pada hari penangkapan"
+    },
+    "jawaban": "D",
+    "pembahasan": "Kalimat penutup merangkum inti seluruh paragraf: mekanisme penyimpanan (ruang dingin) dan penjadwalan penjualan memberi nelayan fleksibilitas/pilihan waktu menjual hasil tangkapan."
+  }
+];
+    const userAnswers = {};
+    let showAll = false;
+
+    const quizEl = document.getElementById("quiz");
+    const scoreBox = document.getElementById("scoreBox");
+
+    function render() {
+      quizEl.innerHTML = "";
+      DATA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.no = item.no;
+
+        const optsHtml = Object.entries(item.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[item.no] === k;
+          const highlightCorrect = showAll && item.jawaban === k;
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${k}" style="${isSelected && !showAll ? "border-color:#1e3a8a;background:#eff6ff;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="meta">Soal ${item.no} · ${item.topik}</div>
+          <p class="question">${item.soal}</p>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation ${showAll ? "show" : ""}">
+            <strong>Kunci Jawaban: ${item.jawaban}</strong><br />
+            ${item.pembahasan}
+          </div>
+        `;
+
+        card.querySelectorAll(".opt").forEach((el) => {
+          el.addEventListener("click", () => {
+            userAnswers[item.no] = el.dataset.key;
+            render();
+          });
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      showAll = !showAll;
+      e.target.textContent = showAll
+        ? "Sembunyikan Semua Kunci & Pembahasan"
+        : "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    document.getElementById("btnCheckScore").addEventListener("click", () => {
+      let benar = 0;
+      DATA.forEach((item) => {
+        if (userAnswers[item.no] === item.jawaban) benar++;
+      });
+      scoreBox.textContent = `Skor Anda: ${benar} / ${DATA.length} soal benar (nilai TWK setara: ${benar * 5} poin).`;
+      scoreBox.classList.add("show");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      showAll = false;
+      scoreBox.classList.remove("show");
+      document.getElementById("btnToggleAll").textContent = "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

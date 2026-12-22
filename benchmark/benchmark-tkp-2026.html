@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark TKP SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--accent); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    button:hover { opacity: 0.92; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .meta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question { font-size: 1.03rem; font-weight: 600; margin: 0 0 14px; white-space: pre-line; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover { background: #f8fafc; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .opt-key { font-weight: 700; color: var(--accent); min-width: 22px; }
+    .skor-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: .78rem;
+      font-style: normal;
+      font-weight: 700;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      font-size: 0.94rem;
+    }
+    .explanation.show { display: block; }
+    .score-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .score-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Benchmark TKP SKD CPNS 2026</h1>
+      <p>4 Soal Emas (Pelayanan Publik, Profesionalisme, Adaptasi TIK, Anti Radikalisme) lengkap dengan <strong>peta skor 1–5</strong> per opsi — klik opsi untuk mencoba, lalu tampilkan kunci untuk melihat badge skor tiap opsi. Rubrik: <code>benchmark-tkp.md</code>; kerangka 4-layer: <code>rekap-pembahasan-tkp.md</code>.</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="primary" id="btnToggleAll">Tampilkan Semua Kunci &amp; Peta Skor</button>
+      <button id="btnCheckScore">Hitung Skor Saya</button>
+      <button id="btnReset">Reset Pilihan</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "no": 1,
+    "topik": "Pelayanan Publik",
+    "soal": "Sudah lewat pukul 16.00 dan loket layanan akan segera tutup. Seorang warga datang membawa berkas yang dibutuhkan untuk pendaftaran dana operasi anaknya di rumah sakit kota besok pagi. Verifikasi berkas yang Anda tangani biasanya memakan waktu dua hari. Tindakan Anda yang paling tepat adalah ....",
+    "opsi": {
+      "A": "Meminta warga datang kembali besok pagi pukul 08.00 saat kantor buka",
+      "B": "Langsung memproses berkas saat itu juga tanpa koordinasi atasan karena keadaannya mendesak",
+      "C": "Berkoordinasi dengan atasan untuk persetujuan pemrosesan darurat, menuntaskan verifikasi saat itu, dan memberi warga penjelasan tertulis soal jadwal layanan",
+      "D": "Meminta maaf karena tidak dapat membantu sebab loket sudah tutup",
+      "E": "Menyarankan warga meminta tanda tangan langsung ke rekan di bagian lain"
+    },
+    "jawaban": "C",
+    "skor": { "A": 2, "B": 3, "C": 5, "D": 1, "E": 2 },
+    "pembahasan": "(Peta skor) C=5: empati pada urgensi + tindakan nyata (verifikasi dituntaskan hari itu) + cara tepat (persetujuan atasan lewat prosedur darurat) + komunikasi (penjelasan tertulis). B=3: proaktif dan empatik tetapi caranya melewati wewenang atasan — berisiko bagi Anda dan instansi. A=2: terdengar aman secara prosedur tetapi mengabaikan urgensi dan melempar masalah. E=2: delegasi tanpa wewenang — bentuk lain melewati prosedur. D=1: pasif total, permintaan maaf tanpa tindakan. (4 lapisan) Hanya C yang lolos L4: tepat + cara tepat + sesuai peran. Etika aspek: pelayanan publik = pelayanan tanpa pamrih dan perbaikan berkelanjutan, bukan main priority karena kedekatan."
+  },
+  {
+    "no": 2,
+    "topik": "Profesionalisme",
+    "soal": "Anda bendahara panitia kegiatan. Dua hari sebelum tenggat laporan pertanggungjawaban, ketua panitia meminta Anda membukukan kuitansi biaya transportasi fiktif sebesar 5 juta rupiah untuk menambal kekurangan anggaran. Kegiatan sebenarnya terlaksana dan pengeluaran riil terdokumentasi lengkap. Tindakan Anda yang paling tepat adalah ....",
+    "opsi": {
+      "A": "Membukukan kuitansi itu karena perintah atasan langsung dan kegiatan memang terlaksana",
+      "B": "Menolak dengan sopan, menunjukkan dokumen pengeluaran riil, dan mengusulkan kekurangan dicatat lewat mekanisme revisi anggaran yang sah",
+      "C": "Membukukan kuitansi itu tetapi hanya mengabarkannya kepada beberapa anggota panitia terdekat",
+      "D": "Membukukan kuitansi itu diam-diam, lalu seminggu kemudian melaporkan ketua panitia ke organ pengawas",
+      "E": "Mengundurkan diri dari kepanitiaan agar tidak terlibat masalah"
+    },
+    "jawaban": "B",
+    "skor": { "A": 1, "B": 5, "C": 1, "D": 2, "E": 2 },
+    "pembahasan": "(Peta skor) B=5: menolak berprinsip + berbasis bukti (dokumen riil) + memberi jalan keluar legal (revisi anggaran) = integritas + akuntabilitas + pemecahan masalah. A=1: memalsukan data adalah fraud — perintah atasan bukan pembelaan dan pembuatnya ikut menjadi pelaku. C=1: tetap pemalsuan plus membudayakan diam. D=2: ikut melanggar lebih dulu baru melapor — kerugian terjadi dan prosedur ditinggalkan. E=2: lari dari masalah. (4 lapisan) B lolos L4: tindakan nyata (menyajikan data) + cara tepat (mekanisme legal) + akar masalah (kekurangan anggaran ditangani lewat jalur sah). Etika aspek: profesionalisme = integritas determinan (fiksi data dan suap)."
+  },
+  {
+    "no": 3,
+    "topik": "Adaptasi TIK",
+    "soal": "Instansi Anda beralih ke sistem persuratan berbasis cloud. Seorang teman di luar instansi yang juga peserta CPNS meminta tautan akses modul pelatihan internal dengan alasan belajar bersama tidak apa-apa selama bukan rahasia negara. Tautan akses itu ternyata memuat data pribadi pegawai instansi. Tindakan Anda yang paling tepat adalah ....",
+    "opsi": {
+      "A": "Mengirim tautan itu karena hanya modul pelatihan dan bukan rahasia negara",
+      "B": "Menolak dengan menjelaskan tautan memuat data pribadi pegawai dan aksesnya terbatas per akun, lalu menyarankan sumber belajar publik yang sah",
+      "C": "Tidak mengirim tetapi juga tidak menjelaskan alasannya, cukup diam saja",
+      "D": "Membuat tautan akses palsu agar teman tidak menuntut lagi",
+      "E": "Melaporkan teman itu ke bagian keamanan instansi sebagai calon pembocor data"
+    },
+    "jawaban": "B",
+    "skor": { "A": 1, "B": 5, "C": 2, "D": 1, "E": 2 },
+    "pembahasan": "(Peta skor) B=5: menolak berprinsip + mengedukasi (alasannya data pribadi dan akses terbatas per akun) + alternatif konstruktif (sumber belajar publik) = pemanfaatan bijak + etika. A=1: membocorkan data pribadi pegawai — pelanggaran etika dan aturan; bukan rahasia negara bukan tolok ukur. C=2: mencegah kebocoran tetapi tanpa komunikasi — teman tetap tidak paham. D=1: tidak jujur dan merugikan. E=2: respons berlebihan — permintaan teman bukan ancaman keamanan dan pelabelan merusak relasi. (4 lapisan) B lolos L4: tindakan konkret (menjelaskan) + cara tepat (fakta data) + akar masalah (kebutuhan belajar teman tersalurkan lewat jalur sah). Etika aspek: adaptasi TIK = kerahasiaan data dan etika akses determinan."
+  },
+  {
+    "no": 4,
+    "topik": "Anti Radikalisme",
+    "soal": "Seorang kerabat mengirim pesan ke grup keluarga besar yang mengklaim sebuah kebijakan pemerintah menindas kelompok minoritas, disertai ajakan menyebarluaskannya agar mental bangsa sadar. Anda sudah memeriksa fakta dan mengetahui klaim itu tidak akurat. Sebagai ASN di grup keluarga itu, tindakan Anda yang paling tepat adalah ....",
+    "opsi": {
+      "A": "Ikut meneruskan karena lebih baik berhati-hati",
+      "B": "Keluar dari grup keluarga untuk menghindari konflik",
+      "C": "Membalas dengan tenang di grup berdasarkan sumber resmi, tanpa menuduh atau mempermalukan kerabat, serta mengingatkan semua anggota untuk memeriksa kebenaran informasi sebelum meneruskan",
+      "D": "Melaporkan kerabat itu ke pihak berwenang sebagai unsur radikal",
+      "E": "Mintai kerabat itu menghapus pesannya secara pribadi tanpa meluruskan informasi di grup"
+    },
+    "jawaban": "C",
+    "skor": { "A": 1, "B": 2, "C": 5, "D": 1, "E": 4 },
+    "pembahasan": "(Peta skor) C=5: menyanggah dengan fakta dari sumber resmi, tanpa menuduh atau mempermalukan kerabat, menyasar akar masalah (grup masih terpapar hoaks diluruskan di grup), dan mendorong literasi digital semua anggota. E=4: jalur pribadi itu tenang dan tepat, tetapi hoaks tetap beredar di grup — akar masalah baru separuh ditangani. A=1: meneruskan informasi tak terverifikasi berarti ikut menjadi masalah. B=2: keluar grup adalah pelarian dari kewajiban meluruskan. D=1: pelabelan berlebihan — kekeliruan informasi kerabat belum tentu radicalisme, dan melaporkan merusak kepercayaan keluarga. (4 lapisan) C lolos L4: tindakan nyata + cara tepat (fakta, bahasa santun) + sesuai peran (ASN mendidik keluarga). Etika aspek: anti-radikalisme = menolak paksaan dan kekerasan dengan bijak, bukan melawan dengan pelabelan."
+  }
+];
+    const userAnswers = {};
+    let showAll = false;
+
+    const quizEl = document.getElementById("quiz");
+    const scoreBox = document.getElementById("scoreBox");
+
+    function render() {
+      quizEl.innerHTML = "";
+      DATA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.no = item.no;
+
+        const optsHtml = Object.entries(item.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[item.no] === k;
+          const highlightCorrect = showAll && item.jawaban === k;
+          const badge = (showAll && item.skor && item.skor[k]) ? ` <em class="skor-badge">skor ${item.skor[k]}</em>` : "";
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${k}" style="${isSelected && !showAll ? "border-color:#0f766e;background:#f0fdfa;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}${badge}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="meta">Soal ${item.no} · ${item.topik}</div>
+          <p class="question">${item.soal}</p>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation ${showAll ? "show" : ""}">
+            <strong>Kunci Jawaban: ${item.jawaban} (skor 5)</strong><br />
+            ${item.pembahasan}
+          </div>
+        `;
+
+        card.querySelectorAll(".opt").forEach((el) => {
+          el.addEventListener("click", () => {
+            userAnswers[item.no] = el.dataset.key;
+            render();
+          });
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      showAll = !showAll;
+      e.target.textContent = showAll
+        ? "Sembunyikan Semua Kunci & Peta Skor"
+        : "Tampilkan Semua Kunci & Peta Skor";
+      render();
+    });
+
+    document.getElementById("btnCheckScore").addEventListener("click", () => {
+      let benar = 0;
+      DATA.forEach((item) => {
+        if (userAnswers[item.no] === item.jawaban) benar++;
+      });
+      scoreBox.textContent = `Skor Anda: ${benar} / ${DATA.length} soal — jawaban Anda tepat sama dengan opsi berskor 5.`;
+      scoreBox.classList.add("show");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      showAll = false;
+      scoreBox.classList.remove("show");
+      document.getElementById("btnToggleAll").textContent = "Tampilkan Semua Kunci & Peta Skor";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

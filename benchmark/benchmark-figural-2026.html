@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal SKD CPNS 2026 — Figural Campuran (6 Soal)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #f3f4f6;
+    color: #111827;
+    padding: 24px 16px;
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 32px 38px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  }
+  header {
+    text-align: center;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+  }
+  header h1 { font-size: 24px; color: #1e3a8a; margin-bottom: 4px; }
+  header p { font-size: 14px; color: #4b5563; }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  button {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1.5px solid #1e3a8a;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #fff;
+    color: #1e3a8a;
+  }
+  button.primary { background: #1e3a8a; color: #fff; }
+  button:hover { opacity: 0.9; }
+  .card {
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+    page-break-inside: avoid;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .badge {
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    background: #eff6ff;
+    color: #1e3a8a;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .q-title { font-size: 17px; font-weight: bold; }
+  .seq-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 108px);
+    gap: 8px;
+    justify-content: center;
+    margin: 14px auto 18px;
+  }
+  .box {
+    width: 108px;
+    height: 108px;
+    border: 2px solid #111;
+    border-radius: 6px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .box.q-mark {
+    font-size: 46px;
+    font-weight: bold;
+    color: #111;
+  }
+  .op-symbol {
+    font-size: 28px;
+    font-weight: bold;
+    padding: 0 4px;
+  }
+  .opts-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .opt-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 6px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+  }
+  .opt-card:hover { background: #f8fafc; }
+  .opt-card.selected { border-color: #1e3a8a; background: #eff6ff; }
+  .opt-card.correct { border-color: #10b981; background: #ecfdf5; }
+  .opt-label {
+    font-family: system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 4px;
+    color: #1e3a8a;
+  }
+  .explanation {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #ecfdf5;
+    border-left: 4px solid #10b981;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .explanation.show { display: block; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; padding: 12px; }
+    .toolbar { display: none; }
+    .explanation { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Soal SKD CPNS 2026 — Figural Campuran</h1>
+    <p>Penalaran Matriks, Analogi, dan Figural Serial (SVG Vektor) — 6 Soal Lengkap dengan Kunci &amp; Pembahasan</p>
+  </header>
+
+  <div class="toolbar">
+    <button class="primary" id="btnToggle">Tampilkan Semua Kunci &amp; Pembahasan</button>
+    <button id="btnReset">Reset Pilihan</button>
+  </div>
+
+  <div id="quiz"></div>
+</div>
+
+<script>
+// === SVG HELPERS ===
+function q1Shape(type, cx, cy, fill) {
+  const stroke = '#111', sw = 1.6;
+  if (type === 'star') {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? 7.5 : 3.2;
+      const a = (-90 + i * 36) * Math.PI / 180;
+      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+    }
+    return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  }
+  if (type === 'sq') {
+    return `<rect x="${cx-6}" y="${cy-6}" width="12" height="12" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  }
+  if (type === 'plus') {
+    return `<path d="M ${cx-2.5} ${cy-7} H ${cx+2.5} V ${cy-2.5} H ${cx+7} V ${cy+2.5} H ${cx+2.5} V ${cy+7} H ${cx-2.5} V ${cy+2.5} H ${cx-7} V ${cy-2.5} H ${cx-2.5} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  }
+  if (type === 'dia') {
+    return `<polygon points="${cx},${cy-7.5} ${cx+6},${cy} ${cx},${cy+7.5} ${cx-6},${cy}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  }
+  if (type === 'tri') {
+    return `<polygon points="${cx},${cy-7} ${cx+7},${cy+6} ${cx-7},${cy+6}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  }
+  return '';
+}
+
+function makeMatrixCell(items) {
+  // items: [TL, Top, Right, Bot, BL] each = [type, fill]
+  const pos = [[22,26],[50,16],[80,44],[56,82],[22,68]];
+  let out = `<circle cx="48" cy="48" r="6" fill="#111"/>`;
+  items.forEach(([t, f], i) => {
+    out += q1Shape(t, pos[i][0], pos[i][1], f);
+  });
+  return `<svg viewBox="0 0 100 100" width="92%" height="92%">${out}</svg>`;
+}
+
+// Q2 Analogi helpers
+function arrowSvg(cx, cy, angle, scale, fill) {
+  return `<g transform="translate(${cx},${cy}) rotate(${angle}) scale(${scale})">
+    <path d="M -12 -4 H 2 V -10 L 14 0 L 2 10 V 4 H -12 Z" fill="${fill}" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>`;
+}
+function crescentSvg(cx, cy, fill) {
+  return `<path d="M ${cx+6} ${cy-16} A 16 16 0 1 0 ${cx+6} ${cy+16} A 12 12 0 1 1 ${cx+6} ${cy-16} Z" fill="${fill}" stroke="#111" stroke-width="1.8"/>`;
+}
+function star4(cx, cy, r, fill) {
+  const r2 = r * 0.3;
+  return `<polygon points="${cx},${cy-r} ${cx+r2},${cy-r2} ${cx+r},${cy} ${cx+r2},${cy+r2} ${cx},${cy+r} ${cx-r2},${cy+r2} ${cx-r},${cy} ${cx-r2},${cy-r2}" fill="${fill}" stroke="#111" stroke-width="1.6"/>`;
+}
+function star5(cx, cy, r, fill) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const rad = i % 2 === 0 ? r : r * 0.45;
+    const a = (-90 + i * 36) * Math.PI / 180;
+    pts.push(`${(cx + rad * Math.cos(a)).toFixed(1)},${(cy + rad * Math.sin(a)).toFixed(1)}`);
+  }
+  return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="#111" stroke-width="1.6"/>`;
+}
+
+function makeAnalogi(frame, inner) {
+  let f = '';
+  if (frame === 'circle') f = `<circle cx="50" cy="50" r="42" fill="none" stroke="#111" stroke-width="2"/>`;
+  if (frame === 'square') f = `<rect x="12" y="12" width="76" height="76" fill="none" stroke="#111" stroke-width="2"/>`;
+  if (frame === 'diamond') f = `<polygon points="50,6 94,50 50,94 6,50" fill="none" stroke="#111" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 100 100" width="94%" height="94%">${f}${inner}</svg>`;
+}
+
+// Q3 Rotating gray bar with notch + small diamond at TR
+function makeQ3(angleDeg, notchSide = 'top') {
+  const notch = notchSide === 'top'
+    ? `<polygon points="36,44 64,44 58,38 42,38" fill="#ccc" stroke="#111" stroke-width="1.6"/>`
+    : `<polygon points="38,56 62,56 50,66" fill="#ccc" stroke="#111" stroke-width="1.6"/>`;
+  return `<svg viewBox="0 0 100 100" width="92%" height="92%">
+    <polygon points="82,12 87,20 82,28 77,20" fill="#ccc" stroke="#111" stroke-width="1.5"/>
+    <g transform="rotate(${angleDeg} 50 54)">
+      ${notch}
+      <rect x="20" y="44" width="60" height="12" fill="#9ca3af" stroke="#111" stroke-width="2"/>
+    </g>
+  </svg>`;
+}
+
+// Q4 Rotating flag-triangle + alternating circle + plus
+function makeQ4(angleDeg, circFill) {
+  return `<svg viewBox="0 0 100 100" width="92%" height="92%">
+    <g transform="translate(50,46) rotate(${angleDeg})">
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#111" stroke-width="2.2"/>
+      <polygon points="-2,0 -16,-14 -16,0" fill="#fff" stroke="#111" stroke-width="1.8"/>
+    </g>
+    <circle cx="18" cy="82" r="6" fill="${circFill}" stroke="#111" stroke-width="1.8"/>
+    <path d="M 78 76 H 82 V 80 H 86 V 84 H 82 V 88 H 78 V 84 H 74 V 80 H 78 Z" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  </svg>`;
+}
+
+// Q5 Counting triangles (left) and squares (right)
+function makeQ5(triCount, sqCount) {
+  let out = '';
+  for (let i = 0; i < triCount; i++) {
+    const r = Math.floor(i / 2), c = i % 2;
+    const x = 20 + c * 15, y = 78 - r * 16;
+    out += `<polygon points="${x},${y-10} ${x+6},${y} ${x-6},${y}" fill="#111"/>`;
+  }
+  for (let i = 0; i < sqCount; i++) {
+    const r = Math.floor(i / 2), c = i % 2;
+    const x = 62 + c * 16, y = 44 + (r - Math.floor((sqCount - 1) / 4)) * 16;
+    out += `<rect x="${x}" y="${y}" width="11" height="11" fill="#111"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" width="92%" height="92%">${out}</svg>`;
+}
+
+// Q6 Orbiting dot on circle + alternating chevron / black L-bracket
+function makeQ6(dotDeg, shapeType, shapeRot, filled = true) {
+  const rad = (-90 + dotDeg) * Math.PI / 180;
+  const dx = 50 + 30 * Math.cos(rad);
+  const dy = 50 + 30 * Math.sin(rad);
+  let inner = '';
+  if (shapeType === 'chev') {
+    inner = `<g transform="translate(50,50) rotate(${shapeRot})">
+      <polyline points="-7,-11 6,0 -7,11" fill="none" stroke="#111" stroke-width="${filled ? 5 : 2.5}" stroke-linejoin="round"/>
+    </g>`;
+  } else {
+    inner = `<g transform="translate(50,50) rotate(${shapeRot})">
+      <path d="M -8 -10 H -2 V 4 H 10 V 10 H -8 Z" fill="${filled ? '#111' : 'none'}" stroke="#111" stroke-width="1.8"/>
+    </g>`;
+  }
+  return `<svg viewBox="0 0 100 100" width="92%" height="92%">
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#111" stroke-width="1.8"/>
+    <circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.5" fill="#111"/>
+    ${inner}
+  </svg>`;
+}
+
+// === BUILD QUESTIONS ===
+const quizData = [
+  {
+    no: 1,
+    type: 'Figural — Penalaran Matriks',
+    prompt: 'Lengkapi sel matriks 3×3 yang kosong (tanda ?) dengan opsi yang paling tepat.',
+    visual: `<div class="matrix-grid">
+      <div class="box">${makeMatrixCell([['star','#fff'],['sq','#9ca3af'],['plus','#fff'],['dia','#111'],['tri','#fff']])}</div>
+      <div class="box">${makeMatrixCell([['tri','#fff'],['star','#111'],['sq','#fff'],['plus','#fff'],['dia','#fff']])}</div>
+      <div class="box">${makeMatrixCell([['dia','#fff'],['tri','#111'],['star','#fff'],['sq','#111'],['plus','#111']])}</div>
+      <div class="box">${makeMatrixCell([['sq','#9ca3af'],['plus','#fff'],['dia','#111'],['tri','#fff'],['star','#fff']])}</div>
+      <div class="box">${makeMatrixCell([['star','#111'],['sq','#fff'],['plus','#fff'],['dia','#fff'],['tri','#fff']])}</div>
+      <div class="box">${makeMatrixCell([['tri','#111'],['star','#fff'],['sq','#111'],['plus','#111'],['dia','#fff']])}</div>
+      <div class="box">${makeMatrixCell([['plus','#fff'],['dia','#111'],['tri','#fff'],['star','#fff'],['sq','#9ca3af']])}</div>
+      <div class="box">${makeMatrixCell([['sq','#fff'],['plus','#fff'],['dia','#fff'],['tri','#fff'],['star','#111']])}</div>
+      <div class="box q-mark">?</div>
+    </div>`,
+    opts: [
+      { k: 'A', svg: makeMatrixCell([['star','#fff'],['sq','#111'],['plus','#111'],['dia','#fff'],['tri','#fff']]) },
+      { k: 'B', svg: makeMatrixCell([['star','#fff'],['sq','#111'],['plus','#111'],['dia','#fff'],['tri','#111']]) },
+      { k: 'C', svg: makeMatrixCell([['star','#fff'],['sq','#fff'],['plus','#111'],['dia','#fff'],['tri','#111']]) },
+      { k: 'D', svg: makeMatrixCell([['star','#fff'],['sq','#111'],['plus','#111'],['dia','#fff'],['tri','#111']]) },
+      { k: 'E', svg: makeMatrixCell([['star','#111'],['sq','#111'],['plus','#111'],['dia','#fff'],['tri','#111']]) }
+    ],
+    ans: 'B',
+    exp: 'Setiap kolom ke kanan, kelima bangun berputar 1 posisi searah jarum jam (bintang → atas kiri, persegi → atas, tambah → kanan, belah ketupat → bawah, segitiga → kiri bawah). Pada kolom ke-3 di setiap baris, tepat <strong>3 bangun berwarna hitam</strong> (segitiga, persegi, dan tambah), sedangkan bintang dan belah ketupat putih. <em>Catatan:</em> pada gambar sumber, opsi B dan D tampil identik.'
+  },
+  {
+    no: 2,
+    type: 'Figural — Analogi',
+    prompt: 'Tentukan gambar yang memiliki hubungan analogi serupa.',
+    visual: `<div class="seq-row">
+      <div class="box">${makeAnalogi('circle', `<circle cx="34" cy="46" r="5" fill="#111"/>${arrowSvg(52,52,35,0.9,'#111')}${arrowSvg(34,64,-45,0.6,'#111')}${star5(72,48,7,'#111')}`)}</div>
+      <span class="op-symbol">:</span>
+      <div class="box">${makeAnalogi('circle', `${arrowSvg(34,36,180,0.6,'#fff')}${arrowSvg(48,54,-90,0.9,'#fff')}${star5(66,46,7,'#fff')}<circle cx="62" cy="64" r="5" fill="#fff" stroke="#111" stroke-width="1.8"/>`)}</div>
+      <span class="op-symbol">=</span>
+      <div class="box">${makeAnalogi('square', `<circle cx="34" cy="42" r="6" fill="#fff" stroke="#111" stroke-width="1.8"/>${crescentSvg(50,50,'#fff')}${star4(72,46,9,'#fff')}${arrowSvg(34,62,-45,0.65,'#111')}`)}</div>
+      <span class="op-symbol">:</span>
+      <div class="box q-mark">?</div>
+    </div>`,
+    opts: [
+      { k: 'A', svg: makeAnalogi('diamond', `${arrowSvg(36,34,180,0.6,'#fff')}${crescentSvg(52,52,'#111')}${star4(68,54,8,'#111')}<circle cx="62" cy="68" r="5.5" fill="#111"/>`) },
+      { k: 'B', svg: makeAnalogi('diamond', `${arrowSvg(36,34,180,0.6,'#111')}${crescentSvg(52,52,'#fff')}${star4(68,54,8,'#fff')}<circle cx="62" cy="68" r="5.5" fill="#fff" stroke="#111" stroke-width="1.8"/>`) },
+      { k: 'C', svg: makeAnalogi('diamond', `${star4(32,36,8,'#111')}${crescentSvg(50,50,'#111')}${arrowSvg(68,50,180,0.6,'#fff')}<circle cx="62" cy="66" r="5.5" fill="#111"/>`) },
+      { k: 'D', svg: makeAnalogi('square', `<circle cx="32" cy="46" r="5.5" fill="#111"/>${crescentSvg(48,50,'#111')}${star4(36,64,8,'#111')}${arrowSvg(68,48,-45,0.6,'#fff')}`) },
+      { k: 'E', svg: makeAnalogi('diamond', `<circle cx="36" cy="36" r="5.5" fill="#111"/>${crescentSvg(48,52,'#111')}${star4(52,32,8,'#111')}${arrowSvg(66,64,90,0.6,'#fff')}`) }
+    ],
+    ans: 'A',
+    exp: 'Pada pasangan pertama: warna semua bangun terbalik (hitam ↔ putih), lalu panah berputar <strong>135° berlawanan arah jarum jam</strong> (panah kecil NE → kiri di sudut kiri atas). Pada pasangan kedua, bingkai persegi menjadi belah ketupat, bulan sabit/bintang/lingkaran putih menjadi hitam, panah hitam menjadi putih menghadap kiri di sudut kiri atas.'
+  },
+  {
+    no: 3,
+    type: 'Figural — Serial',
+    prompt: 'Pilih gambar yang paling tepat untuk melanjutkan pola.',
+    visual: `<div class="seq-row">
+      <div class="box">${makeQ3(45)}</div>
+      <div class="box">${makeQ3(90)}</div>
+      <div class="box">${makeQ3(135)}</div>
+      <div class="box">${makeQ3(180)}</div>
+      <div class="box q-mark">?</div>
+    </div>`,
+    opts: [
+      { k: 'A', svg: makeQ3(225, 'top') },
+      { k: 'B', svg: makeQ3(0, 'bot') },
+      { k: 'C', svg: makeQ3(225, 'bot') },
+      { k: 'D', svg: makeQ3(45, 'bot') },
+      { k: 'E', svg: makeQ3(90, 'bot') }
+    ],
+    ans: 'A',
+    exp: 'Belah ketupat kecil di pojok kanan atas diam. Batang abu-abu beserta tonjolan/takiknya berputar <strong>45° searah jarum jam</strong> setiap langkah (45° → 90° → 135° → 180° → <strong>225°</strong>).'
+  },
+  {
+    no: 4,
+    type: 'Figural — Serial',
+    prompt: 'Pilih gambar yang paling tepat untuk melanjutkan pola.',
+    visual: `<div class="seq-row">
+      <div class="box">${makeQ4(-45, '#fff')}</div>
+      <div class="box">${makeQ4(0, '#111')}</div>
+      <div class="box">${makeQ4(45, '#fff')}</div>
+      <div class="box">${makeQ4(90, '#111')}</div>
+      <div class="box q-mark">?</div>
+    </div>`,
+    opts: [
+      { k: 'A', svg: makeQ4(135, '#111') },
+      { k: 'B', svg: makeQ4(90, '#fff') },
+      { k: 'C', svg: makeQ4(135, '#fff') },
+      { k: 'D', svg: makeQ4(135, '#9ca3af') },
+      { k: 'E', svg: makeQ4(180, '#fff') }
+    ],
+    ans: 'C',
+    exp: 'Lingkaran di kiri bawah bergantian <strong>putih → hitam → putih → hitam → putih</strong>. Tanda tambah (+) di kanan bawah tetap. Bangun garis-segitiga di tengah berputar <strong>45° searah jarum jam</strong> setiap langkah.'
+  },
+  {
+    no: 5,
+    type: 'Figural — Serial',
+    prompt: 'Pilih gambar yang paling tepat untuk melanjutkan pola.',
+    visual: `<div class="seq-row">
+      <div class="box">${makeQ5(8, 1)}</div>
+      <div class="box">${makeQ5(6, 2)}</div>
+      <div class="box">${makeQ5(4, 3)}</div>
+      <div class="box">${makeQ5(2, 4)}</div>
+      <div class="box q-mark">?</div>
+    </div>`,
+    opts: [
+      { k: 'A', svg: makeQ5(0, 4) },
+      { k: 'B', svg: makeQ5(1, 5) },
+      { k: 'C', svg: makeQ5(0, 6) },
+      { k: 'D', svg: makeQ5(0, 5) },
+      { k: 'E', svg: makeQ5(2, 5) }
+    ],
+    ans: 'D',
+    exp: 'Segitiga hitam di kiri <strong>berkurang 2</strong> setiap langkah (8 → 6 → 4 → 2 → <strong>0</strong>). Persegi hitam di kanan <strong>bertambah 1</strong> setiap langkah (1 → 2 → 3 → 4 → <strong>5</strong>).'
+  },
+  {
+    no: 6,
+    type: 'Figural — Serial',
+    prompt: 'Pilih gambar yang paling tepat untuk melanjutkan pola.',
+    visual: `<div class="seq-row">
+      <div class="box">${makeQ6(225, 'chev', 0, false)}</div>
+      <div class="box">${makeQ6(180, 'L', 0, true)}</div>
+      <div class="box">${makeQ6(135, 'chev', -90, false)}</div>
+      <div class="box">${makeQ6(90, 'L', -90, true)}</div>
+      <div class="box">${makeQ6(45, 'chev', 180, false)}</div>
+      <div class="box q-mark">?</div>
+    </div>`,
+    opts: [
+      { k: 'A', svg: makeQ6(0, 'chev', 90, true) },
+      { k: 'B', svg: makeQ6(0, 'chev', 180, true) },
+      { k: 'C', svg: makeQ6(0, 'L', -180, true) },
+      { k: 'D', svg: makeQ6(0, 'L', -180, false) },
+      { k: 'E', svg: makeQ6(45, 'L', -180, true) }
+    ],
+    ans: 'C',
+    exp: 'Titik hitam pada keliling lingkaran bergerak <strong>45° berlawanan arah jarum jam</strong> setiap langkah (pojok kiri bawah → bawah → kanan bawah → kanan → kanan atas → <strong>atas / jam 12</strong>). Simbol di dalam bergantian antara panah/chevron putih dan siku L hitam yang berputar 90° berlawanan arah jarum jam.'
+  }
+];
+
+let showAll = false;
+const selected = {};
+const quizEl = document.getElementById('quiz');
+
+function render() {
+  quizEl.innerHTML = '';
+  quizData.forEach(q => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    const optsHtml = q.opts.map(o => {
+      const isSel = selected[q.no] === o.k;
+      const isCor = showAll && o.k === q.ans;
+      return `<div class="opt-card ${isCor ? 'correct' : (isSel ? 'selected' : '')}" data-q="${q.no}" data-k="${o.k}">
+        <div class="box">${o.svg}</div>
+        <div class="opt-label">${o.k}</div>
+      </div>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="q-title">Soal ${q.no}: ${q.prompt}</div>
+        <span class="badge">${q.type}</span>
+      </div>
+      ${q.visual}
+      <div class="opts-grid">${optsHtml}</div>
+      <div class="explanation ${showAll ? 'show' : ''}">
+        <strong>Kunci Jawaban: ${q.ans}</strong><br>${q.exp}
+      </div>
+    `;
+    card.querySelectorAll('.opt-card').forEach(el => {
+      el.addEventListener('click', () => {
+        selected[q.no] = el.dataset.k;
+        render();
+      });
+    });
+    quizEl.appendChild(card);
+  });
+}
+
+document.getElementById('btnToggle').addEventListener('click', (e) => {
+  showAll = !showAll;
+  e.target.textContent = showAll ? 'Sembunyikan Kunci & Pembahasan' : 'Tampilkan Semua Kunci & Pembahasan';
+  render();
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  Object.keys(selected).forEach(k => delete selected[k]);
+  showAll = false;
+  document.getElementById('btnToggle').textContent = 'Tampilkan Semua Kunci & Pembahasan';
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

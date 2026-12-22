@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark SKB SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0e7490;
+      --accent-soft: #ecfeff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--accent); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary { background: var(--accent); color: #fff; }
+    button:hover { opacity: 0.92; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .meta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question { font-size: 1.03rem; font-weight: 600; margin: 0 0 14px; white-space: pre-line; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .opt:hover { background: #f8fafc; }
+    .opt.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .opt-key { font-weight: 700; color: var(--accent); min-width: 22px; }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      font-size: 0.94rem;
+    }
+    .explanation.show { display: block; }
+    .score-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+    }
+    .score-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Benchmark SKB CPNS 2026</h1>
+      <p>5 Soal Emas mencakup KEEMPAT sub-kategori bank (2 Pengelolaan Surat, 1 Kearsipan, 1 Pengelolaan Data, 1 Dukungan Administrasi) — semua fakta berjangkar aturan/SOP baku terverifikasi. Klik opsi untuk mencoba, lalu cek kunci &amp; pembahasan. Rubrik: <code>benchmark-skb.md</code>.</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="primary" id="btnToggleAll">Tampilkan Semua Kunci &amp; Pembahasan</button>
+      <button id="btnCheckScore">Hitung Skor Saya</button>
+      <button id="btnReset">Reset Pilihan</button>
+    </div>
+
+    <div id="scoreBox" class="score-box"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "no": 1,
+    "topik": "Pengelolaan Surat — Alur Surat Masuk (Tahap 3)",
+    "soal": "Instansi X sedang merevisi SOP pengelolaan surat masuk. Urutan tahap yang benar sejak surat dinas resmi diterima instansi adalah ....",
+    "opsi": {
+      "A": "Pengandakan → terima & registrasi dalam register surat → disposisi → pengarahan → teruskan → filekan",
+      "B": "Terima & registrasi dalam register surat → pengarahan → pengandakan → teruskan → disposisi → filekan",
+      "C": "Disposisi → terima & registrasi dalam register surat → pengandakan → pengarahan → teruskan → filekan",
+      "D": "Terima & registrasi dalam register surat → pengandakan → pengarahan → disposisi → teruskan → filekan",
+      "E": "Terima & registrasi dalam register surat → pengandakan → teruskan → pengarahan → disposisi → filekan"
+    },
+    "jawaban": "D",
+    "pembahasan": "(a) Prosedur baku pengelolaan surat masuk: penerimaan/registrasi dalam register surat → pengandakan (memisahkan surat dinas dan pribadi, penting dan biasa) → verifikasi autentisitas dan alamat tujuan → pengarahan kepada pimpinan melalui lembar disposisi → disposisi pimpinan → penerusan kepada pegawai/unit terkait → pemfilekan dan pencatatan hasil disposisi. (b) Opsi D mengikuti urutan tersebut dengan lengkap. (c) Pengecoh bernama: A dan C menempatkan disposisi/pengarahan SEBELUM terima-registrasi (surat tidak bisa didisposisikan sebelum terdaftar); B menempatkan pengarahan sebelum pengandakan dan penerusan sebelum disposisi; E meneruskan surat sebelum disposisi (teruskan tanpa perintah = salah alur)."
+  },
+  {
+    "no": 2,
+    "topik": "Pengelolaan Surat — Klasifikasi Surat (Tahap 2)",
+    "soal": "Seorang staf harus membuat surat dinas yang menyampaikan permintaan data yang harus dijawab dalam satu hari karena tenggat laporan. Klasifikasi yang tepat untuk surat dinas tersebut adalah ....",
+    "opsi": {
+      "A": "Surat rahasia",
+      "B": "Surat terbatas",
+      "C": "Surat penting",
+      "D": "Surat biasa",
+      "E": "Surat rancangan"
+    },
+    "jawaban": "C",
+    "pembahasan": "(a) Klasifikasi surat dinas berdasarkan urgensi jawaban: penting = harus segera/dijawab dengan cepat; terbatas = isinya tidak untuk umum tetapi bukan rahasia negara; rahasia = isi rahasia negara; sisanya surat biasa. (b) Situasi menuntut jawaban dalam satu hari karena tenggat laporan → ciri surat penting. (c) Pengecoh bernama: A surat rahasia = rahasia negara (isinya permintaan data biasa); B surat terbatas = perlindungan dari publik, bukan kecepatan jawaban; D surat biasa = tanpa tenggat khusus; E surat rancangan = naskah yang belum ditandatangani, bukan klasifikasi."
+  },
+  {
+    "no": 3,
+    "topik": "Kearsipan — Dasar Hukum (Tahap 4)",
+    "soal": "Instansi Y merevisi SOP pengelolaan kearsipannya. Undang-undang yang menjadi dasar hukum pengelolaan kearsipan di Indonesia adalah ....",
+    "opsi": {
+      "A": "Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+      "B": "Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik",
+      "C": "Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia",
+      "D": "Undang-Undang Nomor 25 Tahun 2009 tentang Penanaman Modal",
+      "E": "Undang-Undang Nomor 43 Tahun 2009 tentang Kearsipan"
+    },
+    "jawaban": "E",
+    "pembahasan": "(a) Pengelolaan kearsipan di Indonesia berlandaskan hukum Undang-Undang Nomor 43 Tahun 2009 tentang Kearsipan, dengan peraturan pelaksana Peraturan Pemerintah Nomor 28 Tahun 2012. (b) Opsi E adalah undang-undang yang tepat — mencakup sumber arsip, jenis arsip (dinamis dan statis), pengelolaan, serta lembaga dan saran penyimpanan arsip. (c) Pengecoh bernama: A UU 14/2008 mengatur akses informasi publik (berkerabat tetapi bukan dasar kelola arsip); B UU 11/2008 mengatur informasi dan transaksi elektronik; C UU 39/1999 mengatur hak asasi manusia (relevan dengan konteks KemenHAM tetapi bukan domain kearsipan); D UU 25/2009 mengatur penanaman modal. Pelajaran: setiap sitasi UU wajib diverifikasi — nomor/tahun yang salah membuat soal batal."
+  },
+  {
+    "no": 4,
+    "topik": "Pengelolaan Data — VLOOKUP (Tahap 1 dalam konteks tugas)",
+    "soal": "Seorang operator data memiliki tabel pegawai: kolom A = nomor induk pegawai, kolom B = nama, kolom C = status. Pada Excel dengan pengaturan regional Indonesia, formula untuk mencari nama berdasarkan nomor induk 1234 adalah ....",
+    "opsi": {
+      "A": "=HLOOKUP(\"1234\"; A:C; 2; FALSE)",
+      "B": "=VLOOKUP(\"1234\"; A:C; 2; FALSE)",
+      "C": "=VLOOKUP(\"1234\"; A:C; 3; FALSE)",
+      "D": "=VLOOKUP(\"1234\"; A:C; 2; TRUE)",
+      "E": "=VLOOKUP(2; A:C; \"1234\"; FALSE)"
+    },
+    "jawaban": "B",
+    "pembahasan": "(a) VLOOKUP = pencarian vertikal: mencari nilai pada kolom pertama suatu rentang lalu mengembalikan data dari kolom ke-n rentang tersebut; FALSE = cocok persis (0 juga sah). (b) Nomor induk berada di kolom A (kolom pertama rentang A:C) dan nama berada di kolom ke-2 rentang itu, sehingga formula yang benar adalah =VLOOKUP(\"1234\"; A:C; 2; FALSE); Excel dengan regional Indonesia memakai titik koma (;) sebagai pemisah argumen. (c) Pengecoh bernama: A HLOOKUP untuk tabel horizontal (baris); C nomor kolom 3 mengembalikan status, bukan nama; D argumen terakhir TRUE = pencocokan perkiraan — tidak sah untuk pencarian nomor induk yang harus persis; E argumentasi tertukar (nilai pencarian dan nomor kolom ditukar) — formula tidak akan berjalan."
+  },
+  {
+    "no": 5,
+    "topik": "Dukungan Administrasi — Dinas Luar SPPD → SPJ (Tahap 4)",
+    "soal": "Seorang pegawai ditugaskan mengikuti pelatihan tiga hari di luar kota. Dokumen perintah perjalanan yang disiapkan sebelum keberangkatan dan dokumen pertanggungjawaban yang disiapkan setelah kembali ke kantor berturut-turut adalah ....",
+    "opsi": {
+      "A": "Surat Pertanggungjawaban (SPJ) dan Surat Perintah Perjalanan Dinas (SPPD)",
+      "B": "Surat tugas dan notulen rapat",
+      "C": "Surat Perintah Perjalanan Dinas (SPPD) dan Surat Pertanggungjawaban (SPJ)",
+      "D": "Daftar hadir dan voucer perjalanan",
+      "E": "Lembar disposisi dan agenda rapat"
+    },
+    "jawaban": "C",
+    "pembahasan": "(a) Prosedur dinas luar kota: sebelum keberangkatan instansi menerbitkan Surat Perintah Perjalanan Dinas (SPPD) sebagai dasar perintah dan biaya; setelah kembali, pelawat menyampaikan surat pertanggungjawaban perjalanan (SPJ/SPD) beserta bukti pendukung (tiket, kuitansi penginapan, agenda kegiatan). (b) Opsi C sesuai urutan: dokumen perintah lebih dahulu, dokumen pertanggungjawaban kemudian. (c) Pengecoh bernama: A urutan terbalik (pertanggungjawaban tidak mungkin mendahului perjalanan); B notulen = risalah jalannya rapat, bukan pertanggungjawaban keuangan perjalanan (dan surat tugas bukan dokumen keberangkatan dinas); D daftar hadir dan voucer = dokumen administrasi lain; E lembar disposisi dan agenda = dokumen administrasi surat/alur kerja, bukan pertanggungjawaban perjalanan."
+  }
+];
+    const userAnswers = {};
+    let showAll = false;
+
+    const quizEl = document.getElementById("quiz");
+    const scoreBox = document.getElementById("scoreBox");
+
+    function render() {
+      quizEl.innerHTML = "";
+      DATA.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.no = item.no;
+
+        const optsHtml = Object.entries(item.opsi).map(([k, text]) => {
+          const isSelected = userAnswers[item.no] === k;
+          const highlightCorrect = showAll && item.jawaban === k;
+          return `
+            <div class="opt ${highlightCorrect ? "correct" : ""}" data-key="${k}" style="${isSelected && !showAll ? "border-color:#0e7490;background:#ecfeff;" : ""}">
+              <span class="opt-key">${k}.</span>
+              <span>${text}</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="meta">Soal ${item.no} · ${item.topik}</div>
+          <p class="question">${item.soal}</p>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation ${showAll ? "show" : ""}">
+            <strong>Kunci Jawaban: ${item.jawaban}</strong><br />
+            ${item.pembahasan}
+          </div>
+        `;
+
+        card.querySelectorAll(".opt").forEach((el) => {
+          el.addEventListener("click", () => {
+            userAnswers[item.no] = el.dataset.key;
+            render();
+          });
+        });
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnToggleAll").addEventListener("click", (e) => {
+      showAll = !showAll;
+      e.target.textContent = showAll
+        ? "Sembunyikan Semua Kunci & Pembahasan"
+        : "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    document.getElementById("btnCheckScore").addEventListener("click", () => {
+      let benar = 0;
+      DATA.forEach((item) => {
+        if (userAnswers[item.no] === item.jawaban) benar++;
+      });
+      scoreBox.textContent = `Skor Anda: ${benar} / ${DATA.length} soal benar (nilai SKB setara: ${benar * 5} poin).`;
+      scoreBox.classList.add("show");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      showAll = false;
+      scoreBox.classList.remove("show");
+      document.getElementById("btnToggleAll").textContent = "Tampilkan Semua Kunci & Pembahasan";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
