@@ -595,6 +595,11 @@
   .stg-chips { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
   .stg-chip { background:#eef3fa; border:1px solid #d7dfe9; border-radius:999px; padding:4px 12px; font-size:.8em; font-weight:600; color:#33507a; }
   .stg-note { background:#fff8e1; border-left:4px solid #f9a825; padding:10px 14px; border-radius:0 8px 8px 0; font-size:.88em; margin:10px 0; color:#5d4037; }
+  .stg-bar { background:#e3e9f2; border-radius:6px; height:14px; position:relative; overflow:visible; margin:4px 0 2px; }
+  .stg-bar-fill { height:100%; border-radius:6px; background:linear-gradient(90deg,#1565c0,#42a5f5); transition:width .3s; }
+  .stg-bar-fill.warn { background:linear-gradient(90deg,#ef6c00,#ffa726); }
+  .stg-bar-fill.ok { background:linear-gradient(90deg,#2e7d32,#66bb6a); }
+  .stg-mark { position:absolute; top:-3px; bottom:-3px; width:2px; background:#c62828; border-radius:1px; }
 
 
   /* ===== ANALITIK IRT PRIBADI ===== */
@@ -866,6 +871,29 @@
         </table>
         </div>
         <div class="stg-note"><strong>Interpretasi peringkat 1:</strong> Di SKD 422, Anda butuh SKB ≈ 80–81 hanya untuk menyalip rival kelas atas — peringkat 1 baru aman pada SKB ≥ 85 (berisiko tinggi jika satu langkah meleset). Di zona aman 435, cukup SKB 78–80; peringkat 1 masih mungkin dengan SKB 82–84 + praktik kerja nyaris tanpa kesalahan. Naik SKD 422 → 435 saja sudah menurunkan kebutuhan SKB sekitar 1–2 poin. <strong>Karena itu: kejar SKD ≥ 435 dan mulai persiapan SKB (substansi 50% + praktik 40% + wawancara 10%) sejak hari ini — jangan tunggu pengumuman.</strong></div>
+      </div>
+
+      <div class="stg-card">
+        <h3>5️⃣ Proyeksi Peringkat dari Distribusi 2024 (Median 360–375)</h3>
+        <p style="font-size:.9em;color:#444;">Model: peserta ≈ 267 kursi × rasio 1:272–320 = <strong>±72.600–85.400 orang</strong>; gerbang 3× formasi = 801 (atau 735) = <strong>peringkat ~0,9–1,1% teratas</strong>. Bentuk kurva 2024: rata-rata 345 · median 360–375 · massa padat di 360–400 · ekor kanan menyempit tajam setelah 420 · rekor 509.</p>
+        <div class="stg-scroll">
+        <table class="stg-table">
+          <tr><th>Pita SKD</th><th>Estimasi Persentil</th><th>Estimasi Peringkat (dari ±73rb–85rb)</th><th>Status vs Gerbang</th></tr>
+          <tr><td class="num">&lt; 360</td><td class="num">&lt; 20</td><td class="num">&gt; 58.000</td><td>❌ Jauh di luar</td></tr>
+          <tr><td class="num">360 – 400</td><td class="num">20 – 85</td><td class="num">11.000 – 58.000</td><td>❌ Zona kerumunan padat — harus menonjol dari massa</td></tr>
+          <tr><td class="num">400 – 420</td><td class="num">85 – 95</td><td class="num">3.600 – 12.700</td><td>🔴 Tepi — bergantung rasio riil</td></tr>
+          <tr><td class="num">420 – 435</td><td class="num">95 – 98,5</td><td class="num">1.100 – 4.300</td><td>🟡 Zona gelembung — rasio 1:320 menuntut buffer</td></tr>
+          <tr><td class="num">435 – 450</td><td class="num">98,5 – 99,3</td><td class="num">500 – 1.300</td><td>🟢 Masuk 801/735 — <strong>zona target minimal</strong></td></tr>
+          <tr><td class="num">450 – 475</td><td class="num">99,3 – 99,7</td><td class="num">220 – 730</td><td>🟢 Lolos SKB hampir pasti</td></tr>
+          <tr><td class="num">475 – 509</td><td class="num">&gt; 99,7</td><td class="num">&lt; 267</td><td>⭐ Zona perebutan peringkat 1 formasi (dengan SKB 75 pun menyalip rival SKD 445)</td></tr>
+        </table>
+        </div>
+        <div class="stg-note">Konsistensi dengan seksi 1: kalibrasi 420–425 (rasio padat) = atas zona gelembung — rasio riil 1:272–320 yang menentukan masuk gerbang atau tidak; <strong>435 = aman di dalam 801</strong> (peringkat ~1–2%); 450+ = lolos SKB hampir pasti. <em>Estimasi kasar dari bentuk kurva 2024 — peringkat riil 2026 akan berbeda.</em></div>
+      </div>
+
+      <div class="stg-card">
+        <h3>6️⃣ Kesiapan Anda vs Target (Integrasi IRT Langsung)</h3>
+        <div id="stgIrtContent"></div>
       </div>
 
       <div class="stg-card">
@@ -27351,6 +27379,68 @@ function startStrategi() {
   document.getElementById('typingPage').classList.add('hidden');
   document.getElementById('strategiPage').classList.remove('hidden');
   window.scrollTo(0, 0);
+  renderStrategiIrt();
+}
+
+// Kesiapan vs target — dihitung dari data IRT asli perangkat (attempts/sessions)
+function renderStrategiIrt() {
+  const box = document.getElementById('stgIrtContent');
+  if (!box) return;
+  const data = irtLoad();
+  const attempts = (data && data.attempts) || [];
+  if (!attempts.length) {
+    box.innerHTML = '<div class="stg-note">Belum ada data latihan di perangkat ini. Kerjakan 1 sesi (Simulasi CAT atau latihan per kategori), lalu kembali ke halaman ini — kesiapan Anda otomatis muncul di sini.</div>';
+    return;
+  }
+  const agg = { TWK: { t: 0, c: 0 }, TIU: { t: 0, c: 0 }, TKP: { s: 0, m: 0 } };
+  attempts.forEach(a => {
+    if (a.cat === 'TKP') { agg.TKP.s += (a.score || 0); agg.TKP.m += 5; }
+    else if (agg[a.cat]) { agg[a.cat].t++; if (a.correct) agg[a.cat].c++; }
+  });
+  const cur = {
+    TWK: agg.TWK.t ? (agg.TWK.c / agg.TWK.t) * 100 : null,
+    TIU: agg.TIU.t ? (agg.TIU.c / agg.TIU.t) * 100 : null,
+    TKP: agg.TKP.m ? (agg.TKP.s / agg.TKP.m) * 100 : null
+  };
+  // Target skenario S2 (zona 435) & versi minimal (425), dalam persen penguasaan
+  const tgt = {
+    TWK: { min: 83.3, safe: 86.7, n: '25–26 dari 30 benar' },
+    TIU: { min: 65.7, safe: 65.7, n: '23 dari 35 benar' },
+    TKP: { min: 80.0, safe: 84.4, n: 'rata-rata 4,0–4,22 dari 5' }
+  };
+  const last = (data.sessions && data.sessions.length) ? data.sessions[data.sessions.length - 1] : null;
+  const rows = ['TWK', 'TIU', 'TKP'].map(cat => {
+    const c = cur[cat];
+    if (c === null) {
+      return `<tr><td><strong>${cat}</strong></td><td colspan="3" style="color:#999;">Belum ada data subtes ini — mulai dari latihan ${cat}</td></tr>`;
+    }
+    const t = tgt[cat];
+    const w = Math.max(2, Math.min(100, c));
+    const cls = c >= t.safe ? 'ok' : (c >= t.min ? 'warn' : '');
+    const gap = t.safe - c;
+    const status = c >= t.safe ? '✅ Tercapai zona 435' : c >= t.min ? '🟡 Cukup untuk 425' : `🔴 Kurang ${gap.toFixed(1)} poin menuju 435`;
+    return `<tr>
+      <td><strong>${cat}</strong></td>
+      <td style="min-width:190px;">
+        <div class="stg-bar"><div class="stg-bar-fill ${cls}" style="width:${w}%;"></div><div class="stg-mark" style="left:${t.safe}%;"></div></div>
+        <span style="font-size:.8em;color:#555;">Anda ${c.toFixed(1)}% · garis merah = target 435 (${t.n})</span>
+      </td>
+      <td>${status}</td>
+      <td style="white-space:nowrap;"><button class="btn btn-secondary" style="padding:4px 10px;font-size:.85em;" onclick="startQuiz('${cat}')">Latihan ${cat} →</button></td>
+    </tr>`;
+  }).join('');
+  const thetaLine = last ? `📈 Sesi terakhir: θ <strong>${last.theta.toFixed(1)}</strong> (skala 0–100) · mastery keseluruhan ${last.mastery.toFixed(1)}%` : '';
+  box.innerHTML = `
+    <p style="font-size:.88em;color:#444;margin:0 0 8px;">Kesiapan dihitung dari <strong>data latihan nyata di perangkat ini</strong> (seluruh attempt tercatat) dibandingkan target skenario S2. Garis merah pada bar = ambang target 435; warna bar: merah-oranye = antara 425 dan 435, hijau = sudah tembus 435.</p>
+    <div class="stg-scroll">
+    <table class="stg-table">
+      <tr><th>Subtes</th><th>Penguasaan Saat Ini vs Target</th><th>Status</th><th>Aksi</th></tr>
+      ${rows}
+    </table>
+    </div>
+    ${thetaLine ? `<p style="font-size:.85em;color:#555;margin:6px 0;">${thetaLine}</p>` : ''}
+    <div class="stg-note">Cara menutup gap: selisih 5–15 poin biasanya tertutup <strong>100–150 soal latihan terarah</strong>. Urutan prioritas: buka <strong>Analitik IRT</strong> → kuadran K1 (Prioritas Kritis) per sub-kategori → latih yang paling merah dulu. Tombol "Latihan" di tabel langsung memulai drill subtes terkait.</div>
+    <div class="prak-actions"><button class="btn btn-secondary" onclick="renderStrategiIrt()">🔄 Hitung Ulang Kesiapan</button></div>`;
 }
 
 // ---------- PEMILIH SUB-KATEGORI ----------
