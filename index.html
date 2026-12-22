@@ -531,21 +531,31 @@
   .typing-badge.fail { background:#ffebee; color:#c62828; border:2px solid #c62828; }
 
   /* ===== PRAKTIK: NAVIGASI NOMOR + INTIP JAWABAN + SELESAI ===== */
-  .practice-nav { background:#f5f8fc; border:1px solid #d7dfe9; border-radius:10px; padding:12px 14px; margin-bottom:14px; }
-  .practice-nav-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-  .practice-nav-title { font-weight:800; color:#0d47a1; }
-  .practice-nav-info { color:#666; font-size:.85em; font-weight:600; }
-  .practice-nav-legend { display:flex; gap:12px; flex-wrap:wrap; font-size:.78em; color:#555; }
-  .practice-nav-legend i { width:12px; height:12px; border-radius:3px; display:inline-block; border:1px solid #bdbdbd; vertical-align:-1px; margin-right:4px; }
-  .practice-nav-legend i.ans { background:#2e7d32; border-color:#2e7d32; }
-  .practice-nav-legend i.pek { background:#ef6c00; border-color:#ef6c00; }
-  .practice-nav-legend i.cur { background:#fff; border:2px solid #1565c0; }
-  .practice-navgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:7px; max-height:230px; overflow-y:auto; }
-  .practice-navgrid button { aspect-ratio:1; border:1px solid #cfd8e3; background:#fff; border-radius:7px; font-weight:700; cursor:pointer; font-size:.85em; color:#333; padding:0; transition:transform .1s; }
-  .practice-navgrid button:hover { transform:scale(1.07); }
-  .practice-navgrid button.answered { background:#2e7d32; border-color:#2e7d32; color:#fff; }
-  .practice-navgrid button.peeked { background:#ef6c00; border-color:#e65100; color:#fff; }
-  .practice-navgrid button.active { outline:3px solid #1565c0; outline-offset:1px; }
+  .practice-nav { background:linear-gradient(180deg,#fbfdff 0%,#f2f6fb 100%); border:1px solid #d7dfe9; border-radius:14px; padding:14px 16px; margin-bottom:16px; box-shadow:0 2px 10px rgba(15,23,42,.05); }
+  .pn-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+  .pn-title-wrap { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .pn-title { font-weight:800; color:#0d47a1; font-size:1em; }
+  .pn-info { color:#5b6b7f; font-size:.82em; font-weight:600; }
+  .pn-close { width:30px; height:30px; border-radius:50%; border:1px solid #d7dfe9; background:#fff; color:#5b6b7f; font-weight:800; cursor:pointer; line-height:1; flex:0 0 auto; padding:0; }
+  .pn-close:hover { background:#eef3fa; color:#0d47a1; }
+  .pn-progress { height:6px; background:#e3e9f2; border-radius:3px; overflow:hidden; margin-bottom:10px; }
+  .pn-progress-fill { height:100%; background:linear-gradient(90deg,#2e7d32,#66bb6a); width:0%; transition:width .25s; border-radius:3px; }
+  .pn-legend { display:flex; gap:14px; flex-wrap:wrap; font-size:.76em; color:#5b6b7f; margin-bottom:10px; font-weight:600; }
+  .pn-legend i { width:11px; height:11px; border-radius:3px; display:inline-block; border:1px solid #c3cdd9; vertical-align:-1px; margin-right:5px; }
+  .pn-legend i.ans { background:#2e7d32; border-color:#2e7d32; }
+  .pn-legend i.pek { background:#ef6c00; border-color:#ef6c00; }
+  .pn-legend i.cur { background:#fff; border:2px solid #1565c0; }
+  .pn-legend i.non { background:#fff; }
+  .pn-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(38px,1fr)); gap:6px; max-height:240px; overflow-y:auto; padding:2px; }
+  .pn-grid button { aspect-ratio:1; border:1px solid #d4dce6; background:#fff; border-radius:8px; font-weight:700; cursor:pointer; font-size:.8em; color:#546e7a; padding:0; transition:transform .08s, box-shadow .08s; }
+  .pn-grid button:hover { transform:scale(1.08); box-shadow:0 2px 6px rgba(13,71,161,.18); }
+  .pn-grid button.answered { background:#2e7d32; border-color:#246427; color:#fff; }
+  .pn-grid button.peeked { background:#ef6c00; border-color:#d95f00; color:#fff; }
+  .pn-grid button.active { outline:3px solid #1565c0; outline-offset:1px; transform:scale(1.08); box-shadow:0 2px 8px rgba(21,101,192,.35); }
+  @media (max-width: 620px) {
+    .practice-nav { padding:12px; }
+    .pn-grid { grid-template-columns:repeat(auto-fill,minmax(34px,1fr)); gap:5px; }
+  }
   .peek-banner { background:#fff8e1; border-left:4px solid #f9a825; padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-weight:600; color:#6d4c41; }
   .peek-hint { outline:3px solid #f9a825 !important; outline-offset:-1px; }
   .btn-peek { background:#f9a825; color:#4e342e; }
@@ -863,17 +873,21 @@
     <div style="margin-bottom:15px; color:#666; font-size:0.9em;" id="questionCounter">Soal 1 dari 10</div>
 
     <div id="practiceNavPanel" class="practice-nav hidden">
-      <div class="practice-nav-head">
-        <span class="practice-nav-title">🔢 Navigasi Soal</span>
-        <span class="practice-nav-info" id="practiceNavInfo"></span>
-        <span class="practice-nav-legend">
-          <span><i class="ans"></i>Terjawab</span>
-          <span><i class="pek"></i>Dintip</span>
-          <span><i class="cur"></i>Sedang dibuka</span>
-        </span>
-        <button class="btn btn-secondary" style="padding:4px 12px;" onclick="togglePracticeNav()">✕ Tutup</button>
+      <div class="pn-head">
+        <div class="pn-title-wrap">
+          <span class="pn-title">🔢 Navigasi Soal</span>
+          <span class="pn-info" id="practiceNavInfo"></span>
+        </div>
+        <button class="pn-close" onclick="togglePracticeNav()" title="Tutup panel">✕</button>
       </div>
-      <div class="practice-navgrid" id="practiceNavGrid"></div>
+      <div class="pn-progress"><div class="pn-progress-fill" id="practiceNavProgress"></div></div>
+      <div class="pn-legend">
+        <span><i class="ans"></i>Terjawab</span>
+        <span><i class="pek"></i>Dintip</span>
+        <span><i class="cur"></i>Sedang dibuka</span>
+        <span><i class="non"></i>Kosong</span>
+      </div>
+      <div class="pn-grid" id="practiceNavGrid"></div>
     </div>
 
     <div class="question-category" id="subCategory">Nasionalisme</div>
@@ -27147,10 +27161,12 @@ function renderPracticeNav() {
     html += `<button class="${cls.join(' ')}" onclick="jumpToQuestion(${i})" title="Soal ${i + 1} — ${answered ? 'terjawab' : 'kosong'}${peekedQuestions.has(i) ? ' (dintip)' : ''}">${i + 1}</button>`;
   });
   grid.innerHTML = html;
+  const answeredCount = questions.filter((_, i) => userAnswers[i] !== null && userAnswers[i] !== undefined).length;
   const info = document.getElementById('practiceNavInfo');
-  if (info) {
-    const answeredCount = questions.filter((_, i) => userAnswers[i] !== null && userAnswers[i] !== undefined).length;
-    info.textContent = `${answeredCount}/${questions.length} terjawab · ${peekedQuestions.size} dintip`;
+  if (info) info.textContent = `${answeredCount}/${questions.length} terjawab · ${peekedQuestions.size} dintip`;
+  const prog = document.getElementById('practiceNavProgress');
+  if (prog && prog.style) {
+    prog.style.width = (questions.length ? Math.round((answeredCount / questions.length) * 100) : 0) + '%';
   }
 }
 
