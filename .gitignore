@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+sync-log.txt
+.sync.lock
+.DS_Store
+Thumbs.db

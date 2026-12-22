@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi SKB Pengadministrasi Perkantoran - CPNS KemenHAM 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.7;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+  
+  .header {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+    color: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+  .header h1 { font-size: 1.9em; margin-bottom: 10px; }
+  .header p { opacity: 0.92; font-size: 1.05em; }
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-top: 12px;
+    font-size: 0.9em;
+  }
+  
+  .toc {
+    background: white;
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .toc h2 { color: #1a237e; margin-bottom: 15px; font-size: 1.3em; }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .toc a {
+    display: block;
+    padding: 10px 14px;
+    background: #f5f6fa;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #283593;
+    font-weight: 600;
+    font-size: 0.92em;
+    transition: all 0.2s;
+    border-left: 3px solid #3949ab;
+  }
+  .toc a:hover { background: #e8eaf6; transform: translateX(4px); }
+  
+  .section {
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .section h2 {
+    color: #1a237e;
+    font-size: 1.5em;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #e8eaf6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section h3 {
+    color: #283593;
+    font-size: 1.15em;
+    margin: 22px 0 12px;
+  }
+  .section h4 {
+    color: #3949ab;
+    font-size: 1em;
+    margin: 16px 0 8px;
+  }
+  .section p { margin-bottom: 12px; }
+  .section ul, .section ol { margin: 10px 0 16px 24px; }
+  .section li { margin-bottom: 8px; }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.93em;
+  }
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    border: 1px solid #e0e0e0;
+    vertical-align: top;
+  }
+  th { background: #e8eaf6; color: #1a237e; font-weight: 700; }
+  tr:nth-child(even) { background: #fafafa; }
+  
+  .info-box {
+    background: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    padding: 16px 20px;
+    border-radius: 0 10px 10px 0;
+    margin: 16px 0;
+  }
+  .info-box strong { color: #1565c0; }
+  
+  .warning-box {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+    padding: 16px 20px;
+    border-radius: 0 10px 10px 0;
+    margin: 16px 0;
+  }
+  .warning-box strong { color: #e65100; }
+  
+  .success-box {
+    background: #e8f5e9;
+    border-left: 4px solid #4caf50;
+    padding: 16px 20px;
+    border-radius: 0 10px 10px 0;
+    margin: 16px 0;
+  }
+  .success-box strong { color: #2e7d32; }
+  
+  .letter-example {
+    background: #fffde7;
+    border: 2px dashed #fbc02d;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 16px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.88em;
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+  .letter-example .label {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fbc02d;
+    color: #333;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: bold;
+  }
+  
+  .checklist {
+    list-style: none;
+    margin: 16px 0;
+  }
+  .checklist li {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: #f5f6fa;
+    border-radius: 8px;
+    border-left: 4px solid #3949ab;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .checklist li::before {
+    content: "☐";
+    font-size: 1.3em;
+    color: #3949ab;
+    flex-shrink: 0;
+  }
+  .checklist li.critical { border-left-color: #f44336; background: #ffebee; }
+  .checklist li.critical::before { content: "⚠"; color: #f44336; }
+  
+  .tag {
+    display: inline-block;
+    background: #e8eaf6;
+    color: #283593;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin: 2px;
+  }
+  .tag.high { background: #ffcdd2; color: #c62828; }
+  .tag.med { background: #fff9c4; color: #f57f17; }
+  
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background: #1a237e;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .back-link:hover { background: #283593; }
+  
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #3949ab;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 0.85em;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.4em; }
+    .section { padding: 20px; }
+    table { font-size: 0.85em; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back-link">← Kembali ke Simulasi SKD</a>
+  
+  <div class="header">
+    <h1>📚 Materi SKB Pengadministrasi Perkantoran</h1>
+    <p>Seleksi Kompetensi Bidang — CPNS Kementerian HAM TA 2026</p>
+    <div class="badge">🎯 267 Formasi | 🏢 SLTA/Sederajat | 📍 Pusat & Wilayah</div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>📑 Daftar Isi</h2>
+    <div class="toc-grid">
+      <a href="#overview">1. Gambaran Umum SKB</a>
+      <a href="#surat">2. Pengelolaan Surat-Menyurat</a>
+      <a href="#format">3. Format Surat Resmi Dinas</a>
+      <a href="#arsip">4. Kearsipan (Arsip)</a>
+      <a href="#data">5. Pengelolaan Data & Aplikasi</a>
+      <a href="#skb-lanjutan">5a. Excel & Administrasi Lanjutan</a>
+      <a href="#praktik">6. Tes Praktik Kerja</a>
+      <a href="#wawancara">7. Wawancara</a>
+      <a href="#checklist">8. Checklist Dokumen Daftar</a>
+    </div>
+  </div>
+
+  <!-- 1. OVERVIEW -->
+  <div class="section" id="overview">
+    <h2>🎯 1. Gambaran Umum SKB Pengadministrasi Perkantoran</h2>
+    <p>Berdasarkan pengumuman resmi KemenHAM (SEK-1143.KP.02.01 TAHUN 2026), Seleksi Kompetensi Bidang (SKB) untuk jabatan Pengadministrasi Perkantoran memiliki bobot <strong>60% dari nilai akhir</strong>, dengan rincian:</p>
+    <table>
+      <tr><th>Komponen SKB</th><th>Bobot</th><th>Metode</th></tr>
+      <tr><td>Substansi Jabatan</td><td>50% dari SKB</td><td>CAT BKN (pilihan ganda)</td></tr>
+      <tr><td>Tes Praktik Kerja</td><td>40% dari SKB</td><td>Praktik langsung</td></tr>
+      <tr><td>Wawancara</td><td>10% dari SKB</td><td>Tatap muka</td></tr>
+    </table>
+    
+    <div class="info-box">
+      <strong>💡 Tugas Pokok Jabatan:</strong><br>
+      "Melaksanakan kegiatan administrasi perkantoran, meliputi <strong>pengelolaan surat, arsip, data, dan dukungan administrasi</strong> unit kerja."
+    </div>
+    
+    <p>Maka materi SKB akan fokus pada 4 bidang:</p>
+    <ul>
+      <li><span class="tag high">PRIORITAS TINGGI</span> Pengelolaan surat-menyurat (surat masuk/keluar, disposisi, format resmi)</li>
+      <li><span class="tag high">PRIORITAS TINGGI</span> Kearsipan (jenis arsip, sistem penyimpanan, retensi)</li>
+      <li><span class="tag med">PRIORITAS SEDANG</span> Pengelolaan data & aplikasi perkantoran (MS Office/Spreadsheet)</li>
+      <li><span class="tag med">PRIORITAS SEDANG</span> Dukungan administrasi umum (notulen, agenda, tata usaha)</li>
+    </ul>
+    
+    <div class="warning-box">
+      <strong>⚠️ Jumlah Soal SKB:</strong> Karena materi Pengadministrasi Perkantoran <strong>tidak dominan perhitungan</strong>, jumlah soal SKB adalah <strong>100 butir</strong> (sesuai Menpan RB 674/2026). Durasi 90 menit.
+    </div>
+  </div>
+
+  <!-- 2. SURAT-MENYURAT -->
+  <div class="section" id="surat">
+    <h2>✉️ 2. Pengelolaan Surat-Menyurat</h2>
+    
+    <h3>A. Jenis-Jenis Surat Dinas</h3>
+    <table>
+      <tr><th>Jenis Surat</th><th>Fungsi</th></tr>
+      <tr><td><strong>Surat Keputusan (SK)</strong></td><td>Berisi keputusan penetapan yang bersifat official mengikat</td></tr>
+      <tr><td><strong>Surat Edaran</strong></td><td>Imbauan/arahan dari atasan kepada bawahan</td></tr>
+      <tr><td><strong>Surat Tugas</strong></td><td>Penugasan seseorang untuk melaksanakan tugas tertentu</td></tr>
+      <tr><td><strong>Surat Keterangan</strong></td><td>Menjelaskan keadaan/status sesuatu (mis: surat keterangan.domisili)</td></tr>
+      <tr><td><strong>Surat Undangan</strong></td><td>Meminta kehadiran seseorang/acara</td></tr>
+      <tr><td><strong>Surat Permohonan</strong></td><td>Meminta sesuatu kepada pihak lain</td></tr>
+      <tr><td><strong>Surat Balasan/Jawaban</strong></td><td>Menjawab surat yang diterima</td></tr>
+      <tr><td><strong>Nota Dinas</strong></td><td>Lingkungan internal instansi (antar unit)</td></tr>
+      <tr><td><strong>Memorandum (Memo)</strong></td><td>Instruksi/informasi singkat internal</td></tr>
+    </table>
+    
+    <h3>B. Surat Masuk & Surat Keluar</h3>
+    <p><strong>Surat Masuk</strong> = surat dari luar instansi yang diterima. Pengelolaan:</p>
+    <ol>
+      <li><span class="step-number">1</span><strong>Penerimaan</strong> — dicatat di buku agenda/tanggal terima</li>
+      <li><span class="step-number">2</span><strong>Pemeriksaan</strong> — cek kelengkapan & alamat tujuan</li>
+      <li><span class="step-number">3</span><strong>Pencatatan</strong> — diberi nomor agenda & angka registrasi</li>
+      <li><span class="step-number">4</span><strong>Pengarahan</strong> — diteruskan ke atasan untuk disposisi</li>
+      <li><span class="step-number">5</span><strong>Disposisi</strong> — instruksi atasan untuk tindak lanjut</li>
+      <li><span class="step-number">6</span><strong>Penyimpanan</strong> — arsip surat masuk</li>
+    </ol>
+    
+    <p><strong>Surat Keluar</strong> = surat yang dikirim dari instansi. Pengelolaan:</p>
+    <ol>
+      <li><span class="step-number">1</span><strong>Pengertiaan/Pengetikan</strong> — draft surat</li>
+      <li><span class="step-number">2</span><strong>Pembubuhan nomor</strong> — nomor surat keluar & tahun</li>
+      <li><span class="step-number">3</span><strong>Paraf</strong> — tanda tangan atasan yang berwenang</li>
+      <li><span class="step-number">4</span><strong>Pengiriman</strong> — via pos/kurir/elektronik</li>
+      <li><span class="step-number">5</span><strong>Pencatatan</strong> — buku agenda surat keluar</li>
+      <li><span class="step-number">6</span><strong>Pengarsipan</strong> — simpan salinan (copy filed)</li>
+    </ol>
+    
+    <h3>C. Disposisi Surat</h3>
+    <div class="info-box">
+      <strong>Disposisi</strong> = instruksi/penjelasan singkat dari atasan kepada bawahan tentang bagaimana sebuah surat harus ditindaklanjuti. Biasanya tertulis di margin/kartu disposisi, memuat: <em>untuk siapa, apa yang harus dilakukan, dan batas waktu.</em>
+    </div>
+    <p>Contoh disposisi: <em>"Kakan SDM: tolong telusuri latar belakang pemohon, sampaikan hasilnya paling lambat 3 hari. (ttd + tanggal)"</em></p>
+    
+    <h3>D. Bagian-Bagian Surat Resmi Dinas</h3>
+    <table>
+      <tr><th>Bagian</th><th>Isi</th></tr>
+      <tr><td><strong>Kop Surat (Letterhead)</strong></td><td>Nama instansi, lambang, alamat, kontak</td></tr>
+      <tr><td><strong>Nomor Surat</strong></td><td> kode instansi, kode klasifikasi, urut, tahun</td></tr>
+      <tr><td><strong>Tanggal Surat</strong></td><td>Hari, tanggal, bulan, tahun pembuatan</td></tr>
+      <tr><td><strong>Perihal/Hal</strong></td><td>Ringkasan singkat isi surat</td></tr>
+      <tr><td><strong>Lampiran & Jumlah Lampiran</strong></td><td>Dokumen yang disertakan (jika ada)</td></tr>
+      <tr><td><strong>Alamat Tujuan</strong></td><td> nama & alamat penerima</td></tr>
+      <tr><td><strong>Salam Pembuka</strong></td><td>"Dengan hormat," / "Yth. ..."</td></tr>
+      <tr><td><strong>Isi Surat</strong></td><td> Pembuka, inti, penutup</td></tr>
+      <tr><td><strong>Salam Penutup</strong></td><td>"Hormat kami," / "Tuhan YME"</td></tr>
+      <tr><td><strong>Tanda Tangan & Nama Jelas</strong></td><td> Pejabat yang berwenang + cap</td></tr>
+      <tr><td><strong>Temusan (Temb.)</strong></td><td> Pihak yang menerima salinan (opsional)</td></tr>
+    </table>
+  </div>
+
+  <!-- 3. FORMAT SURAT -->
+  <div class="section" id="format">
+    <h2>📄 3. Format Surat Resmi Dinas (Contoh)</h2>
+    <p>Berikut contoh struktur surat resmi dinas yang benar:</p>
+    <div class="letter-example"><span class="label">KOP SURAT</span>
+KEMENTERIAN HAK ASASI MANUSIA REPUBLIK INDONESIA
+SEKRETARIAT JENDERAL
+Jalan H.R. Rasuna Said Kav. 4-5 Kuningan, Jakarta Selatan 12940
+_________________________________________________________________________
+
+<span class="label">NOMOR</span>     : 123/KM-HAM/V/2026
+<span class="label">TANGGAL</span>   : 15 Mei 2026
+<span class="label">HAL</span>       : Undangan Rapat Koordinasi
+<span class="label">LAMPIRAN</span> : 1 (satu) berkas
+<span class="label">PER</span>       : Yth. Kepala Bagian Umum
+              Di Tempat
+
+<span class="label">SALAM</span>     : Dengan hormat,
+
+<span class="label">ISI</span>       : Sehubungan dengan akan dilaksanakannya rapat koordinasi
+              evaluasi kinerja semester, kami mengundang Bapak/Ibu untuk
+              hadir pada:
+              Hari/Tgl : Senin, 20 Mei 2026
+              Waktu    : 09.00 WIB s.d. selesai
+              Tempat   : Ruang Rapat Lt. 3 Setjen KemenHAM
+              Agenda   : Evaluasi Kinerja Semester I Tahun 2026
+
+              Demikian undangan ini kami sampaikan. Atas perhatian dan
+              kerja samanya, kami ucapkan terima kasih.
+
+<span class="label">PENUTUP</span>   : Hormat kami,
+              ttd + cap
+              <strong>Jenderal Setjen KemenHAM</strong>
+
+<span class="label">TEMUSAN</span>  : 1. Inspekt Jenderal
+              2. Arsip</div>
+    
+    <div class="success-box">
+      <strong>✅ Tips:</strong> Dalam soal SKB, sering ditanyakan mana bagian surat yang <strong>salah</strong> atau mana yang <strong>benar</strong>. Perhatikan: posisi tanggal (kanan atas setelah kop), perihal vs lampiran, dan salam penutup yang sesuai ( "Hormat kami" untuk instansi, bukan "Hormat saya" untuk pribadi).
+    </div>
+  </div>
+
+  <!-- 4. KEARSIPAN -->
+  <div class="section" id="arsip">
+    <h2>🗄️ 4. Kearsipan (Pengelolaan Arsip)</h2>
+    
+    <h3>A. Jenis Arsip Berdasarkan Sifatnya</h3>
+    <table>
+      <tr><th>Jenis</th><th>Penjelasan</th></tr>
+      <tr><td><strong>Arsip Dinamis</strong></td><td>Arsip yang masih sering digunakan / ada nilai guna administrasi langsung. Terbagi: <em>aktif</em> (dipakai rutin) & <em>inaktif</em> (jarang dipakai tapi masih perlu disimpan)</td></tr>
+      <tr><td><strong>Arsip Statis</strong></td><td>Arsip yang hasilya telah habis masa gunanya secara administratif tapi memiliki nilai sejarah/penting untuk disimpan permanen</td></tr>
+    </table>
+    
+    <h3>B. Jenis Arsip Berdasarkan Bentuk</h3>
+    <ul>
+      <li><strong>Arsip Berkas (Record)</strong> — dokumen tercatat (surat, laporan, SK)</li>
+      <li><strong>Arsip Foto</strong> — gambar/foto kegiatan</li>
+      <li><strong>Arsip Film/Video</strong> — rekaman audiovisual</li>
+      <li><strong>Arsip Peta</strong> — gambar peta/denah</li>
+      <li><strong>Arsip Suara</strong> — rekaman audio</li>
+    </ul>
+    
+    <h3>C. Sistem Penyimpanan Arsip (Sering Keluar!)</h3>
+    <table>
+      <tr><th>Sistem</th><th>Dasar Pengelompokan</th><th>Cocok Untuk</th></tr>
+      <tr><td><strong>Alfabetis</strong></td><td>Nama/urutan huruf A-Z</td><td>Data perorangan, nama pelanggan</td></tr>
+      <tr><td><strong>Kronologis</strong></td><td>Urutan waktu/tanggal</td><td>Surat masuk/keluar, agenda</td></tr>
+      <tr><td><strong>Geografis</strong></td><td>Daerah/wilayah</td><td>Data wilayah, cabang</td></tr>
+      <tr><td><strong>Numeris/Nomor</strong></td><td>Nomor/angka urut</td><td>Nomor induk, register</td></tr>
+      <tr><td><strong>Subjek/Topikal</strong></td><td>Perihal/topik</td><td>Berkas per bidang (keuangan, SDM)</td></tr>
+      <tr><td><strong>Vital/Status</strong></td><td>Status kepentingan (vital, penting, biasa)</td><td>Prioritas penanganan arsip</td></tr>
+    </table>
+    
+    <h3>D. Retensi Arsip</h3>
+    <div class="info-box">
+      <strong>Retensi Arsip</strong> = periode waktu penyimpanan arsip sebelum dimusnahkan atau dipermanenkan. Berdasarkan UU No. 43 Tahun 2009 tentang Kearsipan:
+      <ul style="margin-top:8px;">
+        <li><strong>Arsip statis</strong> → disimpan permanen di arsip negara/daerah</li>
+        <li><strong>Arsip dinamis inaktif</strong> → menyerahkan ke kearsipan setelah masa retensi</li>
+        <li><strong>Pemusnahan</strong> → hanya untuk arsip yang tidak lagi memiliki nilai guna, dengan prosedur</li>
+      </ul>
+    </div>
+    
+    <h3>E. Pengelolaan Arsip yang Baik (Prinsip)</h3>
+    <ul>
+      <li><strong>Easy of use</strong> — mudah ditemukan kembali</li>
+      <li><strong>Security</strong> — aman dari kehilangan/rusak</li>
+      <li><strong>Economy</strong> — efisien ruang & biaya</li>
+      <li><strong>Completeness</strong> — lengkap</li>
+      <li><strong>Authenticity</strong> — keaslian terjaga</li>
+    </ul>
+  </div>
+
+  <!-- 5. DATA & APLIKASI -->
+  <div class="section" id="data">
+    <h2>💾 5. Pengelolaan Data & Aplikasi Perkantoran</h2>
+    
+    <h3>A. Aplikasi Perkantoran yang Harus Dikuasai</h3>
+    <table>
+      <tr><th>Aplikasi</th><th>Kegunaan Administrasi</th></tr>
+      <tr><td><strong>Microsoft Word</strong></td><td>Mengketik surat, laporan, notulen</td></tr>
+      <tr><td><strong>Microsoft Excel / Spreadsheet</strong></td><td>Input data, rekapitulasi, rumus dasar (SUM, AVERAGE, VLOOKUP)</td></tr>
+      <tr><td><strong>Microsoft PowerPoint</strong></td><td>Presentasi laporan</td></tr>
+      <tr><td><strong>Google Workspace</strong></td><td>Gmail, Docs, Sheets, Drive (kolaborasi)</td></tr>
+      <tr><td><strong>Aplikasi persuratan/kearsipan</strong></td><td>e-Office, Srikandi (disposisi digital)</td></tr>
+    </table>
+    
+    <h3>B. Rumus Spreadsheet Dasar yang Sering Diuji</h3>
+    <table>
+      <tr><th>Rumus</th><th>Fungsi</th><th>Contoh</th></tr>
+      <tr><td><strong>=SUM()</strong></td><td>Menjumlahkan</td><td>=SUM(A1:A10)</td></tr>
+      <tr><td><strong>=AVERAGE()</strong></td><td>Rata-rata</td><td>=AVERAGE(B1:B10)</td></tr>
+      <tr><td><strong>=COUNT()</strong></td><td>Menghitung jumlah data angka</td><td>=COUNT(C1:C10)</td></tr>
+      <tr><td><strong>=MAX() / =MIN()</strong></td><td>Nilai tertinggi/terendah</td><td>=MAX(D1:D10)</td></tr>
+      <tr><td><strong>=IF()</strong></td><td>Pengaturan kondisi/logika</td><td>=IF(A1>60,"Lulus","Tidak")</td></tr>
+      <tr><td><strong>=VLOOKUP()</strong></td><td>Mencari data di tabel</td><td>=VLOOKUP(...)</td></tr>
+    </table>
+    
+    <h3>C. Pengelolaan Data yang Baik</h3>
+    <ul>
+      <li><strong>Akurasi</strong> — data benar & sesuai sumber</li>
+      <li><strong>Mutakhir</strong> — selalu diupdate</li>
+      <li><strong>Keamanan</strong> — backup & hak akses</li>
+      <li><strong>Kerahasiaan</strong> — data pribadi/instansi terjaga</li>
+      <li><strong>Keterbacaan</strong> — format konsisten & mudah dibaca</li>
+    </ul>
+  </div>
+
+
+  <!-- 5a. SKB LANJUTAN -->
+  <div class="section" id="skb-lanjutan">
+    <h2>➕ 5a. Excel &amp; Administrasi Lanjutan</h2>
+    <p>Melengkapi rumus dasar di bagian 5. Rumus dan konsep ini muncul pada soal SKB aplikasi.</p>
+
+    <h3>A. Rumus Excel Lanjutan</h3>
+    <table>
+      <tr><th>Rumus</th><th>Fungsi</th><th>Contoh</th></tr>
+      <tr><td><strong>=COUNTA()</strong></td><td>Hitung semua sel tidak kosong (teks + angka)</td><td>=COUNTA(A1:A10)</td></tr>
+      <tr><td><strong>=COUNTIF()</strong></td><td>Hitung sel yang memenuhi kriteria</td><td>=COUNTIF(A1:A10;">=70")</td></tr>
+      <tr><td><strong>=SUMIF()</strong></td><td>Jumlahkan rentang lain jika kriteria terpenuhi</td><td>=SUMIF(A1:A10;">=80";B1:B10)</td></tr>
+      <tr><td><strong>=LEFT() / RIGHT() / MID()</strong></td><td>Ambil teks dari kiri/kanan/tengah</td><td>=LEFT("Administrasi";4) → Admi</td></tr>
+      <tr><td><strong>=A1&amp;B1</strong></td><td>Gabungkan teks</td><td>=CONCATENATE(A1;B1)</td></tr>
+      <tr><td><strong>=ROUND()</strong></td><td>Pembulatan</td><td>=ROUND(17,86;1) → 17,9</td></tr>
+      <tr><td><strong>=TODAY()</strong></td><td>Tanggal hari ini</td><td>diperbarui saat file dibuka</td></tr>
+    </table>
+    <div class="info-box"><strong>💡 Operating data:</strong> <strong>Filter</strong> menyembunyikan baris yang tidak memenuhi kriteria; <strong>Sort</strong> mengurutkan data. Grafik <strong>pie</strong> untuk bagian terhadap keseluruhan, grafik <strong>batang</strong> untuk perbandingan antarkategori.</div>
+
+    <h3>B. Arsip Lanjutan</h3>
+    <ul>
+      <li><strong>Inventaris / daftar arsip:</strong> kode, judul, tanggal, dan lokasi agar arsip mudah ditemukan.</li>
+      <li><strong>Kartu kendali arsip:</strong> mencatat identitas, lokasi, dan riwayat peminjaman arsip.</li>
+      <li><strong>Klasifikasi arsip:</strong> pengelompokan menurut fungsi/unit kerja dengan kode klasifikasi.</li>
+      <li><strong>Akses arsip:</strong> terbuka atau tertutup/terbatas untuk informasi sensitif.</li>
+      <li><strong>Penyusutan:</strong> pemindahan arsip inaktif, pemusnahan setelah retensi + persetujuan/berita acara, peralihan ke arsip statis.</li>
+      <li><strong>Arsip vital:</strong> akta pendirian, sertifikat tanah, dokumen hak — kehilangannya mengganggu instansi.</li>
+      <li><strong>Arsip elektronik:</strong> perlu backup, enkripsi, dan migrasi format berkala.</li>
+    </ul>
+
+    <h3>C. Administrasi Lanjutan</h3>
+    <ul>
+      <li><strong>Notulen:</strong> judul, hari/tanggal/waktu/tempat, daftar hadir, agenda, pembahasan, <strong>keputusan</strong>, <strong>action item</strong> (tugas + penanggung jawab + tenggat), penutup. Dibuat saat/segera setelah rapat.</li>
+      <li><strong>SOP:</strong> langkah kerja baku agar hasil konsisten, mudah diajarkan, dan dapat dievaluasi.</li>
+      <li><strong>Inventaris kantor:</strong> catat pemasukan/pengeluaran, jumlah, kondisi, dan batas minimum stok.</li>
+      <li><strong>Versi dokumen digital:</strong> beri penanda tanggal/versi pada nama file, misalnya <em>Notulen_Rapat_2026-12-21</em>.</li>
+      <li><strong>Koordinasi antar unit:</strong> selaraskan tugas agar tidak tumpang tindih.</li>
+    </ul>
+
+    <h3>D. Ringkasan Wawancara (BerAKHLAK)</h3>
+    <p>Motivasi pengabdian, wawasan KemenHAM &amp; HAM (UU 39/1999), pemahaman jabatan, serta nilai <strong>BerAKHLAK</strong>: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.</p>
+    <div class="success-box"><strong>✅ Rubrik jawaban baik:</strong> paham konteks → jawab singkat &amp; jujur → beri contoh konkret → tunjukkan komitmen belajar → tutup dengan sikap siap bertugas.</div>
+  </div>
+
+  <!-- 6. PRAKTIK KERJA -->
+  <div class="section" id="praktik">
+    <h2>🛠️ 6. Tes Praktik Kerja (Bobot 40% SKB)</h2>
+    <p>Untuk jenjang SLTA, Tes Praktik Kerja menguji keterampilan administrasi langsung. Berikut yang perlu disiapkan:</p>
+    
+    <h3>A. Kemungkinan Tes Praktik</h3>
+    <table>
+      <tr><th>Kegiatan</th><th>Yang Dinilai</th></tr>
+      <tr><td><strong>Mengetik surat resmi</strong></td><td>Format benar, rapi, sesuai ejaan (PUEBI), kecepatan & akurasi mengetik</td></tr>
+      <tr><td><strong>Mengelola arsip</strong></td><td>Mengelompokkan, memberi kode, menyimpan arsip dengan sistem yang tepat</td></tr>
+      <tr><td><strong>Input & mengolah data</strong></td><td>Masukkan data ke spreadsheet, gunakan rumus dasar, rekapitulasi</td></tr>
+      <tr><td><strong>Buat disposisi</strong></td><td>Menyusun instruksi tindak lanjut surat dengan benar</td></tr>
+      <tr><td><strong>Buat notulen rapat</strong></td><td>Mencatat hasil rapat: hadir, agenda, keputusan, action item</td></tr>
+    </table>
+    
+    <h3>B. Tips Lulus Praktik Kerja</h3>
+    <div class="success-box">
+      <strong>✅ Strategi:</strong>
+      <ul style="margin-top:8px;">
+        <li><strong>Latih mengetik 10 jari</strong> — gunakan situs seperti typingclub.com atau 10fastfingers.com. Target: ≥ 40 WPM dengan akurasi tinggi.</li>
+        <li><strong>Hafalkan format surat resmi</strong> — posisi kop, nomor, tanggal, perihal, tutup.</li>
+        <li><strong>Praktik rumus Excel dasar</strong> — SUM, AVERAGE, IF, dan mengurutkan data (sort).</li>
+        <li><strong>Pahami alur surat masuk/keluar</strong> — hafalkan 6 langkah setiap alur.</li>
+        <li><strong>Biasa dengan aplikasi perkantoran</strong> — Word, Excel minimal; jika bisa Google Workspace lebih baik.</li>
+      </ul>
+    </div>
+    
+    <h3>C. Notulen Rapat (Format)</h3>
+    <ul>
+      <li><strong>Judul rapat</strong> & hari/tanggal/waktu/tempat</li>
+      <li><strong>Daftar hadir</strong> (nama & jabatan)</li>
+      <li><strong>Agenda/pembahasan</strong></li>
+      <li><strong>Keputusan/tanggapan</strong></li>
+      <li><strong>Action item</strong> (siapa mengerjakan apa, deadline)</li>
+      <li><strong>Penutup & tanda tangan notulis + pemimpin rapat</strong></li>
+    </ul>
+  </div>
+
+  <!-- 7. WAWANCARA -->
+  <div class="section" id="wawancara">
+    <h2>🎤 7. Wawancara (Bobot 10% SKB)</h2>
+    
+    <h3>A. Materi Wawancara yang Umum</h3>
+    <ul>
+      <li><strong>Motivasi</strong> — mengapa melamar CPNS KemenHAM, mengapa posisi ini</li>
+      <li><strong>Wawasan KemenHAM</strong> — tugas fungsi kementerian, visi misi</li>
+      <li><strong>Wawasan HAM</strong> — pemahaman dasar hak asasi manusia (UU No. 39 Tahun 1999)</li>
+      <li><strong>Pengetahuan jabatan</strong> — tugas pengadministrasi perkantoran</li>
+      <li><strong>Sikap & perilaku</strong> — integritas, pelayanan, kerja sama</li>
+    </ul>
+    
+    <h3>B. Wawasan Dasar KemenHAM</h3>
+    <div class="info-box">
+      <strong>Kementerian Hak Asasi Manusia (KemenHAM)</strong> adalah kementerian yang melaksanakan urusan pemerintahan di bidang hak asasi manusia. Didirikan menjadi kementerian definitif berdasarkan <strong>UU No. 19 Tahun 2023</strong> (perubahan atas UU ministries). Tugas: pemajuan, perlindungan, pelayanan, dan penegakan HAM.
+    </div>
+    
+    <h3>C. Tips Menjawab Wawancara</h3>
+    <ul>
+      <li>Jawab dengan <strong>jujur, ringkas, dan terstruktur</strong> (poin-poin jelas)</li>
+      <li>Kaitkan jawaban dengan <strong>tugas jabatan</strong> yang dilamar</li>
+      <li>Tunjukkan <strong>pemahaman nilai ASN</strong> (berAKHLAK: Berorientasi Layanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif)</li>
+      <li>Untuk motivasi: hindari jawaban "karena PNS aman/gaji besar" — tekankan <strong>pengabdian & kontribusi</strong></li>
+    </ul>
+  </div>
+
+  <!-- 8. CHECKLIST DOKUMEN -->
+  <div class="section" id="checklist">
+    <h2>📋 8. Checklist Dokumen Pendaftaran CPNS</h2>
+    <p>Berdasarkan Bagian VII pengumuman, siapkan dokumen berikut untuk diunggah di SSCASN. <span class="tag high">⚠ = KRITIS, jangan sampai terlewat</span></p>
+    
+    <h3>A. Dokumen Wajib (Semua Pelamar Non-SLTA & SLTA)</h3>
+    <ul class="checklist">
+      <li class="critical"><strong>Surat Lamaran & Pernyataan</strong> — diunduh dari SSCASN, ditandatangani (tangan basah/e-meterai), + meterai tempel/e-meterai <strong>Rp10.000</strong></li>
+      <li><strong>KTP / Kartu Keluarga / Surat Keterangan e-KTP</strong> — sesuai data Dukcapil</li>
+      <li><strong>Ijazah</strong> — asli (diunggah saat DRH setelah lulus akhir; untuk pendaftaran cukup data)</li>
+      <li><strong>Transkrip Nilai</strong> — untuk non-SLTA: IPK min. 2,75; untuk SLTA: ijazah & transkrip/daftar nilai</li>
+    </ul>
+    
+    <h3>B. Dokumen Khusus SLTA (Pengadministrasi Perkantoran)</h3>
+    <ul class="checklist">
+      <li><strong>Ijazah SLTA/Sederajat</strong> dari sekolah terdaftar Kemendikbud/Kemenag</li>
+      <li><strong>Transkrip/Daftar Nilai</strong> SLTA</li>
+      <li>Jika lulusan luar negeri: <strong>Surat Penyetaraan Ijazah</strong> dari Kemendikbud/Kemenag</li>
+    </ul>
+    
+    <h3>C. Dokumen yang Diunggah Saat DRH (Setelah Lulus Akhir)</h3>
+    <ul class="checklist">
+      <li><strong>Surat Keterangan Sehat</strong> jasmani & rohani dari dokter pemerintah/RS TNI-Polri</li>
+      <li><strong>Surat Keterangan Bebas Narkoba/NAPZA</strong> dari layanan kesehatan pemerintah/RS/badan berwenang</li>
+    </ul>
+    
+    <h3>D. Jika Mengikuti Kebutuhan Khusus</h3>
+    <ul class="checklist">
+      <li><strong>Putra/Putri Papua:</strong> akta kelahiran/surat keterangan lahir + surat keterangan kepala desa/kepala suku</li>
+      <li><strong>Penyandang Disabilitas:</strong> surat keterangan dokter (jenis & derajat disabilitas) + video singkat kegiatan sehari-hari</li>
+    </ul>
+    
+    <div class="warning-box">
+      <strong>⚠️ Perhatian:</strong>
+      <ul style="margin-top:8px;">
+        <li>Pendaftaran hanya <strong>1 kali</strong> per akun, dan hanya boleh melamar <strong>1 instansi + 1 jabatan</strong></li>
+        <li>Dokumen yang <strong>tidak terbaca jelas</strong> = considered kelalaian pelamar → bisa gugur</li>
+        <li>Gunakan scan <strong>berwarna</strong> dan jelas (JPEG/PDF sesuai ketentuan)</li>
+        <li>Masa sanggah jika TMS: <strong>3 hari kalender</strong> sejak pengumuman administrasi</li>
+      </ul>
+    </div>
+    
+    <div class="success-box">
+      <strong>✅ Link Pendaftaran:</strong> https://daftar-sscasn.bkn.go.id<br>
+      <strong>⏰ Batas Akhir Pendaftaran:</strong> 21 Desember 2026<br>
+      <strong>📞 Helpdesk:</strong> helpdesk.casn@bkn.go.id / 021-8093008
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 20px; color: #888;">
+    <p>Materi ini disusun berdasarkan Pengumuman KemenHAM No. SEK-1143.KP.02.01 TAHUN 2026 & Menpan RB No. 674 Tahun 2026.</p>
+    <p>Semoga sukses menghadapi seleksi! 🍀</p>
+  </div>
+</div>
+
+</body>
+</html>

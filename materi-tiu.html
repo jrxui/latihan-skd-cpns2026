@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi TIU - Tes Intelegensia Umum CPNS 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #333; line-height: 1.7; }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+  .header { background: linear-gradient(135deg, #004d40 0%, #00695c 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 25px; text-align: center; }
+  .header h1 { font-size: 1.9em; margin-bottom: 10px; }
+  .header p { opacity: 0.92; font-size: 1.05em; }
+  .header .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 20px; margin-top: 12px; font-size: 0.9em; }
+  .toc { background: white; border-radius: 14px; padding: 25px 30px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .toc h2 { color: #004d40; margin-bottom: 15px; font-size: 1.3em; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .toc a { display: block; padding: 10px 14px; background: #f5f6fa; border-radius: 8px; text-decoration: none; color: #00695c; font-weight: 600; font-size: 0.92em; transition: all 0.2s; border-left: 3px solid #00897b; }
+  .toc a:hover { background: #e0f2f1; transform: translateX(4px); }
+  .section { background: white; border-radius: 14px; padding: 30px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .section h2 { color: #004d40; font-size: 1.5em; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 3px solid #e0f2f1; display: flex; align-items: center; gap: 10px; }
+  .section h3 { color: #00695c; font-size: 1.15em; margin: 22px 0 12px; }
+  .section h4 { color: #00897b; font-size: 1em; margin: 16px 0 8px; }
+  .section p { margin-bottom: 12px; }
+  .section ul, .section ol { margin: 10px 0 16px 24px; }
+  .section li { margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.93em; }
+  th, td { padding: 11px 14px; text-align: left; border: 1px solid #e0e0e0; vertical-align: top; }
+  th { background: #e0f2f1; color: #004d40; font-weight: 700; }
+  tr:nth-child(even) { background: #fafafa; }
+  .info-box { background: #e3f2fd; border-left: 4px solid #2196f3; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+  .info-box strong { color: #1565c0; }
+  .warning-box { background: #fff3e0; border-left: 4px solid #ff9800; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+  .warning-box strong { color: #e65100; }
+  .success-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+  .success-box strong { color: #2e7d32; }
+  .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: #004d40; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; }
+  .back-link:hover { background: #00695c; }
+  .formula { background: #263238; color: #80cbc4; padding: 14px 18px; border-radius: 8px; font-family: 'Courier New', monospace; margin: 12px 0; font-size: 0.95em; overflow-x: auto; }
+  .logic-card { background: #e0f2f1; border-radius: 10px; padding: 14px 18px; margin: 10px 0; border-left: 4px solid #00897b; }
+  .logic-card .title { font-weight: bold; color: #004d40; margin-bottom: 6px; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.4em; } .section { padding: 20px; } table { font-size: 0.85em; } th, td { padding: 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">← Kembali ke Simulasi SKD</a>
+
+  <div class="header">
+    <h1>🧠 Materi TIU</h1>
+    <p>Tes Intelegensia Umum — CPNS 2026</p>
+    <div class="badge">📊 35 soal | ⭐ Max 175 | 🎯 NAB 80</div>
+  </div>
+
+  <div class="toc">
+    <h2>📑 Daftar Isi</h2>
+    <div class="toc-grid">
+      <a href="#overview">1. Gambaran TIU & NAB</a>
+      <a href="#silogisme">2. Silogisme (Verbal)</a>
+      <a href="#induktif">3. Penalaran Induktif</a>
+      <a href="#analitis">4. Penalaran Analitis</a>
+      <a href="#berhitung">5. Berhitung (Numerik)</a>
+      <a href="#deret">6. Deret Angka</a>
+      <a href="#perbandingan">7. Perbandingan Kuantitatif</a>
+      <a href="#kecukupan-data">7a. Kecukupan Data</a>
+      <a href="#kesetaraan-pembagian">7b. Kesetaraan Pembagian</a>
+      <a href="#deret-tabel">7c. Deret Tabel (Grid)</a>
+      <a href="#cerita">8. Soal Cerita</a>
+      <a href="#figural">9. Figural (Serial/Analogi/Matriks)</a>
+      <a href="#serial-lanjutan">9a. Serial Lanjutan (30 pola)</a>
+      <a href="#tips">10. Tips Mengerjakan TIU</a>
+    </div>
+  </div>
+
+  <!-- 1. OVERVIEW -->
+  <div class="section" id="overview">
+    <h2>📊 1. Gambaran TIU & Nilai Ambang Batas</h2>
+    <p>TIU (<strong>Tes Intelegensia Umum</strong>) mengukur kemampuan verbal, numerik, dan figural. Sesuai Menpan RB 674/2026:</p>
+    <table>
+      <tr><th>Item</th><th>Ketentuan</th></tr>
+      <tr><td>Jumlah soal</td><td>35 butir</td></tr>
+      <tr><td>Bobot</td><td>Benar = 5, Salah/Kosong = 0</td></tr>
+      <tr><td>Nilai maksimal</td><td>175</td></tr>
+      <tr><td><strong>NAB (kebutuhan umum)</strong></td><td><strong>80</strong> (≈ 16 soal benar)</td></tr>
+      <tr><td>NAB cum laude</td><td>TIU min. 85</td></tr>
+      <tr><td>NAB disabilitas/Papua</td><td>TIU min. 60</td></tr>
+    </table>
+    <div class="info-box">
+      <strong>💡 3 Kemampuan TIU (kisi-kisi resmi):</strong> Verbal (silogisme, penalaran induktif, analitis) • Numerik (berhitung, deret angka, perbandingan kuantitatif, soal cerita) • Figural (serial, analogi, penalaran matriks).
+    </div>
+    <div class="warning-box">
+      <strong>⚠️ TIU adalah tes dengan NAB per-komponen tertinggi (80).</strong> Jangan korbankan TIU demi TKP — keduanya wajib pass. Latih kecepatan & akurasi.
+    </div>
+  </div>
+
+  <!-- 2. SILOGISME -->
+  <div class="section" id="silogisme">
+    <h2>🔗 2. Silogisme (Kemampuan Verbal)</h2>
+    <p>Mengukur kemampuan <strong>bernalar deduktif</strong> menghubungkan premis untuk menarik kesimpulan <strong>pasti benar</strong> tanpa asumsi tambahan.</p>
+
+    <div class="logic-card">
+      <div class="title">① Modus Ponens (mengafirmasi anteseden) — VALID</div>
+      <div class="formula">Premis 1: p → q\nPremis 2: p\n∴ Kesimpulan: q</div>
+      <p>Contoh: Jika hujan maka basah. Hujan. → Maka basah.</p>
+    </div>
+
+    <div class="logic-card">
+      <div class="title">② Modus Tollens (menegasi konsekuen) — VALID</div>
+      <div class="formula">Premis 1: p → q\nPremis 2: ~q\n∴ Kesimpulan: ~p</div>
+      <p>Contoh: Jika hujan maka basah. Tidak basah. → Maka tidak hujan.</p>
+    </div>
+
+    <div class="logic-card">
+      <div class="title">③ Silogisme Hipotetis (rantai) — VALID</div>
+      <div class="formula">Premis 1: p → q\nPremis 2: q → r\n∴ Kesimpulan: p → r</div>
+      <p>Digabung dengan modus tollens jika ada negasi: (p→r) + ~r → ~p.</p>
+    </div>
+
+    <div class="logic-card">
+      <div class="title">④ Silogisme Disjungtif — VALID</div>
+      <div class="formula">Premis 1: p ∨ q\nPremis 2: ~p\n∴ Kesimpulan: q</div>
+      <p>Contoh: hari ini Senin atau Selasa. Bukan Senin. → Maka Selasa.</p>
+    </div>
+
+    <h3>⚠️ Kesesatan (Fallacy) yang JANGAN Jadi Jawaban:</h3>
+    <table>
+      <tr><th>Kesesatan</th><th>Bentuk Salah</th><th>Mengapa Salah</th></tr>
+      <tr><td><strong>Affirming the Consequent</strong></td><td>p→q, q, ∴ p</td><td>Akibat bisa karena sebab lain</td></tr>
+      <tr><td><strong>Denying the Antecedent</strong></td><td>p→q, ~p, ∴ ~q</td><td>Sebab tidak terjadi ≠ akibat pasti tidak</td></tr>
+    </table>
+    <div class="success-box">
+      <strong>✅ Kata kunci soal silogisme:</strong> "Kesimpulan yang PASTI BENAR" → hanya modus ponens/tollens/silogisme yang valid. Jika opsi "tidak dapat disimpulkan" tersedia untuk bentuk fallacy, itu sering jawaban benar.
+    </div>
+  </div>
+
+  <!-- 3. INDUKTIF -->
+  <div class="section" id="induktif">
+    <h2>📈 3. Penalaran Induktif</h2>
+    <p>Mengukur kemampuan mengidentifikasi <strong>pola, tren, atau prinsip umum</strong> dari informasi terpisah untuk merumuskan generalisasi/penjelasan/<strong>perkiraan yang paling berpeluang benar</strong>.</p>
+    <h3>Ciri Jawaban Induktif yang Benar:</h3>
+    <ul>
+      <li>Menggunakan kata <strong>"kemungkinan", "cenderung", "berpeluang", "most likely"</strong> (probabilistik, bukan mutlak)</li>
+      <li>Bersandar pada pola data yang diberikan, bukan asumsi di luar</li>
+      <li>Tidak menggeneralisasi berlebihan (satu contoh ≠ semua)</li>
+    </ul>
+    <h3>Contoh:</h3>
+    <p>"Setiap Senin kantor ramai. → Prediksi: <em>kemungkinan</em> Senin berikutnya juga ramai." (benar, probabilistik)</p>
+    <p>Bukan: "Kantor PASTI ramai setiap hari" (terlalu mutlak, melampaui data).</p>
+    <div class="warning-box">
+      <strong>⚠️ Jebakan:</strong> Opsi yang terlalu mutlak ("pasti", "selalu", "semua") biasanya SALAH dalam penalaran induktif, karena induktif selalu probabilistik.
+    </div>
+  </div>
+
+  <!-- 4. ANALITIS -->
+  <div class="section" id="analitis">
+    <h2>🧩 4. Penalaran Analitis</h2>
+    <p>Mengukur kemampuan <strong>mengurai informasi kompleks, memetakan hubungan antar variabel, menyusun kombinasi keputusan valid</strong> berdasarkan syarat & batasan.</p>
+    <h3>Jenis Soal Analitis yang Sering Keluar:</h3>
+    <ul>
+      <li><strong>Urutan posisi</strong> — siapa duduk/berdiri di posisi mana dengan batasan</li>
+      <li><strong>Penjadwalan</strong> — jadwal kegiatan/hari dengan syarat</li>
+      <li><strong>Pengelompokan</strong> — membagi ke dalam tim/kelompok dengan batasan</li>
+      <li><strong>Penalaran hubungan</strong> — senioritas, jarak, arah</li>
+    </ul>
+    <h3>Strategi Mengerjakan:</h3>
+    <ol>
+      <li><strong>Buat tabel/diagram</strong> dari informasi yang diberikan</li>
+      <li><strong>Mulai dari batasan paling kuat</strong> (yang pasti/absolut)</li>
+      <li><strong>Coret kemungkinan</strong> yang melanggar batasan</li>
+      <li><strong>Uji setiap opsi</strong> terhadap semua batasan</li>
+    </ol>
+    <div class="info-box">
+      <strong>💡 Contoh batasan kuat:</strong> "A di posisi paling kiri" (absolut, mulai dari sini) vs "B di dekat C" (relatif, gunakan sebagai petunjuk).
+    </div>
+  </div>
+
+  <!-- 5. BERHITUNG -->
+  <div class="section" id="berhitung">
+    <h2>🔢 5. Berhitung (Kemampuan Numerik)</h2>
+    <p>Mengukur kemampuan <strong>hitung sederhana</strong>: aritmetika, persentase, pecahan, perbandingan.</p>
+    <h3>Konsep yang Wajib Dikuasai:</h3>
+    <table>
+      <tr><th>Konsep</th><th>Rumus/Contoh</th></tr>
+      <tr><td>Persentase</td><td>40% dari 120 = 0,4 × 120 = 48</td></tr>
+      <tr><td>Pecahan</td><td>2/3 dari 90 = (2×90)/3 = 60</td></tr>
+      <tr><td>Perbandingan berbalik nilai</td><td>5 orang × 12 hari = 8 orang × x → x = 60/8 = 7,5 hari</td></tr>
+      <tr><td>Perbandingan sebanding</td><td>2 : 3 = 8 : x → x = 12</td></tr>
+      <tr><td>Diskon bertingkat</td><td>8jt diskon 20% → 6,4jt; lalu diskon 10% → 5,76jt</td></tr>
+      <tr><td>Kecepatan</td><td>jarak = kecepatan × waktu</td></tr>
+      <tr><td>Kerja bersama</td><td>A (1/6 hari) + B (1/12 hari) = 1/4 hari → 4 hari</td></tr>
+    </table>
+    <div class="success-box">
+      <strong>✅ Tips:</strong> Hafalkan pecahan↔persen↔desimal umum: 1/2=50%, 1/3≈33,3%, 1/4=25%, 1/5=20%, 2/5=40%, 3/4=75%, 4/5=80%. Sangat menghemat waktu!
+    </div>
+  </div>
+
+  <!-- 6. DERET ANGKA -->
+  <div class="section" id="deret">
+    <h2>🔢 6. Deret Angka</h2>
+    <p>Mengukur kemampuan melihat <strong>pola hubungan angka</strong>.</p>
+    <h3>Pola Deret yang Sering Keluar:</h3>
+    <table>
+      <tr><th>Pola</th><th>Ciri</th><th>Contoh</th></tr>
+      <tr><td><strong>Aritmetika (+n)</strong></td><td>Selisih tetap</td><td>3, 7, 11, 15, <strong>19</strong> (+4)</td></tr>
+      <tr><td><strong>Selisih bertingkat</strong></td><td>Selisih berubah teratur</td><td>2, 6, 12, 20, 30, <strong>42</strong> (selisih 4,6,8,10,12)</td></tr>
+      <tr><td><strong>Geometri (×n)</strong></td><td>Rasio tetap</td><td>2, 6, 18, 54, <strong>162</strong> (×3)</td></tr>
+      <tr><td><strong>Kuadrat/kubik</strong></td><td>n² atau n³</td><td>1, 4, 9, 16, <strong>25</strong> (n²)</td></tr>
+      <tr><td><strong>Fibonacci</strong></td><td>jumlah 2 sebelumnya</td><td>1, 1, 2, 3, 5, 8, <strong>13</strong></td></tr>
+      <tr><td><strong>Campuran (+ dan ×)</strong></td><td>Operasi bergantian</td><td>2, 4, 12, 48, <strong>240</strong> (×2, ×3, ×4, ×5)</td></tr>
+      <tr><td><strong>Dua selangut</strong></td><td>Deret gabungan</td><td>1, 10, 2, 9, 3, 8, <strong>4</strong>, 7</td></tr>
+    </table>
+    <div class="info-box">
+      <strong>💡 Langkah cepat:</strong> Hitung selisih antar suku dulu. Jika selisih tidak tetap, hitung selisih dari selisih (selisih tingkat 2). Jika masih berpola, itu kuncinya.
+    </div>
+  </div>
+
+  <!-- 7. PERBANDINGAN KUANTITATIF -->
+  <div class="section" id="perbandingan">
+    <h2>⚖️ 7. Perbandingan Kuantitatif</h2>
+    <p>Membandingkan <strong>dua/tiga data kuantitatif</strong> dan menarik kesimpulan.</p>
+    <h3>Format Jawaban Standar (5 opsi):</h3>
+    <table>
+      <tr><th>Opsi</th><th>Kondisi</th></tr>
+      <tr><td>A</td><td>Kuantitas A lebih besar</td></tr>
+      <tr><td>B</td><td>Kuantitas B lebih besar</td></tr>
+      <tr><td>C</td><td>Keduanya sama besar</td></tr>
+      <tr><td>D</td><td>Hubungan tidak dapat ditentukan</td></tr>
+      <tr><td>E</td><td>(varian: informasi kurang)</td></tr>
+    </table>
+    <h3>Contoh:</h3>
+    <div class="formula">Kuantitas A: 2/3 dari 90 = 60\nKuantitas B: 75% dari 80 = 60\n→ Keduanya SAMA (jawaban C)</div>
+    <div class="warning-box">
+      <strong>⚠️ Hati-hati:</strong> Jangan buru-buru pilih A/B. Hitung dulu nilainya. Banyak soal menjebak dengan bentuk berbeda (pecahan vs persen) tapi hasilnya sama.
+    </div>
+  </div>
+
+  <!-- 7a. KECUKUPAN DATA -->
+  <div class="section" id="kecukupan-data">
+    <h2>🔎 7a. Kecukupan Data (Data Sufficiency)</h2>
+    <p>Soal terdiri atas sebuah pertanyaan dan <strong>dua pernyataan</strong>, yaitu (1) dan (2). Tugas Anda <b>bukan</b> menghitung jawabannya, melainkan memutuskan <strong>apakah informasi yang diberikan cukup</strong> untuk menjawab secara pasti.</p>
+
+    <h3>Lima Opsi Jawaban Standar</h3>
+    <table>
+      <tr><th>Opsi</th><th>Makna</th></tr>
+      <tr><td>A</td><td>Pernyataan (1) saja cukup, pernyataan (2) saja tidak cukup</td></tr>
+      <tr><td>B</td><td>Pernyataan (2) saja cukup, pernyataan (1) saja tidak cukup</td></tr>
+      <tr><td>C</td><td>Kedua pernyataan bersama-sama cukup, tetapi masing-masing tidak cukup</td></tr>
+      <tr><td>D</td><td>Masing-masing pernyataan sudah cukup secara sendiri-sendiri</td></tr>
+      <tr><td>E</td><td>Keduanya digabung pun tetap tidak cukup</td></tr>
+    </table>
+
+    <h3>Langkah Mengerjakan</h3>
+    <ol>
+      <li>Identifikasi <strong>apa yang ditanyakan</strong> (nilai pasti atau jawaban ya/tidak).</li>
+      <li>Uji <strong>(1) saja</strong> → cukup atau tidak?</li>
+      <li>Uji <strong>(2) saja</strong> → cukup atau tidak?</li>
+      <li>Jika keduanya tidak cukup, uji <strong>(1) + (2)</strong>.</li>
+      <li>Pilih opsi sesuai kombinasi hasil pengujian.</li>
+    </ol>
+
+    <div class="logic-card">
+      <div class="title">Contoh 1 — butuh dua pernyataan (jawaban C)</div>
+      <p><em>Berapa umur Rina sekarang?</em><br>
+      (1) Umur Rina 5 tahun lebih tua dari Budi.<br>
+      (2) Budi berumur 20 tahun.<br>
+      → (1) saja tidak cukup, (2) saja tidak cukup, tetapi (1)+(2) memberi Rina = 25 tahun. <strong>Jawaban C.</strong></p>
+    </div>
+    <div class="logic-card">
+      <div class="title">Contoh 2 — masing-masing cukup (jawaban D)</div>
+      <p><em>Apakah x bilangan genap?</em><br>
+      (1) x habis dibagi 2.<br>
+      (2) x = 8.<br>
+      → (1) sudah memberi jawaban pasti "ya"; (2) juga memberi jawaban pasti "ya". <strong>Jawaban D.</strong></p>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ Jebakan:</strong> "Cukup" berarti jawabannya <strong>pasti</strong>, bukan "mungkin". Untuk pertanyaan ya/tidak, jika (1) menghasilkan jawaban <em>bisa ya bisa tidak</em>, maka (1) <b>tidak cukup</b>. Jangan langsung menggabungkan (1)+(2) apabila salah satu sudah cukup.
+    </div>
+  </div>
+
+  <!-- 7b. KESETARAAN PEMBAGIAN -->
+  <div class="section" id="kesetaraan-pembagian">
+    <h2>➗ 7b. Kesetaraan Pembagian</h2>
+    <p>Setiap opsi memuat <strong>dua pembagian</strong> dalam bentuk <code>X ÷ Y dan A ÷ B</code>. Pilihlah opsi yang <strong>kedua hasil baginya sama</strong>. Tepat satu opsi yang benar.</p>
+
+    <h3>Cara Cepat</h3>
+    <ol>
+      <li>Hitung nilai tiap pembagian, lalu bandingkan.</li>
+      <li>Alternatif: cek apakah <strong>X × B = A × Y</strong> (perkalian silang). Jika sama, hasilnya sama.</li>
+      <li>Alternatif lain: cari faktor <em>k</em> bersama, misal X = Y×k dan A = B×k.</li>
+      <li>Perhatikan titik sebagai pemisah ribuan gaya Indonesia: <strong>1.053 = 1053</strong>, bukan 1,053 decimal.</li>
+    </ol>
+
+    <div class="formula">Contoh soal: 1.053 ÷ 27 dan 1.872 ÷ 48
+1.053 ÷ 27 = 39
+1.872 ÷ 48 = 39  → hasil SAMA ✓</div>
+
+    <div class="info-box">
+      <strong>💡 Tips:</strong> Sebelum membagi penuh, coba perkalian cepat: 27 × 39 = 1.053 dan 48 × 39 = 1.872. Lebih cepat daripada pembagian panjang. Hasil desimal juga sah selama kedua nilai sama (misal 45 ÷ 2 = 22,5 dan 90 ÷ 4 = 22,5).
+    </div>
+    <div class="warning-box">
+      <strong>⚠️ Jebakan:</strong> Angka besar belum tentu hasil bagi besar. Selalu hitung atau sederhanakan. Beberapa opsi sengaja dibuat "mirip" dengan selisih 1 pada pembagi.
+    </div>
+  </div>
+
+  <!-- 7c. DERET TABEL -->
+  <div class="section" id="deret-tabel">
+    <h2>🔢 7c. Deret Tabel (Kotak 2×2, Tabel 3×3, Pola X-Y)</h2>
+    <p>Derat tabel menyajikan angka dalam <strong>kotak-kotak</strong> (biasanya 2×2 atau 3×3). Polanya bisa berjalan <b>horizontal</b>, <b>vertikal</b>, <b>diagonal</b>, atau berupa <b>operasi antar Kotak</b>.</p>
+
+    <h3>Tujuh Pola yang Sering Muncul</h3>
+    <table>
+      <tr><th>Pola</th><th>Ciri</th><th>Contoh</th></tr>
+      <tr><td>Selisih tetap</td><td>Angka naik/turun dengan beda sama</td><td>2, 5, 8, 11 (+3)</td></tr>
+      <tr><td>Rasio tetap</td><td>Angka dikali faktor sama</td><td>3, 6, 12, 24 (×2)</td></tr>
+      <tr><td>Jumlah baris/kolom sama</td><td>Total tiap baris atau kolom konstan</td><td>2+8 = 3+7 = 10</td></tr>
+      <tr><td>Operasi silang</td><td>Kiri×kanan = atas×bawah</td><td>2×6 = 3×4 = 12</td></tr>
+      <tr><td>Diagonal</td><td>Pola mengikuti arus diagonal</td><td>1, 4, 9, 16 (kuadrat)</td></tr>
+      <tr><td>X-Y (tengah)</td><td>Kotak tengah = hasil operasi sisi</td><td>3 + 5 = 8</td></tr>
+      <tr><td>Bertingkat</td><td>Beda antar angka berubah teratur</td><td>+2, +4, +6, +8</td></tr>
+    </table>
+
+    <h3>Langkah Mengerjakan</h3>
+    <ol>
+      <li>Lihat <strong>baris pertama</strong>: apakah ada pola horizontal?</li>
+      <li>Lihat <strong>kolom pertama</strong>: apakah ada pola vertikal?</li>
+      <li>Cek <strong>diagonal</strong> dan <strong>kotak tengah</strong> (pola X-Y).</li>
+      <li>Cek apakah dua angka dioperasikan menghasilkan angka ketiga.</li>
+      <li><strong>Uji silang</strong>: pola yang dipilih harus konsisten untuk semua baris/kolom yang sudah lengkap.</li>
+    </ol>
+
+    <h3>Contoh Kotak 2×2</h3>
+    <table>
+      <tr><th>2</th><th>6</th></tr>
+      <tr><td>4</td><td>?</td></tr>
+    </table>
+    <div class="formula">Baris: 2 × 3 = 6  →  4 × 3 = 12
+Kolom: 2 × 2 = 4  →  6 × 2 = 12
+Kedua pola konsisten → jawaban 12 ✓</div>
+
+    <h3>Contoh Pola X-Y (tengah)</h3>
+    <table>
+      <tr><th>3</th><th>8</th><th>5</th></tr>
+      <tr><td>4</td><td>?</td><td>6</td></tr>
+    </table>
+    <div class="formula">Tengah = kiri + kanan
+3 + 5 = 8 ✓
+4 + 6 = 10 → jawaban 10 ✓</div>
+
+    <div class="warning-box">
+      <strong>⚠️ Jebakan:</strong> Kalau dua pola berbeda sama-sama "masuk akal", pilih yang <strong>konsisten untuk semua data yang sudah ada</strong>. Jangan hanya cocokkan satu baris saja. Perhatikan juga tanda operasi: kadang yang dipakai pengurangan atau pembagian, bukan penjumlahan.
+    </div>
+  </div>
+
+  <!-- 8. SOAL CERITA -->
+  <div class="section" id="cerita">
+    <h2>📝 8. Soal Cerita</h2>
+    <p>Mengukur kemampuan <strong>analisis kuantitatif dari informasi verbal</strong> (soal cerita kontekstual).</p>
+    <h3>Jenis Soal Cerita Umum:</h3>
+    <ul>
+      <li><strong>Kerja bersama</strong> — berapa waktu jika dikerjakan bersama</li>
+      <li><strong>Jarak-kecepatan-waktu</strong> — perjalanan, berpapasan, mengejar</li>
+      <li><strong>Campur (mixtures)</strong> — campuran harga/kecepatan</li>
+      <li><strong>Umur</strong> — perbandingan umur sekarang/masa depan</li>
+      <li><strong>Keuntungan/diskon</strong> — jual beli, persentase</li>
+    </ul>
+    <h3>Strategi:</h3>
+    <ol>
+      <li><strong>Tandai data penting</strong> (angka & satuan), abaikan informasi pengganggu</li>
+      <li><strong>Ubah cerita ke persamaan matematis</strong></li>
+      <li><strong>Periksa satuan</strong> (jam↔menit, meter↔km, hari↔jam kerja)</li>
+      <li><strong>Verifikasi jawaban</strong> — apakah masuk akal?</li>
+    </ol>
+  </div>
+
+  <!-- 9. FIGURAL -->
+  <div class="section" id="figural">
+    <h2>🖼️ 9. Kemampuan Figural</h2>
+    <p>Mengukur penalaran melalui <strong>gambar/pola visual</strong>. Tiga sub-kategori resmi:</p>
+
+    <h3>A. Serial (Pola Berurutan)</h3>
+    <ul>
+      <li>Perhatikan <strong>rotasi</strong> (putaran shapes), <strong>ukuran</strong> (membesar/mengecil), <strong>posisi</strong>, <strong>jumlah elemen</strong></li>
+      <li>Pola sering berulang (siklus) atau berubah teratur</li>
+      <li>Contoh: panah kanan→bawah→kiri→atas (rotasi 90° searah jarum jam)</li>
+    </ul>
+
+    <h3>B. Analogi (Perbandingan Gambar)</h3>
+    <ul>
+      <li>Format: <strong>A : B = C : ?</strong> — cari hubungan A→B, terapkan ke C</li>
+      <li>Jenis hubungan: bagian-keseluruhan, sebab-akibat, bentuk:jumlah sudut, penuh:kosong, rotasi</li>
+      <li><strong>Kunci: hubungan harus KONSISTEN</strong> (jika A→B rotasi, maka C→? juga rotasi, bukan refleksi)</li>
+    </ul>
+
+    <h3>C. Penalaran Matriks (Grid)</h3>
+    <ul>
+      <li>Pola biasanya <strong>per baris</strong> atau <strong>per kolom</strong> (atau keduanya)</li>
+      <li>Perhatikan: bentuk berulang, warna berotasi, ukuran berubah, jumlah bertambah</li>
+      <li>Sering kali matriks 3×3 dengan 1 sel kosong → tentukan pola dari baris/kolom lengkap</li>
+    </ul>
+    <div class="info-box">
+      <strong>💡 Latihan figural:</strong> Gunakan menu "TIU Figural (Visual)" di aplikasi utama untuk latihan soal bergambar (serial, analogi, matriks) dengan SVG.
+    </div>
+  </div>
+
+
+  <!-- 9a. SERIAL LANJUTAN -->
+  <div class="section" id="serial-lanjutan">
+    <h2>🧩 9a. Serial Lanjutan — 30 Pola dari Bank Soal</h2>
+    <p>Bagian 9 menjelaskan dasar rotasi/ukuran/posisi. Berikut pola lanjutan yang dipakai 30 soal Serial di aplikasi (Paket 1 &amp; Paket 2). Kuncinya: <strong>aturan harus konsisten untuk semua langkah</strong>, lalu terapkan ke gambar kelima.</p>
+    <table>
+      <tr><th>Pola</th><th>Ciri</th><th>Contoh</th></tr>
+      <tr><td>Sisi + warna bergantian</td><td>3,4,5,6 sisi → 7; isi/kosong bergantian</td><td>P1 Q1 → 7 sisi berisi (D)</td></tr>
+      <tr><td>Rotasi 180° tiap 2 langkah</td><td>Gambar 5 = gambar 1</td><td>P1 Q2 → D</td></tr>
+      <tr><td>Perputaran 4 simbol</td><td>Semua simbol bergeser 1 kotak</td><td>P1 Q3 → C</td></tr>
+      <tr><td>Bagian hitam + simbol tengah</td><td>Hitam putar 90°, tengah berganti bentuk</td><td>P1 Q4 → E</td></tr>
+      <tr><td>Bendera turun + dicerminkan</td><td>Baris +1, arah bolak-balik</td><td>P1 Q5 → A</td></tr>
+      <tr><td>Jumlah lingkaran +2, −1</td><td>1,3,2,4 → 3; titik pusat bergantian</td><td>P1 Q6 → A</td></tr>
+      <tr><td>Spiral tumbang kanan</td><td>Tiap langkah +1 garis lebih panjang</td><td>P1 Q7 → B</td></tr>
+      <tr><td>Simbol hilang bergiliran</td><td>wajik → cincin → tambah, lalu balik</td><td>P1 Q8 → E</td></tr>
+      <tr><td>Kotak +1, warna pertama berganti</td><td>2,3,4,5 → 6</td><td>P1 Q9 → A</td></tr>
+      <tr><td>Dua objek berlawanan arah</td><td>hitom lompat 2, abu mundur 1</td><td>P1 Q10 → C</td></tr>
+      <tr><td>Segitiga +3 posisi (8 posisi)</td><td>Keliling + pusat berganti</td><td>P1 Q11 → B</td></tr>
+      <tr><td>Atas +1 kanan, bawah −1 kiri</td><td>Dua objek berlawanan</td><td>P1 Q12 → C</td></tr>
+      <tr><td>Jumlah kotak +1,+2,+3,+4</td><td>1,2,4,7 → 11</td><td>P1 Q13 → B</td></tr>
+      <tr><td>Juring hitam +3</td><td>8 juring, searah jarum jam</td><td>P1 Q14 → E</td></tr>
+      <tr><td>Titik diagonal + kotak kiri</td><td>Hitam ke kanan-bawah, putih ke kiri</td><td>P2 Q1 → D</td></tr>
+      <tr><td>Jumlah titik ×2</td><td>1,2,4,8 → 16</td><td>P2 Q2 → A</td></tr>
+      <tr><td>Anak tangga +1</td><td>Arah naik kanan/kiri bergantian</td><td>P2 Q3 → A</td></tr>
+      <tr><td>Isian polos–horizontal–vertikal</td><td>Bentuk lingkaran/persegi bergantian</td><td>P2 Q4 → B</td></tr>
+      <tr><td>Garis vertikal +1</td><td>Horizontal 1,2,1,2</td><td>P2 Q5 → C</td></tr>
+      <tr><td>Dua lingkaran menjauh</td><td>Jarak naik tetap</td><td>P2 Q6 → C</td></tr>
+      <tr><td>Kecil di dalam → besar di luar</td><td>Urutan bentuk berulang</td><td>P2 Q7 → A</td></tr>
+      <tr><td>Satu batang naik 1 tingkat</td><td>Bergiliran kiri→kanan</td><td>P2 Q8 → E</td></tr>
+      <tr><td>Lingkaran mengecil, kotak membesar</td><td>18,15,12,9 → 6; 10,16,22,28 → 34</td><td>P2 Q9 → A</td></tr>
+      <tr><td>Puncak +1</td><td>Bagian runcing bertambah</td><td>P2 Q10 → B</td></tr>
+      <tr><td>Kotak jalur ular</td><td>Baris atas kiri→kanan, baris 2 kanan→kiri</td><td>P2 Q11 → E</td></tr>
+      <tr><td>Simbol +2, tanda +/× berganti</td><td>1,3,5,7 → 9</td><td>P2 Q12 → C</td></tr>
+      <tr><td>Tambah simbol ujung kanan</td><td>Siklus 3 simbol</td><td>P2 Q13 → D</td></tr>
+      <tr><td>Garis tengah +1</td><td>1,2,3,4 → 5</td><td>P2 Q14 → C</td></tr>
+      <tr><td>Lampu hitam +1</td><td>Bergantian ujung kiri/kanan</td><td>P2 Q15 → E</td></tr>
+    </table>
+    <h3>Pola Tambahan Paket 3</h3>
+    <table>
+      <tr><th>Pola</th><th>Contoh</th><th>Pola</th><th>Contoh</th></tr>
+      <tr><td>Lingkaran putih/hitam bergantian</td><td>Q1 → A</td><td>Lampu turun 1, wrap ke atas</td><td>Q2 → C</td></tr>
+      <tr><td>Persegi dibagi 2,3,4,5 → 6</td><td>Q3 → C</td><td>Arah +45° CW, garis +1</td><td>Q4 → D</td></tr>
+      <tr><td>Mata dadu −1</td><td>Q5 → B</td><td>Titik dalam lingkaran +1</td><td>Q6 → E</td></tr>
+      <tr><td>Bagian berwarna melebar 45°</td><td>Q7 → D</td><td>Sisi tebal pindah 1 sisi</td><td>Q8 → C</td></tr>
+      <tr><td>Balok bertumpuk makin sempit</td><td>Q9 → B</td><td>Kotak membentuk huruf X</td><td>Q10 → D</td></tr>
+      <tr><td>Jumlah kotak = 2 sebelumnya</td><td>Q11 → A</td><td>Persegi bertumpuk +1</td><td>Q12 → E</td></tr>
+      <tr><td>Bulatan geser 1 kolom</td><td>Q13 → D</td><td>Segitiga pindah sudut CW</td><td>Q14 → B</td></tr>
+      <tr><td>Garis makin tebal</td><td>Q15 → A</td><td>Q4: kunci sumber E dikoreksi ke D</td><td>sesuai keySvg</td></tr>
+    </table>
+    <div class="warning-box"><strong>⚠️ Jebakan:</strong> jangan cocokkan hanya satu langkah. Uji pola ke semua gambar yang sudah ada. Bedakan <strong>rotasi</strong> (memutar) dari <strong>refleksi</strong> (membalik). Bila ada dua objek, masing-masing bisa punya aturan berbeda.</div>
+  </div>
+
+  <!-- 10. TIPS -->
+  <div class="section" id="tips">
+    <h2>🎯 10. Tips Mengerjakan TIU</h2>
+    <ol>
+      <li><strong>Kuasai pola deret & pecahan-persen</strong> — paling sering keluar & bisa dikuasai dengan hafal pola</li>
+      <li><strong>Silogisme: hafalkan 4 bentuk valid + 2 fallacy</strong> — jangan terjebak opsi "pasti" untuk fallacy</li>
+      <li><strong>Induktif: pilih jawaban probabilistik</strong> ("kemungkinan"), hindari yang mutlak</li>
+      <li><strong>Analitis: gambar tabel/diagram</strong>, mulai dari batasan absolut</li>
+      <li><strong>Figural: latih mata</strong> — perhatikan rotasi, ukuran, jumlah, warna secara sistematis</li>
+      <li><strong>Manajemen waktu</strong> — jangan terpaku 1 soal sulit; TIU 35 soal ideal ≤ 25 menit</li>
+      <li><strong>Target NAB 80</strong> = minimal 16 benar dari 35. Fokus di soal yang Anda kuasai dulu.</li>
+    </ol>
+    <div class="success-box">
+      <strong>✅ Strategi prioritas:</strong> Berhitung & deret angka biasanya paling cepat dikuasai (pola jelas). Silogisme & figural butuh latihan pola. Soal cerita paling memakan waktu — kerjakan terakhir jika mepet waktu.
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 20px; color: #888;">
+    <p>Materi ini disusun berdasarkan Menpan RB No. 674 Tahun 2026 (kisi-kisi TIU resmi).</p>
+    <p>Semoga sukses! 🍀</p>
+  </div>
+</div>
+</body>
+</html>

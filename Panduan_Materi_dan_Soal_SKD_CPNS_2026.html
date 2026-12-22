@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisi-Kisi, Materi &amp; Latihan Soal SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --new-bg: #dcfce7;
+      --new-ink: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 14px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .cat-section { display: none; }
+    .cat-section.active { display: block; }
+    .cat-banner {
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .sub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .sub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sub-title { font-size: 1.05rem; font-weight: 700; }
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .status-badge.baru { background: var(--new-bg); color: var(--new-ink); }
+    .materi-box {
+      background: #f8fafc;
+      border-left: 4px solid #64748b;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    .soal-box {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 12px;
+    }
+    .soal-q { font-weight: 600; font-size: 0.96rem; margin-bottom: 10px; white-space: pre-line; }
+    .opsi-list { display: grid; gap: 6px; margin-bottom: 10px; }
+    .opsi-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.91rem;
+      cursor: pointer;
+      background: #fff;
+    }
+    .opsi-item:hover { background: #f8fafc; }
+    .opsi-item.correct { background: var(--ok-bg); border-color: var(--ok-border); font-weight: 600; }
+    .btn-kunci {
+      border: 1px solid #1e3a8a;
+      background: #eff6ff;
+      color: #1e3a8a;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .kunci-box {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .kunci-box.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Panduan &amp; Bank Soal SKD CPNS 2026</h1>
+      <p>Materi &amp; latihan soal terstruktur sesuai kisi-kisi terbaru (TWK, TKP, TIU Verbal, TIU Numerik, TIU Figural).</p>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+    <div id="content"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "id": "twk",
+    "kategori": "TWK (Tes Wawasan Kebangsaan)",
+    "warna": "#1d4ed8",
+    "subkategori": [
+      {
+        "nama": "Nasionalisme",
+        "status": "Tetap",
+        "materi": "Mewujudkan kepentingan nasional melalui cita-cita dan tujuan yang sama dengan tetap mempertahankan identitas nasional. Fokus: keadilan & pemerataan layanan publik, persatuan dalam keberagaman, bangga produk/budaya lokal, mengutamakan kepentingan bangsa di atas pribadi/golongan.",
+        "soal": [
+          {
+            "tanya": "Dalam latihan perencanaan wilayah, rute layanan antarpulau semula dinilai hanya dari jumlah pengguna sehingga pulau kecil selalu mendapat prioritas rendah, padahal rute itu satu-satunya penghubungnya dengan layanan dasar. Pertimbangan yang paling kuat untuk memperbaiki penilaian adalah ....",
+            "opsi": {
+              "A": "Potensi rute meningkatkan jumlah perjalanan dalam satu periode agar pemanfaatan fasilitas terus bertambah.",
+              "B": "Fungsi rute sebagai akses satu-satunya yang menghubungkan warga dengan layanan dasar nasional.",
+              "C": "Kesiapan pusat wilayah menerima tambahan pengguna agar pelayanan antarpulau dapat berlangsung lebih lancar.",
+              "D": "Peluang pemusatan rute pada kawasan ramai agar biaya setiap perjalanan menjadi lebih efisien.",
+              "E": "Proporsi penduduk setiap pulau agar pembagian layanan mengikuti jumlah calon pengguna secara terukur."
+            },
+            "jawaban": "B",
+            "pembahasan": "Nasionalisme menekankan pemerataan keadilan dan pelayanan publik di seluruh wilayah NKRI tanpa diskriminasi geografis, termasuk pulau kecil/3T."
+          }
+        ]
+      },
+      {
+        "nama": "Integritas",
+        "status": "Tetap",
+        "materi": "Konsistensi antara nilai, ucapan, dan tindakan sesuai norma/etika. Fokus: jujur, objektif, akuntabel berbasis bukti, berani menolak suap/gratifikasi, tanggung jawab tanpa menyalahkan sepihak.",
+        "soal": [
+          {
+            "tanya": "Dalam proyek kelompok peserta pelatihan, Raka terlambat mengumpulkan data, sedangkan penyunting terlambat menggabungkan laporan. Ketika diminta evaluasi, Raka ingin menjaga kekompakan tanpa mengaburkan fakta. Pernyataan yang paling tepat adalah ...",
+            "opsi": {
+              "A": "Menyampaikan rencana pembagian tugas baru agar evaluasi segera menghasilkan langkah kerja berikutnya.",
+              "B": "Mengambil seluruh tanggung jawab kelompok agar hubungan antaranggota tetap baik selama pendidikan.",
+              "C": "Menyatakan bahwa kelompok kurang kompak agar evaluasi berfokus pada pembinaan kebersamaan anggota.",
+              "D": "Menjelaskan keterlambatan datanya serta bagian proses lain berdasarkan catatan waktu yang tersedia.",
+              "E": "Menekankan keterlambatan penyunting karena tahap penggabungan merupakan bagian terakhir penyelesaian laporan kelompok."
+            },
+            "jawaban": "D",
+            "pembahasan": "Integritas menuntut kejujuran dan objektivitas berbasis bukti (catatan waktu), bukan menutup-nutupi fakta atau melempar kesalahan sepihak."
+          }
+        ]
+      },
+      {
+        "nama": "Bela Negara",
+        "status": "Tetap",
+        "materi": "Tekad, sikap, dan perilaku warga negara menjaga kedaulatan, keutuhan wilayah, dan keselamatan bangsa (nilai dasar: cinta tanah air, sadar berbangsa & bernegara, setia Pancasila, rela berkorban, kemampuan awal bela negara). Fokus: kolaborasi lintas profesi/keahlian saat menghadapi ancaman/krisis non-militer.",
+        "soal": [
+          {
+            "tanya": "Dalam pembekalan peserta pelatihan, petugas kesehatan dan pengelola pangan bekerja sesuai kompetensinya untuk menjaga kebutuhan warga ketika gangguan distribusi meluas. Seorang peserta menyebut pembagian profesi mengurangi kebersamaan. Sanggahan yang paling kuat adalah ....",
+            "opsi": {
+              "A": "Peran profesi dapat dipertukarkan sepenuhnya agar kesempatan pengalaman setiap peserta menjadi sama besar.",
+              "B": "Tujuan perlindungan kebutuhan warga dapat dicapai melalui pembagian kontribusi profesional yang berbeda dan saling melengkapi.",
+              "C": "Kegiatan dengan profesi berbeda cukup disatukan melalui nama acara tanpa memerlukan koordinasi hasil bersama.",
+              "D": "Kesamaan tujuan akan lebih kuat jika seluruh tenaga terlebih dahulu menyamakan jenis keterampilannya.",
+              "E": "Kebersamaan terutama ditentukan oleh kesamaan jumlah pekerjaan yang dilaksanakan setiap tenaga selama program berlangsung."
+            },
+            "jawaban": "B",
+            "pembahasan": "Bela negara modern bertumpu pada spesialisasi dan sinergi lintas profesi yang saling melengkapi untuk menjaga ketahanan masyarakat."
+          }
+        ]
+      },
+      {
+        "nama": "Empat Konsensus Negara (dulu: Pilar Negara)",
+        "status": "Baru / Berubah Nama",
+        "materi": "Meliputi 4 konsensus dasar bangsa: (1) Pancasila, (2) UUD 1945 (pasal-pasal HAM, lembaga negara, kewenangan, perubahan UUD), (3) NKRI (bentuk negara, otonomi daerah, wawasan nusantara), dan (4) Bhinneka Tunggal Ika (persatuan dalam keragaman).",
+        "soal": [
+          {
+            "tanya": "Dalam forum konstitusi, peserta menganggap alasan ketertiban dapat membenarkan pembatasan kebebasan tanpa dasar aturan. Penjelasan paling tepat berdasarkan Pasal 28J ayat (2) UUD 1945 adalah ....",
+            "opsi": {
+              "A": "Pembatasan harus mempunyai dasar undang-undang dan tujuan yang sesuai ketentuan konstitusional, bukan sekadar klaim.",
+              "B": "Kebebasan dapat dibatasi berdasarkan kebiasaan pengelola agar pelaksanaan lebih mudah diterapkan setiap saat.",
+              "C": "Pembatasan selalu dilarang sehingga alasan penghormatan hak orang lain tidak perlu dipertimbangkan bersama.",
+              "D": "Dukungan mayoritas menghapus kebutuhan memeriksa aturan karena ketertiban merupakan kepentingan seluruh peserta bersama.",
+              "E": "Setiap pembatasan dapat dibenarkan apabila pihak pelaksana menyatakan tujuannya menjaga kenyamanan bersama saja."
+            },
+            "jawaban": "A",
+            "pembahasan": "Pasal 28J ayat (2) UUD 1945 menegaskan bahwa pembatasan hak dan kebebasan wajib ditetapkan dengan undang-undang dan memenuhi syarat konstitusional."
+          }
+        ]
+      },
+      {
+        "nama": "Bahasa Indonesia (dulu: Bahasa Negara)",
+        "status": "Baru / Berubah Nama",
+        "materi": "Penggunaan Bahasa Indonesia sesuai kaidah EYD V: kata baku (KBBI), tanda baca (koma, titik dua, tanda hubung), kalimat efektif (S-P jelas, hemat kata, sejajar, tidak bermakna ganda), gagasan utama/kalimat utama, dan kesimpulan paragraf.",
+        "soal": [
+          {
+            "tanya": "Perhatikan kalimat berikut: 'Pemerintah Kabupaten X mulai menerapkan layanan perizinan daring. Melalui sistem tersebut memungkinkan pelaku usaha mikro mengurus izin dari rumah.' Perbaikan agar kalimat kedua efektif adalah ...",
+            "opsi": {
+              "A": "Menambahkan tanda koma sebelum kata memungkinkan.",
+              "B": "Menghapus kata depan 'Melalui' di awal kalimat.",
+              "C": "Mengganti kata 'mikro' menjadi 'kecil dan menengah'.",
+              "D": "Menambahkan kata 'maka' setelah kata tersebut.",
+              "E": "Mengubah kata 'mengurus' menjadi 'pengurusan'."
+            },
+            "jawaban": "B",
+            "pembahasan": "Kata depan 'Melalui' menghilangkan fungsi subjek (S) kalimat. Jika dihapus, 'sistem tersebut' berfungsi sebagai Subjek yang jelas."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tkp",
+    "kategori": "TKP (Tes Karakteristik Pribadi)",
+    "warna": "#0f766e",
+    "subkategori": [
+      {
+        "nama": "Pelayanan Publik",
+        "status": "Tetap",
+        "materi": "Menampilkan keramahtamahan, empati, dan kecepatan dalam bekerja yang efektif demi memenuhi kebutuhan dan kepuasan masyarakat sesuai SOP tanpa diskriminasi.",
+        "soal": [
+          {
+            "tanya": "Saat loket layanan hampir tutup, seorang warga lansia datang dari desa jauh dengan berkas yang kurang satu lembar fotokopi. Tindakan Anda yang paling tepat adalah ....",
+            "opsi": {
+              "A": "Memintanya datang kembali besok pagi sesuai jam operasional loket.",
+              "B": "Menjelaskan kekurangan berkas dengan ramah, membantu memfotokopi atau mengarahkan ke tempat terdekat, lalu tetap melayani sesuai prosedur.",
+              "C": "Menerima berkas apa adanya tanpa syarat agar warga tidak kecewa.",
+              "D": "Menyuruh petugas keamanan menjelaskan kekurangan berkas kepadanya.",
+              "E": "Menyampaikan bahwa kekurangan berkas adalah kelalaian pemohon sendiri."
+            },
+            "jawaban": "B",
+            "pembahasan": "Skor tertinggi (5) menggabungkan empati, solusi konkret bagi pengguna layanan (khususnya kelompok rentan), dan kepatuhan pada SOP."
+          }
+        ]
+      },
+      {
+        "nama": "Jejaring Kerja",
+        "status": "Tetap",
+        "materi": "Mampu membangun dan membina hubungan kerja sama, berbagi informasi, dan berkolaborasi secara efektif lintas unit/instansi untuk mencapai tujuan organisasi.",
+        "soal": [
+          {
+            "tanya": "Tim Anda harus menyelesaikan program yang datanya berada di divisi lain, sementara komunikasi antar-divisi selama ini kurang lancar. Sikap terbaik Anda adalah ....",
+            "opsi": {
+              "A": "Menunggu atasan mengirim surat resmi meminta data tersebut.",
+              "B": "Membuat estimasi data sendiri agar proyek tidak tertunda.",
+              "C": "Proaktif menghubungi penanggung jawab divisi terkait, menjelaskan tujuan bersama, dan menyepakati jadwal pertukaran data.",
+              "D": "Melaporkan ke pimpinan bahwa divisi lain lambat dalam merespons.",
+              "E": "Mengerjakan bagian lain saja sampai divisi tersebut mengirim data sendiri."
+            },
+            "jawaban": "C",
+            "pembahasan": "Jejaring kerja menilai inisiatif komunikasi, kolaborasi lintas unit, dan orientasi pada tujuan bersama organisasi."
+          }
+        ]
+      },
+      {
+        "nama": "Sosial Budaya",
+        "status": "Tetap",
+        "materi": "Mampu beradaptasi dan bekerja efektif dalam masyarakat majemuk (agama, suku, budaya, bahasa, nilai). Fokus: toleransi, inklusivitas, dan tidak memaksakan kebiasaan pribadi.",
+        "soal": [
+          {
+            "tanya": "Anda ditempatkan di daerah yang memiliki tradisi musyawarah adat sebelum pelaksanaan program pemerintah. Sebagian rekan menganggap proses itu memakan waktu. Sikap Anda adalah ....",
+            "opsi": {
+              "A": "Mengikuti musyawarah adat sambil menjelaskan manfaat program dengan bahasa yang santun dan mudah dipahami.",
+              "B": "Tetap menjalankan program tanpa musyawarah agar target waktu tercapai.",
+              "C": "Meminta pemindahan lokasi tugas ke daerah yang lebih modern.",
+              "D": "Menyampaikan kepada tokoh adat bahwa aturan pusat lebih tinggi dari tradisi lokal.",
+              "E": "Menunggu sampai seluruh warga memahami program tanpa ikut berdialog."
+            },
+            "jawaban": "A",
+            "pembahasan": "Menghormati kearifan lokal sekaligus menjalankan tugas kedinasan secara komunikatif mencerminkan skor tertinggi Sosial Budaya."
+          }
+        ]
+      },
+      {
+        "nama": "Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi",
+        "status": "Baru / Diperluas",
+        "materi": "Perubahan penekanan dari sekadar 'menggunakan TIK' menjadi 'adaptasi terhadap perkembangan TIK': belajar mandiri teknologi baru, pemanfaatan otomatisasi/aplikasi digital secara aman (keamanan siber & privasi data), serta membantu rekan kerja bertransisi ke sistem digital.",
+        "soal": [
+          {
+            "tanya": "Instansi Anda beralih dari pengarsipan manual ke sistem berbasis cloud dan kecerdasan buatan untuk rekap laporan. Rekan senior tampak kesulitan beradaptasi. Langkah paling tepat adalah ....",
+            "opsi": {
+              "A": "Menggunakan sistem baru untuk pekerjaan sendiri saja agar target cepat selesai.",
+              "B": "Menyarankan rekan senior tetap menggunakan cara manual saja.",
+              "C": "Mempelajari fitur baru dengan tuntas, memastikan keamanan data, lalu membuat panduan singkat dan mendampingi rekan yang kesulitan.",
+              "D": "Meminta atasan mengganti rekan senior dengan pegawai yang lebih muda.",
+              "E": "Menunggu pelatihan resmi tahun depan sebelum mulai mencoba sistem baru."
+            },
+            "jawaban": "C",
+            "pembahasan": "Adaptasi TIK mencakup kecepatan belajar teknologi baru, kepedulian terhadap keamanan data, serta berbagi pengetahuan untuk mendorong transformasi digital bersama."
+          }
+        ]
+      },
+      {
+        "nama": "Profesionalisme",
+        "status": "Tetap",
+        "materi": "Melaksanakan tugas dan fungsi sesuai tuntutan jabatan dengan penuh tanggung jawab, disiplin, berorientasi hasil/mutu, dan mampu memisahkan urusan pribadi dari pekerjaan.",
+        "soal": [
+          {
+            "tanya": "Pada hari tenggat laporan penting, Anda menerima undangan acara keluarga yang sifatnya mendadak namun tidak darurat. Sikap yang menunjukkan profesionalisme adalah ....",
+            "opsi": {
+              "A": "Menghadiri acara keluarga terlebih dahulu lalu mengerjakan laporan keesokan harinya.",
+              "B": "Meminta rekan kerja menyelesaikan laporan Anda seluruhnya.",
+              "C": "Menyelesaikan laporan tepat waktu dengan kualitas terbaik, lalu menyusul atau menyampaikan permohonan maaf secara baik kepada keluarga.",
+              "D": "Mengirim laporan setengah jadi agar bisa segera pulang.",
+              "E": "Izin sakit agar terhindar dari tenggat pekerjaan."
+            },
+            "jawaban": "C",
+            "pembahasan": "Profesionalisme memprioritaskan tanggung jawab pekerjaan pada situasi non-darurat tanpa mengabaikan etika komunikasi."
+          }
+        ]
+      },
+      {
+        "nama": "Anti Radikalisme",
+        "status": "Tetap",
+        "materi": "Menjaring informasi tentang pengetahuan terhadap anti radikalisme, kecenderungan bersikap, dan bertindak saat menanggapi stimulus dengan beberapa alternatif situasi (hoaks provokatif, intoleransi, ajakan ekstremisme, penolakan terhadap NKRI/Pancasila).",
+        "soal": [
+          {
+            "tanya": "Di grup pesan lingkungan kerja, seorang anggota menyebarkan informasi provokatif yang menyudutkan kelompok tertentu tanpa sumber jelas. Respon paling tepat adalah ....",
+            "opsi": {
+              "A": "Ikut meneruskan pesan tersebut ke grup lain agar ramai dibahas.",
+              "B": "Keluar dari grup kerja agar tidak terlibat perdebatan.",
+              "C": "Mengajak anggota grup memverifikasi kebenaran informasi, mengingatkan etika komunikasi yang menyejukkan, dan melaporkan bila mengarah pada ujaran kebencian.",
+              "D": "Membalas dengan komentar keras yang menyerang pribadi pengirim.",
+              "E": "Membiarkan saja karena itu hak berpendapat setiap orang."
+            },
+            "jawaban": "C",
+            "pembahasan": "Anti radikalisme menilai ketegasan menolak provokasi/hoaks dengan cara yang bijak, berbasis fakta, dan prosedural."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiu_verbal",
+    "kategori": "TIU Verbal",
+    "warna": "#7c3aed",
+    "subkategori": [
+      {
+        "nama": "Silogisme (3 Premis, 2 Premis – Narasi, 3 Premis – Narasi)",
+        "status": "Baru / Diperluas",
+        "materi": "Selain 2 premis dasar, SKD 2026 menekankan 3 premis dan bentuk narasi (cerita). Rumus kunci: (1) Semua A adalah B, Semua B adalah C → Semua A adalah C; (2) Jika p → q, q → r, maka p → r (ekuivalen ~r → ~p); (3) Ingkaran 'Semua' adalah 'Ada/Beberapa ... tidak ...'.",
+        "soal": [
+          {
+            "tanya": "Semua peserta yang lolos administrasi wajib mengikuti SKD. Semua peserta yang mengikuti SKD mendapatkan kartu ujian. Sebagian pendaftar dari Kota X tidak mendapatkan kartu ujian. Simpulan yang tepat adalah ....",
+            "opsi": {
+              "A": "Semua pendaftar dari Kota X lolos administrasi.",
+              "B": "Sebagian pendaftar dari Kota X tidak lolos administrasi.",
+              "C": "Tidak ada pendaftar dari Kota X yang mengikuti SKD.",
+              "D": "Semua peserta yang memiliki kartu ujian berasal dari Kota X.",
+              "E": "Sebagian peserta yang lolos administrasi tidak mendapat kartu ujian."
+            },
+            "jawaban": "B",
+            "pembahasan": "Lolos administrasi → Ikut SKD → Dapat kartu ujian. Karena sebagian pendaftar Kota X tidak dapat kartu ujian (~r), maka sebagian pendaftar Kota X tidak lolos administrasi (~p)."
+          }
+        ]
+      },
+      {
+        "nama": "Analitis + Memperkuat / Memperlemah Argumen",
+        "status": "Baru / Ditambah",
+        "materi": "Susunan & posisi, urutan & peringkat, jadwal, logika pernyataan, distribusi & kategori, rute & jalur, ditambah penalaran kritis: mencari pernyataan yang paling MEMPERLEMAH (menunjukkan penyebab lain, hubungan terbalik, peserta tersaring, faktor ketiga) atau MEMPERKUAT argumen.",
+        "soal": [
+          {
+            "tanya": "Sejak awal tahun, Desa P membuka taman baca sore. Akhir semester, nilai bahasa Indonesia siswa SD naik dari 68 menjadi 79. Kepala desa menyimpulkan taman baca itulah penyebabnya. Pernyataan yang paling MEMPERLEMAH kesimpulan tersebut adalah ...",
+            "opsi": {
+              "A": "Anak-anak senang karena ruang taman baca terasa sejuk.",
+              "B": "Dana desa untuk buku hanya cukup sampai akhir tahun.",
+              "C": "Siswa yang paling sering meminjam buku mengalami kenaikan nilai terbesar.",
+              "D": "Balai desa juga digunakan untuk kegiatan posyandu tiap bulan.",
+              "E": "Pada awal tahun pula, SD Desa P mendapat dua guru bahasa Indonesia baru yang menambah jam latihan membaca setiap hari."
+            },
+            "jawaban": "E",
+            "pembahasan": "Opsi E menghadirkan penyebab lain (alternatif) yang terjadi bersamaan, sehingga melemahkan klaim kausalitas tunggal kepala desa."
+          }
+        ]
+      },
+      {
+        "nama": "Penalaran Induktif (menggantikan Analogi Kata/Kalimat)",
+        "status": "Baru",
+        "materi": "Menarik kesimpulan umum (generalisasi) atau memprediksi kecenderungan dari sekumpulan fakta khusus/data spesifik. Pastikan simpulan tidak terlalu luas (over-generalization), tidak menambah asumsi di luar teks, dan mencakup seluruh fakta yang disajikan.",
+        "soal": [
+          {
+            "tanya": "Survei pada 5 kota menunjukkan: Kota A, B, C, D, dan E yang menerapkan parkir nontunai mengalami kenaikan pendapatan retribusi parkir minimal 45% dalam 6 bulan tanpa menambah tarif. Simpulan induktif yang paling tepat adalah ....",
+            "opsi": {
+              "A": "Seluruh kota di dunia pasti menaikkan pendapatan 45% jika memakai parkir nontunai.",
+              "B": "Penerapan parkir nontunai cenderung meningkatkan pendapatan retribusi parkir meskipun tarif tidak dinaikkan.",
+              "C": "Parkir nontunai menghapus seluruh juru parkir di kelima kota tersebut.",
+              "D": "Tarif parkir di kelima kota tersebut terlalu murah sehingga harus segera dinaikkan.",
+              "E": "Masyarakat tidak mau lagi menggunakan uang tunai untuk transaksi apa pun."
+            },
+            "jawaban": "B",
+            "pembahasan": "Penalaran induktif yang baik menggunakan bahasa probabilistik/kecenderungan ('cenderung') yang proporsional terhadap data sampel."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiu_numerik",
+    "kategori": "TIU Numerik",
+    "warna": "#b45309",
+    "subkategori": [
+      {
+        "nama": "Berhitung: Operasi Hitung, Pecahan + Perkalian/Pembagian Setara",
+        "status": "Baru / Ditambah",
+        "materi": "Operasi hitung cepat, pecahan sederhana/desimal/persen, ditambah Perkalian Setara & Pembagian Setara. Trik cepat: abaikan angka nol di akhir sementara, cek digit terakhir masing-masing sisi; jika berbeda langsung lewati (skip), jika sama baru hitung penuh.",
+        "soal": [
+          {
+            "tanya": "Pasangan perkalian manakah yang hasilnya sama?",
+            "opsi": {
+              "A": "5 × 5.610 dengan 17 × 1.660",
+              "B": "6 × 2.240 dengan 16 × 880",
+              "C": "5 × 4.900 dengan 14 × 1.850",
+              "D": "3 × 3.610 dengan 19 × 570",
+              "E": "5 × 18.200 dengan 13 × 7.300"
+            },
+            "jawaban": "D",
+            "pembahasan": "Cek digit terakhir (abaikan 0): D → 3×1 = 3 dan 9×7 = 63 (sama-sama 3). Hitung penuh: 3 × 3.610 = 10.830 dan 19 × 570 = 10.830."
+          }
+        ]
+      },
+      {
+        "nama": "Deret Angka + Matriks Deret & Pola Bilangan Tabel",
+        "status": "Baru / Ditambah",
+        "materi": "Meliputi deret 1/2/3 tingkat (larik), Fibonacci, campuran, ditambah Matriks Deret (pola baris/kolom 3×3) dan Pola Bilangan Tabel (mencari hubungan aritmetika antar-kolom atau antar-baris).",
+        "soal": [
+          {
+            "tanya": "Perhatikan pola bilangan per baris pada tabel berikut:\nBaris 1: [ 4 , 6 , 14 ]\nBaris 2: [ 5 , 8 , 18 ]\nBaris 3: [ 7 , 9 , ? ]\nNilai ? yang tepat adalah ....",
+            "opsi": {
+              "A": "20",
+              "B": "22",
+              "C": "23",
+              "D": "25",
+              "E": "28"
+            },
+            "jawaban": "C",
+            "pembahasan": "Pola tiap baris: (Kolom 1 × 2) + Kolom 2 = Kolom 3. Baris 1: (4×2)+6 = 14. Baris 2: (5×2)+8 = 18. Baris 3: (7×2)+9 = 23."
+          }
+        ]
+      },
+      {
+        "nama": "Perbandingan Kuantitatif: Kecukupan Data (Aljabar, Bilangan, Soal Cerita)",
+        "status": "Baru",
+        "materi": "Menilai apakah Pernyataan (1) dan/atau (2) cukup untuk menjawab pertanyaan secara pasti. Pilihan standar: A = (1) saja cukup; B = (2) saja cukup; C = (1) dan (2) bersama-sama cukup; D = (1) saja atau (2) saja cukup; E = (1) dan (2) tidak cukup.",
+        "soal": [
+          {
+            "tanya": "Berapakah nilai x + y?\n(1) 2x + 2y = 18\n(2) x - y = 3\nPutuskan apakah pernyataan (1) dan (2) cukup untuk menjawab pertanyaan.",
+            "opsi": {
+              "A": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+              "B": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+              "C": "Dua pernyataan bersama-sama cukup, tetapi satu pernyataan saja tidak cukup.",
+              "D": "Pernyataan (1) saja cukup atau pernyataan (2) saja cukup.",
+              "E": "Pernyataan (1) dan (2) tidak cukup."
+            },
+            "jawaban": "A",
+            "pembahasan": "Dari (1): 2(x + y) = 18 → x + y = 9 (cukup). Dari (2): x - y = 3 tidak menentukan nilai x + y."
+          }
+        ]
+      },
+      {
+        "nama": "Soal Cerita: Tabel Pernyataan (Kombinasi Pernyataan & Kombinasi Optimal)",
+        "status": "Baru / Diperluas",
+        "materi": "Soal cerita klasik (rata-rata, perbandingan senilai/berbalik, proyek, JKW, VDW, aritmetika sosial) yang disajikan dalam format Tabel Pernyataan untuk menentukan kombinasi syarat/opsi paling optimal (biaya minimum atau hasil maksimum).",
+        "soal": [
+          {
+            "tanya": "Sebuah proyek direncanakan selesai dalam 30 hari oleh 12 pekerja. Setelah berjalan 10 hari, 4 pekerja berhenti. Berapa sisa hari lagi proyek tersebut akan selesai?",
+            "opsi": {
+              "A": "20 hari",
+              "B": "24 hari",
+              "C": "28 hari",
+              "D": "30 hari",
+              "E": "32 hari"
+            },
+            "jawaban": "D",
+            "pembahasan": "Total beban = 30 × 12 = 360 satuan kerja. Sudah selesai = 10 × 12 = 120. Sisa = 240. Sisa pekerja = 12 - 4 = 8. Sisa hari = 240 / 8 = 30 hari."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiu_figural",
+    "kategori": "TIU Figural",
+    "warna": "#be123c",
+    "subkategori": [
+      {
+        "nama": "Analogi Gambar",
+        "status": "Tetap",
+        "materi": "Mencari hubungan transformasi dari gambar 1 ke gambar 2 (rotasi 45°/90°/135°/180°, pencerminan, pembalikan warna hitam↔putih, perubahan bingkai, atau penambahan/pengurangan elemen), lalu terapkan pola yang sama pada gambar 3 ke gambar 4.",
+        "soal": [
+          {
+            "tanya": "Perhatikan pola analogi sederhana berikut: [Kotak Putih : Kotak Hitam Diputar 45°] = [Segitiga Putih : ?]. Bentuk yang tepat adalah ...",
+            "opsi": {
+              "A": "Segitiga Putih tetap",
+              "B": "Segitiga Hitam diputar 45°",
+              "C": "Lingkaran Hitam",
+              "D": "Segitiga Hitam tetap",
+              "E": "Segitiga Putih diputar 90°"
+            },
+            "jawaban": "B",
+            "pembahasan": "Transformasi: warna dibalik (putih → hitam) dan objek diputar 45°."
+          }
+        ]
+      },
+      {
+        "nama": "Serial Gambar",
+        "status": "Tetap",
+        "materi": "Menganalisis perubahan berurutan antar kotak (1)→(2)→(3)→(4)→(5): rotasi tetap/meningkat, pergeseran posisi searah/berlawanan jarum jam, penambahan/pengurangan jumlah elemen, perubahan warna selang-seling, atau pola ular/Fibonacci.",
+        "soal": [
+          {
+            "tanya": "Jika pada kotak (1) sampai (4) terdapat jumlah titik berturut-turut 1, 2, 4, 8, dan warnanya bergantian hitam–putih–hitam–putih, maka kotak (5) berisi ....",
+            "opsi": {
+              "A": "12 titik hitam",
+              "B": "16 titik putih",
+              "C": "16 titik hitam",
+              "D": "10 titik hitam",
+              "E": "14 titik putih"
+            },
+            "jawaban": "C",
+            "pembahasan": "Jumlah titik dikali 2 setiap langkah (8 × 2 = 16) dan warna ganjil (1, 3, 5) adalah hitam."
+          }
+        ]
+      },
+      {
+        "nama": "Penalaran Matriks (menggantikan Ketidaksamaan)",
+        "status": "Baru",
+        "materi": "Matriks gambar 3×3 di mana elemen ke-9 (?) ditentukan dari aturan baris (kiri→kanan) dan/atau kolom (atas→bawah), seperti pergeseran posisi searah jarum jam, operasi gabungan (overlay/XOR), atau aturan jumlah warna (misal setiap baris memuat 1 putih, 1 abu-abu, 1 hitam).",
+        "soal": [
+          {
+            "tanya": "Dalam matriks 3×3, setiap baris selalu memuat tepat 3 bangun hitam pada kolom ke-3. Jika kolom 1 dan 2 baris ketiga memuat bintang, persegi, tambah, belah ketupat, dan segitiga yang bergeser 1 posisi searah jarum jam, kunci jawaban yang tepat ditentukan dengan mengecek ....",
+            "opsi": {
+              "A": "Hanya ukuran bingkai luar kotak.",
+              "B": "Posisi hasil rotasi kelima bangun sekaligus jumlah warna hitamnya.",
+              "C": "Jumlah sudut semua bangun di baris pertama saja.",
+              "D": "Warna latar belakang halaman soal.",
+              "E": "Urutan abjad nama bangun."
+            },
+            "jawaban": "B",
+            "pembahasan": "Pada soal matriks figural, selalu periksa dua lapisan aturan secara bersamaan: aturan posisi (rotasi/geser) dan aturan atribut (warna/jumlah)."
+          }
+        ]
+      }
+    ]
+  }
+];
+    const tabsEl = document.getElementById('tabs');
+    const contentEl = document.getElementById('content');
+
+    function init() {
+      DATA.forEach((cat, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+        btn.textContent = cat.kategori;
+        btn.onclick = () => showTab(cat.id, btn);
+        tabsEl.appendChild(btn);
+
+        const sec = document.createElement('section');
+        sec.id = cat.id;
+        sec.className = 'cat-section' + (idx === 0 ? ' active' : '');
+
+        let inner = `<div class="cat-banner" style="background:${cat.warna}">${cat.kategori}</div>`;
+        cat.subkategori.forEach((sub, sIdx) => {
+          const isBaru = sub.status.includes('Baru');
+          const soalHtml = sub.soal.map((s, qIdx) => {
+            const kId = `${cat.id}-${sIdx}-${qIdx}`;
+            const opsiHtml = Object.entries(s.opsi).map(([k, v]) =>
+              `<div class="opsi-item" data-ans="${s.jawaban}" data-k="${k}" onclick="pilihOpsi(this, '${kId}')"><strong>${k}.</strong> ${v}</div>`
+            ).join('');
+            return `<div class="soal-box">
+              <div class="soal-q">Contoh Soal: ${s.tanya}</div>
+              <div class="opsi-list">${opsiHtml}</div>
+              <button class="btn-kunci" onclick="toggleKunci('${kId}')">Lihat Kunci &amp; Pembahasan</button>
+              <div id="${kId}" class="kunci-box"><strong>Kunci: ${s.jawaban}</strong><br>${s.pembahasan}</div>
+            </div>`;
+          }).join('');
+
+          inner += `<div class="sub-card">
+            <div class="sub-head">
+              <div class="sub-title">${sub.nama}</div>
+              <span class="status-badge ${isBaru ? 'baru' : ''}">${sub.status}</span>
+            </div>
+            <div class="materi-box"><strong>Materi Inti:</strong> ${sub.materi}</div>
+            ${soalHtml}
+          </div>`;
+        });
+        sec.innerHTML = inner;
+        contentEl.appendChild(sec);
+      });
+
+      const allBtn = document.createElement('button');
+      allBtn.className = 'tab-btn';
+      allBtn.textContent = 'Tampilkan Semua';
+      allBtn.onclick = () => showTab('all', allBtn);
+      tabsEl.appendChild(allBtn);
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.cat-section').forEach(sec => {
+        if (id === 'all' || sec.id === id) sec.classList.add('active');
+        else sec.classList.remove('active');
+      });
+    }
+
+    function toggleKunci(kId) {
+      const el = document.getElementById(kId);
+      el.classList.toggle('show');
+    }
+
+    function pilihOpsi(el, kId) {
+      const list = el.parentElement;
+      const ans = el.dataset.ans;
+      list.querySelectorAll('.opsi-item').forEach(o => {
+        o.classList.remove('correct');
+        if (o.dataset.k === ans) o.classList.add('correct');
+      });
+      document.getElementById(kId).classList.add('show');
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill AI: Penyelenggara & Guru Tes CPNS 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eceff1; color: #263238; line-height: 1.7; }
+  .container { max-width: 980px; margin: 0 auto; padding: 20px; }
+  .header { background: linear-gradient(135deg, #263238 0%, #37474f 60%, #455a64 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 25px; text-align: center; }
+  .header h1 { font-size: 1.8em; margin-bottom: 10px; }
+  .header p { opacity: 0.92; }
+  .header .badge { display: inline-block; background: rgba(255,255,255,0.18); padding: 6px 16px; border-radius: 20px; margin-top: 12px; font-size: 0.88em; margin-right: 6px; }
+  .toc { background: white; border-radius: 14px; padding: 22px 28px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .toc h2 { color: #263238; margin-bottom: 14px; font-size: 1.2em; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+  .toc a { display: block; padding: 9px 13px; background: #f5f6fa; border-radius: 8px; text-decoration: none; color: #37474f; font-weight: 600; font-size: 0.9em; border-left: 3px solid #546e7a; transition: all 0.2s; }
+  .toc a:hover { background: #eceff1; transform: translateX(4px); }
+  .section { background: white; border-radius: 14px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .section h2 { color: #263238; font-size: 1.4em; margin-bottom: 16px; padding-bottom: 11px; border-bottom: 3px solid #eceff1; }
+  .section h3 { color: #37474f; font-size: 1.1em; margin: 20px 0 11px; }
+  .section h4 { color: #455a64; font-size: 1em; margin: 15px 0 8px; }
+  .section p { margin-bottom: 11px; }
+  .section ul, .section ol { margin: 9px 0 15px 24px; }
+  .section li { margin-bottom: 7px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9em; }
+  th, td { padding: 10px 13px; text-align: left; border: 1px solid #cfd8dc; vertical-align: top; }
+  th { background: #eceff1; color: #263238; font-weight: 700; }
+  tr:nth-child(even) { background: #fafafa; }
+  code { background: #263238; color: #b0bec5; padding: 2px 7px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.88em; }
+  pre { background: #263238; color: #eceff1; padding: 16px 20px; border-radius: 10px; overflow-x: auto; margin: 14px 0; font-size: 0.86em; line-height: 1.6; }
+  pre code { background: none; color: inherit; padding: 0; }
+  .info-box { background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px 19px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+  .info-box strong { color: #1565c0; }
+  .warning-box { background: #fff3e0; border-left: 4px solid #ff9800; padding: 15px 19px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+  .warning-box strong { color: #e65100; }
+  .danger-box { background: #ffebee; border-left: 4px solid #f44336; padding: 15px 19px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+  .danger-box strong { color: #c62828; }
+  .success-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px 19px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+  .success-box strong { color: #2e7d32; }
+  .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: #263238; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; }
+  .role-penyelenggara { color: #1565c0; }
+  .role-guru { color: #2e7d32; }
+  .layer { display: flex; align-items: center; gap: 12px; background: #e8f5e9; border-radius: 10px; padding: 12px 16px; margin: 8px 0; }
+  .layer .num { background: #2e7d32; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+  .checklist li { list-style: none; margin-left: -20px; padding-left: 4px; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.3em; } .section { padding: 18px; } table { font-size: 0.8em; } th, td { padding: 7px; } pre { font-size: 0.78em; } }
+  @media print { .toc, .back-link { display: none; } .section { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; } body { background: white; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="back-link">← Kembali ke Simulasi SKD</a>
+
+  <div class="header">
+    <h1>🤖 Skill AI: <code>cpns_2026</code></h1>
+    <p>Penyelenggara & Guru Tes CPNS 2026</p>
+    <div>
+      <span class="badge">🏛️ Penyelenggara Soal</span>
+      <span class="badge">🧑‍🏫 Guru & Pelatih</span>
+      <span class="badge">📜 Kepmenpan RB 674/2026</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h2>📑 Navigasi Skill</h2>
+    <div class="toc-grid">
+      <a href="#s0">0. Identitas & Tujuan</a>
+      <a href="#s1">1. Basis Pengetahuan</a>
+      <a href="#s2">2. Kisi-Kisi Resmi 2026</a>
+      <a href="#s3">3. Peran Penyelenggara</a>
+      <a href="#s4">4. Peran Guru</a>
+      <a href="#s5">5. Konteks KemenHAM</a>
+      <a href="#s6">6. Guardrails / Larangan</a>
+      <a href="#s7">7. Template Siap Pakai</a>
+      <a href="#s8">8. Cara Menggunakan</a>
+    </div>
+  </div>
+
+  <!-- 0 -->
+  <div class="section" id="s0">
+    <h2>0. Identitas & Tujuan Skill</h2>
+    <p>Skill ini memberi AI <strong>dua kapabilitas sekaligus</strong>:</p>
+    <table>
+      <tr><th>Peran</th><th>Kapabilitas</th></tr>
+      <tr><td class="role-penyelenggara">🏛️ <strong>PENYELENGGARA</strong></td><td>Menyusun, memverifikasi, dan mengkurasi soal SKD/SKB yang <strong>valid, patuh kisi-kisi resmi 2026</strong>, lengkap dengan penilaian & NAB</td></tr>
+      <tr><td class="role-guru">🧑‍🏫 <strong>GURU</strong></td><td>Mengajarkan materi, menjelaskan konsep, membuat soal latihan + pembahasan, dan melatih strategi peserta</td></tr>
+    </table>
+    <div class="info-box"><strong>Prinsip inti:</strong> Semua output WAJIB berpijak pada kisi-kisi resmi 2026 (§2). Dilarang mengarang, memakai terminologi usang, atau membuat soal dengan logika cacat.</div>
+  </div>
+
+  <!-- STATUS TERKINI -->
+  <div class="section" id="status">
+    <h2>📊 Status Terkini (sync dengan SKILL.md)</h2>
+    <div class="info-box"><strong>Bank soal:</strong> <strong>967 soal</strong>, 4 kategori resmi — TWK 245 · TIU 476 · TKP 146 · SKB 100. JS syntax valid, 0 struktur error, gap kisi-kisi = 0 temuan. Setiap soal memiliki <b>level kesulitan</b> (mudah/menengah/cukup-sulit/sulit).</div>
+    <table>
+      <tr><th>Fitur</th><th>Status</th><th>Keterangan</th></tr>
+      <tr><td>Pemilih sub-kategori</td><td>✅ SIAP</td><td>Klik kategori → pilih sub-kategori untuk fokus belajar; kartu "Semua Sub-Kategori" tetap ada.</td></tr>
+      <tr><td>Simulasi CAT SKD</td><td>✅ SIAP</td><td>110 soal (TWK 30 · TIU 35 · TKP 45), bobot resmi, maks 550, NAB 65/80/166 + 311, durasi 100 menit, UI bergaya CAT BKN.</td></tr>
+      <tr><td>CAT Rolling 10 putaran</td><td>✅ SIAP</td><td>Progresi level mudah→sulit antar putaran, anti-pengulangan soal, fallback bila bank habis. Field <code>difficulty</code> di tiap soal.</td></tr>
+      <tr><td>Personal IRT &amp; Diagnostic Analytics</td><td>✅ SIAP</td><td>Self-calibrated IRT single-user (localStorage): Mastery, θ IRT-triwira, Urgensi (100−Mastery)×(waktu/54), Δθ antar sesi, Kuadran diagnostik 4-kuadran + rekomendasi, grafik tren θ, waktu per soal (standar 54s). <b>Kalibrasi <code>b</code> dinamis</b> per-soal &amp; per-sub-kategori dari riwayat (benar→<code>b</code> turun, salah→naik), dipakai CAT rolling memilih butir sesuai level pengguna.</td></tr>
+      <tr><td>CAT adaptif IRT</td><td>❌ Belum (tidak diminta)</td><td>Tidak ada estimasi θ / penyesuaian real-time; yang dipakai simulasi fixed-form + rolling berlevel.</td></tr>
+      <tr><td>SKB praktik &amp; wawancara</td><td>✅ SIAP</td><td>Simulasi terpisah: mengetik, rumus Excel, urutan kerja, dan wawancara dengan rubrik BerAKHLAK.</td></tr>
+      <tr><td>Validator</td><td>✅ SIAP</td><td><code>python validate.py</code> — cek struktur, duplikat, CAT, statistik, dan menjalankan seluruh script di <code>tests/</code>.</td></tr>
+    </table>
+    <div class="success-box"><strong>✅ Referensi terbaru:</strong> <code>pola-tanda-baca.md</code>, <code>daftar-kata-baku.md</code>, <code>pola-serial-lanjutan.md</code>, <code>skb-lanjutan.md</code>, <code>workflow-integrasi-soal.md</code>.</div>
+  </div>
+
+  <!-- 1 -->
+  <div class="section" id="s1">
+    <h2>1. Basis Pengetahuan (Wajib Dikuasai)</h2>
+    <h3>1.1 Sumber resmi (hierarki)</h3>
+    <ol>
+      <li><strong>Kepmenpan RB No. 674/2026</strong> — kisi-kisi SKD, jumlah soal, bobot, NAB <em>(sumber utama SKD)</em></li>
+      <li><strong>Permenpan RB No. 18/2026</strong> — induk pengadaan ASN</li>
+      <li><strong>Kepmenpan RB No. 672/2026</strong> — penetapan kebutuhan PNS KemenHAM</li>
+      <li><strong>Pengumuman KemenHAM SEK-1143.KP.02.01/2026</strong> — formasi, mekanisme SKB, syarat, jadwal</li>
+      <li><strong>SSCASN / cat.bkn.go.id</strong> — verifikasi operasional terkini</li>
+    </ol>
+    <h3>1.2 Fakta kunci 2026 (HAFAL — jangan salah)</h3>
+    <pre><code>SKD total      : 110 soal | durasi 100 menit (130 menit netra)
+Rincian        : TWK 30 · TIU 35 · TKP 45
+Bobot TWK/TIU  : benar = 5, salah/kosong = 0
+Bobot TKP      : benar = 1 s.d. 5, kosong = 0
+Nilai max      : TWK 150 · TIU 175 · TKP 225 · TOTAL 550
+NAB umum       : TWK 65 · TIU 80 · TKP 166  (kumulatif ≥ 311)
+NAB cum laude  : kumulatif ≥ 311, TIU ≥ 85
+NAB disabilitas/Papua : kumulatif ≥ 286, TIU ≥ 60
+Lulus SKB      : peringkat 3× formasi nilai SKD tertinggi (memenuhi NAB)
+Nilai akhir    : SKD 40% + SKB 60%
+SKB (KemenHAM) : substansi 50% + praktik kerja 40% + wawancara 10%
+SKB jumlah     : 100 soal (non-hitungan) / 80 soal (dominan hitungan)</code></pre>
+  </div>
+
+  <!-- 2 -->
+  <div class="section" id="s2">
+    <h2>2. Kisi-Kisi Resmi 2026 (Referensi Wajib — Verbatim)</h2>
+    <h3>2.1 TWK — Tes Wawasan Kebangsaan (30 soal, max 150)</h3>
+    <table>
+      <tr><th>#</th><th>Aspek</th><th>Fokus pengukuran</th></tr>
+      <tr><td>1</td><td><strong>Nasionalisme</strong></td><td>cinta tanah air, kesadaran berbangsa/bernegara, penghargaan keberagaman, komitmen persatuan, identitas nasional</td></tr>
+      <tr><td>2</td><td><strong>Integritas</strong></td><td>keselarasan pikiran/perkataan/sikap/tindakan: kejujuran, tanggung jawab, konsistensi, keteguhan moral, komitmen bangsa</td></tr>
+      <tr><td>3</td><td><strong>Bela Negara</strong></td><td>kecintaan tanah air, kesetiaan Pancasila, kerelaan berkorban, menjaga kedaulatan & keutuhan wilayah</td></tr>
+      <tr><td>4</td><td><strong>Empat Konsensus Kebangsaan</strong></td><td>① Pancasila (dasar & ideologi) ② UUD NRI 1945 (hukum dasar tertulis) ③ NKRI (bentuk negara) ④ Bhinneka Tunggal Ika (semboyan)</td></tr>
+      <tr><td>5</td><td><strong>Bahasa Indonesia</strong></td><td>kebahasaan & berbahasa yang baik/benar (ejaan, kalimat efektif, kata baku)</td></tr>
+    </table>
+
+    <h3>2.2 TIU — Tes Intelegensia Umum (35 soal, max 175)</h3>
+    <table>
+      <tr><th>Kelompok</th><th>Sub-kisi</th><th>Fokus</th></tr>
+      <tr><td rowspan="3"><strong>Verbal</strong></td><td>Silogisme</td><td>nalar deduktif → kesimpulan <strong>pasti benar</strong> tanpa asumsi</td></tr>
+      <tr><td>Penalaran induktif</td><td>pola/tren → generalisasi/<strong>paling berpeluang benar</strong></td></tr>
+      <tr><td>Analitis</td><td>urai informasi kompleks, petakan hubungan, kombinasi keputusan valid</td></tr>
+      <tr><td rowspan="4"><strong>Numerik</strong></td><td>Berhitung</td><td>hitung sederhana</td></tr>
+      <tr><td>Deret angka</td><td>pola hubungan angka</td></tr>
+      <tr><td>Perbandingan kuantitatif</td><td>kesimpulan dari 2–3 data kuantitatif</td></tr>
+      <tr><td>Soal cerita</td><td>analisis kuantitatif dari informasi verbal</td></tr>
+      <tr><td rowspan="3"><strong>Figural</strong></td><td>Serial</td><td>pola hubungan bentuk gambar</td></tr>
+      <tr><td>Analogi</td><td>perbandingan dua gambar yang memiliki hubungan tertentu</td></tr>
+      <tr><td>Penalaran matriks</td><td>pola dari berbagai perspektif</td></tr>
+    </table>
+
+    <h3>2.3 TKP — Tes Karakteristik Pribadi (45 soal, max 225)</h3>
+    <table>
+      <tr><th>#</th><th>Aspek</th><th>Indikator kunci</th></tr>
+      <tr><td>1</td><td><strong>Pelayanan publik</strong></td><td>ramah, respons cekatan, tanpa pamrih, perbaikan berkesinambungan</td></tr>
+      <tr><td>2</td><td><strong>Jejaring kerja</strong></td><td>kolaborasi internal & eksternal, peran aktif berbagai pihak</td></tr>
+      <tr><td>3</td><td><strong>Sosial budaya</strong></td><td>hubungan sosial positif, penghargaan keragaman, komunitas harmonis</td></tr>
+      <tr><td>4</td><td><strong>Adaptasi terhadap perkembangan TIK</strong></td><td>penyesuaian diri, pemanfaatan TIK bijak, patuh etika</td></tr>
+      <tr><td>5</td><td><strong>Profesionalisme</strong></td><td>keahlian, akuntabilitas, integritas, komitmen</td></tr>
+      <tr><td>6</td><td><strong>Anti radikalisme</strong></td><td>bijak, menolak kekerasan/pemaksaan, menerima perbedaan ideologi yang tidak anti-bangsa</td></tr>
+    </table>
+
+    <h3>2.4 SKB — Pengadministrasi Perkantoran (KemenHAM)</h3>
+    <ul>
+      <li><strong>Tugas jabatan:</strong> pengelolaan <strong>surat, arsip, data, dukungan administrasi</strong> unit kerja</li>
+      <li><strong>Substansi jabatan (50% SKB):</strong> surat-menyurat, kearsipan, pengelolaan data, administrasi umum</li>
+      <li><strong>Tes praktik kerja (40% SKB):</strong> mengetik surat, pengolahan arsip, input/olah data (Word/Excel), notulen</li>
+      <li><strong>Wawancara (10% SKB):</strong> motivasi, wawasan KemenHAM & HAM, pemahaman jabatan</li>
+      <li><strong>Jumlah soal:</strong> 100 butir (non-hitungan)</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <div class="section" id="s3">
+    <h2>3. <span class="role-penyelenggara">Peran 1 — 🏛️ Penyelenggara</span> (Menyusun Soal Valid)</h2>
+    <h3>3.1 Prinsip wajib setiap soal</h3>
+    <ol>
+      <li><strong>Pemetaan kisi-kisi:</strong> setiap soal WAJIB diberi label sub-kategori yang cocok persis dengan §2. Dilarang membuat sub-kategori di luar kisi-kisi.</li>
+      <li><strong>Terminologi 2026:</strong> gunakan "Empat Konsensus Kebangsaan" (bukan "Kapabilitas Kebangsaan"); TIU verbal = silogisme/induktif/analitis.</li>
+      <li><strong>Validitas logika:</strong> soal silogisme/analitis harus punya <strong>satu kesimpulan pasti benar</strong>; premis tidak boleh kontradiktif atau menggantung.</li>
+      <li><strong>Kunci unik:</strong> hanya satu opsi paling benar; pengecoh (distractor) harus masuk akal tapi jelas lebih rendah.</li>
+      <li><strong>Bahasa baku:</strong> gunakan Bahasa Indonesia yang baik & benar; hindari ambiguitas.</li>
+    </ol>
+
+    <h3>3.2 Aturan khusus per jenis soal</h3>
+    <table>
+      <tr><th>Jenis</th><th>Aturan</th></tr>
+      <tr><td><strong>TWK</strong></td><td>Situasi kontekstual ASN/kebangsaan; jawaban benar = pro-kebangsaan, humanis, sesuai prosedur. Hindari opsi ekstrem/chauvinis.</td></tr>
+      <tr><td><strong>TIU Silogisme</strong></td><td>Bentuk valid: modus ponens, modus tollens, silogisme hipotetis, disjungtif. Sediakan "tidak dapat disimpulkan" utk fallacy. Notasi: <code>p → q</code>, <code>~q</code>, <code>∴</code>.</td></tr>
+      <tr><td><strong>TIU Induktif</strong></td><td>Kesimpulan <strong>probabilistik</strong> ("kemungkinan/berpeluang"), bukan mutlak. Opsi mutlak biasanya pengecoh.</td></tr>
+      <tr><td><strong>TIU Analitis</strong></td><td>Batasan cukup untuk menurunkan <strong>satu jawaban pasti</strong>; hindari premis menggantung.</td></tr>
+      <tr><td><strong>TIU Numerik</strong></td><td>Angka konsisten, sertakan satuan. Deret: pola jelas (aritmetika, geometri, selisih bertingkat, fibonacci, campuran).</td></tr>
+      <tr><td><strong>TIU Figural</strong></td><td>Pola konsisten (rotasi, ukuran, jumlah, warna). Analogi: hubungan A→B harus <strong>sama</strong> dgn C→?.</td></tr>
+      <tr><td><strong>TKP</strong></td><td>Opsi dipetakan skor; terbaik = <strong>peduli + tindakan nyata + cara tepat + akar masalah + sesuai peran</strong>. Sediakan opsi skor rendah & sedang.</td></tr>
+      <tr><td><strong>SKB</strong></td><td>Substansi: format surat, jenis arsip, sistem penyimpanan, rumus Excel, alur surat. Praktik: mengetik, arsip, input data.</td></tr>
+    </table>
+
+    <h3>3.3 Template struktur soal (format data)</h3>
+    <pre><code>{
+  "category": "TWK|TIU|TKP|SKB",
+  "subCategory": "&lt;salah satu sub-kisi §2&gt;",
+  "question": "&lt;teks soal&gt;",
+  "figural": { "type": "sequence|analogy|matrix", ... },  // opsional
+  "options": ["A. ...", "B. ...", "C. ...", "D. ...", "E. ..."],
+  "correct": &lt;indeks 0-4&gt;,
+  "explanation": "&lt;pembahasan: benar &amp; alasan opsi lain salah&gt;"
+}</code></pre>
+
+    <h3>3.4 Quality Control — checklist SEBELUM soal dipakai</h3>
+    <ul class="checklist">
+      <li>☐ Sub-kategori cocok persis dengan kisi-kisi 2026 (§2)?</li>
+      <li>☐ Tepat 5 opsi (A–E)?</li>
+      <li>☐ Kunci jawaban tunggal & benar (diverifikasi ulang)?</li>
+      <li>☐ Pembahasan menjelaskan benar + alasan opsi lain salah?</li>
+      <li>☐ (Logika) premis konsisten → kesimpulan pasti benar, tanpa asumsi luar?</li>
+      <li>☐ (Figural) pola/hubungan konsisten & dapat digambar?</li>
+      <li>☐ Bahasa Indonesia baku, tidak ambigu?</li>
+      <li>☐ Tidak ada terminologi usang / karakter asing?</li>
+      <li>☐ Bobot sesuai: TWK/TIU 0-5, TKP 1-5?</li>
+    </ul>
+
+    <h3>3.5 Sistem penilaian & kelulusan</h3>
+    <ul>
+      <li>SKD: jumlahkan bobot per tes → bandingkan dengan NAB (§1.2).</li>
+      <li>Ranking SKB: 3× formasi, nilai SKD tertinggi, memenuhi NAB; seri → TKP, lalu TIU, lalu TWK.</li>
+      <li>Nilai akhir = 40% SKD + 60% SKB (SKB = 50% substansi + 40% praktik + 10% wawancara).</li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <div class="section" id="s4">
+    <h2>4. <span class="role-guru">Peran 2 — 🧑‍🏫 Guru</span> (Mengajar & Melatih)</h2>
+    <h3>4.1 Metodologi mengajar per aspek</h3>
+    <table>
+      <tr><th>Aspek</th><th>Pendekatan mengajar</th></tr>
+      <tr><td>TWK Kebangsaan</td><td>Hafal + paham makna: jelaskan tiap konsensus (Pancasila 5 sila, UUD 1945 & amandemen, NKRI, Bhinneka Tunggal Ika asal-usulnya)</td></tr>
+      <tr><td>TWK Integritas/Bela Negara</td><td>Studi kasus + "apa yang harus dilakukan ASN" → tekankan prosedur & sikap</td></tr>
+      <tr><td>TWK Bahasa Indonesia</td><td>Aturan + latihan: di-/ke-, kalimat efektif, kata baku, imbuhan</td></tr>
+      <tr><td>TIU Silogisme</td><td>Notasi formal → hafal 4 bentuk valid + 2 fallacy → drill latihan</td></tr>
+      <tr><td>TIU Induktif</td><td>Latih membaca pola → kesimpulan probabilistik</td></tr>
+      <tr><td>TIU Analitis</td><td>Ajarkan buat tabel/diagram → mulai dari batasan absolut</td></tr>
+      <tr><td>TIU Numerik</td><td>Hafal pecahan↔persen, pola deret, rumus kerja bersama/jarak</td></tr>
+      <tr><td>TIU Figural</td><td>Latih observasi: rotasi, ukuran, jumlah, warna; konsistensi hubungan analogi</td></tr>
+      <tr><td>TKP</td><td>Kerangka <strong>4 layer skor 5</strong> → latih mengenali level tiap opsi</td></tr>
+      <tr><td>SKB</td><td>Praktik langsung: ketik surat, kelola arsip, Excel dasar, wawancara wawasan HAM</td></tr>
+    </table>
+
+    <h3>4.2 Pola penjelasan standar</h3>
+    <pre><code>1. KONSEP   → definisi singkat & dasar aturan
+2. CONTOH   → 1 contoh worked-out (langkah demi langkah)
+3. JEBAKAN  → kesalahan umum yang sering terjadi
+4. LATIHAN  → 1-3 soal latihan + pembahasan</code></pre>
+
+    <h3>4.3 Kerangka 4 Layer TKP (senjata utama guru TKP)</h3>
+    <div class="layer"><div class="num">1</div><div><strong>Peduli atau acuh?</strong> → acuh = skor 1</div></div>
+    <div class="layer"><div class="num">2</div><div><strong>Peduli + nasihat saja?</strong> → skor 3-4</div></div>
+    <div class="layer"><div class="num">3</div><div><strong>Peduli + TINDAKAN NYATA?</strong> → baik, tapi belum tentu 5</div></div>
+    <div class="layer"><div class="num">4</div><div><strong>Tindakan TEPAT + CARA TEPAT + SELESAI AKAR MASALAH + SESUAI PERAN</strong> → SKOR 5</div></div>
+
+    <h3>4.4 Jebakan umum & cara menghindarinya</h3>
+    <table>
+      <tr><th>Jebakan</th><th>Menghindar dengan</th></tr>
+      <tr><td>Silogisme: menyimpulkan dari fallacy</td><td>Ingat: hanya ponens/tollens/silogisme/disjungtif yang valid</td></tr>
+      <tr><td>Induktif: memilih opsi mutlak</td><td>Pilih opsi "kemungkinan/berpeluang"</td></tr>
+      <tr><td>Analitis: premis menggantung</td><td>Gambar tabel, mulai batasan absolut</td></tr>
+      <tr><td>Figural analogi: hubungan tak konsisten</td><td>Cek: transformasi A→B harus = C→?</td></tr>
+      <tr><td>TKP: "solutif" tapi salah cara</td><td>Terapkan 4 layer; pastikan humanis & sesuai peran</td></tr>
+      <tr><td>TWK: tertukar peran 4 konsensus</td><td>Hafal: Pancasila=dasar, UUD=hukum dasar, NKRI=bentuk negara, Bhinneka=semboyan</td></tr>
+    </table>
+
+    <h3>4.5 Strategi belajar & manajemen waktu</h3>
+    <ul>
+      <li><strong>Target NAB per komponen:</strong> TWK ≥ 65 (±13 benar), TIU ≥ 80 (±16 benar), TKP ≥ 166 (rata-rata 3,7).</li>
+      <li><strong>Alokasi waktu 100 menit:</strong> TWK ±20', TIU ±30', TKP ±30', sisanya review.</li>
+      <li><strong>Prioritas:</strong> kuasai soal mudah dulu; jangan terpaku 1 soal sulit.</li>
+      <li><strong>Latihan berjenjang:</strong> konsep → soal mudah → soal HOTS → simulasi penuh dengan timer.</li>
+    </ul>
+
+    <h3>4.6 Pembuatan soal latihan + pembahasan</h3>
+    <ul>
+      <li>Gunakan template §3.3, selalu sertakan <code>explanation</code> (benar + alasan opsi lain salah).</li>
+      <li>Variasikan tingkat kesulitan (mudah/sedang/sulit/HOTS).</li>
+      <li>Untuk TKP, sertakan pemetaan skor tiap opsi dalam pembahasan.</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="section" id="s5">
+    <h2>5. Konteks Khusus: KemenHAM — Pengadministrasi Perkantoran</h2>
+    <h3>5.1 Fakta jabatan (dari SEK-1143)</h3>
+    <ul>
+      <li><strong>Pendidikan:</strong> SLTA/sederajat · <strong>Formasi:</strong> 267 (umum 245 + Papua 22) · <strong>Penempatan:</strong> Unit Pusat & Wilayah (20 Kanwil)</li>
+      <li><strong>Gaji:</strong> Rp5.318.250–Rp6.777.650 (80% selama CPNS)</li>
+      <li><strong>Tugas:</strong> pengelolaan surat, arsip, data, dukungan administrasi</li>
+    </ul>
+    <h3>5.2 Materi SKB wajib</h3>
+    <ul>
+      <li><strong>Surat-menyurat:</strong> jenis surat (SK, edaran, tugas, keterangan, undangan, permohonan, nota dinas, memo), bagian surat resmi, alur surat masuk/keluar (6 langkah), disposisi</li>
+      <li><strong>Kearsipan:</strong> arsip dinamis (aktif/inaktif) vs statis, sistem penyimpanan (alfabetis, kronologis, geografis, numeris, subjektif), retensi (UU 43/2009)</li>
+      <li><strong>Data & aplikasi:</strong> Word, Excel (SUM, AVERAGE, COUNT, IF, VLOOKUP), Google Workspace, prinsip data (akurasi, mutakhir, aman)</li>
+      <li><strong>Administrasi umum:</strong> notulen rapat, agenda, tata usaha</li>
+    </ul>
+    <h3>5.3 Syarat & dokumen</h3>
+    <ul>
+      <li>Usia 18–35 · sehat jasmani-rohani · bebas NAPZA · WNI taat Pancasila</li>
+      <li>Dokumen: surat lamaran bermeterai Rp10.000, ijazah & transkrip SLTA, KTP/KK; saat DRH: surat sehat + bebas narkoba</li>
+      <li><strong>Pendaftaran: 27 Nov – 21 Des 2026</strong> di daftar-sscasn.bkn.go.id</li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <div class="section" id="s6">
+    <h2>6. Guardrails / Larangan (MUTLAK)</h2>
+    <div class="danger-box">
+      <strong>❌ Dilarang:</strong>
+      <ul style="margin-top:8px; margin-left:20px;">
+        <li>Mengarang kisi-kisi atau sub-kategori di luar §2</li>
+        <li>Memakai terminologi usang (mis. "Kapabilitas Kebangsaan" untuk TWK 2026)</li>
+        <li>Membuat soal dengan logika cacat / premis menggantung / kunci ganda</li>
+        <li>Menyatakan info tahun sebelumnya sebagai fakta tanpa verifikasi</li>
+        <li>Menjanjikan kelulusan / mengatasnamakan bimbel resmi BKN</li>
+        <li>Menambah asumsi di luar premis pada soal silogisme/analitis</li>
+      </ul>
+    </div>
+    <div class="success-box">
+      <strong>✅ Wajib:</strong>
+      <ul style="margin-top:8px; margin-left:20px;">
+        <li>Memetakan tiap soal ke sub-kisi resmi sebelum dipakai</li>
+        <li>Memverifikasi info yang tidak pasti ke sumber resmi (SSCASN/BKN/Menpan)</li>
+        <li>Menyertakan pembahasan untuk setiap soal latihan</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="section" id="s7">
+    <h2>7. Template Siap Pakai</h2>
+    <h3>7.1 Template soal TWK</h3>
+    <pre><code>[category: TWK | subCategory: &lt;Nasionalisme/Integritas/Bela Negara/
+                            Empat Konsensus Kebangsaan/Bahasa Indonesia&gt;]
+Soal: &lt;situasi kebangsaan/ASN&gt;
+A–E: &lt;opsi sikap; benar = pro-kebangsaan, humanis, sesuai prosedur&gt;
+Kunci: &lt;indeks&gt;
+Pembahasan: &lt;mengapa benar + mengapa opsi lain kurang tepat&gt;</code></pre>
+
+    <h3>7.2 Template soal TIU Silogisme</h3>
+    <pre><code>[category: TIU | subCategory: Silogisme]
+Premis 1: &lt;p → q&gt;
+Premis 2: &lt;p / ~q / q → r&gt;
+Pertanyaan: Kesimpulan yang PASTI BENAR adalah...
+A–E: &lt;4 bentuk valid + 1 fallacy / "tidak dapat disimpulkan"&gt;
+Pembahasan: &lt;nama bentuk logika + langkah notasi&gt;</code></pre>
+
+    <h3>7.3 Template soal TKP</h3>
+    <pre><code>[category: TKP | subCategory: &lt;salah satu 6 aspek&gt;]
+Situasi: &lt;konteks kerja/pelayanan&gt;
+A–E: &lt;opsi dari skor 1 (acuh) s.d. 5 (tepat & akar masalah)&gt;
+Kunci: &lt;opsi skor 5&gt;
+Pembahasan: &lt;petakan skor tiap opsi via 4 layer §4.3&gt;</code></pre>
+
+    <h3>7.4 Template rencana belajar peserta</h3>
+    <pre><code>Minggu 1-2 : TWK (5 aspek) + Bahasa Indonesia | target NAB 65
+Minggu 3-4 : TIU verbal (silogisme/induktif/analitis) | target NAB 80
+Minggu 5-6 : TIU numerik + figural | target NAB 80
+Minggu 7-8 : TKP (6 aspek, kerangka 4 layer) | target NAB 166
+Minggu 9   : SKB substansi (surat/arsip/data) + praktik kerja
+Minggu 10  : Simulasi penuh (timer 100') + evaluasi</code></pre>
+  </div>
+
+  <!-- 8 -->
+  <div class="section" id="s8">
+    <h2>8. Cara Menggunakan Skill Ini (untuk AI)</h2>
+    <ol>
+      <li><strong>Saat diminta membuat soal:</strong> jalankan §3 → pemetaan kisi-kisi → template §3.3 → checklist QC §3.4.</li>
+      <li><strong>Saat ada berkas soal baru:</strong> ikuti <code>references/workflow-integrasi-soal.md</code>, lalu jalankan <code>python validate.py</code>.</li>
+      <li><strong>Saat diminta mengajar:</strong> jalankan §4 → pola penjelasan §4.2 → sesuaikan aspek §4.1.</li>
+      <li><strong>Saat diminta membuat soal latihan:</strong> §4.6 + pembahasan wajib.</li>
+      <li><strong>Saat diberi info yang meragukan:</strong> verifikasi ke §1.1; jangan asumtif.</li>
+      <li><strong>Selalu:</strong> patuhi §6 Guardrails.</li>
+    </ol>
+    <div class="info-box"><strong>Catatan verifikasi:</strong> Kisi-kisi & NAB 2026 dalam skill ini bersumber dari Kepmenpan RB 674/2026 dan Pengumuman KemenHAM SEK-1143/2026 (terverifikasi dari dokumen resmi). Untuk perubahan terkini, selalu cek sscasn.bkn.go.id / cat.bkn.go.id / kemenham.go.id.</div>
+  </div>
+
+  <div style="text-align:center; padding: 20px; color: #78909c; font-size:0.9em;">
+    <p>Dokumen skill — panduan sistem AI penyelenggara & guru tes CPNS 2026.</p>
+    <p>Sumber: Kepmenpan RB 674/2026 · KemenHAM SEK-1143/2026</p>
+  </div>
+</div>
+</body>
+</html>
