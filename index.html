@@ -514,7 +514,7 @@
   .prak-tips { background:#e8f5e9; border-left:4px solid #4caf50; padding:10px 14px; border-radius:0 8px 8px 0; margin-top:8px; font-size:.88em; }
 
   /* ===== LATIH MENGETIK >=40 WPM ===== */
-  .typing-target { margin:10px 0; font-size:1em; }
+  .typing-target { margin:10px 0; font-size:1em; white-space:pre-wrap; overflow-wrap:break-word; word-break:normal; }
   .typ-ok { color:#a5d6a7; }
   .typ-bad { color:#ef9a9a; background:#5d4037; border-radius:2px; }
   .typ-cur { background:#fff59d; color:#263238; border-radius:2px; }
@@ -26965,7 +26965,9 @@ function typingRenderTarget() {
   let html = '';
   for (let i = 0; i < typingText.length; i++) {
     const raw = typingText[i];
-    const ch = raw === ' ' ? '&nbsp;' : esc(raw);
+    // Spasi dirender apa adanya (BUKAN &nbsp;) + white-space:pre-wrap supaya
+    // browser boleh memenggal baris di spasi — teks tidak meluap keluar kotak.
+    const ch = esc(raw);
     if (i < typed.length) {
       html += typed[i] === raw ? `<span class="typ-ok">${ch}</span>` : `<span class="typ-bad">${ch}</span>`;
     } else if (i === typed.length) {
