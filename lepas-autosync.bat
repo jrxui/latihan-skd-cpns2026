@@ -1,7 +1,5 @@
 @echo off
+cd /d "%~dp0"
 title Lepas Auto-Sync GitHub
-schtasks /delete /tn "AutoSync-GitHub-SKD" /f
-echo.
-echo Auto-sync dilepas dari Task Scheduler.
-echo (Watcher yang sedang jalan akan berhenti saat PC di-restart/logoff.)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto-sync-stop.ps1"
 pause
