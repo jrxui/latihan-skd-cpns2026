@@ -423,6 +423,7 @@
   #quizPage.cat-mode > #questionCounter, #quizPage.cat-mode > #subCategory,
   #quizPage.cat-mode > #questionText, #quizPage.cat-mode > #figuralArea, #quizPage.cat-mode > #gridArea,
   #quizPage.cat-mode > .options, #quizPage.cat-mode > .explanation,
+  #quizPage.cat-mode > #practiceNavPanel, #quizPage.cat-mode > #peekBanner,
   #quizPage.cat-mode > .quiz-actions { display: none !important; }
 
   .cat-topbar { display: flex; align-items: center; gap: 16px; background: #0d47a1; color: #fff; padding: 12px 18px; border-radius: 8px 8px 0 0; }
@@ -528,6 +529,27 @@
   .typing-badge { display:inline-block; padding:6px 16px; border-radius:999px; font-weight:800; }
   .typing-badge.pass { background:#e8f5e9; color:#2e7d32; border:2px solid #2e7d32; }
   .typing-badge.fail { background:#ffebee; color:#c62828; border:2px solid #c62828; }
+
+  /* ===== PRAKTIK: NAVIGASI NOMOR + INTIP JAWABAN + SELESAI ===== */
+  .practice-nav { background:#f5f8fc; border:1px solid #d7dfe9; border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+  .practice-nav-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .practice-nav-title { font-weight:800; color:#0d47a1; }
+  .practice-nav-info { color:#666; font-size:.85em; font-weight:600; }
+  .practice-nav-legend { display:flex; gap:12px; flex-wrap:wrap; font-size:.78em; color:#555; }
+  .practice-nav-legend i { width:12px; height:12px; border-radius:3px; display:inline-block; border:1px solid #bdbdbd; vertical-align:-1px; margin-right:4px; }
+  .practice-nav-legend i.ans { background:#2e7d32; border-color:#2e7d32; }
+  .practice-nav-legend i.pek { background:#ef6c00; border-color:#ef6c00; }
+  .practice-nav-legend i.cur { background:#fff; border:2px solid #1565c0; }
+  .practice-navgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:7px; max-height:230px; overflow-y:auto; }
+  .practice-navgrid button { aspect-ratio:1; border:1px solid #cfd8e3; background:#fff; border-radius:7px; font-weight:700; cursor:pointer; font-size:.85em; color:#333; padding:0; transition:transform .1s; }
+  .practice-navgrid button:hover { transform:scale(1.07); }
+  .practice-navgrid button.answered { background:#2e7d32; border-color:#2e7d32; color:#fff; }
+  .practice-navgrid button.peeked { background:#ef6c00; border-color:#e65100; color:#fff; }
+  .practice-navgrid button.active { outline:3px solid #1565c0; outline-offset:1px; }
+  .peek-banner { background:#fff8e1; border-left:4px solid #f9a825; padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-weight:600; color:#6d4c41; }
+  .peek-hint { outline:3px solid #f9a825 !important; outline-offset:-1px; }
+  .btn-peek { background:#f9a825; color:#4e342e; }
+  .quiz-actions > div { flex-wrap:wrap; }
 
 
   /* ===== ANALITIK IRT PRIBADI ===== */
@@ -808,13 +830,29 @@
       <div class="progress-fill" id="progressFill" style="width: 0%"></div>
     </div>
     <div style="margin-bottom:15px; color:#666; font-size:0.9em;" id="questionCounter">Soal 1 dari 10</div>
-    
+
+    <div id="practiceNavPanel" class="practice-nav hidden">
+      <div class="practice-nav-head">
+        <span class="practice-nav-title">🔢 Navigasi Soal</span>
+        <span class="practice-nav-info" id="practiceNavInfo"></span>
+        <span class="practice-nav-legend">
+          <span><i class="ans"></i>Terjawab</span>
+          <span><i class="pek"></i>Dintip</span>
+          <span><i class="cur"></i>Sedang dibuka</span>
+        </span>
+        <button class="btn btn-secondary" style="padding:4px 12px;" onclick="togglePracticeNav()">✕ Tutup</button>
+      </div>
+      <div class="practice-navgrid" id="practiceNavGrid"></div>
+    </div>
+
     <div class="question-category" id="subCategory">Nasionalisme</div>
     <div class="question-text" id="questionText"></div>
     <div id="figuralArea"></div>
     <div id="gridArea"></div>
     
     <ul class="options" id="optionsList"></ul>
+
+    <div id="peekBanner" class="peek-banner hidden"></div>
     
     <div class="explanation" id="explanation">
       <h4>💡 Pembahasan</h4>
@@ -824,9 +862,11 @@
     <div class="quiz-actions">
       <button class="btn btn-secondary" onclick="goToMenu()">← Kembali ke Menu</button>
       <div>
+        <button class="btn btn-peek" id="peekBtn" onclick="peekAnswer()">👁 Intip Jawaban</button>
+        <button class="btn btn-secondary" id="navToggleBtn" onclick="togglePracticeNav()">🔢 Nomor</button>
         <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>← Sebelumnya</button>
         <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
-        <button class="btn btn-success hidden" id="submitBtn" onclick="showResults()">Selesai & Lihat Hasil</button>
+        <button class="btn btn-success" id="submitBtn" onclick="askFinishPractice()">✔ Selesai</button>
       </div>
     </div>
   </div>
