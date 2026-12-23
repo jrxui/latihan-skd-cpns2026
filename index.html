@@ -26615,7 +26615,7 @@ function goToMenu() {
 function startQuiz(mode) {
   currentMode = mode;
   resetTimeTracking();
-  const brandSpan = document.querySelector('.cat-brand span');
+  const brandSpan = typeof document.querySelector === 'function' ? document.querySelector('.cat-brand span') : null;
   if (brandSpan) brandSpan.textContent = 'SIMULASI SKD CPNS 2026';
 
   if (mode === 'FULL') {
@@ -26689,7 +26689,7 @@ function startQuiz(mode) {
     document.getElementById('quizPage').classList.add('cat-mode');
     document.getElementById('catIntro').classList.add('hidden');
     document.getElementById('catExam').classList.remove('hidden');
-    const brandSkm = document.querySelector('.cat-brand span');
+    const brandSkm = typeof document.querySelector === 'function' ? document.querySelector('.cat-brand span') : null;
     if (brandSkm) brandSkm.textContent = 'SIMULASI SKB — PENGADMINISTRASI PERKANTORAN';
     quizStarted = true;
     startTimer();
