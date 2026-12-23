@@ -26452,10 +26452,12 @@ const CAT_PLAN = { TWK: 30, TIU: 35, TKP: 45 };       // 110 butir
 const CAT_NAB  = { TWK: 65, TIU: 80, TKP: 166 };      // NAB per tes
 const CAT_TOTAL_NAB = 311;                            // kumulatif
 const CAT_DURATION = 100 * 60;                        // 100 menit
+const SKB_SIM_COUNT = 100;                            // Simulasi SKB: 100 soal strata 4 sub-kategori
+const SKB_SIM_DURATION = 90 * 60;                     // 90 menit
 
 // ---------- LEVEL KESULITAN & CAT ROLLING (10 PUTARAN) ----------
 const DIFF_TIERS = ['mudah', 'menengah', 'cukup-sulit', 'sulit'];
-const ROLLING_ROUNDS = 10;
+const ROLLING_ROUNDS = 20;
 let rollingMode = false;
 let rollingRound = 0;
 let rollingUsed = new Set();
@@ -26491,9 +26493,9 @@ function assignDifficulty() {
 }
 
 function rollingTierForRound(r) {
-  if (r <= 2) return 'mudah';
-  if (r <= 4) return 'menengah';
-  if (r <= 6) return 'cukup-sulit';
+  if (r <= 4) return 'mudah';
+  if (r <= 8) return 'menengah';
+  if (r <= 14) return 'cukup-sulit';
   return 'sulit';
 }
 
@@ -26575,6 +26577,8 @@ function goToMenu() {
 function startQuiz(mode) {
   currentMode = mode;
   resetTimeTracking();
+  const brandSpan = document.querySelector('.cat-brand span');
+  if (brandSpan) brandSpan.textContent = 'SIMULASI SKD CPNS 2026';
 
   if (mode === 'FULL') {
     currentSubCategory = null;
@@ -26587,10 +26591,14 @@ function startQuiz(mode) {
         picked = rollingSelect(questionBank[cat], CAT_PLAN[cat], rollingRound);
         picked.forEach(q => rollingUsed.add(q._id));
       } else {
-        picked = shuffleArray([...questionBank[cat]]).slice(0, CAT_PLAN[cat]);
+        picked = stratifiedPick(questionBank[cat], CAT_PLAN[cat]);
       }
       questions.push(...picked);
     });
+  } else if (mode === 'SKBSIM') {
+    currentSubCategory = null;
+    // Simulasi SKB: 100 soal strata 4 sub-kategori (25 masing-masing)
+    questions = stratifiedPick(questionBank['SKB'], SKB_SIM_COUNT);
   } else {
     const pool = questionBank[mode];
     questions = currentSubCategory
@@ -26607,7 +26615,7 @@ function startQuiz(mode) {
   userAnswers = new Array(questions.length).fill(null);
   flagged = new Array(questions.length).fill(false);
   secondsElapsed = 0;
-  timeLimitSeconds = (mode === 'FULL') ? CAT_DURATION : 0;
+  timeLimitSeconds = (mode === 'FULL') ? CAT_DURATION : (mode === 'SKBSIM') ? SKB_SIM_DURATION : 0;
   quizStarted = false;
 
   document.getElementById('menuPage').classList.add('hidden');
@@ -26639,6 +26647,15 @@ function startQuiz(mode) {
       document.getElementById('catExam').classList.add('hidden');
       catCheckRules();
     }
+  } else if (mode === 'SKBSIM') {
+    document.getElementById('quizPage').classList.add('cat-mode');
+    document.getElementById('catIntro').classList.add('hidden');
+    document.getElementById('catExam').classList.remove('hidden');
+    const brandSkm = document.querySelector('.cat-brand span');
+    if (brandSkm) brandSkm.textContent = 'SIMULASI SKB — PENGADMINISTRASI PERKANTORAN';
+    quizStarted = true;
+    startTimer();
+    renderQuestion();
   } else {
     document.getElementById('quizPage').classList.remove('cat-mode');
     document.getElementById('catIntro').classList.add('hidden');
@@ -27723,6 +27740,29 @@ function shuffleArray(arr) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+// Sampling strata sub-kategori (alokasi largest-remainder):
+// satu sesi CAT = mini-representasi semua sub-kisi secara proporsional.
+function stratifiedPick(pool, n) {
+  if (!pool || pool.length === 0) return [];
+  if (pool.length <= n) return shuffleArray([...pool]);
+  const groups = {};
+  pool.forEach(q => { (groups[q.subCategory] = groups[q.subCategory] || []).push(q); });
+  Object.keys(groups).forEach(k => { groups[k] = shuffleArray(groups[k]); });
+  const keys = Object.keys(groups);
+  const total = pool.length;
+  const alloc = keys.map(k => {
+    const exact = n * groups[k].length / total;
+    return { k, q: Math.floor(exact), rem: exact - Math.floor(exact) };
+  });
+  let used = alloc.reduce((s, a) => s + a.q, 0);
+  alloc.slice().sort((x, y) => y.rem - x.rem).forEach(a => {
+    if (used < n) { a.q++; used++; }
+  });
+  const picked = [];
+  alloc.forEach(a => { picked.push(...groups[a.k].slice(0, a.q)); });
+  return shuffleArray(picked);
 }
 
 function startTimer() {
