@@ -1,4 +1,4 @@
-// Tes mode CAT Rolling 10 putaran: seleksi, anti-pengulangan, progresi level.
+// Tes mode CAT Rolling 20 putaran: seleksi, anti-pengulangan, progresi level.
 const fs = require('fs'), vm = require('vm');
 const html = fs.readFileSync('C:\\Users\\astut\\OneDrive\\Documents\\Default Project\\latihan-skd-cpns2026\\index.html', 'utf-8');
 let s = html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -40,9 +40,13 @@ check('Semua soal punya _id unik', new Set(all.map(q=>q._id)).size === all.lengt
 
 console.log('\n=== 2. PROGRESI LEVEL PER PUTARAN ===');
 check('Putaran 1 = mudah', R.tierForRound(1)==='mudah');
-check('Putaran 3 = menengah', R.tierForRound(3)==='menengah');
-check('Putaran 5 = cukup-sulit', R.tierForRound(5)==='cukup-sulit');
-check('Putaran 9 = sulit', R.tierForRound(9)==='sulit');
+check('Putaran 4 = mudah', R.tierForRound(4)==='mudah');
+check('Putaran 5 = menengah', R.tierForRound(5)==='menengah');
+check('Putaran 8 = menengah', R.tierForRound(8)==='menengah');
+check('Putaran 9 = cukup-sulit', R.tierForRound(9)==='cukup-sulit');
+check('Putaran 14 = cukup-sulit', R.tierForRound(14)==='cukup-sulit');
+check('Putaran 15 = sulit', R.tierForRound(15)==='sulit');
+check('Putaran 20 = sulit', R.tierForRound(20)==='sulit');
 
 console.log('\n=== 3. PUTARAN 1 ===');
 R.startRollingCAT();
@@ -67,17 +71,17 @@ const overlap = qs2.filter(q => usedAfter1.has(q._id));
 check('Tidak mengulang soal putaran 1', overlap.length===0, `overlap ${overlap.length}`);
 check('rollingUsed bertambah jadi 220', R.getUsed().size===220, String(R.getUsed().size));
 
-console.log('\n=== 5. BEBERAPA PUTARAN LAGI (mechanism) ===');
+console.log('\n=== 5. SEMUA 20 PUTARAN (mechanism + reuse) ===');
 let okAll = true;
-for (let r=3; r<=10; r++) {
+for (let r=3; r<=20; r++) {
   R.nextRollingRound();
   const n = R.getQuestions().length;
   if (n !== 110) okAll = false;
 }
-check('Semua putaran tetap menghasilkan 110 soal (bank cukup/tidak crash)', okAll);
-check('Putaran terakhir = 10', R.getRound()===10);
+check('Semua 20 putaran tetap menghasilkan 110 soal (reuse saat bank habis, tidak crash)', okAll);
+check('Putaran terakhir = 20', R.getRound()===20);
 const bankSize = R.bank.TWK.length + R.bank.TIU.length + R.bank.TKP.length;
-console.log('  Bank TWK+TIU+TKP =', bankSize, '| used setelah 10 putaran =', R.getUsed().size);
+console.log('  Bank TWK+TIU+TKP =', bankSize, '| used setelah 20 putaran =', R.getUsed().size);
 check('Used <= bank (reuse bila bank habis)', R.getUsed().size <= bankSize);
 
 console.log('\n=== 6. STOP ===');
