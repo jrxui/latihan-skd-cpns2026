@@ -733,9 +733,9 @@
       </div>
       <div class="menu-item" onclick="startRollingCAT()">
         <div class="icon">🔁</div>
-        <h3>CAT Rolling 10 Putaran</h3>
+        <h3>CAT Rolling 20 Putaran</h3>
         <p>Mudah → sulit, soal tidak berulang</p>
-        <div class="stat">10 putaran × 110 soal | proksi level</div>
+        <div class="stat">20 putaran × 110 soal | cakupan ~97% bank SKD</div>
       </div>
       <div class="menu-item" onclick="openAnalytics()">
         <div class="icon">📊</div>
@@ -748,6 +748,12 @@
         <h3>Simulasi CAT SKD</h3>
         <p>110 soal · 100 menit · sesuai kisi-kisi resmi</p>
         <div class="stat">TWK 30 · TIU 35 · TKP 45 | Max 550 | NAB 311</div>
+      </div>
+      <div class="menu-item" onclick="startSKBSim()">
+        <div class="icon">🗂️</div>
+        <h3>Simulasi SKB</h3>
+        <p>100 soal · 90 menit · strata 4 sub-kategori</p>
+        <div class="stat">Surat · Kearsipan · Data · Dukungan Adm | Max 500</div>
       </div>
     </div>
   </div>
@@ -1009,6 +1015,17 @@
       <div class="cat-modal-actions">
         <button class="cat-btn-back" onclick="closeFinishPractice()">Kembali Mengerjakan</button>
         <button class="cat-btn-yes" onclick="confirmFinishPractice()">Ya, Selesaikan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="skbSimModal" class="cat-modal hidden">
+    <div class="cat-modal-card">
+      <h3>🗂️ Simulasi SKB</h3>
+      <p id="skbSimInfo"></p>
+      <div class="cat-modal-actions">
+        <button class="cat-btn-back" onclick="cancelSKBSim()">Batal</button>
+        <button class="cat-btn-yes" onclick="confirmSKBSim()">Mulai Ujian SKB →</button>
       </div>
     </div>
   </div>
@@ -26574,6 +26591,8 @@ function goToMenu() {
   if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
   document.getElementById('typingPage').classList.add('hidden');
   document.getElementById('strategiPage').classList.add('hidden');
+  const skbSimMenu = document.getElementById('skbSimModal');
+  if (skbSimMenu) skbSimMenu.classList.add('hidden');
   const pfMenu = document.getElementById('practiceFinish');
   if (pfMenu) pfMenu.classList.add('hidden');
   updateTypingStat();
@@ -28192,7 +28211,7 @@ function showResults() {
     const passed = pct >= 70;
     badge.textContent = `Nilai SKB simulasi: ${totalScore}/${maxScore} (${pct}%) — ${passed ? '✅ di atas garis 70%' : '❌ di bawah garis 70%'}`;
     badge.className = `result-badge ${passed ? 'pass' : 'fail'}`;
-    infoEl.innerHTML = '<strong>🗂️ Simulasi SKB:</strong> 100 soal strata 4 sub-kategori (25 masing-masing: Pengelolaan Surat, Kearsipan, Pengelolaan Data, Dukungan Administrasi), durasi 90 menit. Benar = 5, salah/kosong = 0, nilai maks 500. Garis 70% adalah patokan latihan — standar resmi SKB mengikuti pengumuman instansi. Ingat: nilai akhir combines SKD 40% + SKB 60%.';
+    infoEl.innerHTML = '<strong>🗂️ Simulasi SKB:</strong> 100 soal strata 4 sub-kategori (25 masing-masing: Pengelolaan Surat, Kearsipan, Pengelolaan Data, Dukungan Administrasi), durasi 90 menit. Benar = 5, salah/kosong = 0, nilai maks 500. Garis 70% adalah patokan latihan — standar resmi SKB mengikuti pengumuman instansi. Ingat: nilai akhir = 40% SKD + 60% SKB.';
   } else {
     const nabRatio = 311 / 550;
     const nabTarget = Math.ceil(maxScore * nabRatio);
