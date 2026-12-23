@@ -628,7 +628,7 @@
   <div class="header">
     <h1>📝 Simulasi SKD CPNS 2026</h1>
     <p>Berdasarkan Keputusan Menpan RB No. 674 Tahun 2026</p>
-    <div class="badge">🎯 967 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
+    <div class="badge">🎯 2207 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
   </div>
 
   <!-- MENU UTAMA -->
@@ -651,19 +651,19 @@
         <div class="icon">🏛️</div>
         <h3>TWK</h3>
         <p>Tes Wawasan Kebangsaan</p>
-        <div class="stat">5 sub-kategori | 874 soal | Max 4370 poin</div>
+        <div class="stat">5 sub-kategori | 894 soal | Max 4470 poin</div>
       </div>
       <div class="menu-item" onclick="showSubCategories('TIU')">
         <div class="icon">🧠</div>
         <h3>TIU</h3>
         <p>Tes Intelegensia Umum</p>
-        <div class="stat">10 sub-kategori | 725 soal | Max 3625 poin</div>
+        <div class="stat">10 sub-kategori | 780 soal | Max 3900 poin</div>
       </div>
       <div class="menu-item" onclick="showSubCategories('TKP')">
         <div class="icon">👤</div>
         <h3>TKP</h3>
         <p>Tes Karakteristik Pribadi</p>
-        <div class="stat">6 sub-kategori | 300 soal | Max 1500 poin</div>
+        <div class="stat">6 sub-kategori | 333 soal | Max 1665 poin</div>
       </div>
       <div class="menu-item" onclick="showSubCategories('SKB')">
         <div class="icon">📂</div>
@@ -14344,6 +14344,308 @@ const questionBank = {
       correct: 1,
       explanation: "Kalimat majemuk setara menggabungkan dua klausa setara dengan 'dan'. Pilihan lain berupa majemuk bertingkat dengan 'karena', 'ketika', 'meskipun', dan 'agar'.",
       difficulty: "cukup-sulit"
+    },
+    // === BATCH FILE LAMPIRAN (TWK: 20 soal) ===
+    // Sumber: file latihan terlampir user; dedup vs bank existing lolos 0 duplikat
+    {
+      category: "TWK",
+      subCategory: "Nasionalisme",
+      question: "Sebuah pemerintah daerah merancang jaringan transportasi publik baru. Tim teknis mengusulkan agar seluruh anggaran difokuskan ke kawasan pusat bisnis karena tingkat pengembalian modalnya tinggi, sementara wilayah kepulauan kecil di daerah tersebut belum memiliki akses layak ke puskesmas dan sekolah. Sikap yang paling mencerminkan nilai nasionalisme dalam mengambil keputusan adalah ....",
+      options: [
+        "A. Menyetujui usulan tim teknis agar pendapatan daerah meningkat cepat lalu membangun wilayah kepulauan lima tahun kemudian.",
+        "B. Mengalokasikan anggaran secara adil dengan memprioritaskan akses layanan dasar bagi wilayah kepulauan sebagai bagian utuh dari NKRI.",
+        "C. Menyerahkan pembangunan transportasi di wilayah kepulauan sepenuhnya kepada swasta agar anggaran daerah tetap efisien.",
+        "D. Memindahkan warga pulau kecil ke pusat kota agar pemerintah tidak perlu mengeluarkan biaya infrastruktur laut.",
+        "E. Menunda seluruh proyek transportasi hingga jumlah penduduk di wilayah kepulauan menyamai pusat bisnis."
+      ],
+      correct: 1,
+      explanation: "Kunci B. Nasionalisme menempatkan persatuan, keadilan sosial, dan pemerataan hak dasar warga di seluruh wilayah NKRI di atas pertimbangan untung-rugi semata. Rumus Nasionalisme: Pilih opsi yang mengutamakan pemerataan layanan dasar, persatuan bangsa, dan kepentingan nasional tanpa diskriminasi wilayah/golongan.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Nasionalisme",
+      question: "Menjelang pengadaan seragam dinas dan perlengkapan kantor, panitia menerima penawaran produk impor yang harganya 8% lebih murah dibanding produk UMKM lokal yang telah memenuhi standar mutu nasional (SNI). Keputusan yang paling tepat sesuai semangat nasionalisme adalah ....",
+      options: [
+        "A. Memilih produk impor semata-mata karena selisih harga lebih rendah sehingga menghemat anggaran.",
+        "B. Membagi pembelian secara acak tanpa mempertimbangkan standar mutu maupun asal produk.",
+        "C. Membeli produk UMKM lokal yang memenuhi standar mutu untuk menggerakkan ekonomi dalam negeri dan kemandirian bangsa.",
+        "D. Membatalkan pengadaan agar tidak terjadi perdebatan antara pendukung produk lokal dan impor.",
+        "E. Memilih produk impor lalu mengganti labelnya dengan merek lokal agar tampak mendukung UMKM."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Mendukung produk dalam negeri (P3DN) yang memenuhi standar mutu merupakan wujud nyata cinta tanah air dan penguatan kemandirian ekonomi nasional. Rumus Nasionalisme (Cinta Tanah Air): Selama memenuhi standar mutu dan aturan pengadaan, utamakan produk dalam negeri/UMKM lokal untuk memperkuat ekonomi nasional.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Nasionalisme",
+      question: "Di sebuah instansi yang pegawainya berasal dari berbagai daerah, muncul kecenderungan pegawai hanya mau bekerja satu tim dengan rekan sedaerah karena merasa lebih mudah berkomunikasi. Sebagai ketua tim, langkah paling mencerminkan nasionalisme adalah ....",
+      options: [
+        "A. Menyusun tim kerja lintas latar belakang daerah berdasarkan kompetensi dan membangun komunikasi inklusif dengan bahasa Indonesia.",
+        "B. Membiarkan pengelompokan tersebut karena kenyamanan pribadi lebih penting daripada keragaman tim.",
+        "C. Melarang seluruh pegawai menggunakan bahasa daerah bahkan saat waktu istirahat bersama keluarga di telepon.",
+        "D. Mengusulkan mutasi bagi pegawai yang berasal dari daerah minoritas agar kantor menjadi homogen.",
+        "E. Memberikan tugas-tugas strategis hanya kepada kelompok mayoritas agar koordinasi berjalan cepat."
+      ],
+      correct: 0,
+      explanation: "Kunci A. Nasionalisme menghargai keberagaman sekaligus merajut persatuan. Pembentukan tim berbasis kompetensi lintas daerah mencegah primordialisme sempit tanpa menindas identitas budaya. Rumus Nasionalisme (Anti Primordialisme): Tolak pengelompokan eksklusif berbasis suku/daerah; pilih kolaborasi inklusif berbasis kompetensi dan persatuan.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Nasionalisme",
+      question: "Sebuah situs cagar budaya lokal terancam tergusur oleh rencana pembangunan pusat perbelanjaan modern. Sikap ASN yang mencerminkan keseimbangan antara pembangunan dan nasionalisme adalah ....",
+      options: [
+        "A. Menyetujui pembongkaran situs cagar budaya demi mengejar target investasi jangka pendek.",
+        "B. Menolak seluruh bentuk investasi modern di daerah tersebut agar budaya lokal tidak berubah.",
+        "C. Membiarkan investor menentukan sendiri nasib situs cagar budaya tersebut.",
+        "D. Merekomendasikan penataan tata ruang yang melindungi cagar budaya sebagai identitas bangsa sekaligus mengarahkan investasi ke zona lain yang sesuai aturan.",
+        "E. Memindahkan sebagian batu situs ke ruang pajang mal lalu merobohkan bangunan utamanya."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Nasionalisme menjaga identitas dan warisan budaya bangsa sambil tetap mendorong kemajuan ekonomi secara tertib sesuai tata ruang dan hukum. Rumus Nasionalisme (Identitas Nasional): Pertahankan jati diri/warisan budaya bangsa tanpa bersikap anti-kemajuan—cari solusi berkelanjutan sesuai regulasi.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Integritas",
+      question: "Setelah proses tender pengadaan selesai secara transparan dan sah, pimpinan perusahaan pemenang mengirimkan parsel mewah ke rumah pribadi Anda sebagai 'ucapan terima kasih'. Tindakan yang paling berintegritas adalah ....",
+      options: [
+        "A. Menerimanya karena proses tender sudah selesai sehingga tidak memengaruhi keputusan sebelumnya.",
+        "B. Menerimanya lalu membagikannya kepada seluruh staf kantor agar tidak menikmati sendiri.",
+        "C. Meminta perusahaan mengganti parsel dengan sumbangan acara kantor tanpa pencatatan resmi.",
+        "D. Menyimpannya di gudang kantor tanpa melapor agar tidak menyinggung perasaan rekanan.",
+        "E. Menolak pemberian tersebut secara santun dan melaporkan upaya gratifikasi melalui saluran resmi instansi/UPG."
+      ],
+      correct: 4,
+      explanation: "Kunci E. Pemberian terkait jabatan/pekerjaan merupakan gratifikasi yang dilarang meskipun tender telah usai. Menolak secara santun dan melapor ke Unit Pengendali Gratifikasi (UPG) adalah standar integritas tertinggi. Rumus Integritas (Anti Gratifikasi): Tolak segala bentuk pemberian yang berhubungan dengan jabatan (baik sebelum maupun sesudah keputusan) dan laporkan sesuai prosedur.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Integritas",
+      question: "Dalam penyusunan laporan capaian kinerja tahunan, Anda menemukan bahwa satu indikator sebenarnya baru mencapai 84%, tetapi rekan tim menyarankan menuliskannya 90% agar unit kerja tetap mendapat predikat sangat baik. Sikap Anda yang paling tepat adalah ....",
+      options: [
+        "A. Mengikuti saran rekan demi menjaga nama baik unit kerja di hadapan pimpinan.",
+        "B. Menuliskan 90% dengan catatan kaki kecil agar tidak terlalu mencolok saat diaudit.",
+        "C. Melaporkan angka riil 84% disertai analisis kendala yang objektif dan rencana perbaikan terukur.",
+        "D. Menghapus indikator tersebut dari laporan tahunan agar tidak menurunkan rata-rata skor.",
+        "E. Meminta atasan menandatangani laporan tanpa memberi tahu selisih angka tersebut."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Integritas menuntut keselarasan antara fakta, perkataan, dan tindakan. Kejujuran pelaporan data disertai rencana perbaikan mencerminkan akuntabilitas sejati. Rumus Integritas (Kejujuran & Akuntabilitas): Jangan pernah memanipulasi data/laporan demi citra; sajikan fakta objektif + solusi perbaikan.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Integritas",
+      question: "Kerabat dekat Anda mendaftar pada seleksi terbuka yang mana Anda ditunjuk sebagai salah satu anggota panitia penilai wawancara. Langkah paling berintegritas adalah ....",
+      options: [
+        "A. Tetap menilai kerabat tersebut dengan janji dalam hati akan bersikap objektif.",
+        "B. Mengungkapkan potensi konflik kepentingan secara tertulis kepada ketua panitia dan mengundurkan diri dari penilaian peserta tersebut.",
+        "C. Memberikan nilai lebih rendah dari seharusnya agar tidak dicurigai melakukan nepotisme.",
+        "D. Meminta anggota panitia lain membantu meloloskan kerabat tersebut secara diam-diam.",
+        "E. Tidak memberi tahu siapa pun agar proses seleksi berjalan tanpa hambatan."
+      ],
+      correct: 1,
+      explanation: "Kunci B. Deklarasi konflik kepentingan (conflict of interest) dan menarik diri dari penilaian pihak yang memiliki hubungan keluarga merupakan prinsip utama integritas dan tata kelola pemerintahan yang bersih. Rumus Integritas (Konflik Kepentingan): Jika ada hubungan keluarga/pribadi dalam pengambilan keputusan resmi, wajib deklarasi terbuka dan mengundurkan diri dari proses penilaiannya.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Integritas",
+      question: "Anda menyadari telah melakukan kekeliruan input data anggaran yang menyebabkan selisih kecil pada draf laporan sebelum disahkan. Meski belum ada yang menyadarinya, tindakan yang menunjukkan integritas adalah ....",
+      options: [
+        "A. Segera mengakui kekeliruan tersebut, memperbaikinya berdasarkan bukti transaksi asli, dan menginformasikan revisinya kepada atasan/tim.",
+        "B. Membiarkannya karena selisihnya sangat kecil dan kemungkinan tidak terdeteksi.",
+        "C. Menyalahkan sistem aplikasi yang lambat agar kesalahan tidak dibebankan kepada Anda.",
+        "D. Menunggu sampai auditor menemukannya baru kemudian melakukan koreksi.",
+        "E. Menutup selisih tersebut dengan mengubah pos anggaran lain secara sepihak."
+      ],
+      correct: 0,
+      explanation: "Kunci A. Tanggung jawab pribadi dan keberanian mengakui serta memperbaiki kesalahan secara transparan adalah inti dari keteguhan moral dan integritas. Rumus Integritas (Tanggung Jawab): Akui kesalahan secara jujur, perbaiki berbasis bukti, dan komunikasikan transparan—jangan tutupi atau lempar kesalahan.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Bela Negara",
+      question: "Menjelang hari besar nasional, beredar luas video hasil rekayasa kecerdasan buatan (deepfake) yang memprovokasi warga untuk memboikot layanan publik dan memecah belah kerukunan antarumat. Wujud bela negara yang paling tepat bagi seorang ASN adalah ....",
+      options: [
+        "A. Menghapus aplikasi media sosial agar tidak terpapar informasi tersebut.",
+        "B. Membalas komentar di media sosial dengan bahasa emosional terhadap penyebar video.",
+        "C. Meneruskan video tersebut ke grup warga dengan keterangan 'entah benar atau tidak'.",
+        "D. Memverifikasi kebenaran informasi, tidak menyebarkan konten provokatif, melaporkan akun/konten ke kanal resmi, serta ikut menyebarkan klarifikasi berbasis fakta.",
+        "E. Membiarkannya saja karena urusan keamanan siber sepenuhnya tanggung jawab aparat keamanan."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Ancaman non-militer seperti disinformasi dan provokasi digital dihadapi melalui literasi digital, verifikasi fakta, pelaporan resmi, dan menjaga ketahanan sosial—bagian dari bela negara sesuai profesi. Rumus Bela Negara (Ancaman Non-Militer): Bela negara modern meliputi ketahanan informasi/siber—verifikasi, hentikan sebaran hoaks, laporkan, dan edukasi berbasis fakta.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Bela Negara",
+      question: "Ketika bencana banjir bandang memutus akses jalan di sebuah kabupaten, tenaga medis, insinyur pekerjaan umum, dan petugas logistik bekerja sesuai keahlian masing-masing dalam satu posko terpadu. Makna bela negara dari situasi tersebut adalah ....",
+      options: [
+        "A. Bela negara hanya dapat dilakukan oleh aparat bersenjata dalam kondisi perang.",
+        "B. Pengabdian sesuai profesi yang terkoordinasi merupakan wujud nyata bela negara untuk melindungi keselamatan bangsa.",
+        "C. Setiap profesi seharusnya mengerjakan tugas yang sama persis agar terlihat kompak.",
+        "D. Relawan sipil tidak perlu dilibatkan dalam penanganan bencana agar komando tetap tunggal.",
+        "E. Bela negara hanya diukur dari besarnya sumbangan dana yang diberikan kepada korban."
+      ],
+      correct: 1,
+      explanation: "Kunci B. Sesuai UU Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, salah satu bentuk bela negara adalah pengabdian sesuai profesi yang saling bersinergi melindungi warga. Rumus Bela Negara (Pengabdian Profesi): Setiap warga/ASN membela negara lewat kompetensi profesinya secara kolaboratif demi keselamatan masyarakat.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Bela Negara",
+      question: "Sebagai bentuk pelaksanaan nilai 'rela berkorban untuk bangsa dan negara', sikap ASN saat ditugaskan mendampingi program percepatan penurunan stunting di wilayah terpencil selama enam bulan adalah ....",
+      options: [
+        "A. Menerima penugasan dengan syarat tunjangan dinaikkan dua kali lipat terlebih dahulu.",
+        "B. Menolak secara halus dengan alasan keluarga belum terbiasa tinggal terpisah.",
+        "C. Menjalankan tugas sekadarnya agar segera bisa kembali ke kantor pusat.",
+        "D. Meminta rekan yang lebih junior menggantikan posisi penugasan tersebut.",
+        "E. Melaksanakan penugasan dengan penuh dedikasi, mempersiapkan kompetensi lapangan, dan membangun kolaborasi dengan kader setempat."
+      ],
+      correct: 4,
+      explanation: "Kunci E. Rela berkorban berarti bersedia mendahulukan kepentingan bangsa dan negara di atas kenyamanan pribadi, dijalankan secara profesional dan berdampak bagi masyarakat. Rumus Bela Negara (Rela Berkorban): Siap ditempatkan dan berkontribusi nyata demi kepentingan publik tanpa pamrih berlebihan.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Bela Negara",
+      question: "Salah satu nilai dasar bela negara adalah 'memiliki kemampuan awal bela negara', baik secara psikis maupun fisik. Contoh penerapan kemampuan awal bela negara secara psikis di lingkungan kerja pemerintahan adalah ....",
+      options: [
+        "A. Berlatih baris-berbaris setiap hari meski mengorbankan jam pelayanan masyarakat.",
+        "B. Mengikuti pelatihan menembak sebagai syarat utama kenaikan pangkat administratif.",
+        "C. Menjaga kecerdasan emosional, disiplin, ulet menghadapi tekanan kerja, serta tetap teguh pada etika pelayanan publik.",
+        "D. Menghindari seluruh tugas berisiko agar kondisi mental tetap tenang.",
+        "E. Mewajibkan seluruh pegawai mengikuti kegiatan fisik berat tanpa pemeriksaan kesehatan."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Kemampuan awal bela negara secara psikis meliputi kecerdasan emosional, spiritual, integritas, disiplin, keuletan, dan ketangguhan mental dalam menjalankan tugas negara. Rumus Bela Negara (Kemampuan Awal): Fisik = menjaga kesehatan/kebugaran; Psikis = disiplin, ulet, tangguh, cerdas secara emosional & etis.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Empat Konsensus Kebangsaan",
+      question: "Dalam musyawarah desa penentuan prioritas dana desa, sebagian warga bersikeras memaksakan usulannya karena merasa mewakili kelompok terbanyak, sementara usulan kelompok rentan tidak diberi ruang bicara. Jika dianalisis berdasarkan sila keempat Pancasila, sikap yang paling tepat adalah ....",
+      options: [
+        "A. Memfasilitasi musyawarah yang adil, mendengarkan seluruh aspirasi termasuk kelompok rentan, dan mengutamakan mufakat untuk kepentingan bersama.",
+        "B. Langsung melakukan pemungutan suara tanpa diskusi agar keputusan cepat selesai.",
+        "C. Menyerahkan keputusan sepenuhnya kepada kepala desa tanpa melibatkan warga agar tidak ribut.",
+        "D. Mengikuti kehendak kelompok terbanyak karena demokrasi selalu identik dengan dominasi mayoritas.",
+        "E. Membatalkan seluruh usulan warga dan mengembalikan dana desa ke kas daerah."
+      ],
+      correct: 0,
+      explanation: "Kunci A. Sila keempat Pancasila menekankan hikmat kebijaksanaan dalam permusyawaratan/perwakilan—menghargai suara semua pihak, tidak memaksakan kehendak, dan mengutamakan mufakat demi kebaikan bersama. Rumus Empat Konsensus (Pancasila Sila ke-4): Demokrasi Pancasila = musyawarah mufakat yang inklusif & bijaksana, bukan tirani mayoritas atau pemaksaan kehendak.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Empat Konsensus Kebangsaan",
+      question: "Seorang pejabat daerah menerbitkan surat edaran internal yang melarang warga menyampaikan kritik terhadap kualitas jalan rusak dengan alasan menjaga ketertiban umum. Ditinjau dari Pasal 28E ayat (3) dan Pasal 28J ayat (2) UUD 1945, penilaian yang paling tepat adalah ....",
+      options: [
+        "A. Surat edaran tersebut sah sepenuhnya karena pejabat daerah berwenang penuh membatasi hak warga demi ketertiban.",
+        "B. Kebebasan berpendapat dijamin konstitusi, dan pembatasannya hanya dapat ditetapkan dengan undang-undang berdasarkan pertimbangan konstitusional, bukan surat edaran sepihak.",
+        "C. Hak kebebasan berpendapat bersifat mutlak tanpa batas sehingga tidak dapat diatur oleh undang-undang apa pun.",
+        "D. Kritik warga hanya boleh disampaikan melalui pemilu lima tahun sekali agar pemerintahan stabil.",
+        "E. Surat edaran tersebut berlaku sah selama tidak diprotes oleh mayoritas warga daerah."
+      ],
+      correct: 1,
+      explanation: "Kunci B. Pasal 28E ayat (3) menjamin kebebasan berserikat, berkumpul, dan mengeluarkan pendapat, sementara Pasal 28J ayat (2) menegaskan bahwa pembatasan hak hanya boleh ditetapkan dengan undang-undang, bukan surat edaran sepihak. Rumus Empat Konsensus (UUD 1945 — HAM): Hak warga dijamin UUD 1945; pembatasannya WAJIB berdasarkan Undang-Undang (bukan aturan/klaim sepihak) dan sesuai syarat konstitusional.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Empat Konsensus Kebangsaan",
+      question: "Sebuah pemerintah daerah menerbitkan peraturan daerah yang mengenakan pungutan khusus bagi barang kebutuhan pokok dari provinsi lain sehingga menghambat arus distribusi nasional. Ditinjau dari prinsip NKRI dan otonomi daerah dalam Pasal 18 & 18A UUD 1945, kebijakan tersebut ....",
+      options: [
+        "A. Dibenarkan karena otonomi daerah memberi kewenangan mutlak kepada daerah mengatur wilayahnya secara terpisah.",
+        "B. Sah secara hukum selama disetujui oleh pengusaha lokal di daerah tersebut.",
+        "C. Merupakan bentuk kedaulatan penuh pemerintah daerah sebagaimana negara bagian dalam sistem federal.",
+        "D. Bertentangan dengan prinsip negara kesatuan karena otonomi daerah dijalankan dalam bingkai NKRI dan tidak boleh menghambat integrasi ekonomi nasional.",
+        "E. Hanya bisa dievaluasi setelah berlaku minimal sepuluh tahun."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Indonesia adalah Negara Kesatuan (Pasal 1 ayat 1 UUD 1945). Otonomi daerah bersifat luas, nyata, dan bertanggung jawab dalam bingkai NKRI, bukan kedaulatan terpisah yang menghambat kesatuan ekonomi nasional. Rumus Empat Konsensus (NKRI & Otonomi Daerah): Otonomi daerah ≠ negara federal; perda tidak boleh bertentangan dengan kepentingan umum, integrasi nasional, dan peraturan lebih tinggi.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Empat Konsensus Kebangsaan",
+      question: "Di sebuah kecamatan yang warganya multikultural, terjadi perbedaan jadwal kegiatan keagamaan dan festival budaya lokal di lapangan umum yang sama. Penerapan prinsip Bhinneka Tunggal Ika yang paling tepat adalah ....",
+      options: [
+        "A. Melarang kedua kegiatan tersebut agar tidak menimbulkan gesekan sosial.",
+        "B. Hanya mengizinkan kegiatan kelompok yang paling lama bermukim di kecamatan tersebut.",
+        "C. Menyelenggarakan dialog lintas tokoh untuk mengatur jadwal dan pemanfaatan ruang publik secara adil dan saling menghormati.",
+        "D. Menyeragamkan seluruh kegiatan budaya menjadi satu bentuk acara saja agar tidak ada perbedaan.",
+        "E. Menyerahkan penggunaan lapangan kepada pihak yang mampu membayar sewa paling tinggi."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Bhinneka Tunggal Ika mengakui dan menghormati keberagaman sekaligus membangun persatuan melalui dialog, toleransi, dan keadilan akses ruang publik. Rumus Empat Konsensus (Bhinneka Tunggal Ika): Berbeda-beda tetapi tetap satu = kelola keberagaman lewat dialog setara & keadilan, bukan penyeragaman atau diskriminasi.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Bahasa Indonesia",
+      question: "Perhatikan paragraf berikut: (1) Dinas kesehatan kota memperluas layanan skrining penyakit tidak menular di puskesmas. (2) Melalui program tersebut memudahkan warga memantau tekanan darah dan gula darah secara rutin. (3) Selain itu, kader posyandu dilatih mencatat hasil pemeriksaan secara digital. (4) Dengan pencatatan terpadu, risiko komplikasi dapat dideteksi lebih dini. Kalimat yang tidak efektif pada paragraf di atas ditunjukkan oleh nomor ....",
+      options: [
+        "A. Kalimat (1)",
+        "B. Kalimat (2)",
+        "C. Kalimat (3)",
+        "D. Kalimat (4)",
+        "E. Semua kalimat sudah efektif"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Kalimat (2) tidak memiliki subjek karena diawali kata depan 'Melalui' (sehingga 'Melalui program tersebut' menjadi Keterangan, diikuti langsung Predikat 'memudahkan'). Perbaikan: hapus kata 'Melalui' sehingga 'Program tersebut' menjadi Subjek. Rumus Kalimat Efektif #1 (Wajib S–P): Subjek tidak boleh diawali kata depan (melalui, dalam, bagi, menurut, berdasarkan) tanpa koma + subjek baru.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Bahasa Indonesia",
+      question: "Manakah kalimat berikut yang penggunaan kata baku dan tanda bacanya SELURUHNYA tepat sesuai KBBI dan EYD V?",
+      options: [
+        "A. Panitia mengumumkan, bahwa hasil evaluasi pasca-SKD akan diunggah di laman resmi.",
+        "B. Setiap pelamar wajib menyerahkan: fotokopi ijazah, kartu identitas, dan pasfoto terbaru.",
+        "C. Meskipun cuaca sangat ekstrem, rapat koordinasi antar-OPD tetap berjalan efektif.",
+        "D. Warga tidak perlu antri di loket, karena petugas mempersilahkan pendaftaran secara daring.",
+        "E. Para peserta yang dinyatakan lulus seleksi administrasi, wajib mencetak kartu ujian."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Opsi C benar seluruhnya: 'ekstrem' (baku), 'koordinasi' (baku), 'antar-OPD' (bentuk terikat + singkatan kapital pakai tanda hubung), koma setelah anak kalimat di depan ('Meskipun...'), dan 'efektif' (baku). Kesalahan lain: A (koma sebelum 'bahwa'), B (titik dua setelah 'menyerahkan'), D ('antri'→antre, 'mempersilahkan'→mempersilakan, koma sebelum 'karena'), E (koma antara subjek dan predikat). Rumus EYD V + KBBI: (1) Anak kalimat di depan + koma; (2) Tidak ada koma antara S–P atau sebelum 'bahwa'; (3) Tidak ada titik dua setelah kata kerja transitif; (4) Bentuk terikat + singkatan kapital pakai tanda hubung (antar-OPD).",
+      difficulty: "menengah"
+    },
+    {
+      category: "TWK",
+      subCategory: "Bahasa Indonesia",
+      question: "Bacalah paragraf berikut: Banyak kota kini membangun jalur sepeda untuk mengurangi kemacetan dan polusi udara. Pada bulan-bulan awal, jumlah pesepeda memang meningkat tajam di ruas jalan protokol. Namun, ketiadaan pembatas fisik membuat jalur sepeda kerap diserobot kendaraan bermotor dan dijadikan lahan parkir liar. Akibatnya, pesepeda merasa tidak aman dan kembali menggunakan kendaraan pribadi. Kesimpulan yang paling tepat untuk mengevaluasi isi paragraf tersebut adalah ....",
+      options: [
+        "A. Pembangunan jalur sepeda tidak berguna sama sekali karena seluruh warga lebih menyukai kendaraan pribadi.",
+        "B. Pemerintah kota sebaiknya melarang semua kendaraan bermotor melintas di ruas jalan protokol.",
+        "C. Jumlah pesepeda terus meningkat setiap bulan berkat adanya jalur sepeda di ruas jalan protokol.",
+        "D. Polusi udara di kota-kota besar hanya disebabkan oleh kendaraan bermotor yang parkir liar.",
+        "E. Tujuan pembangunan jalur sepeda belum tercapai optimal karena minimnya perlindungan fisik yang membuat pengguna merasa tidak aman."
+      ],
+      correct: 4,
+      explanation: "Kunci E. Paragraf menyajikan dua sisi: tujuan baik pembangunan jalur sepeda vs kendala minimnya pembatas fisik yang menggerus rasa aman sehingga pesepeda kembali ke kendaraan pribadi. Opsi E merangkum keduanya secara proporsional. Rumus Kesimpulan (Pola Kontras): Rangkum kedua sisi (upaya + kendala/dampak). Coret opsi yang berlebihan ('seluruh/tidak berguna sama sekali'), berupa saran ('sebaiknya'), atau bertentangan dengan teks.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TWK",
+      subCategory: "Bahasa Indonesia",
+      question: "Perhatikan kalimat berikut: 'Program revitalisasi pasar rakyat bertujuan meningkatkan kenyamanan transaksi, menjaga kebersihan lingkungan, dan penataan kios pedagang secara teratur.' Perbaikan yang tepat agar kalimat tersebut efektif adalah ....",
+      options: [
+        "A. Mengganti 'meningkatkan' menjadi 'peningkatan'.",
+        "B. Menghapus tanda koma sebelum kata 'dan'.",
+        "C. Menambahkan kata 'agar supaya' setelah kata 'bertujuan'.",
+        "D. Mengganti 'penataan' menjadi 'menata'.",
+        "E. Mengubah 'bertujuan' menjadi 'adalah bertujuan untuk'."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Perincian dalam kalimat harus sejajar (paralel). Dua unsur pertama memakai kata kerja berawalan me- ('meningkatkan', 'menjaga'), maka unsur ketiga ('penataan' — kata benda) harus diubah menjadi kata kerja 'menata'. Rumus Kalimat Efektif #4 (Kesejajaran/Keparalelan): Semua unsur dalam perincian wajib memakai bentuk kata yang sama (semua verba me- atau semua nomina).",
+      difficulty: "menengah"
     }
   ],
 
@@ -26671,6 +26973,926 @@ const questionBank = {
       correct: 0,
       explanation: "(a) Argumen: pelatihan pupuk organik -> produktivitas Desa X naik 12% (Y tetap). (b) Kunci memperkuat dengan menyingkirkan penjelasan alternatif: tanah, iklim, dan bibit kedua desa identik -> perbedaan produktivitas dapat diatribusikan pada perlakuan (pelatihan). (c) B konfounder kecenderungan (X memang lebih terbuka) yang melemahkan, D mencemari perlakuan (sebagian beralih pupuk kimia) yang melemahkan, C permintaan dan E harga tidak menyentuh produktivitas.",
       difficulty: "sulit"
+    },
+    // === BATCH FILE LAMPIRAN (TIU: 55 soal) ===
+    // Sumber: file latihan terlampir user; dedup vs bank existing lolos 0 duplikat
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sejumlah kotak masker milik sebuah apotek dibagi rata ke beberapa cabang. Pembagian mana yang menghasilkan jatah kotak masker per cabang sama besar?",
+      options: [
+        "A. 1.976 ÷ 52 dan 1.584 ÷ 44",
+        "B. 1.890 ÷ 27 dan 1.260 ÷ 18",
+        "C. 684 ÷ 57 dan 330 ÷ 33",
+        "D. 2.736 ÷ 38 dan 2.146 ÷ 29",
+        "E. 675 ÷ 45 dan 429 ÷ 33"
+      ],
+      correct: 1,
+      explanation: "Kunci B. 1.890 ÷ 27 = 70 dan 1.260 ÷ 18 = 70 Verifikasi semua opsi — A: 38≠36 · B: 70=70 · C: 12≠10 · D: 72≠74 · E: 15≠13. Tips: Trik Nol / Kelipatan 5: Kedua bilangan berakhiran 0 sehingga hasilnya kelipatan 5/10 → 1.260 ÷ 18 = 70. Uji balik pada sisi satunya: 70 × 27 berujung 0 (cocok dengan ujung 1.890) dan hitung penuh = 1.890 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Panitia jalan sehat membagikan kupon doorprize sama banyak ke setiap pos. Pembagian mana yang menghasilkan jumlah kupon per pos sama besar?",
+      options: [
+        "A. 2.280 ÷ 40 dan 1.620 ÷ 27",
+        "B. 1.652 ÷ 28 dan 2.580 ÷ 43",
+        "C. 2.774 ÷ 38 dan 888 ÷ 12",
+        "D. 2.860 ÷ 44 dan 2.665 ÷ 41",
+        "E. 546 ÷ 42 dan 825 ÷ 55"
+      ],
+      correct: 3,
+      explanation: "Kunci D. 2.860 ÷ 44 = 65 dan 2.665 ÷ 41 = 65 Verifikasi semua opsi — A: 57≠60 · B: 59≠60 · C: 73≠74 · D: 65=65 · E: 13≠15. Tips: Mulai dari Pembagi Lebih Kecil (kanan): 2.665 ÷ 41 = 65. Uji balik pada sisi satunya: 65 × 44 berujung 0 (cocok dengan ujung 2.860) dan hitung penuh = 2.860 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 3 dari 4 pengecoh (opsi A, B, C) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah koperasi membagi karung beras sama rata ke beberapa kelompok anggota. Pasangan pembagian mana yang menghasilkan jatah beras per kelompok sama?",
+      options: [
+        "A. 2.793 ÷ 57 dan 2.304 ÷ 48",
+        "B. 2.115 ÷ 45 dan 1.081 ÷ 23",
+        "C. 1.364 ÷ 22 dan 2.772 ÷ 44",
+        "D. 2.242 ÷ 38 dan 854 ÷ 14",
+        "E. 1.314 ÷ 18 dan 2.625 ÷ 35"
+      ],
+      correct: 1,
+      explanation: "Kunci B. 2.115 ÷ 45 = 47 dan 1.081 ÷ 23 = 47 Verifikasi semua opsi — A: 49≠48 · B: 47=47 · C: 62≠63 · D: 59≠61 · E: 73≠75. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 2.115 ÷ 45 = 47. Uji balik pada sisi satunya: 47 × 23 berujung 1 (cocok dengan ujung 1.081) dan hitung penuh = 1.081 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 3 dari 4 pengecoh (opsi A, C, D) tanpa perlu membagi sisi kanan!",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan pembagian yang hasilnya sama adalah ...",
+      options: [
+        "A. 2.415 ÷ 35 dan 1.173 ÷ 17",
+        "B. 2.336 ÷ 32 dan 1.596 ÷ 21",
+        "C. 1.998 ÷ 37 dan 572 ÷ 11",
+        "D. 2.244 ÷ 51 dan 714 ÷ 17",
+        "E. 756 ÷ 21 dan 1.833 ÷ 47"
+      ],
+      correct: 0,
+      explanation: "Kunci A. 2.415 ÷ 35 = 69 dan 1.173 ÷ 17 = 69 Verifikasi semua opsi — A: 69=69 · B: 73≠76 · C: 54≠52 · D: 44≠42 · E: 36≠39. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 2.415 ÷ 35 = 69. Uji balik pada sisi satunya: 69 × 17 berujung 3 (cocok dengan ujung 1.173) dan hitung penuh = 1.173 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi B, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pembagian mana yang hasilnya sama?",
+      options: [
+        "A. 1.848 ÷ 56 dan 1.888 ÷ 59",
+        "B. 2.160 ÷ 36 dan 2.989 ÷ 49",
+        "C. 1.380 ÷ 23 dan 840 ÷ 14",
+        "D. 731 ÷ 17 dan 2.352 ÷ 56",
+        "E. 1.530 ÷ 51 dan 704 ÷ 22"
+      ],
+      correct: 2,
+      explanation: "Kunci C. 1.380 ÷ 23 = 60 dan 840 ÷ 14 = 60 Verifikasi semua opsi — A: 33≠32 · B: 60≠61 · C: 60=60 · D: 43≠42 · E: 30≠32. Tips: Trik Nol / Kelipatan 5: Kedua bilangan berakhiran 0 sehingga hasilnya kelipatan 5/10 → 840 ÷ 14 = 60. Uji balik pada sisi satunya: 60 × 23 berujung 0 (cocok dengan ujung 1.380) dan hitung penuh = 1.380 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, B, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan pembagian berikut yang bernilai sama adalah ...",
+      options: [
+        "A. 2.967 ÷ 43 dan 759 ÷ 11",
+        "B. 2.494 ÷ 43 dan 2.773 ÷ 47",
+        "C. 1.224 ÷ 36 dan 2.016 ÷ 56",
+        "D. 2.475 ÷ 33 dan 1.679 ÷ 23",
+        "E. 1.736 ÷ 28 dan 2.944 ÷ 46"
+      ],
+      correct: 0,
+      explanation: "Kunci A. 2.967 ÷ 43 = 69 dan 759 ÷ 11 = 69 Verifikasi semua opsi — A: 69=69 · B: 58≠59 · C: 34≠36 · D: 75≠73 · E: 62≠64. Tips: Trik Pembagi 11: Mulai dari sisi kanan (759 ÷ 11 = 69, karena 69 × 11 = 759). Uji balik pada sisi satunya: 69 × 43 berujung 7 (cocok dengan ujung 2.967) dan hitung penuh = 2.967 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi B, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang pengrajin membagi manik-manik sama banyak ke dalam beberapa toples. Pembagian mana yang menghasilkan isi per toples sama besar?",
+      options: [
+        "A. 689 ÷ 13 dan 1.925 ÷ 35",
+        "B. 2.646 ÷ 49 dan 2.915 ÷ 53",
+        "C. 1.599 ÷ 41 dan 2.146 ÷ 58",
+        "D. 1.798 ÷ 29 dan 1.426 ÷ 23",
+        "E. 1.095 ÷ 15 dan 1.520 ÷ 20"
+      ],
+      correct: 3,
+      explanation: "Kunci D. 1.798 ÷ 29 = 62 dan 1.426 ÷ 23 = 62 Verifikasi semua opsi — A: 53≠55 · B: 54≠55 · C: 39≠37 · D: 62=62 · E: 73≠76. Tips: Mulai dari Pembagi Lebih Kecil (kanan): 1.426 ÷ 23 = 62. Uji balik pada sisi satunya: 62 × 29 berujung 8 (cocok dengan ujung 1.798) dan hitung penuh = 1.798 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 2 dari 4 pengecoh (opsi B, C) tanpa perlu membagi sisi kanan!",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan hitungan manakah yang nilainya sama?",
+      options: [
+        "A. 374 ÷ 11 dan 1.015 ÷ 29",
+        "B. 1.950 ÷ 30 dan 1.365 ÷ 21",
+        "C. 550 ÷ 11 dan 2.295 ÷ 45",
+        "D. 1.944 ÷ 54 dan 1.995 ÷ 57",
+        "E. 2.499 ÷ 51 dan 1.404 ÷ 27"
+      ],
+      correct: 1,
+      explanation: "Kunci B. 1.950 ÷ 30 = 65 dan 1.365 ÷ 21 = 65 Verifikasi semua opsi — A: 34≠35 · B: 65=65 · C: 50≠51 · D: 36≠35 · E: 49≠52. Tips: Trik Kelipatan 10: Coret nol pada sisi kiri: 1.950 ÷ 30 = 195 ÷ 3 = 65. Uji balik pada sisi satunya: 65 × 21 berujung 5 (cocok dengan ujung 1.365) dan hitung penuh = 1.365 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah toko alat tulis membagi pensil sama rata ke beberapa etalase. Pembagian mana yang menghasilkan jumlah pensil per etalase sama besar?",
+      options: [
+        "A. 2.832 ÷ 48 dan 2.501 ÷ 41",
+        "B. 2.679 ÷ 57 dan 2.205 ÷ 45",
+        "C. 336 ÷ 24 dan 728 ÷ 52",
+        "D. 2.028 ÷ 52 dan 2.109 ÷ 57",
+        "E. 1.296 ÷ 27 dan 2.162 ÷ 46"
+      ],
+      correct: 2,
+      explanation: "Kunci C. 336 ÷ 24 = 14 dan 728 ÷ 52 = 14 Verifikasi semua opsi — A: 59≠61 · B: 47≠49 · C: 14=14 · D: 39≠37 · E: 48≠47. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 336 ÷ 24 = 14. Uji balik pada sisi satunya: 14 × 52 berujung 8 (cocok dengan ujung 728) dan hitung penuh = 728 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 3 dari 4 pengecoh (opsi A, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan pembagian yang hasilnya sama adalah ...",
+      options: [
+        "A. 434 ÷ 31 dan 364 ÷ 26",
+        "B. 1.541 ÷ 23 dan 2.535 ÷ 39",
+        "C. 418 ÷ 22 dan 576 ÷ 32",
+        "D. 2.688 ÷ 42 dan 1.235 ÷ 19",
+        "E. 2.862 ÷ 53 dan 583 ÷ 11"
+      ],
+      correct: 0,
+      explanation: "Kunci A. 434 ÷ 31 = 14 dan 364 ÷ 26 = 14 Verifikasi semua opsi — A: 14=14 · B: 67≠65 · C: 19≠18 · D: 64≠65 · E: 54≠53. Tips: Mulai dari Pembagi Lebih Kecil (kanan): 364 ÷ 26 = 14. Uji balik pada sisi satunya: 14 × 31 berujung 4 (cocok dengan ujung 434) dan hitung penuh = 434 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi B, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Bibit pohon dibagikan sama banyak ke setiap regu peserta penghijauan. Pasangan pembagian manakah yang jatah bibit per regunya sama?",
+      options: [
+        "A. 2.160 ÷ 30 dan 792 ÷ 11",
+        "B. 1.881 ÷ 57 dan 910 ÷ 26",
+        "C. 2.832 ÷ 59 dan 882 ÷ 18",
+        "D. 407 ÷ 11 dan 2.184 ÷ 56",
+        "E. 720 ÷ 36 dan 954 ÷ 53"
+      ],
+      correct: 0,
+      explanation: "Kunci A. 2.160 ÷ 30 = 72 dan 792 ÷ 11 = 72 Verifikasi semua opsi — A: 72=72 · B: 33≠35 · C: 48≠49 · D: 37≠39 · E: 20≠18. Tips: Trik Kelipatan 10: Coret nol pada sisi kiri: 2.160 ÷ 30 = 216 ÷ 3 = 72. Uji balik pada sisi satunya: 72 × 11 berujung 2 (cocok dengan ujung 792) dan hitung penuh = 792 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi B, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang peternak membagi telur sama banyak ke beberapa rak. Pembagian mana yang menghasilkan jumlah telur per rak sama besar?",
+      options: [
+        "A. 2.116 ÷ 46 dan 1.225 ÷ 25",
+        "B. 2.176 ÷ 34 dan 1.764 ÷ 28",
+        "C. 2.688 ÷ 48 dan 1.232 ÷ 22",
+        "D. 600 ÷ 50 dan 742 ÷ 53",
+        "E. 1.120 ÷ 16 dan 1.587 ÷ 23"
+      ],
+      correct: 2,
+      explanation: "Kunci C. 2.688 ÷ 48 = 56 dan 1.232 ÷ 22 = 56 Verifikasi semua opsi — A: 46≠49 · B: 64≠63 · C: 56=56 · D: 12≠14 · E: 70≠69. Tips: Mulai dari Pembagi Lebih Kecil (kanan): 1.232 ÷ 22 = 56. Uji balik pada sisi satunya: 56 × 48 berujung 8 (cocok dengan ujung 2.688) dan hitung penuh = 2.688 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, B, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah percetakan membagi lembar undangan sama rata ke beberapa kurir. Pembagian mana yang menghasilkan jatah undangan per kurir sama besar?",
+      options: [
+        "A. 765 ÷ 17 dan 2.365 ÷ 55",
+        "B. 1.984 ÷ 31 dan 1.300 ÷ 20",
+        "C. 969 ÷ 17 dan 2.640 ÷ 48",
+        "D. 517 ÷ 11 dan 2.538 ÷ 54",
+        "E. 2.278 ÷ 34 dan 2.584 ÷ 38"
+      ],
+      correct: 3,
+      explanation: "Kunci D. 517 ÷ 11 = 47 dan 2.538 ÷ 54 = 47 Verifikasi semua opsi — A: 45≠43 · B: 64≠65 · C: 57≠55 · D: 47=47 · E: 67≠68. Tips: Trik Pembagi 11: Mulai dari sisi kiri (517 ÷ 11 = 47, karena 47 × 11 = 517). Uji balik pada sisi satunya: 47 × 54 berujung 8 (cocok dengan ujung 2.538) dan hitung penuh = 2.538 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 2 dari 4 pengecoh (opsi C, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pembagian mana yang hasilnya sama?",
+      options: [
+        "A. 1.007 ÷ 19 dan 702 ÷ 13",
+        "B. 1.003 ÷ 59 dan 1.080 ÷ 54",
+        "C. 840 ÷ 30 dan 1.829 ÷ 59",
+        "D. 2.652 ÷ 39 dan 1.206 ÷ 18",
+        "E. 975 ÷ 13 dan 2.325 ÷ 31"
+      ],
+      correct: 4,
+      explanation: "Kunci E. 975 ÷ 13 = 75 dan 2.325 ÷ 31 = 75 Verifikasi semua opsi — A: 53≠54 · B: 17≠20 · C: 28≠31 · D: 68≠67 · E: 75=75. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 975 ÷ 13 = 75. Uji balik pada sisi satunya: 75 × 31 berujung 5 (cocok dengan ujung 2.325) dan hitung penuh = 2.325 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, B, C, D) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan pembagian berikut yang bernilai sama adalah ...",
+      options: [
+        "A. 2.484 ÷ 54 dan 2.842 ÷ 58",
+        "B. 1.554 ÷ 42 dan 1.925 ÷ 55",
+        "C. 2.664 ÷ 37 dan 1.533 ÷ 21",
+        "D. 2.862 ÷ 54 dan 2.805 ÷ 51",
+        "E. 2.744 ÷ 56 dan 1.862 ÷ 38"
+      ],
+      correct: 4,
+      explanation: "Kunci E. 2.744 ÷ 56 = 49 dan 1.862 ÷ 38 = 49 Verifikasi semua opsi — A: 46≠49 · B: 37≠35 · C: 72≠73 · D: 53≠55 · E: 49=49. Tips: Mulai dari Pembagi Lebih Kecil (kanan): 1.862 ÷ 38 = 49. Uji balik pada sisi satunya: 49 × 56 berujung 4 (cocok dengan ujung 2.744) dan hitung penuh = 2.744 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 3 dari 4 pengecoh (opsi A, C, D) tanpa perlu membagi sisi kanan!",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan hitungan manakah yang nilainya sama?",
+      options: [
+        "A. 1.775 ÷ 25 dan 2.263 ÷ 31",
+        "B. 2.806 ÷ 46 dan 1.708 ÷ 28",
+        "C. 1.278 ÷ 18 dan 1.998 ÷ 27",
+        "D. 1.508 ÷ 29 dan 2.695 ÷ 49",
+        "E. 784 ÷ 56 dan 391 ÷ 23"
+      ],
+      correct: 1,
+      explanation: "Kunci B. 2.806 ÷ 46 = 61 dan 1.708 ÷ 28 = 61 Verifikasi semua opsi — A: 71≠73 · B: 61=61 · C: 71≠74 · D: 52≠55 · E: 14≠17. Tips: Mulai dari Pembagi Lebih Kecil (kanan): 1.708 ÷ 28 = 61. Uji balik pada sisi satunya: 61 × 46 berujung 6 (cocok dengan ujung 2.806) dan hitung penuh = 2.806 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sejumlah kotak masker milik sebuah apotek dibagi rata ke beberapa cabang. Pembagian mana yang menghasilkan jatah kotak masker per cabang sama besar?",
+      options: [
+        "A. 925 ÷ 37 dan 598 ÷ 26",
+        "B. 2.520 ÷ 36 dan 2.982 ÷ 42",
+        "C. 1.184 ÷ 16 dan 2.190 ÷ 30",
+        "D. 2.200 ÷ 40 dan 2.420 ÷ 44",
+        "E. 440 ÷ 11 dan 2.268 ÷ 54"
+      ],
+      correct: 3,
+      explanation: "Kunci D. 2.200 ÷ 40 = 55 dan 2.420 ÷ 44 = 55 Verifikasi semua opsi — A: 25≠23 · B: 70≠71 · C: 74≠73 · D: 55=55 · E: 40≠42. Tips: Trik Kelipatan 10: Coret nol pada sisi kiri: 2.200 ÷ 40 = 220 ÷ 4 = 55. Uji balik pada sisi satunya: 55 × 44 berujung 0 (cocok dengan ujung 2.420) dan hitung penuh = 2.420 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 3 dari 4 pengecoh (opsi A, B, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan pembagian yang hasilnya sama adalah ...",
+      options: [
+        "A. 2.220 ÷ 37 dan 1.860 ÷ 30",
+        "B. 768 ÷ 32 dan 1.512 ÷ 56",
+        "C. 2.255 ÷ 41 dan 728 ÷ 13",
+        "D. 1.197 ÷ 57 dan 988 ÷ 52",
+        "E. 1.598 ÷ 47 dan 1.700 ÷ 50"
+      ],
+      correct: 4,
+      explanation: "Kunci E. 1.598 ÷ 47 = 34 dan 1.700 ÷ 50 = 34 Verifikasi semua opsi — A: 60≠62 · B: 24≠27 · C: 55≠56 · D: 21≠19 · E: 34=34. Tips: Trik Kelipatan 10: Coret nol pada sisi kanan: 1.700 ÷ 50 = 170 ÷ 5 = 34. Uji balik pada sisi satunya: 34 × 47 berujung 8 (cocok dengan ujung 1.598) dan hitung penuh = 1.598 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 3 dari 4 pengecoh (opsi B, C, D) tanpa perlu membagi sisi kanan!",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pembagian mana yang hasilnya sama?",
+      options: [
+        "A. 372 ÷ 31 dan 728 ÷ 56",
+        "B. 1.056 ÷ 48 dan 966 ÷ 42",
+        "C. 2.294 ÷ 31 dan 1.444 ÷ 19",
+        "D. 1.628 ÷ 22 dan 2.812 ÷ 37",
+        "E. 667 ÷ 29 dan 1.288 ÷ 56"
+      ],
+      correct: 4,
+      explanation: "Kunci E. 667 ÷ 29 = 23 dan 1.288 ÷ 56 = 23 Verifikasi semua opsi — A: 12≠13 · B: 22≠23 · C: 74≠76 · D: 74≠76 · E: 23=23. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 667 ÷ 29 = 23. Uji balik pada sisi satunya: 23 × 56 berujung 8 (cocok dengan ujung 1.288) dan hitung penuh = 1.288 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, B, C, D) tanpa perlu membagi sisi kanan!",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Panitia jalan sehat membagikan kupon doorprize sama banyak ke setiap pos. Pembagian mana yang menghasilkan jumlah kupon per pos sama besar?",
+      options: [
+        "A. 1.702 ÷ 23 dan 2.926 ÷ 38",
+        "B. 868 ÷ 14 dan 2.257 ÷ 37",
+        "C. 891 ÷ 33 dan 1.508 ÷ 52",
+        "D. 357 ÷ 17 dan 966 ÷ 46",
+        "E. 605 ÷ 11 dan 2.320 ÷ 40"
+      ],
+      correct: 3,
+      explanation: "Kunci D. 357 ÷ 17 = 21 dan 966 ÷ 46 = 21 Verifikasi semua opsi — A: 74≠77 · B: 62≠61 · C: 27≠29 · D: 21=21 · E: 55≠58. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 357 ÷ 17 = 21. Uji balik pada sisi satunya: 21 × 46 berujung 6 (cocok dengan ujung 966) dan hitung penuh = 966 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 3 dari 4 pengecoh (opsi A, B, C) tanpa perlu membagi sisi kanan!",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah koperasi membagi karung beras sama rata ke beberapa kelompok anggota. Pasangan pembagian mana yang menghasilkan jatah beras per kelompok sama?",
+      options: [
+        "A. 800 ÷ 50 dan 322 ÷ 23",
+        "B. 2.548 ÷ 52 dan 1.029 ÷ 21",
+        "C. 2.898 ÷ 46 dan 2.048 ÷ 32",
+        "D. 2.079 ÷ 33 dan 2.196 ÷ 36",
+        "E. 2.958 ÷ 51 dan 1.769 ÷ 29"
+      ],
+      correct: 1,
+      explanation: "Kunci B. 2.548 ÷ 52 = 49 dan 1.029 ÷ 21 = 49 Verifikasi semua opsi — A: 16≠14 · B: 49=49 · C: 63≠64 · D: 63≠61 · E: 58≠61. Tips: Mulai dari Pembagi Lebih Kecil (kanan): 1.029 ÷ 21 = 49. Uji balik pada sisi satunya: 49 × 52 berujung 8 (cocok dengan ujung 2.548) dan hitung penuh = 2.548 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan pembagian berikut yang bernilai sama adalah ...",
+      options: [
+        "A. 574 ÷ 41 dan 754 ÷ 58",
+        "B. 1.632 ÷ 34 dan 918 ÷ 18",
+        "C. 2.077 ÷ 31 dan 2.948 ÷ 44",
+        "D. 504 ÷ 18 dan 1.711 ÷ 59",
+        "E. 1.325 ÷ 53 dan 1.416 ÷ 59"
+      ],
+      correct: 2,
+      explanation: "Kunci C. 2.077 ÷ 31 = 67 dan 2.948 ÷ 44 = 67 Verifikasi semua opsi — A: 14≠13 · B: 48≠51 · C: 67=67 · D: 28≠29 · E: 25≠24. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 2.077 ÷ 31 = 67. Uji balik pada sisi satunya: 67 × 44 berujung 8 (cocok dengan ujung 2.948) dan hitung penuh = 2.948 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, B, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan hitungan manakah yang nilainya sama?",
+      options: [
+        "A. 2.556 ÷ 36 dan 2.044 ÷ 28",
+        "B. 2.691 ÷ 39 dan 1.088 ÷ 16",
+        "C. 1.656 ÷ 24 dan 1.836 ÷ 27",
+        "D. 559 ÷ 43 dan 418 ÷ 38",
+        "E. 912 ÷ 16 dan 2.052 ÷ 36"
+      ],
+      correct: 4,
+      explanation: "Kunci E. 912 ÷ 16 = 57 dan 2.052 ÷ 36 = 57 Verifikasi semua opsi — A: 71≠73 · B: 69≠68 · C: 69≠68 · D: 13≠11 · E: 57=57. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 912 ÷ 16 = 57. Uji balik pada sisi satunya: 57 × 36 berujung 2 (cocok dengan ujung 2.052) dan hitung penuh = 2.052 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi A, B, C, D) tanpa perlu membagi sisi kanan!",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang pengrajin membagi manik-manik sama banyak ke dalam beberapa toples. Pembagian mana yang menghasilkan isi per toples sama besar?",
+      options: [
+        "A. 627 ÷ 33 dan 817 ÷ 43",
+        "B. 1.197 ÷ 19 dan 1.584 ÷ 24",
+        "C. 2.451 ÷ 43 dan 2.072 ÷ 37",
+        "D. 1.276 ÷ 58 dan 1.225 ÷ 49",
+        "E. 2.898 ÷ 42 dan 1.633 ÷ 23"
+      ],
+      correct: 0,
+      explanation: "Kunci A. 627 ÷ 33 = 19 dan 817 ÷ 43 = 19 Verifikasi semua opsi — A: 19=19 · B: 63≠66 · C: 57≠56 · D: 22≠25 · E: 69≠71. Tips: Mulai dari Pembagi Lebih Kecil (kiri): 627 ÷ 33 = 19. Uji balik pada sisi satunya: 19 × 43 berujung 7 (cocok dengan ujung 817) dan hitung penuh = 817 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 4 dari 4 pengecoh (opsi B, C, D, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah toko alat tulis membagi pensil sama rata ke beberapa etalase. Pembagian mana yang menghasilkan jumlah pensil per etalase sama besar?",
+      options: [
+        "A. 864 ÷ 12 dan 2.380 ÷ 34",
+        "B. 2.006 ÷ 59 dan 1.749 ÷ 53",
+        "C. 1.650 ÷ 22 dan 1.950 ÷ 26",
+        "D. 2.312 ÷ 34 dan 1.050 ÷ 15",
+        "E. 1.258 ÷ 17 dan 1.872 ÷ 26"
+      ],
+      correct: 2,
+      explanation: "Kunci C. 1.650 ÷ 22 = 75 dan 1.950 ÷ 26 = 75 Verifikasi semua opsi — A: 72≠70 · B: 34≠33 · C: 75=75 · D: 68≠70 · E: 74≠72. Tips: Trik Nol / Kelipatan 5: Kedua bilangan berakhiran 0 sehingga hasilnya kelipatan 5/10 → 1.650 ÷ 22 = 75. Uji balik pada sisi satunya: 75 × 26 berujung 0 (cocok dengan ujung 1.950) dan hitung penuh = 1.950 (persis sama!). Pada soal ini, trik angka satuan langsung mencoret 3 dari 4 pengecoh (opsi A, B, E) tanpa perlu membagi sisi kanan!",
+      difficulty: "mudah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Silogisme",
+      question: "Semua peserta yang lolos seleksi administrasi wajib mengikuti SKD. Semua peserta yang mengikuti SKD menerima kartu ujian resmi. Sebagian pelamar dari instansi X tidak menerima kartu ujian resmi. Kesimpulan yang PASTI benar adalah ....",
+      options: [
+        "A. Semua pelamar dari instansi X tidak lolos seleksi administrasi.",
+        "B. Sebagian pelamar dari instansi X tidak lolos seleksi administrasi.",
+        "C. Sebagian peserta yang lolos administrasi tidak menerima kartu ujian resmi.",
+        "D. Tidak ada pelamar dari instansi X yang mengikuti SKD.",
+        "E. Semua penerima kartu ujian resmi berasal dari instansi X."
+      ],
+      correct: 1,
+      explanation: "Kunci B. Rantai implikasi: Lolos administrasi (p) → Ikut SKD (q) → Terima kartu ujian (r), sehingga p → r. Kontraposisinya: ~r → ~p. Karena sebagian pelamar instansi X tidak menerima kartu ujian (~r), maka sebagian pelamar instansi X pasti tidak lolos seleksi administrasi (~p). Rumus Silogisme 3 Premis (Modus Tollens): Jika p → q dan q → r, maka p → r ≡ ~r → ~p. Jika premis khusus menyebut 'sebagian', simpulan juga harus 'sebagian'.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Silogisme",
+      question: "Jika sebuah desa memiliki koperasi tani aktif, maka petani memperoleh pupuk bersubsidi tepat waktu. Jika petani memperoleh pupuk bersubsidi tepat waktu, maka produktivitas panen meningkat. Pada musim tanam ini, produktivitas panen di Desa M tidak meningkat. Simpulan yang sah adalah ....",
+      options: [
+        "A. Desa M tidak memiliki koperasi tani aktif.",
+        "B. Desa M memiliki koperasi tani aktif, tetapi pupuknya terlambat.",
+        "C. Sebagian petani Desa M tetap memperoleh pupuk tepat waktu.",
+        "D. Semua desa tetangga Desa M juga mengalami penurunan panen.",
+        "E. Tidak dapat ditarik kesimpulan apa pun."
+      ],
+      correct: 0,
+      explanation: "Kunci A. p (koperasi aktif) → q (pupuk tepat waktu) → r (produktivitas meningkat). Diketahui ~r (produktivitas Desa M tidak meningkat). Dengan Modus Tollens, disimpulkan ~q dan ~p (Desa M tidak memiliki koperasi tani aktif). Rumus Silogisme Hipotetis + Tollens: p → q, q → r, ~r ⟹ ~p.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Silogisme",
+      question: "Semua pegawai yang mengikuti pelatihan keamanan siber mendapatkan sertifikat digital. Sebagian pegawai di Bidang Keuangan tidak mendapatkan sertifikat digital. Kesimpulan yang tepat adalah ....",
+      options: [
+        "A. Semua pegawai di Bidang Keuangan tidak mengikuti pelatihan keamanan siber.",
+        "B. Sebagian pegawai di Bidang Keuangan mengikuti pelatihan keamanan siber.",
+        "C. Sebagian pegawai di Bidang Keuangan tidak mengikuti pelatihan keamanan siber.",
+        "D. Tidak ada pegawai Bidang Keuangan yang memiliki sertifikat digital.",
+        "E. Semua pemilik sertifikat digital adalah pegawai Bidang Keuangan."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Pelatihan (p) → Sertifikat (q). Karena sebagian pegawai Bidang Keuangan tidak punya sertifikat (~q), maka sebagian pegawai Bidang Keuangan tidak mengikuti pelatihan keamanan siber (~p). Rumus Kuantor: 'Semua p → q' + 'Sebagian X adalah ~q' ⟹ 'Sebagian X adalah ~p'. Jangan menyimpulkan 'Sebagian X adalah p' karena tidak ada jaminan.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Penalaran Induktif",
+      question: "Kantor pelayanan kependudukan mencatat jumlah pemohon layanan daring selama empat bulan berturut-turut: Agustus 120 pemohon, September 155 pemohon, Oktober 190 pemohon, dan November 225 pemohon, sementara antrean loket tatap muka turun konsisten di periode yang sama. Perkiraan atau generalisasi yang paling kuat didukung data tersebut adalah ....",
+      options: [
+        "A. Pada bulan Desember, tidak akan ada lagi warga yang datang ke loket tatap muka.",
+        "B. Petugas loket tatap muka di kantor tersebut terbukti tidak ramah sehingga warga menghindarinya.",
+        "C. Seluruh kantor pemerintahan di Indonesia pasti mengalami kenaikan pemohon daring sebesar 35 orang per bulan.",
+        "D. Minat warga menggunakan layanan daring cenderung terus meningkat dan berpeluang mencapai sekitar 260 pemohon pada bulan Desember.",
+        "E. Layanan tatap muka sebaiknya langsung ditutup permanen mulai bulan depan."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Data menunjukkan pola kenaikan konsisten +35 pemohon/bulan (120→155→190→225→~260) diikuti turunnya antrean fisik. Opsi D merumuskan tren dan perkiraan yang paling proporsional tanpa melompat ke kesimpulan absolut atau asumsi di luar data. Rumus Penalaran Induktif (BARU 2026): Berbeda dengan silogisme (kepastian mutlak), penalaran induktif mencari pola/tren dan kemungkinan terkuat. Coret opsi dengan kata ekstrem (pasti, seluruh dunia, tidak ada lagi) atau asumsi di luar data.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Penalaran Induktif",
+      question: "Sebuah studi memantau enam kabupaten yang menerapkan sistem peringatan dini banjir berbasis sensor sungai. Lima dari enam kabupaten tersebut berhasil menurunkan kerugian harta benda warga lebih dari 40% saat musim hujan, sedangkan satu kabupaten tidak mengalami penurunan karena sebagian besar warga belum menerima notifikasi di ponsel. Generalisasi induktif yang paling tepat adalah ....",
+      options: [
+        "A. Sensor sungai selalu gagal menurunkan kerugian banjir di daerah pedesaan.",
+        "B. Sistem peringatan dini berbasis sensor cenderung efektif menekan kerugian banjir apabila pesan peringatannya benar-benar sampai kepada warga.",
+        "C. Setiap kabupaten yang memasang sensor sungai dijamin bebas banjir selamanya.",
+        "D. Warga di satu kabupaten yang gagal tersebut tidak peduli terhadap keselamatan harta bendanya.",
+        "E. Peringatan dini melalui pengeras suara jauh lebih mahal dibandingkan sensor sungai."
+      ],
+      correct: 1,
+      explanation: "Kunci B. Dari 6 kasus, 5 berhasil dan 1 terkendala di penyampaian notifikasi. Prinsip umum yang paling tepat menangkap pola kedua fakta itu adalah efektivitas sistem bergantung pada sampainya notifikasi kepada warga. Rumus Penalaran Induktif (Pola Pengecualian): Jika ada kasus pengecualian dalam data (5 berhasil, 1 gagal karena X), generalisasi terbaik wajib menyertakan syarat/faktor pembeda tersebut.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Penalaran Induktif",
+      question: "Selama tiga tahun terakhir, setiap kali harga pakan jagung naik di atas 20% pada kuartal pertama, harga telur ayam di pasar tradisional selalu naik 10–15% dalam tiga pekan berikutnya. Tahun ini, pada awal kuartal pertama, harga pakan jagung tercatat sudah naik 25%. Kesimpulan induktif yang paling berpeluang benar adalah ....",
+      options: [
+        "A. Harga telur ayam di pasar tradisional kemungkinan besar akan naik sekitar 10–15% dalam beberapa pekan ke depan.",
+        "B. Peternak ayam petelur di seluruh negeri pasti akan menutup usahanya bulan ini.",
+        "C. Harga daging sapi dan beras juga pasti akan naik minimal 25% minggu depan.",
+        "D. Kenaikan harga telur ayam adalah penyebab utama naiknya harga pakan jagung.",
+        "E. Harga telur ayam tahun ini dipastikan turun karena masyarakat beralih ke tahu dan tempe."
+      ],
+      correct: 0,
+      explanation: "Kunci A. Berdasarkan pola historis tiga tahun terakhir, kondisi pemicu (pakan jagung naik >20%) kembali terjadi (25%), sehingga prediksi yang paling kuat secara induktif adalah harga telur berpeluang naik 10–15% dalam beberapa pekan ke depan. Rumus Penalaran Induktif (Prediksi Tren): Cek kecocokan syarat pemicu saat ini dengan pola historis, lalu pilih prediksi berbahasa probabilistik (kemungkinan besar / berpeluang / cenderung).",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Analitis",
+      question: "Lima peserta CPNS—Andi, Budi, Citra, Dina, dan Eko—duduk berjajar di kursi nomor 1 sampai 5 dari kiri ke kanan. • Citra duduk tepat di tengah (kursi 3). • Andi duduk di sebelah kiri Budi, tetapi bukan di kursi 1. • Eko duduk di ujung paling kanan. • Dina tidak duduk bersebelahan dengan Eko. Siapakah yang duduk di kursi nomor 1 dan nomor 4 secara berturut-turut?",
+      options: [
+        "A. Andi dan Budi",
+        "B. Dina dan Andi",
+        "C. Budi dan Dina",
+        "D. Andi dan Dina",
+        "E. Dina dan Budi"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Susunan kursi 1–5: Kursi 3 = Citra, Kursi 5 = Eko. Sisa kursi: 1, 2, 4 untuk Andi, Budi, Dina. Karena Andi bukan di kursi 1 dan di kiri Budi, maka posisi Andi dan Budi harus di (2, 4) → Andi=2, Budi=4. Tersisa kursi 1 untuk Dina (memenuhi syarat tidak bersebelahan dengan Eko). Urutan lengkap: Dina (1), Andi (2), Citra (3), Budi (4), Eko (5). Rumus Analitis (Posisi): Kunci dulu posisi pasti (Citra=3, Eko=5), lalu tempatkan syarat yang paling membatasi (Andi ≠ 1 dan Andi < Budi → Andi=2, Budi=4).",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Analitis",
+      question: "Sebuah instansi menjadwalkan 4 kegiatan audit (P, Q, R, S) pada hari Senin sampai Kamis, masing-masing 1 kegiatan per hari. • Q harus dilaksanakan sebelum S. • R dilaksanakan tepat satu hari setelah P. • S tidak boleh dilaksanakan pada hari Selasa. Jika R dilaksanakan pada hari Rabu, maka kegiatan pada hari Senin dan Kamis berturut-turut adalah ....",
+      options: [
+        "A. P dan S",
+        "B. Q dan S",
+        "C. S dan Q",
+        "D. Q dan P",
+        "E. P dan Q"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Jika R = Rabu, karena R tepat 1 hari setelah P, maka P = Selasa. Tersisa Senin dan Kamis untuk Q dan S. Karena Q harus sebelum S, maka Q = Senin dan S = Kamis (memenuhi syarat S ≠ Selasa). Urutan: Senin=Q, Selasa=P, Rabu=R, Kamis=S. Rumus Analitis (Jadwal): Mulai dari syarat 'Jika...' (R=Rabu) dan pasangan berdempetan (P–R = Selasa–Rabu), lalu isi slot tersisa sesuai urutan (Q < S).",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Analitis",
+      question: "Sejak Dinas Pendidikan Kota Z mewajibkan program '15 Menit Membaca' sebelum jam pelajaran pertama, rata-rata nilai literasi siswa SMP meningkat dari 64 menjadi 76 dalam satu semester. Kepala dinas menyimpulkan program 15 menit membaca adalah satu-satunya penyebab kenaikan tersebut. Pernyataan manakah yang paling MEMPERLEMAH kesimpulan kepala dinas?",
+      options: [
+        "A. Siswa mengaku senang membaca buku cerita bergambar saat pagi hari.",
+        "B. Perpustakaan daerah menambah koleksi buku fiksi di akhir semester.",
+        "C. Pada semester yang sama, seluruh SMP di Kota Z mulai menerapkan jam tambahan bimbingan literasi sore dan mengganti modul latihan soal.",
+        "D. Guru-guru di Kota Z juga ikut membaca buku selama 15 menit di ruang guru.",
+        "E. Program 15 menit membaca tidak membutuhkan biaya operasional tambahan."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Opsi C menghadirkan faktor penyebab alternatif yang berlangsung bersamaan (bimbingan literasi sore & modul baru), sehingga meruntuhkan klaim bahwa program 15 menit membaca adalah penyebab tunggal. Rumus Analitis (Memperlemah Argumen): Cari penyebab lain (variabel pengganggu) yang terjadi pada waktu yang sama sehingga klaim sebab-akibat tunggal menjadi lemah.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Hasil dari 37,5% × 480 + (3/4 ÷ 1/8) − 25 adalah ....",
+      options: [
+        "A. 151",
+        "B. 161",
+        "C. 165",
+        "D. 171",
+        "E. 181"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Ubah 37,5% menjadi pecahan istimewa = 3/8. • 3/8 × 480 = 3 × 60 = 180. • 3/4 ÷ 1/8 = 3/4 × 8/1 = 6. • Total: 180 + 6 − 25 = 161. Rumus Berhitung Cepat (Pecahan Istimewa): Hafalkan 12,5%=1/8, 25%=1/4, 37,5%=3/8, 62,5%=5/8, 87,5%=7/8 agar perkalian persen langsung tuntas dalam 3 detik.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Pasangan perkalian manakah yang memiliki hasil SAMA (setara)?",
+      options: [
+        "A. 7 × 4.210 dengan 13 × 2.340",
+        "B. 6 × 3.150 dengan 14 × 1.380",
+        "C. 4 × 3.780 dengan 18 × 840",
+        "D. 9 × 2.430 dengan 17 × 1.290",
+        "E. 5 × 6.120 dengan 16 × 1.940"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Cek digit terakhir bukan nol: • A: 7×1=7 vs 3×4=12 (2) → beda • B: 6×5=30 (0) vs 4×8=32 (2) → beda • C: 4×8=32 (2) vs 8×4=32 (2) → SAMA! Hitung penuh: 4 × 3.780 = 15.120 dan 18 × 840 = 15.120. • D: 9×3=27 (7) vs 7×9=63 (3) → beda • E: 5×2=10 (0) vs 6×4=24 (4) → beda. Rumus Perkalian Setara: Abaikan nol di akhir sementara → cek digit terakhir hasil kali tiap sisi. Jika beda langsung skip; jika sama baru hitung penuh.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Berhitung",
+      question: "Nilai dari (245² − 235²) ÷ 40 adalah ....",
+      options: [
+        "A. 100",
+        "B. 110",
+        "C. 140",
+        "D. 120",
+        "E. 240"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Gunakan identitas selisih kuadrat a² − b² = (a + b)(a − b): • 245² − 235² = (245 + 235)(245 − 235) = 480 × 10 = 4.800. • 4.800 ÷ 40 = 120. Rumus Aljabar Cepat: a² − b² = (a + b)(a − b). Jangan pernah menguadratkan angka ratusan secara manual!",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Deret Angka",
+      question: "Tentukan dua angka berikutnya pada deret: 5, 8, 14, 23, 35, ..., ...",
+      options: [
+        "A. 48 dan 64",
+        "B. 50 dan 68",
+        "C. 50 dan 65",
+        "D. 52 dan 70",
+        "E. 49 dan 66"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Cek selisih tingkat pertama: • 5 → 8 (+3), 8 → 14 (+6), 14 → 23 (+9), 23 → 35 (+12). Pola tambahannya naik +3 setiap langkah (+15, +18): • 35 + 15 = 50; 50 + 18 = 68. Rumus Deret Bertingkat (2 Tingkat): Jika selisih pertama belum tetap (+3, +6, +9, +12), cek selisih dari selisihnya (+3 konstan).",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Deret Angka",
+      question: "Tentukan angka yang tepat untuk melengkapi deret dua larik berikut: 4, 100, 12, 92, 36, 84, ..., ...",
+      options: [
+        "A. 72 dan 76",
+        "B. 108 dan 74",
+        "C. 96 dan 76",
+        "D. 108 dan 78",
+        "E. 108 dan 76"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Pisahkan posisi ganjil dan genap: • Larik ganjil (1, 3, 5, 7): 4, 12, 36, ... (pola ×3) → 36 × 3 = 108. • Larik genap (2, 4, 6, 8): 100, 92, 84, ... (pola −8) → 84 − 8 = 76. Rumus Deret 2 Larik (Lompat 1): Jika angka naik-turun drastis bergantian, pisahkan suku ganjil (1, 3, 5, 7) dan suku genap (2, 4, 6, 8).",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Deret Angka",
+      question: "Perhatikan pola bilangan per baris pada tabel berikut: Baris 1: [ 6 | 4 | 20 ] Baris 2: [ 9 | 5 | 40 ] Baris 3: [ 7 | 6 | 36 ] Baris 4: [ 8 | 7 | ? ] Nilai pengganti tanda (?) yang tepat adalah ....",
+      options: [
+        "A. 42",
+        "B. 48",
+        "C. 49",
+        "D. 56",
+        "E. 63"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Cek pola tiap baris: (Kolom 1 − 1) × Kolom 2 = Kolom 3: • Baris 1: (6 − 1) × 4 = 20 • Baris 2: (9 − 1) × 5 = 40 • Baris 3: (7 − 1) × 6 = 36 • Baris 4: (8 − 1) × 7 = 7 × 7 = 49. Rumus Pola Bilangan Tabel: Uji operasi aritmetika konsisten antar-kolom pada baris 1 dan 2, lalu verifikasi di baris 3 sebelum menghitung baris 4.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Perbandingan Kuantitatif",
+      question: "Diketahui tiga besaran kuantitatif berikut: • P = 40% dari 150 • Q = (3/5) × 105 • R = 2,5 × 24 Hubungan yang tepat antara P, Q, dan R adalah ....",
+      options: [
+        "A. P = Q > R",
+        "B. P = R < Q",
+        "C. Q < P < R",
+        "D. P > Q > R",
+        "E. P = Q = R"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Hitung masing-masing nilai: • P = 0,4 × 150 = 60 • Q = (3/5) × 105 = 3 × 21 = 63 • R = 2,5 × 24 = 60 Maka P = R = 60, dan keduanya lebih kecil dari Q (63) → P = R < Q. Rumus Perbandingan 3 Data (BARU 2026): Samakan format/satuan ketiga besaran (P, Q, R) terlebih dahulu, lalu urutkan nilainya dengan teliti sebelum memilih opsi.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Perbandingan Kuantitatif",
+      question: "Tiga kendaraan menempuh jarak berbeda dengan kecepatan tetap: • X = waktu tempuh mobil melaju 180 km dengan kecepatan 72 km/jam • Y = waktu tempuh kereta melaju 240 km dengan kecepatan 80 km/jam • Z = 150 menit Hubungan yang benar antara X, Y, dan Z adalah ....",
+      options: [
+        "A. X = Z < Y",
+        "B. X < Z < Y",
+        "C. Y < X = Z",
+        "D. Z < X < Y",
+        "E. X = Y = Z"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Samakan satuan ke jam: • X = 180 / 72 = 2,5 jam • Y = 240 / 80 = 3 jam • Z = 150 menit = 150 / 60 = 2,5 jam Jadi X = Z = 2,5 jam, dan lebih kecil dari Y = 3 jam → X = Z < Y. Rumus Perbandingan 3 Data (Konversi Satuan): Jangan tertipu satuan berbeda (jam vs menit)! Ubah semuanya ke satu satuan yang sama sebelum membandingkan.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Perbandingan Kuantitatif",
+      question: "Diketahui x dan y adalah bilangan bulat positif. Berapakah nilai dari x² − y²? (1) x + y = 12 (2) x − y = 4 Putuskan apakah pernyataan (1) dan (2) cukup untuk menjawab pertanyaan tersebut.",
+      options: [
+        "A. Pernyataan (1) SAJA cukup, tetapi pernyataan (2) SAJA tidak cukup.",
+        "B. Pernyataan (2) SAJA cukup, tetapi pernyataan (1) SAJA tidak cukup.",
+        "C. DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan saja tidak cukup.",
+        "D. Pernyataan (1) SAJA cukup atau pernyataan (2) SAJA cukup.",
+        "E. Pernyataan (1) dan pernyataan (2) tidak cukup."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Ingat x² − y² = (x + y)(x − y). • Pernyataan (1) saja: hanya tahu x + y = 12 → belum cukup. • Pernyataan (2) saja: hanya tahu x − y = 4 → belum cukup. • Bersama-sama: x² − y² = 12 × 4 = 48 (nilai tunggal pasti) → Cukup bersama-sama. Rumus Kecukupan Data: Uji (1) sendiri, uji (2) sendiri, baru gabungkan (1)+(2). Pastikan hasil akhirnya adalah satu nilai tunggal yang pasti.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Perbaikan jembatan desa direncanakan selesai dalam 24 hari oleh 15 pekerja. Setelah dikerjakan selama 8 hari, pekerjaan dihentikan selama 4 hari karena hujan deras. Agar proyek tetap selesai tepat waktu sesuai rencana awal, berapa banyak pekerja TAMBAHAN yang diperlukan?",
+      options: [
+        "A. 3 pekerja",
+        "B. 4 pekerja",
+        "C. 5 pekerja",
+        "D. 6 pekerja",
+        "E. 20 pekerja"
+      ],
+      correct: 2,
+      explanation: "Kunci C. • Total beban kerja = 24 × 15 = 360 satuan. • Sudah dikerjakan (8 hari) = 8 × 15 = 120 satuan. • Sisa beban = 360 − 120 = 240 satuan. • Sisa waktu = 24 − 8 − 4 = 12 hari. • Pekerja dibutuhkan = 240 / 12 = 20 pekerja. • Tambahan pekerja = 20 − 15 = 5 pekerja. Rumus Cepat Proyek Terhenti: Tambahan Pekerja = (Pekerja Awal × Hari Berhenti) ÷ Sisa Hari = (15 × 4) ÷ 12 = 5 pekerja. Jangan terkecoh opsi total (20)!",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Dua mobil berangkat dari dua kota yang berjarak 270 km pada pukul 08.00 secara bersamaan dan saling mendekat. Mobil A melaju dengan kecepatan 50 km/jam, sedangkan Mobil B melaju dengan kecepatan 40 km/jam. Pada pukul berapakah kedua mobil tersebut akan berpapasan?",
+      options: [
+        "A. 10.00",
+        "B. 10.30",
+        "C. 11.30",
+        "D. 11.00",
+        "E. 12.00"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: • v_total = 50 + 40 = 90 km/jam. • Waktu papasan = Jarak ÷ v_total = 270 ÷ 90 = 3 jam. • Pukul papasan = 08.00 + 3 jam = 11.00. Rumus JKW Berpapasan (Berangkat Sama): t = Jarak ÷ (v₁ + v₂). Jika menyusul searah, kecepatan dikurangi: t = Selisih Jarak ÷ (v_cepat − v_lambat).",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah koperasi membeli 40 dus buku seharga Rp4.000.000. Sebanyak 30 dus dijual dengan keuntungan 25%, sedangkan 10 dus sisanya dijual dengan harga Rp90.000 per dus karena sedikit lecet. Berapakah persentase keuntungan bersih total yang diperoleh koperasi tersebut?",
+      options: [
+        "A. 12,5%",
+        "B. 15%",
+        "C. 18%",
+        "D. 20%",
+        "E. 16,25%"
+      ],
+      correct: 4,
+      explanation: "Kunci E. • Harga beli per dus = Rp4.000.000 ÷ 40 = Rp100.000. • Penjualan 30 dus (+25%) = 30 × Rp125.000 = Rp3.750.000. • Penjualan 10 dus = 10 × Rp90.000 = Rp900.000. • Total penjualan = Rp3.750.000 + Rp900.000 = Rp4.650.000. • Untung bersih = Rp4.650.000 − Rp4.000.000 = Rp650.000. • Persentase untung = (650.000 / 4.000.000) × 100% = 16,25%. Rumus Aritmetika Sosial: % Untung = (Total Jual − Total Beli) ÷ Total Beli × 100%. Hitung dulu harga beli per satuan agar tidak keliru.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Serial",
+      question: "Perhatikan urutan gambar berikut, lalu pilih gambar yang paling tepat untuk mengisi kotak (5).",
+      figural: {
+        type: "sequence",
+        items: [
+        "<g transform=\"translate(50,50) rotate(0)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"20\" cy=\"20\" r=\"7.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>",
+        "<g transform=\"translate(50,50) rotate(45)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"20\" cy=\"80\" r=\"7.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>",
+        "<g transform=\"translate(50,50) rotate(90)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"80\" cy=\"80\" r=\"7.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>",
+        "<g transform=\"translate(50,50) rotate(135)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"80\" cy=\"20\" r=\"7.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>",
+        null
+        ]
+      },
+      options: [
+        { label: "A", figural: "<g transform=\"translate(50,50) rotate(180)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"20\" cy=\"20\" r=\"7.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "B", figural: "<g transform=\"translate(50,50) rotate(180)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"20\" cy=\"20\" r=\"7.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "C", figural: "<g transform=\"translate(50,50) rotate(225)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"20\" cy=\"20\" r=\"7.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "D", figural: "<g transform=\"translate(50,50) rotate(180)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"80\" cy=\"80\" r=\"7.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "E", figural: "<g transform=\"translate(50,50) rotate(135)\">\n          <line x1=\"0\" y1=\"22\" x2=\"0\" y2=\"-18\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n          <polygon points=\"0,-26 -9,-12 9,-12\" fill=\"#0f172a\"/>\n        </g>\n        <circle cx=\"20\" cy=\"20\" r=\"7.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" }
+      ],
+      correct: 1,
+      explanation: "Kunci B. Ada 3 aturan bersamaan: (1) Panah berputar 45° searah jarum jam (0° → 45° → 90° → 135° → 180° menghadap bawah); (2) Lingkaran kecil berpindah 1 sudut berlawanan arah jarum jam (kiri atas → kiri bawah → kanan bawah → kanan atas → kembali ke kiri atas); (3) Warna lingkaran bergantian hitam–putih–hitam–putih → hitam. Rumus Serial Figural: Pecah per elemen! Cek sudut panah dulu (hanya A, B, D yang 180°), lalu cek posisi & warna lingkaran (kiri atas & hitam → langsung B).",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Serial",
+      question: "Tentukan gambar kelima yang melanjutkan pola perubahan bangun datar berikut.",
+      figural: {
+        type: "sequence",
+        items: [
+        "<polygon points=\"50.0,19.0 78.6,68.5 21.4,68.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>",
+        "<polygon points=\"73.3,75.3 26.7,75.3 26.7,28.7 73.3,28.7\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>",
+        "<polygon points=\"50.0,19.0 81.4,41.8 69.4,78.7 30.6,78.7 18.6,41.8\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>",
+        "<polygon points=\"50.0,19.0 78.6,35.5 78.6,68.5 50.0,85.0 21.4,68.5 21.4,35.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>",
+        null
+        ]
+      },
+      options: [
+        { label: "A", figural: "<polygon points=\"50.0,19.0 75.8,31.4 82.2,59.3 64.3,81.7 35.7,81.7 17.8,59.3 24.2,31.4\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>" },
+        { label: "B", figural: "<polygon points=\"50.0,19.0 73.3,28.7 83.0,52.0 73.3,75.3 50.0,85.0 26.7,75.3 17.0,52.0 26.7,28.7\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>" },
+        { label: "C", figural: "<polygon points=\"50.0,19.0 78.6,35.5 78.6,68.5 50.0,85.0 21.4,68.5 21.4,35.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>" },
+        { label: "D", figural: "<polygon points=\"50.0,19.0 75.8,31.4 82.2,59.3 64.3,81.7 35.7,81.7 17.8,59.3 24.2,31.4\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>" },
+        { label: "E", figural: "<polygon points=\"50.0,19.0 73.3,28.7 83.0,52.0 73.3,75.3 50.0,85.0 26.7,75.3 17.0,52.0 26.7,28.7\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>" }
+      ],
+      correct: 3,
+      explanation: "Kunci D. Jumlah sisi bangun bertambah 1 setiap langkah (3 → 4 → 5 → 6 → 7 / segi tujuh), sedangkan warna isiannya bergantian hitam–putih–hitam–putih → hitam. Rumus Serial (Jumlah Sisi + Warna): Hitung jumlah sisi (3, 4, 5, 6 → 7) dan cek pola ganjil=hitam, genap=putih.",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Serial",
+      question: "Pilih kotak (5) yang tepat berdasarkan pergerakan kotak hitam dan kotak abu-abu pada kisi 3×3 berikut.",
+      figural: {
+        type: "sequence",
+        items: [
+        "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>",
+        "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>",
+        "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>",
+        "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>",
+        null
+        ]
+      },
+      options: [
+        { label: "A", figural: "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "B", figural: "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "C", figural: "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "D", figural: "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "E", figural: "<rect x=\"11\" y=\"11\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"11\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"11\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"11\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"37\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"63\" y=\"63\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" }
+      ],
+      correct: 0,
+      explanation: "Kunci A. Pada tepi kisi 3×3 (8 kotak keliling): kotak HITAM melompat 2 kotak searah jarum jam (kiri atas → kanan atas → kanan bawah → kiri bawah → kembali ke kiri atas). Kotak ABU-ABU bergerak 1 kotak berlawanan arah jarum jam (kanan bawah → kanan tengah → kanan atas → atas tengah → kiri atas, sehingga bertumpuk di pojok kiri atas tertutup kotak hitam). Rumus Serial Grid 3×3: Lacak lintasan tepi 8 petak secara terpisah. Jika dua objek tiba di petak yang sama, objek dominan (hitam) menutupi objek lainnya.",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Analogi",
+      question: "Tentukan gambar yang memiliki hubungan analogi yang sama seperti pasangan pertama.",
+      figural: {
+        type: "analogy",
+        left: [
+          { figural: "<rect x=\"16\" y=\"16\" width=\"68\" height=\"68\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+          { figural: "<circle cx=\"50\" cy=\"50\" r=\"34\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <rect x=\"36\" y=\"36\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" }
+        ],
+        right: [
+          { figural: "<polygon points=\"50.0,12.9 83.9,71.5 16.1,71.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <polygon points=\"50,33.900000000000006 65.4,50 50,66.1 34.599999999999994,50\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+          null
+        ]
+      },
+      options: [
+        { label: "A", figural: "<polygon points=\"50,10.900000000000006 87.4,50 50,89.1 12.599999999999994,50\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <polygon points=\"50.0,35.9 63.9,60.0 36.1,60.0\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "B", figural: "<polygon points=\"50.0,12.9 83.9,71.5 16.1,71.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <polygon points=\"50,33.900000000000006 65.4,50 50,66.1 34.599999999999994,50\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "C", figural: "<polygon points=\"50,10.900000000000006 87.4,50 50,89.1 12.599999999999994,50\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <polygon points=\"50.0,35.9 63.9,60.0 36.1,60.0\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "D", figural: "<rect x=\"16\" y=\"16\" width=\"68\" height=\"68\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <polygon points=\"50.0,35.9 63.9,60.0 36.1,60.0\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "E", figural: "<polygon points=\"50,10.900000000000006 87.4,50 50,89.1 12.599999999999994,50\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2.4\"/>\n        <polygon points=\"50.0,35.9 63.9,60.0 36.1,60.0\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" }
+      ],
+      correct: 2,
+      explanation: "Kunci C. Pada pasangan pertama: bangun luar (persegi putih) dan bangun dalam (lingkaran hitam) saling bertukar posisi (luar ↔ dalam) sambil mempertahankan warna aslinya (atau membalik warna luar/dalam). Maka segitiga putih di luar + belah ketupat hitam di dalam berubah menjadi belah ketupat hitam di luar + segitiga putih di dalam (Opsi C). Rumus Analogi Gambar: Daftar transformasi Gambar 1 → 2 (tukar posisi luar↔dalam + warna ikut melekat), lalu terapkan persis sama pada Gambar 3 → 4.",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Analogi",
+      question: "Tentukan gambar keempat yang sesuai dengan pola transformasi pasangan pertama.",
+      figural: {
+        type: "analogy",
+        left: [
+          { figural: "<g transform=\"translate(50,42) rotate(0)\">\n          <path d=\"M -22 -14 H 22 V 14 H -22 Z\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n          <rect x=\"-22\" y=\"-14\" width=\"22\" height=\"28\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        </g>\n        <circle cx=\"50\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/>" },
+          { figural: "<g transform=\"translate(50,42) rotate(90)\">\n          <path d=\"M -22 -14 H 22 V 14 H -22 Z\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n          <rect x=\"-22\" y=\"-14\" width=\"22\" height=\"28\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        </g>\n        <circle cx=\"36\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"64\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/>" }
+        ],
+        right: [
+          { figural: "<g transform=\"translate(50,42) rotate(180)\">\n          <path d=\"M -22 -14 H 22 V 14 H -22 Z\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n          <rect x=\"-22\" y=\"-14\" width=\"22\" height=\"28\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        </g>\n        <circle cx=\"36\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"64\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/>" },
+          null
+        ]
+      },
+      options: [
+        { label: "A", figural: "<g transform=\"translate(50,42) rotate(270)\">\n          <path d=\"M -22 -14 H 22 V 14 H -22 Z\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n          <rect x=\"-22\" y=\"-14\" width=\"22\" height=\"28\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        </g>\n        <circle cx=\"28\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"50\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"72\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/>" },
+        { label: "B", figural: "<g transform=\"translate(50,42) rotate(90)\">\n          <path d=\"M -22 -14 H 22 V 14 H -22 Z\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n          <rect x=\"-22\" y=\"-14\" width=\"22\" height=\"28\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        </g>\n        <circle cx=\"28\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"50\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"72\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/>" },
+        { label: "C", figural: "<g transform=\"translate(50,42) rotate(270)\">\n          <path d=\"M -22 -14 H 22 V 14 H -22 Z\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n          <rect x=\"-22\" y=\"-14\" width=\"22\" height=\"28\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        </g>\n        <circle cx=\"36\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"64\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/>" },
+        { label: "D", figural: "<g transform=\"translate(50,42) rotate(270)\">\n          <path d=\"M -22 -14 H 22 V 14 H -22 Z\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n          <rect x=\"-22\" y=\"-14\" width=\"22\" height=\"28\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        </g>\n        <circle cx=\"28\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"50\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"72\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/>" },
+        { label: "E", figural: "<g transform=\"translate(50,42) rotate(0)\">\n          <path d=\"M -22 -14 H 22 V 14 H -22 Z\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n          <rect x=\"-22\" y=\"-14\" width=\"22\" height=\"28\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        </g>\n        <circle cx=\"28\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"50\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"72\" cy=\"82\" r=\"5\" fill=\"#0f172a\"/>" }
+      ],
+      correct: 0,
+      explanation: "Kunci A. Transformasi pasangan pertama: balok berputar 90° searah jarum jam (0° → 90°) dan jumlah titik di bawah bertambah 1 (1 → 2). Diterapkan pada pasangan kedua: balok abu-abu (180°) berputar 90° searah jarum jam menjadi 270° (bagian abu-abu di bawah), dan titik bertambah 1 (2 → 3). Jawaban: A. Rumus Analogi (Rotasi + Jumlah): Cek besar rotasi (90° CW) dan perubahan jumlah elemen (+1), pastikan warna asli balok (abu-abu) tetap terjaga.",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Analogi",
+      question: "Temukan gambar yang tepat untuk melengkapi analogi berikut.",
+      figural: {
+        type: "analogy",
+        left: [
+          { figural: "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\" />\n        <g transform=\"translate(50,50) scale(1,1)\"><line x1=\"-12\" y1=\"-22\" x2=\"-12\" y2=\"24\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n                 <polygon points=\"-12,-22 18,-10 -12,2\" fill=\"#0f172a\"/></g>" },
+          { figural: "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-dasharray=\"6,4\"/>\n        <g transform=\"translate(50,50) scale(-1,1)\"><line x1=\"-12\" y1=\"-22\" x2=\"-12\" y2=\"24\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n                 <polygon points=\"-12,-22 18,-10 -12,2\" fill=\"#0f172a\"/></g>" }
+        ],
+        right: [
+          { figural: "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-dasharray=\"6,4\"/>\n        <g transform=\"translate(50,50) scale(1,1)\"><path d=\"M -14 -20 H -4 V 10 H 18 V 20 H -14 Z\" fill=\"#0f172a\"/></g>" },
+          null
+        ]
+      },
+      options: [
+        { label: "A", figural: "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\" />\n        <g transform=\"translate(50,50) scale(1,1)\"><path d=\"M -14 -20 H -4 V 10 H 18 V 20 H -14 Z\" fill=\"#0f172a\"/></g>" },
+        { label: "B", figural: "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-dasharray=\"6,4\"/>\n        <g transform=\"translate(50,50) scale(-1,1)\"><path d=\"M -14 -20 H -4 V 10 H 18 V 20 H -14 Z\" fill=\"#0f172a\"/></g>" },
+        { label: "C", figural: "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\" />\n        <g transform=\"translate(50,50) scale(-1,1)\"><line x1=\"-12\" y1=\"-22\" x2=\"-12\" y2=\"24\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n                 <polygon points=\"-12,-22 18,-10 -12,2\" fill=\"#0f172a\"/></g>" },
+        { label: "D", figural: "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\" />\n        <g transform=\"translate(50,50) scale(-1,1)\"><path d=\"M -14 -20 H -4 V 10 H 18 V 20 H -14 Z\" fill=\"#0f172a\"/></g>" },
+        { label: "E", figural: "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\" stroke-dasharray=\"6,4\"/>\n        <g transform=\"translate(50,50) scale(1,1)\"><path d=\"M -14 -20 H -4 V 10 H 18 V 20 H -14 Z\" fill=\"#0f172a\"/></g>" }
+      ],
+      correct: 3,
+      explanation: "Kunci D. Pasangan pertama: objek di dalam dicerminkan horizontal (kiri ↔ kanan) dan garis lingkaran luar berubah jenis (utuh ↔ putus-putus). Maka pada pasangan kedua, huruf L dicerminkan horizontal dan garis lingkaran luar berubah dari putus-putus menjadi utuh (Opsi D). Rumus Analogi (Pencerminan + Bingkai): Perhatikan sifat pembalikan (toggle): utuh → putus-putus berarti sebaliknya putus-putus → utuh.",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Penalaran Matriks",
+      question: "Lengkapi kotak kosong (?) pada matriks 3×3 berikut dengan mengamati pola baris dan kolom.",
+      figural: {
+        type: "matrix",
+        rows: 3,
+        cols: 3,
+        cells: [
+          ["<circle cx=\"50\" cy=\"50\" r=\"19\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<rect x=\"19\" y=\"37\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"55\" y=\"37\" width=\"26\" height=\"26\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<polygon points=\"50.0,15.1 62.9,37.5 37.1,37.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"30.0,55.0 42.9,77.5 17.1,77.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"70.0,55.0 82.9,77.5 57.1,77.5\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>"],
+          ["<rect x=\"31\" y=\"31\" width=\"38\" height=\"38\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<polygon points=\"32.0,37.0 44.9,59.5 19.1,59.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"68.0,37.0 80.9,59.5 55.1,59.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<circle cx=\"50\" cy=\"28\" r=\"13\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"68\" r=\"13\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"68\" r=\"13\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>"],
+          ["<polygon points=\"50.0,30.2 68.9,62.9 31.1,62.9\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<circle cx=\"32\" cy=\"50\" r=\"13\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"50\" r=\"13\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>", null]
+        ]
+      },
+      options: [
+        { label: "A", figural: "<rect x=\"37\" y=\"15\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"17\" y=\"55\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"57\" y=\"55\" width=\"26\" height=\"26\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "B", figural: "<rect x=\"37\" y=\"15\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"17\" y=\"55\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"57\" y=\"55\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "C", figural: "<rect x=\"19\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"55\" y=\"37\" width=\"26\" height=\"26\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "D", figural: "<circle cx=\"50\" cy=\"28\" r=\"13\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"68\" r=\"13\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"68\" r=\"13\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "E", figural: "<polygon points=\"50.0,15.1 62.9,37.5 37.1,37.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"30.0,55.0 42.9,77.5 17.1,77.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"70.0,55.0 82.9,77.5 57.1,77.5\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" }
+      ],
+      correct: 1,
+      explanation: "Kunci B. Tiga aturan matriks 3×3 bekerja bersamaan: 1. Jumlah objek per kolom: Kolom 1 = 1 buah, Kolom 2 = 2 buah, Kolom 3 = 3 buah. 2. Bentuk tiap baris tepat memuat 1 lingkaran, 1 persegi, 1 segitiga (Baris 3 sudah punya segitiga & lingkaran → kurang PERSEGI). 3. Warna tiap baris tepat memuat 1 putih, 1 abu-abu, 1 hitam (Baris 3 sudah punya abu-abu & hitam → kurang PUTIH). Jadi sel (?) berisi 3 persegi putih (Opsi B). Rumus Penalaran Matriks 3×3 (BARU 2026 — Persegi Latin): Cek 3 atribut terpisah: (1) Bentuk unik per baris/kolom, (2) Warna unik per baris/kolom, (3) Jumlah objek per kolom.",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Penalaran Matriks",
+      question: "Tentukan gambar yang tepat untuk mengisi sel kosong (?) pada matriks 3×3 berikut.",
+      figural: {
+        type: "matrix",
+        rows: 3,
+        cols: 3,
+        cells: [
+          ["<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>", "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"52\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>", "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"52\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>"],
+          ["<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"52\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>", "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"52\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"14\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>", "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"14\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>"],
+          ["<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"52\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>", "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"52\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"52\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>", null]
+        ]
+      },
+      options: [
+        { label: "A", figural: "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"52\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"52\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>" },
+        { label: "B", figural: "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"52\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>" },
+        { label: "C", figural: "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"52\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"14\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>" },
+        { label: "D", figural: "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"52\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"14\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>" },
+        { label: "E", figural: "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n                 <line x1=\"50\" y1=\"12\" x2=\"50\" y2=\"88\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n                 <line x1=\"12\" y1=\"50\" x2=\"88\" y2=\"50\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/><rect x=\"14\" y=\"14\" width=\"34\" height=\"34\" fill=\"#0f172a\"/><rect x=\"52\" y=\"52\" width=\"34\" height=\"34\" fill=\"#0f172a\"/>" }
+      ],
+      correct: 4,
+      explanation: "Kunci E. Aturan tiap baris adalah operasi gabungan XOR (tumpuk Kolom 1 + Kolom 2; bagian yang bertumpuk hitam+hitam saling menghilangkan menjadi putih): • Baris 1: [TL] ⊕ [TR] = [TL, TR] • Baris 2: [TL, BR] ⊕ [BR, BL] = [TL, BL] (BR hilang karena bertumpuk!) • Baris 3: [TL, TR] ⊕ [TR, BR] = [TL, BR] (TR hilang karena bertumpuk!) → Opsi E. Rumus Matriks 3×3 (Operasi XOR / Saling Menghilangkan): Jika Kolom 1 + Kolom 2 menumpuk di posisi yang sama lalu hilang di Kolom 3, berarti berlaku aturan XOR (sama = hilang, beda = muncul).",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Penalaran Matriks",
+      question: "Amati perubahan arah jarum dan bentuk pusat pada matriks 3×3 berikut, lalu pilih jawaban yang tepat untuk tanda (?).",
+      figural: {
+        type: "matrix",
+        rows: 3,
+        cols: 3,
+        cells: [
+          ["<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"50.0\" y2=\"16.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"74.0\" y2=\"26.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"84.0\" y2=\"50.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>"],
+          ["<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"84.0\" y2=\"50.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <rect x=\"41\" y=\"41\" width=\"18\" height=\"18\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"74.0\" y2=\"74.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <rect x=\"41\" y=\"41\" width=\"18\" height=\"18\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"50.0\" y2=\"84.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <rect x=\"41\" y=\"41\" width=\"18\" height=\"18\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>"],
+          ["<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"50.0\" y2=\"84.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <polygon points=\"50.0,41.6 59.0,57.2 41.0,57.2\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>", "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"26.0\" y2=\"74.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <polygon points=\"50.0,41.6 59.0,57.2 41.0,57.2\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>", null]
+        ]
+      },
+      options: [
+        { label: "A", figural: "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"16.0\" y2=\"50.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <polygon points=\"50.0,41.6 59.0,57.2 41.0,57.2\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "B", figural: "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"26.0\" y2=\"26.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <polygon points=\"50.0,41.6 59.0,57.2 41.0,57.2\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "C", figural: "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"16.0\" y2=\"50.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <polygon points=\"50.0,41.6 59.0,57.2 41.0,57.2\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "D", figural: "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"16.0\" y2=\"50.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <rect x=\"41\" y=\"41\" width=\"18\" height=\"18\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" },
+        { label: "E", figural: "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n        <line x1=\"50\" y1=\"50\" x2=\"26.0\" y2=\"74.0\" stroke=\"#0f172a\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n        <polygon points=\"50.0,41.6 59.0,57.2 41.0,57.2\" fill=\"#0f172a\" stroke=\"#0f172a\" stroke-width=\"2\"/>" }
+      ],
+      correct: 2,
+      explanation: "Kunci C. Cek 3 aturan simultan: 1. Jarum berputar +45° searah jarum jam ke kanan (Baris 3: 180° → 225° → 270° / mengarah ke jam 9 kiri). 2. Bentuk pusat konsisten per baris: Baris 1 = lingkaran, Baris 2 = persegi, Baris 3 = segitiga. 3. Warna pusat berselang-seling seperti papan catur (Baris 3: hitam → putih → hitam). Jadi sel (?) = jarum 270° (kiri) dengan segitiga pusat HITAM (Opsi C). Rumus Matriks 3×3 (Rotasi Baris & Kolom): Periksa sudut putar ke kanan (+45°) dan ke bawah (+90°) untuk validasi silang — keduanya sama-sama menghasilkan 270°!",
+      difficulty: "sulit"
     }
   ],
   TKP: [
@@ -31109,7 +32331,504 @@ const questionBank = {
       difficulty: "sulit"
     }
   ],
-
+,
+    // === BATCH FILE LAMPIRAN (TKP: 33 soal) ===
+    // Sumber: file latihan terlampir user; dedup vs bank existing lolos 0 duplikat
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Gilang melayani loket pendaftaran bantuan pendidikan yang sedang ramai. Seorang ibu datang menggendong balita yang terus menangis sehingga ia kesulitan mengisi formulir. Beberapa warga di antrean mulai menggerutu karena suara tangisan itu. Formulir tersebut sebenarnya cukup diisi dengan data yang ada di kartu keluarga ibu itu. Sikap yang paling tepat dilakukan Gilang adalah ...",
+      options: [
+        "A. Memberikan contoh formulir yang sudah terisi agar ibu itu bisa menirunya sendiri sambil menggendong anaknya.",
+        "B. Mempersilakan ibu itu duduk di kursi tunggu untuk menenangkan anaknya dahulu, lalu memanggilnya kembali setelah anaknya tenang.",
+        "C. Menenangkan ibu itu dengan ramah, lalu membantu mengisikan formulir dari data kartu keluarganya supaya cepat selesai.",
+        "D. Menegur ibu itu agar segera menenangkan anaknya karena tangisan itu mengganggu warga lain yang sedang mengantre.",
+        "E. Meminta ibu itu kembali besok tanpa membawa anak agar pengisian formulir lebih tenang dan tidak mengganggu antrean."
+      ],
+      correct: 2,
+      explanation: "Kunci C (skor 5). Sikap ramah: tenangkan warga dan bantu langsung menyelesaikan urusannya. Opsi C (5) langsung menyelesaikan dua masalah sekaligus—menenangkan ibu secara empatik dan membantu mengisikan formulir dari KK agar antrean segera lancar. Opsi B (4) cukup ramah, tetapi berhenti di tengah jalan karena membuat ibu menunggu lagi padahal formulir bisa segera dibantu. Opsi A (3) masih menyulitkan ibu yang sedang menggendong balita; E (2) menunda layanan; D (1) tidak empatik dan mempermalukan pemohon. Skor tiap opsi: A=3, B=4, C=5, D=1, E=2. Kisi-kisi TKP Pelayanan Publik 2026 menuntut layanan yang inklusif dan proaktif terhadap kelompok rentan (ibu dengan balita, lansia, disabilitas). Perhatikan petunjuk cerita: \"cukup diisi dengan data di KK\" adalah sinyal bahwa petugas bisa langsung membantu menuntaskan saat itu juga.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Hana bertugas di loket layanan administrasi kependudukan. Seorang kakek dari kampung yang jauh hanya fasih berbahasa daerah dan sulit memahami penjelasan Hana. Ia terlihat bingung dan beberapa kali meminta maaf karena tidak mengerti. Salah satu rekan Hana di ruangan itu berasal dari daerah yang sama dengan kakek tersebut. Sikap yang paling tepat dilakukan Hana adalah ...",
+      options: [
+        "A. Meminta bantuan rekan yang memahami bahasa daerah itu, lalu bersama-sama menjelaskan persyaratan kepada kakek dengan sabar.",
+        "B. Melayani warga berikutnya lebih dahulu karena penjelasan untuk kakek itu terlalu lama dan antrean semakin panjang.",
+        "C. Menyarankan kakek itu pulang dan kembali lagi bersama anggota keluarga yang lancar berbahasa Indonesia.",
+        "D. Menjelaskan ulang persyaratan secara perlahan dengan bahasa Indonesia sederhana sambil menunjukkan contoh berkas kepada kakek tersebut.",
+        "E. Menuliskan daftar persyaratan di secarik kertas agar kakek itu bisa meminta keluarganya membacakan di rumah."
+      ],
+      correct: 0,
+      explanation: "Kunci A (skor 5). Sikap ramah: gunakan cara dan bantuan yang ada agar warga benar-benar paham. Opsi A (5) memanfaatkan sumber daya yang tersedia di ruangan (rekan yang fasih bahasa daerah) sambil tetap mendampingi kakek secara sabar sehingga pesan 100% tersampaikan. Opsi D (4) baik dan sabar, tetapi efektivitasnya lebih rendah karena kakek tetap kesulitan berbahasa Indonesia. Opsi E (3) dan C (2) membebani kakek yang datang dari kampung jauh; B (1) mengabaikan pemohon di depan loket. Skor tiap opsi: A=5, B=1, C=2, D=4, E=3. Dalam soal TKP 2026, setiap detail kalimat adalah petunjuk kunci. Kalimat \"rekan Hana berasal dari daerah yang sama\" sengaja ditulis untuk mengarahkan pada kolaborasi lintas rekan demi layanan inklusif tanpa hambatan bahasa.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Joko bertugas di meja pengaduan layanan bantuan usaha. Seorang warga datang dengan kecewa karena namanya tidak tercantum dalam daftar penerima bantuan tahun ini. Ia merasa sudah memenuhi semua syarat dan menuduh petugas pilih kasih. Data hasil verifikasi beserta alasan setiap pemohon yang tidak lolos tersedia di sistem Joko. Sikap yang paling tepat dilakukan Joko adalah ...",
+      options: [
+        "A. Memberikan nomor telepon bagian verifikasi agar warga itu menanyakan sendiri alasan namanya tidak tercantum.",
+        "B. Menegaskan bahwa tuduhan pilih kasih itu tidak benar karena seluruh petugas sudah bekerja sesuai aturan.",
+        "C. Meminta warga itu menerima keputusan karena daftar penerima bantuan sudah diumumkan dan tidak dapat diubah lagi.",
+        "D. Menyampaikan permohonan maaf atas kekecewaan warga, lalu menjelaskan bahwa keputusan penerima bantuan sudah melalui proses verifikasi resmi.",
+        "E. Mendengarkan keluhannya dengan tenang, lalu membuka data verifikasi dan menjelaskan alasan tidak lolos serta cara mengajukan sanggahan."
+      ],
+      correct: 4,
+      explanation: "Kunci E (skor 5). Sikap ramah: dengarkan, jelaskan dengan data, dan tunjukkan jalur sanggahan. Opsi E (5) paling lengkap: meredam emosi dengan mendengar tenang, transparan berbasis data yang tersedia di sistem, dan memberi solusi prosedural (jalur sanggahan). Opsi D (4) sopan, tetapi tidak menjawab akar kekecewaan warga karena tidak membuka data alasan. Opsi A (3) melempar warga; B (2) defensif; C (1) kaku dan menutup hak warga. Skor tiap opsi: A=3, B=2, C=1, D=4, E=5. Rumus menghadapi warga komplain/marah pada kisi-kisi Pelayanan Publik 2026: Tenang & Dengarkan → Transparan Berbasis Data → Tunjukkan Jalur Resmi (Sanggahan/Solusi). Jangan bersikap defensif atau melempar ke unit lain padahal data ada di tangan Anda.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Laras bertugas di ruang tunggu layanan perizinan yang sedang ramai. Seorang anak berusia sekitar lima tahun menangis sendirian karena terpisah dari orang tuanya. Tidak ada pengunjung yang tampak sedang mencarinya. Ruang tunggu itu memiliki pengeras suara yang biasa dipakai untuk memanggil nomor antrean. Sikap yang paling tepat dilakukan Laras adalah ...",
+      options: [
+        "A. Memeluk dan menenangkan anak itu, lalu berkeliling menanyakan nama orang tuanya kepada setiap pengunjung yang sedang duduk di ruang tunggu.",
+        "B. Menenangkan anak itu dan menjaganya di dekat meja petugas, lalu segera mengumumkan ciri-cirinya lewat pengeras suara.",
+        "C. Menunggu sampai ada orang tua yang datang melapor kehilangan anak sebelum mengambil tindakan apa pun.",
+        "D. Melanjutkan tugas di ruang tunggu karena urusan anak hilang bukan bagian dari pekerjaan pelayanan perizinan.",
+        "E. Meminta anak itu duduk di kursi dekat pintu masuk agar orang tuanya mudah melihatnya saat kembali."
+      ],
+      correct: 1,
+      explanation: "Kunci B (skor 5). Respons cekatan: amankan anak dan segera cari orang tuanya dengan sarana yang ada. Opsi B (5) mengamankan anak di tempat aman (meja petugas) sekaligus memanfaatkan fasilitas paling cepat dan menjangkau seluruh ruangan (pengeras suara). Opsi A (4) peduli, tetapi kurang efektif di ruang ramai dan berisiko membawa anak berkeliling. Opsi E (3) tidak aman bagi balita; C (2) pasif menunggu; D (1) abai. Skor tiap opsi: A=4, B=5, C=2, D=1, E=3. Ciri jawaban skor 5 pada aspek Respons Cekatan: bertindak cepat + memprioritaskan keselamatan/keamanan + memanfaatkan sarana kantor yang disebut dalam soal (pengeras suara).",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Miko bertugas di loket pengambilan dokumen perizinan. Seorang warga menelepon bahwa dokumen yang diambilnya kemarin ternyata tertukar dengan milik warga lain yang namanya mirip. Ia harus memakai dokumen itu besok pagi untuk melamar pekerjaan. Nomor telepon kedua pemilik dokumen tercatat di buku serah terima loket. Sikap yang paling tepat dilakukan Miko adalah ...",
+      options: [
+        "A. Mencatat laporan itu di buku pengaduan dan berjanji menindaklanjutinya sesuai urutan pengaduan yang masuk minggu ini.",
+        "B. Menyalahkan warga itu karena tidak memeriksa nama pada dokumen saat menandatangani bukti serah terima kemarin.",
+        "C. Memberikan nomor telepon pemilik dokumen yang lain agar warga itu menghubungi dan menukar dokumennya sendiri.",
+        "D. Meminta maaf, segera menghubungi pemilik dokumen yang lain, lalu mengatur penukaran kedua dokumen di kantor pada hari itu juga.",
+        "E. Meminta maaf atas kekeliruan itu dan meminta warga datang besok pagi sebelum jam layanan agar dokumennya segera ditukar petugas."
+      ],
+      correct: 3,
+      explanation: "Kunci D (skor 5). Respons cekatan: akui kekeliruan dan selesaikan hari itu juga. Opsi D (5) memadukan tanggung jawab (minta maaf), menjaga privasi data (petugas sendiri yang menelepon, bukan membocorkan nomor warga lain), dan peka tenggat mendesak (selesai hari itu juga sebelum besok pagi). Opsi E (4) terlalu mepet dengan jadwal melamar besok pagi. Opsi C (3) melempar tanggung jawab dan berisiko melanggar privasi nomor telepon; A (2) lamban/birokratis; B (1) menyalahkan warga. Skor tiap opsi: A=2, B=1, C=3, D=5, E=4. Waspadai dua jebakan sekaligus di soal ini: (1) Urgensi waktu (dibutuhkan besok pagi → harus beres hari ini), dan (2) Privasi data pribadi (jangan berikan nomor telepon warga lain begitu saja; petugas yang harus memfasilitasi).",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Hari ini adalah batas akhir pengajuan beasiswa daerah di kantor tempat Nadia bertugas. Menjelang siang, formulir cetak di loket habis padahal masih banyak pelajar yang mengantre. Mesin fotokopi kantor berfungsi baik dan berkas induk formulir tersimpan di komputer Nadia. Atasan Nadia sedang rapat di luar kantor. Sikap yang paling tepat dilakukan Nadia adalah ...",
+      options: [
+        "A. Meminta pelajar memfotokopi sendiri formulir milik teman di tempat fotokopi terdekat di luar kantor.",
+        "B. Segera mencetak dan memperbanyak formulir dengan mesin fotokopi kantor, lalu melaporkan langkah itu kepada atasannya setelah rapat.",
+        "C. Mengirim pesan kepada atasan untuk meminta izin memperbanyak formulir, lalu meminta pelajar menunggu sampai izin diterima.",
+        "D. Mengumumkan kepada pelajar bahwa formulir sudah habis, lalu meminta mereka menunggu kabar perpanjangan batas waktu pengajuan dari atasan.",
+        "E. Menutup antrean pengajuan beasiswa karena formulir resmi sudah habis dan tidak ada yang bisa dilakukan lagi."
+      ],
+      correct: 1,
+      explanation: "Kunci B (skor 5). Respons cekatan: gunakan sarana yang ada agar warga tidak dirugikan. Opsi B (5) menunjukkan inisiatif operasional yang tepat pada kondisi mendesak (batas akhir pengajuan), memanfaatkan fasilitas kantor yang tersedia, serta tetap akuntabel melapor kepada atasan setelah rapat. Opsi C (4) tertib hierarki tetapi membuat antrean macet menunggu. Opsi A (3) membebani pelajar; D (2) pasif; E (1) menghentikan pelayanan. Skor tiap opsi: A=3, B=5, C=4, D=2, E=1. Untuk masalah teknis/operasional yang mendesak (bukan pelanggaran aturan substansial) saat atasan tidak di tempat, ASN harus mengambil inisiatif solutif dengan sarana kantor yang sah, lalu melaporkannya secara akuntabel.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Oki membantu seorang pemilik bengkel motor menyelesaikan perpanjangan izin usahanya. Seminggu kemudian, pemilik bengkel itu menawarkan servis motor gratis selama setahun sebagai ucapan terima kasih. Ia mengatakan tawaran itu tulus dan tidak terkait izin. Permohonan izin cabang baru bengkelnya sedang diproses di kantor Oki. Sikap yang paling tepat dilakukan Oki adalah ...",
+      options: [
+        "A. Bersedia menerima tawaran itu karena izin usaha yang dibantunya sudah selesai, sehingga tidak ada lagi kepentingan apa pun di antara mereka.",
+        "B. Menerima tawaran itu dan berjanji membantu mempercepat permohonan izin cabang baru milik bengkel tersebut.",
+        "C. Menolak tawaran itu dengan halus dan mengatakan akan tetap membayar penuh jika suatu saat servis motor di sana.",
+        "D. Berterima kasih dengan sopan tetapi menolak tawaran itu, lalu menjelaskan bahwa pelayanan izin memang tugasnya tanpa imbalan.",
+        "E. Menerima servis gratis itu hanya sekali saja agar pemilik bengkel tidak tersinggung atas niat baiknya."
+      ],
+      correct: 3,
+      explanation: "Kunci D (skor 5). Pelayanan tanpa pamrih: tolak imbalan dengan sopan, pelayanan adalah tugas. Opsi D (5) menolak gratifikasi secara tegas namun santun sekaligus mengedukasi warga bahwa pelayanan publik adalah kewajiban tanpa imbalan. Opsi C (4) sudah menolak dengan baik, tetapi belum menyampaikan prinsip bahwa layanan ASN bebas imbalan. Opsi E (3), A (2), dan B (1) tetap menerima gratifikasi apalagi ada potensi konflik kepentingan (izin cabang baru sedang diproses). Skor tiap opsi: A=2, B=1, C=4, D=5, E=3. Rumus anti-gratifikasi di TKP Pelayanan Publik: Tolak secara sopan + Edukasi bahwa layanan adalah tugas tanpa imbalan. Meski urusan lama sudah selesai atau disebut 'tulus', fasilitas gratis dari pengguna layanan tetap merupakan gratifikasi.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Putri baru sebulan bertugas di loket pengurusan izin usaha. Sore itu seorang rekan memberinya amplop berisi uang bagian dari uang terima kasih yang dikumpulkan dari warga selama sepekan. Rekan itu mengatakan semua petugas loket sudah biasa menerima bagian tersebut. Kantor Putri memiliki saluran pengaduan internal yang menjamin kerahasiaan pelapor. Sikap yang paling tepat dilakukan Putri adalah ...",
+      options: [
+        "A. Menolak amplop itu dengan sopan, lalu melaporkan kebiasaan tersebut lewat saluran pengaduan internal agar dihentikan.",
+        "B. Menerima bagiannya karena semua petugas loket sudah terbiasa dan ia khawatir dikucilkan jika menolak sendirian.",
+        "C. Menyimpan amplop itu tetapi berjanji dalam hati tidak akan pernah meminta uang terima kasih kepada warga.",
+        "D. Menerima amplop itu, lalu menyerahkan seluruh isinya ke kotak amal agar tidak memakai uang tersebut untuk dirinya.",
+        "E. Mengembalikan amplop itu dengan tegas dan menyampaikan kepada rekannya bahwa ia tidak mau ikut menerima uang dari warga dalam bentuk apa pun."
+      ],
+      correct: 0,
+      explanation: "Kunci A (skor 5). Pelayanan tanpa pamrih: tolak bagian uang dari warga dan laporkan kebiasaan itu lewat jalur resmi. Opsi A (5) tidak hanya menjaga integritas pribadi (menolak amplop), tetapi juga memutus praktik pungli/gratifikasi sistemik lewat mekanisme whistleblowing internal yang sudah disediakan kantor. Opsi E (4) berintegritas secara pribadi tetapi membiarkan praktik buruk tetap berlanjut pada rekan lain. Opsi D (3), C (2), dan B (1) tetap menerima uang tidak sah. Skor tiap opsi: A=5, B=1, C=2, D=3, E=4. Perhatikan kalimat kunci: \"memiliki saluran pengaduan internal yang menjamin kerahasiaan pelapor\". Jika praktik menyimpang bersifat kolektif/berulang dan tersedia saluran resmi, skor 5 selalu mencakup Tolak + Lapor agar sistem bersih.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Qori melayani pengurusan izin reklame. Seorang warga lanjut usia meminta Qori menerima uang retribusi secara tunai dan menyetorkannya ke bank karena ia malas mengantre. Ia juga menyelipkan uang lebih sebagai upah titip. Pembayaran retribusi resmi bisa dilakukan di loket bank yang berada di lantai dasar gedung itu. Sikap yang paling tepat dilakukan Qori adalah ...",
+      options: [
+        "A. Menolak menerima uang tunai itu dan menjelaskan bahwa retribusi harus dibayar sendiri oleh pemohon di loket bank lantai dasar.",
+        "B. Menerima uang retribusinya saja untuk disetorkan ke bank, tetapi mengembalikan uang lebih yang diselipkan warga.",
+        "C. Menolak uang itu dengan sopan, lalu mengantar warga ke loket bank di lantai dasar dan membantu menyiapkan slip pembayarannya.",
+        "D. Menerima uang beserta upahnya karena warga itu sendiri yang menawarkan dan merasa terbantu dengan cara tersebut.",
+        "E. Menerima uang itu dan menyetorkan retribusinya ke bank sepulang kerja sebagai bentuk bantuan kepada warga lansia."
+      ],
+      correct: 2,
+      explanation: "Kunci C (skor 5). Pelayanan tanpa pamrih: jangan memegang uang warga, bantu lewat jalur resmi. Opsi C (5) menggabungkan kepatuhan aturan (tidak memegang uang tunai retribusi/upah titip) dengan empati nyata bagi warga lansia (mengantar ke loket bank lantai dasar dan membantu slip). Opsi A (4) patuh aturan, tetapi kurang ramah/solutif untuk lansia. Opsi B (3) dan E (2) melanggar prosedur karena petugas tidak boleh menerima titipan uang tunai; D (1) menerima pungli/imbalan. Skor tiap opsi: A=4, B=3, C=5, D=1, E=2. Prinsip emas layanan publik modern: Petugas loket dilarang memegang uang tunai warga untuk mencegah potensi penyalahgunaan. Namun, penolakan tetap harus disertai pendampingan aktif ke jalur resmi, terutama bagi warga lansia.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Rudi melayani pengajuan izin usaha mikro. Hampir setiap hari warga bertanya arti istilah dalam formulir, seperti klasifikasi baku lapangan usaha dan modal kerja bersih. Banyak formulir akhirnya harus diisi ulang karena warga salah memahami istilah itu. Rudi punya kewenangan mengusulkan perbaikan formulir kepada tim penyusun di kantornya. Sikap yang paling tepat dilakukan Rudi adalah ...",
+      options: [
+        "A. Membuat catatan arti setiap istilah untuk dirinya sendiri agar ia dapat lebih cepat menjawab pertanyaan warga yang datang ke loket.",
+        "B. Meminta warga mencari sendiri arti istilah itu di internet sebelum datang ke loket pada hari berikutnya.",
+        "C. Membiarkan warga mengisi ulang formulir yang salah karena istilah itu sudah ditetapkan tim penyusun formulir.",
+        "D. Menjelaskan arti setiap istilah dengan sabar kepada warga yang bertanya sehingga formulir mereka terisi dengan benar.",
+        "E. Menyusun penjelasan singkat dan contoh pengisian setiap istilah, lalu mengusulkannya kepada tim penyusun sebagai lampiran formulir."
+      ],
+      correct: 4,
+      explanation: "Kunci E (skor 5). Perbaikan berkelanjutan: atasi penyebab berulang, jangan hanya menjawab satu per satu. Opsi E (5) menyelesaikan akar masalah yang terjadi berulang setiap hari dengan menyusun solusi sistemik (panduan singkat + contoh pengisian) sesuai kewenangan Rudi. Opsi D (4) ramah dan membantu, tetapi hanya bersifat reaktif satu per satu. Opsi A (3) hanya memudahkan petugas sendiri; B (2) membebani warga; C (1) abai. Skor tiap opsi: A=3, B=2, C=1, D=4, E=5. Kisi-kisi Pelayanan Publik 2026 sangat menyukai solusi berkelanjutan (sistemik). Jika soal menyebut masalah \"hampir setiap hari\" atau \"berulang\", skor 5 selalu opsi yang memperbaiki sistem/formulir/alur, bukan sekadar memadamkan api tiap kasus.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Sinta baru dipindahkan ke kantor layanan pembuatan izin keramaian. Saat merapikan ruangan, ia menemukan kotak saran yang sudah berbulan-bulan tidak pernah dibuka. Isinya puluhan keluhan tentang kursi tunggu yang kurang dan toilet yang sering rusak. Kantor itu mengadakan rapat evaluasi layanan setiap akhir bulan. Sikap yang paling tepat dilakukan Sinta adalah ...",
+      options: [
+        "A. Merekap semua keluhan dari kotak saran, membawanya ke rapat evaluasi, lalu mengusulkan jadwal rutin membuka kotak saran.",
+        "B. Membiarkan kotak saran itu karena urusan sarana kantor bukan tanggung jawab petugas yang baru dipindahkan.",
+        "C. Membuang lembar saran yang sudah lama karena kemungkinan masalahnya sudah diperbaiki, lalu memasang kembali kotak saran di tempatnya.",
+        "D. Mengunci kembali kotak saran itu agar tidak ada lagi keluhan yang menumpuk dan merepotkan petugas.",
+        "E. Merekap keluhan dari kotak saran itu dan menyerahkan rekapannya kepada atasan agar segera ditindaklanjuti."
+      ],
+      correct: 0,
+      explanation: "Kunci A (skor 5). Perbaikan berkelanjutan: tindak lanjuti keluhan dan buat kebiasaan memantaunya. Opsi A (5) menuntaskan keluhan yang menumpuk lewat forum resmi (rapat evaluasi bulanan) SEKALIGUS mencegah masalah terulang dengan mengusulkan jadwal rutin membuka kotak saran. Opsi E (4) sudah baik menindaklanjuti, tetapi belum memperbaiki kebiasaan/mekanisme pemantauan rutin. Opsi C (3) membuang aspirasi warga; B (2) abai; D (1) menutup saluran aspirasi. Skor tiap opsi: A=5, B=2, C=3, D=1, E=4. Bandingkan dua kandidat terkuat (A vs E): keduanya sama-sama merekap keluhan, tetapi opsi A unggul karena menambahkan perbaikan prosedur permanen (jadwal rutin membuka kotak saran) dan memanfaatkan forum rapat evaluasi yang disebut dalam cerita.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Tegar adalah petugas paling senior di layanan perizinan. Dalam sebulan terakhir, tiga petugas baru beberapa kali memberikan informasi persyaratan yang berbeda kepada warga. Akibatnya, sejumlah warga harus bolak-balik melengkapi berkas. Kantor itu belum memiliki panduan tertulis tentang persyaratan setiap jenis izin. Sikap yang paling tepat dilakukan Tegar adalah ...",
+      options: [
+        "A. Menegur ketiga petugas baru itu agar lebih teliti dan mempelajari sendiri aturan perizinan di rumah.",
+        "B. Mendampingi para petugas baru di loket selama sepekan penuh dan langsung meluruskan setiap informasi yang keliru kepada warga.",
+        "C. Membiarkan petugas baru belajar sendiri dari pengalaman karena dahulu ia juga belajar dengan cara yang sama.",
+        "D. Meminta petugas baru bertanya kepadanya setiap kali ragu sebelum menjawab pertanyaan warga tentang persyaratan.",
+        "E. Menyusun panduan tertulis persyaratan setiap izin, mengusulkannya kepada atasan, lalu mengajarkannya kepada petugas baru."
+      ],
+      correct: 4,
+      explanation: "Kunci E (skor 5). Perbaikan berkelanjutan: buat panduan tertulis agar informasi seragam. Opsi E (5) menyentuh akar masalah (belum ada panduan tertulis), menjaga tata kelola (diusulkan ke atasan agar sah), dan membina petugas baru secara seragam. Opsi B (4) sangat membantu dalam jangka pendek tetapi tidak berkelanjutan setelah sepekan. Opsi D (3) menciptakan ketergantungan pada satu orang; A (2) menyalahkan; C (1) abai. Skor tiap opsi: A=2, B=4, C=1, D=3, E=5. Standardisasi informasi (SOP/panduan tertulis) adalah inti kualitas Pelayanan Publik. Ketika soal menyebutkan \"belum memiliki panduan tertulis\", pilih aksi yang menciptakan standar tertulis + pengesahan atasan + sosialisasi tim.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Umar bertugas di loket penerimaan berkas bantuan perbaikan rumah. Seorang warga mendesak Umar memastikan saat itu juga apakah permohonannya pasti disetujui. Keputusan penerima bantuan ditetapkan oleh tim verifikasi setelah survei lapangan. Jadwal survei dan tanggal pengumuman sudah tercantum di lembar informasi resmi. Sikap yang paling tepat dilakukan Umar adalah ...",
+      options: [
+        "A. Menolak menjawab pertanyaan warga itu karena keputusan bantuan sama sekali bukan urusan petugas loket.",
+        "B. Menjelaskan bahwa keputusan ada pada tim verifikasi, lalu memberikan lembar informasi berisi jadwal survei dan tanggal pengumuman.",
+        "C. Menjelaskan dengan sopan bahwa ia tidak berwenang memutuskan, lalu meminta warga itu menunggu kabar resmi dari tim verifikasi bantuan.",
+        "D. Menjanjikan bahwa permohonan itu pasti disetujui agar warga tenang dan tidak terus mendesak di depan loket.",
+        "E. Mengatakan bahwa berkasnya lengkap sehingga kemungkinan besar permohonannya akan disetujui oleh tim verifikasi."
+      ],
+      correct: 1,
+      explanation: "Kunci B (skor 5). Pelayanan sesuai tugas: jangan menjanjikan di luar wewenang, beri informasi resmi. Opsi B (5) tegas menjaga batas kewenangan (tidak memberi janji palsu) sekaligus memberikan kepastian informasi resmi (jadwal survei & tanggal pengumuman). Opsi C (4) sopan dan sesuai wewenang, tetapi tidak memberikan lembar informasi yang sudah tersedia. Opsi E (3) dan D (2) memberi harapan/janji di luar wewenang; A (1) ketus dan tidak melayani. Skor tiap opsi: A=1, B=5, C=4, D=2, E=3. Rumus Pelayanan Sesuai Wewenang: Jangan pernah menjanjikan hasil yang bukan kewenangan Anda, tetapi jangan pula menolak dengan tangan kosong—berikan kejelasan alur, jadwal, atau dokumen informasi resmi.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Vivi memproses permohonan surat izin usaha sesuai nomor antrean berkas. Atasan Vivi menyerahkan berkas milik kerabatnya dan meminta agar diselesaikan hari itu juga. Masih ada dua puluh berkas warga lain yang masuk lebih dahulu. Aturan kantor menetapkan berkas diproses berurutan sesuai tanggal masuk. Sikap yang paling tepat dilakukan Vivi adalah ...",
+      options: [
+        "A. Langsung mendahulukan berkas kerabat itu karena menurutnya perintah atasan wajib dilaksanakan tanpa perlu dipertanyakan lagi.",
+        "B. Menerima berkas itu dan memberi tahu atasannya perkiraan tanggal selesai berdasarkan urutan berkas yang sudah ada.",
+        "C. Mengerjakan berkas kerabat atasan itu setelah jam kerja agar tidak mengganggu urutan berkas warga lain.",
+        "D. Menjelaskan dengan sopan aturan urutan berkas kepada atasannya, lalu memproses berkas kerabat itu sesuai gilirannya.",
+        "E. Menyelipkan berkas itu di urutan tengah agar tidak terlalu mencolok, tetapi tetap selesai lebih cepat."
+      ],
+      correct: 3,
+      explanation: "Kunci D (skor 5). Pelayanan sesuai tugas: proses sesuai aturan urutan, termasuk untuk kerabat atasan. Opsi D (5) tegas menegakkan prinsip keadilan dan non-diskriminasi (FIFO/sesuai urutan) dengan komunikasi yang tetap santun kepada atasan. Opsi B (4) juga memproses sesuai urutan, namun belum secara eksplisit menegaskan aturan urutan kepada atasan sehingga berisiko dianggap menyetujui pengecualian. Opsi C (3) tetap melanggar asas keadilan urutan selesai; E (2) dan A (1) nepotisme/diskriminatif. Skor tiap opsi: A=1, B=4, C=3, D=5, E=2. Asas non-diskriminasi dan kepatuhan SOP berada di atas permintaan pribadi atasan. Jika atasan meminta perlakuan khusus (nepotisme), skor 5 selalu: Jelaskan aturan dengan sopan + tetap proses sesuai antrean/giliran resmi.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Wulan bertugas menerima berkas pendaftaran pelatihan kerja yang ditutup kemarin. Seorang warga datang terlambat satu hari karena sakit dan meminta Wulan menulis tanggal kemarin pada tanda terima berkasnya. Ia membawa surat keterangan sakit dari dokter. Pengumuman resmi menyebutkan bahwa pelatihan serupa akan dibuka lagi bulan depan. Sikap yang paling tepat dilakukan Wulan adalah ...",
+      options: [
+        "A. Menolak menulis tanggal kemarin dan menyarankan warga itu menanyakan kebijakan khusus kepada atasan Wulan.",
+        "B. Menerima berkasnya dengan tanggal hari ini, lalu berjanji akan memohonkan pengecualian khusus kepada panitia pelatihan untuk warga itu.",
+        "C. Menolak memundurkan tanggal dengan sopan, menjelaskan jadwal pelatihan bulan depan, dan membantu warga mencatat persyaratannya.",
+        "D. Menulis tanggal kemarin pada tanda terima karena keterlambatan satu hari dianggap tidak merugikan siapa pun.",
+        "E. Bersedia menulis tanggal kemarin karena warga itu membawa surat keterangan sakit yang sah dari dokter yang memeriksanya."
+      ],
+      correct: 2,
+      explanation: "Kunci C (skor 5). Pelayanan sesuai tugas: jangan memalsukan tanggal, tunjukkan kesempatan resmi berikutnya. Opsi C (5) menjaga integritas penuh (menolak pemalsuan tanggal tanda terima) sambil tetap empatik dan solutif (menginformasikan gelombang bulan depan dan membantu mencatat persyaratan). Opsi A (4) patuh aturan tetapi melempar ke atasan tanpa menawarkan alternatif resmi bulan depan. Opsi B (3) menjanjikan pengecualian di luar wewenang; E (2) dan D (1) memalsukan dokumen resmi. Skor tiap opsi: A=4, B=3, C=5, D=1, E=2. Pemalsuan tanggal/dokumen = pelanggaran mutlak (skor 1–2), apa pun alasan iba/kemanusiaannya. Solusi skor 5 adalah tolak pelanggaran secara sopan + arahkan ke jalur/kesempatan resmi berikutnya yang sudah disebutkan dalam cerita.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Saat jam pelayanan hampir berakhir, seorang warga penyandang disabilitas datang mengurus surat keterangan yang sangat mendesak, namun satu lembar dokumen pendukungnya tertinggal di rumah. Tindakan Anda yang paling tepat adalah ....",
+      options: [
+        "A. Menyampaikan daftar kekurangan berkas dengan sopan dan jelas serta memberi jadwal prioritas saat ia kembali besok pagi.",
+        "B. Menerima dan langsung mengesahkan berkasnya tanpa dokumen pendukung yang wajib demi rasa kasihan.",
+        "C. Meminta petugas keamanan mengantar warga tersebut pulang karena jam layanan hampir tutup.",
+        "D. Menolak berkasnya secara tegas dan memintanya datang kembali esok hari saat loket baru dibuka.",
+        "E. Menjelaskan kekurangan berkas secara ramah, membantu memeriksa apakah dokumen tersebut dapat dikirim secara digital oleh keluarganya agar tetap bisa diproses sesuai SOP."
+      ],
+      correct: 4,
+      explanation: "Kunci E. Pelayanan publik terbaik memadukan keramahtamahan, solusi inklusif bagi kelompok rentan, serta tetap patuh pada prosedur/SOP (tidak melanggar syarat wajib). Rumus TKP Pelayanan Publik (Skor 5): Ramah/Empati + Solusi Konkret + Patuh SOP. Hindari opsi yang melanggar aturan/SOP atau menolak mentah-mentah tanpa solusi. Skor tiap opsi: A=4, B=1, C=2, D=3, E=5.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Beberapa pemohon mengeluhkan alur antrean di ruang tunggu instansi Anda sering membingungkan sehingga warga bolak-balik antar loket. Sebagai petugas layanan, respon terbaik Anda adalah ....",
+      options: [
+        "A. Mencatat keluhan warga, langsung membantu mengarahkan pemohon yang bingung, lalu mengusulkan penanda alur visual yang jelas kepada atasan.",
+        "B. Menyalahkan bagian humas karena tidak memasang papan informasi sejak awal.",
+        "C. Menunggu survei kepuasan masyarakat akhir tahun sebelum melakukan perubahan apa pun.",
+        "D. Menjelaskan kepada warga bahwa alur tersebut sudah berlaku bertahun-tahun sehingga mereka harus membiasakan diri.",
+        "E. Membantu mengarahkan warga yang bertanya saja agar mereka tidak bingung saat itu."
+      ],
+      correct: 0,
+      explanation: "Kunci A. Pelayanan publik menuntut sikap cekatan membantu langsung sekaligus inisiatif perbaikan berkelanjutan (continuous improvement) atas keluhan masyarakat. Rumus TKP Pelayanan Publik: Gabungkan tindakan cepat saat itu juga + usulan perbaikan sistemik. Skor tiap opsi: A=5, B=1, C=3, D=2, E=4.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Pelayanan Publik",
+      question: "Seorang warga datang dengan nada tinggi dan marah-marah di loket karena mengira berkasnya dipersulit, padahal sistem pusat sedang mengalami gangguan jaringan sementara. Sikap Anda adalah ....",
+      options: [
+        "A. Meminta maaf dengan sopan lalu memintanya menunggu di ruang tunggu sampai jaringan kembali normal.",
+        "B. Menyampaikan bahwa gangguan tersebut kesalahan pusat, bukan urusan loket daerah.",
+        "C. Tetap tenang, mendengarkan keluhannya dengan empati, menjelaskan penyebab gangguan secara transparan, serta menginformasikan estimasi waktu penyelesaian dan opsi notifikasi.",
+        "D. Meninggalkan loket sementara sampai warga tersebut tenang dengan sendirinya.",
+        "E. Membalas dengan nada tegas dan tinggi agar warga menghormati petugas pemerintah."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Menghadapi masyarakat yang emosi membutuhkan kontrol diri, empati, komunikasi transparan, dan kepastian tindak lanjut. Rumus TKP Pelayanan Publik (Komplain): Tenang & Empati → Jelaskan Fakta Transparan → Beri Kepastian Solusi. Skor tiap opsi: A=4, B=3, C=5, D=2, E=1.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Jejaring Kerja",
+      question: "Program lintas bidang yang Anda pimpin membutuhkan data rutin dari unit lain yang selama ini jarang berkoordinasi dengan unit Anda. Langkah yang paling tepat adalah ....",
+      options: [
+        "A. Mengirim pesan singkat mendadak setiap kali data dibutuhkan pada hari tenggat.",
+        "B. Mengajukan permohonan surat resmi melalui atasan terlebih dahulu sebelum menghubungi unit tersebut.",
+        "C. Membuat perkiraan data sendiri agar tidak merepotkan unit lain.",
+        "D. Menginisiasi pertemuan koordinasi dengan penanggung jawab unit terkait, menyelaraskan tujuan bersama, dan menyepakati format serta jadwal berbagi data.",
+        "E. Melaporkan ke pimpinan bahwa unit lain tidak kooperatif sebelum mencoba berkomunikasi."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Jejaring kerja menilai kemampuan membangun hubungan kolaboratif secara proaktif dan terstruktur demi tujuan organisasi bersama. Rumus TKP Jejaring Kerja (Skor 5): Proaktif berkomunikasi + menyepakati alur kerja bersama + berorientasi tujuan organisasi. Skor tiap opsi: A=3, B=4, C=2, D=5, E=1.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Jejaring Kerja",
+      question: "Anda baru saja dipindahtugaskan ke unit kerja baru yang pola kerjanya berbeda jauh dari unit sebelumnya. Agar segera dapat berkolaborasi efektif, yang Anda lakukan adalah ....",
+      options: [
+        "A. Menunggu rekan kerja baru mengajak berbicara atau mengundang rapat terlebih dahulu.",
+        "B. Fokus menyelesaikan tugas meja sendiri terlebih dahulu sambil perlahan mengamati rekan kerja.",
+        "C. Langsung mengkritik pola kerja unit baru dan meminta semua orang mengikuti cara unit lama Anda.",
+        "D. Hanya menjalin komunikasi dengan atasan langsung saja.",
+        "E. Memperkenalkan diri secara aktif, mempelajari alur kerja unit baru, berdiskusi dengan rekan sejawat, dan menawarkan bantuan pada pekerjaan tim."
+      ],
+      correct: 4,
+      explanation: "Kunci E. Membangun jejaring di lingkungan baru dimulai dari inisiatif berkenalan, kerendahan hati untuk belajar alur setempat, dan kontribusi aktif dalam tim. Rumus TKP Jejaring Kerja (Lingkungan Baru): Aktif berkenalan + adaptif mempelajari budaya tim + siap berkontribusi. Skor tiap opsi: A=3, B=4, C=1, D=2, E=5.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Jejaring Kerja",
+      question: "Instansi Anda menjalin kerja sama dengan komunitas lokal dan perguruan tinggi untuk menyukseskan program literasi desa, tetapi muncul perbedaan pandangan mengenai metode pelaksanaan. Sikap Anda sebagai penghubung adalah ....",
+      options: [
+        "A. Memfasilitasi forum dialog bersama untuk memadukan keunggulan metode masing-masing mitra demi hasil terbaik bagi masyarakat desa.",
+        "B. Membatalkan kerja sama dengan mitra yang tidak sejalan dengan draf awal instansi.",
+        "C. Membiarkan masing-masing pihak berjalan sendiri-sendiri tanpa koordinasi.",
+        "D. Menyerahkan penyusunan metode kepada perguruan tinggi karena dianggap paling ahli, sementara instansi mengawasi.",
+        "E. Memaksakan metode dari instansi pemerintah karena dana berasal dari anggaran negara."
+      ],
+      correct: 0,
+      explanation: "Kunci A. Kolaborasi eksternal menuntut kemampuan menjembatani perbedaan melalui dialog setara dan sinergi kekuatan masing-masing mitra. Rumus TKP Jejaring Kerja (Kemitraan): Jembatani perbedaan lewat dialog setara & sinergi, bukan dominasi sepihak atau memutus kerja sama. Skor tiap opsi: A=5, B=1, C=2, D=4, E=3.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Sosial Budaya",
+      question: "Anda ditugaskan menyosialisasikan program imunisasi di daerah yang masih memegang kuat peran tokoh adat dalam setiap keputusan warga. Beberapa rekan menyarankan langsung datang ke rumah warga tanpa menemui tokoh adat agar cepat. Sikap Anda adalah ....",
+      options: [
+        "A. Menunda pelaksanaan program hingga seluruh warga berubah pola pikirnya sendiri.",
+        "B. Menemui tokoh adat terlebih dahulu dengan santun, menjelaskan manfaat program secara terbuka, dan melibatkan mereka dalam sosialisasi kepada warga.",
+        "C. Tetap menemui warga secara langsung dengan sopan sambil mengirimkan surat pemberitahuan kepada tokoh adat.",
+        "D. Meminta pimpinan memindahkan penugasan ke wilayah perkotaan.",
+        "E. Menyampaikan kepada tokoh adat bahwa program pemerintah wajib ditaati tanpa perlu musyawarah."
+      ],
+      correct: 1,
+      explanation: "Kunci B. Menghormati struktur sosial dan kearifan lokal sekaligus membangun komunikasi partisipatif membuat program pemerintah diterima lebih efektif dan harmonis. Rumus TKP Sosial Budaya (Skor 5): Hormati kearifan lokal + komunikasi santun & partisipatif + tetap jalankan misi kedinasan. Skor tiap opsi: A=2, B=5, C=4, D=1, E=3.",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TKP",
+      subCategory: "Sosial Budaya",
+      question: "Dalam rapat tim yang anggotanya berasal dari beragam latar belakang agama dan suku, jadwal rapat bertepatan dengan waktu ibadah salah satu anggota tim. Sebagai pemimpin rapat, tindakan Anda adalah ....",
+      options: [
+        "A. Meminta anggota tersebut tidak perlu hadir dalam rapat penting itu.",
+        "B. Mempercepat pembahasan inti rapat agar selesai sebelum waktu ibadah meski beberapa detail dibahas menyusul.",
+        "C. Membatalkan rapat tanpa menentukan jadwal pengganti.",
+        "D. Memberikan jeda waktu yang wajar atau menyesuaikan jadwal rapat agar semua anggota dapat beribadah dengan tenang tanpa mengganggu target kerja.",
+        "E. Tetap melanjutkan rapat tanpa jeda dan mengirimkan notulensi kepada anggota yang sedang beribadah."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Toleransi dan inklusivitas di tempat kerja diwujudkan dengan menghormati hak beribadah setiap pegawai sembari tetap menjaga efektivitas pekerjaan. Rumus TKP Sosial Budaya (Toleransi): Fasilitasi hak keberagaman/ibadah secara adil tanpa mengorbankan kualitas pekerjaan. Skor tiap opsi: A=2, B=4, C=1, D=5, E=3.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Sosial Budaya",
+      question: "Seorang rekan kerja baru sering menjadi bahan candaan terkait logat bicaranya yang kental dari daerah asalnya, dan ia mulai tampak tidak nyaman. Sikap Anda adalah ....",
+      options: [
+        "A. Ikut tertawa ringan agar suasana kantor tetap cair.",
+        "B. Menegur rekan-rekan dengan tegas di depan umum agar mereka segera berhenti bercanda soal logat.",
+        "C. Mengingatkan rekan-rekan lain secara bijak untuk menghargai keberagaman logat dan mendukung rekan baru agar merasa diterima.",
+        "D. Diam saja karena merasa itu hanya candaan biasa di kantor.",
+        "E. Menyarankan rekan baru tersebut tidak perlu mengambil hati candaan kantor."
+      ],
+      correct: 2,
+      explanation: "Kunci C. Kepekaan sosial budaya menuntut sikap aktif menjaga lingkungan kerja yang inklusif, bebas dari perundungan berbasis suku/logat, dengan cara komunikasi yang santun. Rumus TKP Sosial Budaya (Inklusivitas): Lindungi kehormatan keberagaman dengan teguran/edukasi yang bijak dan merangkul. Skor tiap opsi: A=1, B=4, C=5, D=2, E=3.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Adaptasi TIK",
+      question: "Instansi Anda meluncurkan aplikasi tata naskah digital baru berbasis cloud yang dilengkapi fitur otomasi laporan, tetapi sebagian pegawai senior tampak ragu dan kesulitan menggunakannya. Langkah terbaik Anda adalah ....",
+      options: [
+        "A. Mengeluhkan sistem baru tersebut karena dinilai terlalu rumit.",
+        "B. Menyarankan rekan senior tetap menggunakan pencatatan manual saja agar tidak menghambat.",
+        "C. Fokus memakai sistem baru untuk tugas pribadi terlebih dahulu agar target kerja sendiri tetap terjaga.",
+        "D. Menunggu jadwal bimbingan teknis resmi beberapa bulan lagi sebelum mencoba seluruh fiturnya.",
+        "E. Mempelajari sistem baru secara tuntas termasuk standar keamanan datanya, lalu membuat panduan ringkas dan mendampingi rekan yang kesulitan."
+      ],
+      correct: 4,
+      explanation: "Kunci E. Aspek baru 'Adaptasi terhadap Perkembangan TIK' di 2026 menekankan proaktif belajar teknologi baru, kepedulian keamanan data, dan mendorong transformasi digital bersama di lingkungan kerja. Rumus TKP Adaptasi TIK (BARU 2026): Cepat belajar mandiri + jaga keamanan/etika data + bantu rekan kerja ikut beradaptasi. Skor tiap opsi: A=1, B=2, C=4, D=3, E=5.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Adaptasi TIK",
+      question: "Untuk mempercepat penyusunan ringkasan laporan, seorang rekan menyarankan mengunggah dokumen internal berisi data pribadi warga ke layanan kecerdasan buatan (AI) publik gratis di internet. Sikap Anda yang paling tepat adalah ....",
+      options: [
+        "A. Langsung mengunggah seluruh dokumen tersebut karena sangat menghemat waktu pengerjaan.",
+        "B. Membiarkan rekan tersebut melakukannya asal tidak menggunakan akun dan perangkat Anda.",
+        "C. Menolak seluruh penggunaan teknologi AI untuk pekerjaan apa pun di kantor demi keamanan mutlak.",
+        "D. Menolak mengunggah data sensitif ke platform publik, mengingatkan risiko kebocoran privasi data, serta menyarankan penggunaan sistem internal instansi atau data yang telah dianonimkan sesuai aturan.",
+        "E. Mengunggah sebagian dokumen saja yang menurut Anda tidak terlalu penting."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Adaptasi TIK yang bijak dan etis berarti memanfaatkan teknologi untuk produktivitas tanpa mengorbankan keamanan siber dan perlindungan data pribadi masyarakat. Rumus TKP Adaptasi TIK (Etika & Keamanan Siber): Manfaatkan teknologi/AI secara bijak, etis, dan aman—jangan pernah mengunggah data rahasia/pribadi ke platform publik tanpa izin. Skor tiap opsi: A=1, B=3, C=4, D=5, E=2.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Adaptasi TIK",
+      question: "Anda menerima surel mencurigakan yang mengatasnamakan admin sistem instansi dan meminta Anda segera mengklik tautan untuk memperbarui kata sandi akun kerja. Tindakan Anda adalah ....",
+      options: [
+        "A. Segera mengklik tautan dan memasukkan kata sandi agar akun tidak diblokir.",
+        "B. Langsung menghapus surel tersebut tanpa mengklik tautannya.",
+        "C. Membalas surel tersebut untuk menanyakan identitas pengirimnya.",
+        "D. Meneruskan surel tersebut ke grup kantor dan meminta rekan lain mencoba tautannya lebih dulu.",
+        "E. Tidak mengklik tautan, memverifikasi keasliannya langsung ke tim IT instansi, dan melaporkan indikasi phishing agar rekan lain ikut waspada."
+      ],
+      correct: 4,
+      explanation: "Kunci E. Kewaspadaan terhadap ancaman siber (phishing), verifikasi ke saluran resmi, dan pelaporan untuk melindungi ekosistem digital instansi adalah skor tertinggi adaptasi TIK. Rumus TKP Adaptasi TIK (Keamanan Digital): Jangan klik tautan mencurigakan → verifikasi ke tim IT resmi → laporkan untuk melindungi seluruh instansi. Skor tiap opsi: A=1, B=4, C=3, D=2, E=5.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Profesionalisme",
+      question: "Menjelang tenggat penyerahan laporan evaluasi triwulan yang menjadi tanggung jawab Anda, seorang sahabat mengajak makan siang di luar kantor dalam waktu lama. Sikap paling profesional adalah ....",
+      options: [
+        "A. Menolak ajakan secara santun dengan menjelaskan adanya tenggat pekerjaan, fokus menuntaskan laporan bermutu tepat waktu, dan menawarkan waktu bertemu di luar jam kerja.",
+        "B. Menerima ajakan tersebut lalu menunda penyelesaian laporan hingga keesokan harinya.",
+        "C. Tetap menyelesaikan laporan tepat waktu namun tidak membalas pesan sahabat hingga sore hari.",
+        "D. Mengirim laporan seadanya sebelum selesai diperiksa agar bisa ikut makan siang sebentar.",
+        "E. Tetap pergi makan siang sambil meminta rekan kerja menyelesaikan laporan Anda."
+      ],
+      correct: 0,
+      explanation: "Kunci A. Profesionalisme berarti menjaga komitmen kerja, ketepatan waktu, mutu hasil, serta memisahkan urusan pribadi dan kedinasan secara santun. Rumus TKP Profesionalisme (Skor 5): Prioritaskan tanggung jawab & mutu kerja + komunikasikan batasan pribadi secara santun. Skor tiap opsi: A=5, B=1, C=4, D=3, E=2.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Profesionalisme",
+      question: "Pimpinan memberikan tugas baru yang membutuhkan keterampilan analisis data tingkat lanjut yang belum sepenuhnya Anda kuasai. Respon terbaik Anda adalah ....",
+      options: [
+        "A. Menerima tugas dan mengerjakannya semampu pengetahuan Anda saat ini saja.",
+        "B. Meminta atasan memindahkan tugas itu kepada pegawai lain yang lebih senior.",
+        "C. Meminta tenggat diperpanjang sambil menunggu jadwal pelatihan resmi dari instansi.",
+        "D. Menerima tugas dengan penuh tanggung jawab, segera belajar mandiri serta berkonsultasi dengan rekan yang ahli agar hasilnya akurat dan tepat waktu.",
+        "E. Menolak tugas tersebut karena merasa bukan bidang keahlian awal Anda."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Profesionalisme mencakup kemauan terus mengembangkan kompetensi (upskilling), akuntabilitas, dan komitmen menyelesaikan amanah pekerjaan dengan standar terbaik. Rumus TKP Profesionalisme (Pengembangan Diri): Jangan menolak tantangan baru; terima dengan sikap bertumbuh, belajar cepat, dan berkolaborasi demi mutu. Skor tiap opsi: A=4, B=2, C=3, D=5, E=1.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Profesionalisme",
+      question: "Hasil kerja tim Anda mendapat catatan perbaikan cukup banyak dari atasan saat rapat evaluasi. Sikap profesional yang seharusnya Anda tunjukkan adalah ....",
+      options: [
+        "A. Mengusulkan agar proyek tersebut dialihkan saja ke tim lain.",
+        "B. Menyalahkan anggota tim yang menurut Anda paling banyak membuat kesalahan.",
+        "C. Menjelaskan bahwa waktu pengerjaan terlalu singkat sebelum mulai memperbaiki laporan.",
+        "D. Menerima masukan dengan terbuka, mencatat poin perbaikan secara rinci, dan segera berkoordinasi dengan tim untuk menyempurnakan hasil kerja.",
+        "E. Menerima catatan tersebut dengan tenang lalu memperbaikinya sendiri tanpa melibatkan anggota tim lain."
+      ],
+      correct: 3,
+      explanation: "Kunci D. Sikap terbuka terhadap kritik konstruktif dan cepat menindaklanjuti perbaikan bersama tim mencerminkan kematangan profesional dan orientasi pada kualitas. Rumus TKP Profesionalisme (Evaluasi): Terbuka pada masukan + fokus pada solusi perbaikan bersama tim, bukan defensif atau saling menyalahkan. Skor tiap opsi: A=1, B=2, C=3, D=5, E=4.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Di grup percakapan lingkungan tempat tinggal, seorang warga membagikan ajakan menolak simbol-simbol negara dan mengajak membentuk kelompok eksklusif yang memaksakan kehendak kepada warga lain. Respon paling tepat adalah ....",
+      options: [
+        "A. Menyerang pribadi pengirim pesan dengan kata-kata keras di grup agar warga lain ikut memarahinya.",
+        "B. Menanggapi dengan kepala dingin untuk mengingatkan pentingnya menjaga persatuan dalam NKRI dan Pancasila, tidak terpancing emosi, serta melaporkan indikasi penyebaran paham ekstrem ke pihak berwenang/RT/RW.",
+        "C. Langsung keluar dari grup dan menginformasikan pesan tersebut kepada ketua RT setempat.",
+        "D. Membiarkannya saja karena menganggap itu sekadar kebebasan berekspresi.",
+        "E. Meneruskan pesan tersebut ke grup lain agar makin banyak orang membicarakannya."
+      ],
+      correct: 1,
+      explanation: "Kunci B. Sikap anti radikalisme memadukan ketegasan menolak paham yang bertentangan dengan Pancasila/NKRI, cara penyampaian yang bijak/damai, serta pelaporan prosedural. Rumus TKP Anti Radikalisme (Skor 5): Tolak tegas paham ekstrem/kekerasan + edukasi menyejukkan berbasis Pancasila/NKRI + lapor prosedural. Skor tiap opsi: A=3, B=5, C=4, D=2, E=1.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Seorang rekan kerja baru secara konsisten menolak bekerja sama dengan rekan lain yang berbeda keyakinan dan mulai mengajak pegawai lain bersikap serupa. Tindakan Anda sebagai rekan sejawat adalah ....",
+      options: [
+        "A. Membiarkannya karena menganggap itu urusan keyakinan pribadi masing-masing pegawai.",
+        "B. Mengikuti ajakannya demi menjaga hubungan baik dengan rekan satu ruangan.",
+        "C. Mengajak berdialog secara persuasif tentang kode etik ASN sebagai perekat dan pemersatu bangsa, serta melaporkan kepada atasan/pembina kepegawaian jika perilaku intoleran tersebut terus berlanjut.",
+        "D. Langsung melaporkan perilaku tersebut kepada atasan tanpa mencoba berdialog terlebih dahulu.",
+        "E. Meminta rekan-rekan yang berbeda keyakinan untuk mengalah dan pindah ruangan."
+      ],
+      correct: 2,
+      explanation: "Kunci C. ASN berperan sebagai perekat dan pemersatu bangsa. Perilaku intoleran yang memecah belah tim harus dicegah melalui pendekatan persuasif dan mekanisme pembinaan resmi. Rumus TKP Anti Radikalisme (Intoleransi di Kantor): Tegakkan peran ASN sebagai pemersatu bangsa lewat dialog persuasif + mekanisme pembinaan atasan. Skor tiap opsi: A=3, B=1, C=5, D=4, E=2.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Dalam sebuah diskusi publik, ada peserta yang membenarkan penggunaan kekerasan untuk memaksakan pandangan politik tertentu agar perubahan terjadi lebih cepat. Sikap Anda adalah ....",
+      options: [
+        "A. Menolak tegas pembenaran kekerasan dan menjelaskan secara santun bahwa penyampaian aspirasi dalam negara demokrasi harus ditempuh melalui jalur konstitusional dan damai.",
+        "B. Tetap tidak setuju dengan kekerasan namun memilih diam agar tidak dianggap memihak kubu politik mana pun.",
+        "C. Menyetujui sebagian pendapatnya selama tujuannya demi kebaikan bersama.",
+        "D. Langsung memotong pembicaraan dengan berteriak agar peserta tersebut diusir dari ruangan.",
+        "E. Merekam ucapannya lalu menyebarkannya di media sosial dengan narasi provokatif."
+      ],
+      correct: 0,
+      explanation: "Kunci A. Anti radikalisme menolak segala bentuk kekerasan dan pemaksaan kehendak, serta mengedepankan jalur damai, hukum, dan konstitusi. Rumus TKP Anti Radikalisme (Anti Kekerasan): Tolak kekerasan secara tegas namun santun + arahkan ke jalur konstitusional & damai. Skor tiap opsi: A=5, B=4, C=1, D=3, E=2.",
+      difficulty: "menengah"
+    }
   // ============================================================
   // SKB - PENGADMINISTRASI PERKANTORAN (KemenHAM TA 2026)
   // Substansi: pengelolaan surat, arsip, data, dukungan administrasi
