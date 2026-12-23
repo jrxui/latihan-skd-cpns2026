@@ -26534,6 +26534,25 @@ function startRollingCAT() {
   startQuiz('FULL');
 }
 
+// ---------- SIMULASI SKB (mode mandiri: 100 soal strata · 90 menit) ----------
+function startSKBSim() {
+  const info = document.getElementById('skbSimInfo');
+  if (info) {
+    info.textContent = '100 soal strata dari bank SKB (25 masing-masing: Pengelolaan Surat, Kearsipan, Pengelolaan Data, Dukungan Administrasi) · 90 menit · nilai 0–500 (benar = 5, salah/kosong = 0). Simulasi latihan — format resmi SKB mengikuti pengumuman instansi.';
+  }
+  const m = document.getElementById('skbSimModal');
+  if (m) m.classList.remove('hidden');
+}
+function cancelSKBSim() {
+  const m = document.getElementById('skbSimModal');
+  if (m) m.classList.add('hidden');
+}
+function confirmSKBSim() {
+  const m = document.getElementById('skbSimModal');
+  if (m) m.classList.add('hidden');
+  startQuiz('SKBSIM');
+}
+
 function nextRollingRound() {
   if (rollingRound >= ROLLING_ROUNDS) { stopRolling(); goToMenu(); return; }
   rollingRound++;
@@ -27361,7 +27380,7 @@ function showPeekBanner(revisit) {
 }
 
 function peekAnswer() {
-  if (!quizStarted || currentMode === 'FULL') return;
+  if (!quizStarted || currentMode === 'FULL' || currentMode === 'SKBSIM') return;
   peekedQuestions.add(currentQuestion);
   showPeekBanner(false);
   const navPanel = document.getElementById('practiceNavPanel');
@@ -27672,8 +27691,9 @@ function renderCatQuestion() {
   document.getElementById('catQCat').textContent = q.category;
   document.getElementById('catQSub').textContent = q.subCategory;
   document.getElementById('catQCounter').textContent = `Soal ${currentQuestion + 1} dari ${questions.length}`;
-  document.getElementById('catSession').textContent = `${q.category} · ${CAT_PLAN[q.category]} soal`;
-  document.getElementById('catTimer').textContent = formatCATTime(Math.max(0, CAT_DURATION - secondsElapsed));
+  const planN = CAT_PLAN[q.category];
+  document.getElementById('catSession').textContent = `${q.category} · ${planN !== undefined ? planN : questions.length} soal`;
+  document.getElementById('catTimer').textContent = formatCATTime(Math.max(0, timeLimitSeconds - secondsElapsed));
   document.getElementById('catQuestionText').textContent = q.question;
 
   renderFigural(q.figural, 'catFiguralArea');
@@ -27715,7 +27735,8 @@ function renderCatQuestion() {
       lastCat = item.category;
       const band = document.createElement('div');
       band.className = 'cat-navband';
-      band.textContent = `${item.category} · ${CAT_PLAN[item.category]} soal`;
+      const bandN = CAT_PLAN[item.category];
+      band.textContent = `${item.category} · ${bandN !== undefined ? bandN : questions.length} soal`;
       nav.appendChild(band);
     }
     const b = document.createElement('button');
@@ -27972,7 +27993,7 @@ function renderQuestion() {
     lastRenderedIndex = currentQuestion;
     qStartTime = Date.now();
   }
-  if (currentMode === 'FULL' && quizStarted && !document.getElementById('catExam').classList.contains('hidden')) {
+  if ((currentMode === 'FULL' || currentMode === 'SKBSIM') && quizStarted && !document.getElementById('catExam').classList.contains('hidden')) {
     renderCatQuestion();
     return;
   }
@@ -28087,7 +28108,7 @@ function showResults() {
 
   const reviewList = document.getElementById('reviewList');
   const reviewToggle = document.getElementById('reviewToggle');
-  if (currentMode === 'FULL') {
+  if (currentMode === 'FULL' || currentMode === 'SKBSIM') {
     reviewList.classList.add('hidden');
     reviewToggle.classList.remove('hidden');
     reviewToggle.textContent = 'Tampilkan Pembahasan';
@@ -28166,6 +28187,12 @@ function showResults() {
     badge.textContent = `${passed ? '✅ LULUS' : '❌ BELUM LULUS'} — ${parts.join(' · ')} | Kumulatif ${totalScore}/${CAT_TOTAL_NAB} ${totalScore >= CAT_TOTAL_NAB ? '✅' : '❌'}`;
     badge.className = `result-badge ${passed ? 'pass' : 'fail'}`;
     infoEl.innerHTML = '<strong>📊 Simulasi CAT SKD resmi:</strong> 110 soal (TWK 30 · TIU 35 · TKP 45), durasi 100 menit. Bobot TWK/TIU: benar = 5, salah/kosong = 0. Bobot TKP: benar = 5 s.d. salah = 1, kosong = 0. Nilai maks 550. Syarat lulus: TWK ≥ 65, TIU ≥ 80, TKP ≥ 166, kumulatif ≥ 311.';
+  } else if (currentMode === 'SKBSIM') {
+    const pct = maxScore ? Math.round((totalScore / maxScore) * 100) : 0;
+    const passed = pct >= 70;
+    badge.textContent = `Nilai SKB simulasi: ${totalScore}/${maxScore} (${pct}%) — ${passed ? '✅ di atas garis 70%' : '❌ di bawah garis 70%'}`;
+    badge.className = `result-badge ${passed ? 'pass' : 'fail'}`;
+    infoEl.innerHTML = '<strong>🗂️ Simulasi SKB:</strong> 100 soal strata 4 sub-kategori (25 masing-masing: Pengelolaan Surat, Kearsipan, Pengelolaan Data, Dukungan Administrasi), durasi 90 menit. Benar = 5, salah/kosong = 0, nilai maks 500. Garis 70% adalah patokan latihan — standar resmi SKB mengikuti pengumuman instansi. Ingat: nilai akhir combines SKD 40% + SKB 60%.';
   } else {
     const nabRatio = 311 / 550;
     const nabTarget = Math.ceil(maxScore * nabRatio);
