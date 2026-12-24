@@ -1080,6 +1080,18 @@
     </div>
   </div>
 
+  <!-- MODAL SIMULASI SKB: harus di level container (di luar quizPage) agar bisa tampil sebagai overlay dari menu -->
+  <div id="skbSimModal" class="cat-modal hidden">
+    <div class="cat-modal-card">
+      <h3>🗂️ Simulasi SKB</h3>
+      <p id="skbSimInfo"></p>
+      <div class="cat-modal-actions">
+        <button class="cat-btn-back" onclick="cancelSKBSim()">Batal</button>
+        <button class="cat-btn-yes" onclick="confirmSKBSim()">Mulai Ujian SKB →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- HALAMAN HASIL -->
   <div id="resultPage" class="card hidden">
     <div class="result-header">
