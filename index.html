@@ -40565,6 +40565,7 @@ function mulaiTugasRencana(el) {
   else if (cat && sub) startSubQuiz(cat, sub);
 }
 function openStudyPlan() {
+  setFocusMode(false);
   stopStudyPlanClock();
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('quizPage').classList.add('hidden');
@@ -40611,6 +40612,7 @@ let prakFormula = ['', '', ''], prakOrder = [-1, -1, -1], prakWaw = ['', '', '']
 let prakScores = {};
 
 function startSKBPraktik() {
+  setFocusMode(false);
   hideStudyPlan();
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('subPage').classList.add('hidden');
@@ -40816,6 +40818,7 @@ function updateTypingStat() {
 }
 
 function startTypingPractice() {
+  setFocusMode(false);
   hideStudyPlan();
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('subPage').classList.add('hidden');
@@ -41082,6 +41085,7 @@ function confirmFinishPractice() {
 
 // ---------- HALAMAN TARGET & STRATEGI SKD ----------
 function startStrategi() {
+  setFocusMode(false);
   hideStudyPlan();
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('subPage').classList.add('hidden');
@@ -41160,6 +41164,7 @@ function renderStrategiIrt() {
 
 // ---------- PEMILIH SUB-KATEGORI ----------
 function showSubCategories(cat) {
+  setFocusMode(false);
   hideStudyPlan();
   currentSubCategory = null;
   document.getElementById('menuPage').classList.add('hidden');
@@ -41276,6 +41281,7 @@ function buildCalibratedSet(cat) {
 
 function startCalibratedQuiz(cat) {
   if (typeof CAT_PLAN === 'undefined' || !CAT_PLAN[cat]) return;
+  setFocusMode(true);
   hideStudyPlan();
   currentMode = cat;
   currentSubCategory = null;
@@ -41773,6 +41779,7 @@ function prevQuestion() {
 }
 
 function showResults() {
+  setFocusMode(false);
   hideStudyPlan();
   if (timerInterval) clearInterval(timerInterval);
   logCurrentQuestionTime();
