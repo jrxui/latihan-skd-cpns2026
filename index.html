@@ -41399,7 +41399,7 @@ function renderCatQuestion() {
       li.appendChild(box);
     } else {
       const t = document.createElement('div');
-      t.textContent = opt;
+      t.textContent = (opt && typeof opt === 'object') ? (opt.text || '') : cleanOptionText(opt);
       li.appendChild(t);
     }
     li.onclick = () => selectOption(idx);
@@ -41722,9 +41722,9 @@ function renderQuestion() {
       }
       li.appendChild(figuralDiv);
     } else {
-      // Text option
+      // Text option (prefix "A. " dll. dihapus agar tidak dobel dengan label huruf)
       const text = document.createElement('div');
-      text.textContent = opt;
+      text.textContent = (opt && typeof opt === 'object') ? (opt.text || '') : cleanOptionText(opt);
       li.appendChild(text);
     }
     
