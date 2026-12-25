@@ -1,4 +1,4 @@
-// Tes mode CAT Rolling 20 putaran: seleksi, anti-pengulangan, progresi level.
+// Tes mode CAT Rolling dinamis (jumlah putaran dari bank SKD): seleksi, anti-pengulangan, progresi level.
 const fs = require('fs'), vm = require('vm');
 const html = fs.readFileSync('C:\\Users\\astut\\OneDrive\\Documents\\Default Project\\latihan-skd-cpns2026\\index.html', 'utf-8');
 let s = html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -9,6 +9,8 @@ s += `;globalThis.__R = {
   getMode: () => rollingMode,
   getUsed: () => rollingUsed,
   getStats: () => rollingStats,
+  getRounds: () => ROLLING_ROUNDS,
+  getBankInfo: () => ROLLING_BANK,
   tierForRound: rollingTierForRound,
   assignDifficulty,
   bank: questionBank
@@ -38,17 +40,40 @@ console.log('  Distribusi level:', JSON.stringify(tiers));
 check('Ada soal di tiap level ( TWK/TIU/TKP )', ['mudah','menengah','cukup-sulit'].every(t => tiers[t] > 0));
 check('Semua soal punya _id unik', new Set(all.map(q=>q._id)).size === all.length);
 
-console.log('\n=== 2. PROGRESI LEVEL PER PUTARAN ===');
-check('Putaran 1 = mudah', R.tierForRound(1)==='mudah');
-check('Putaran 4 = mudah', R.tierForRound(4)==='mudah');
-check('Putaran 5 = menengah', R.tierForRound(5)==='menengah');
-check('Putaran 8 = menengah', R.tierForRound(8)==='menengah');
-check('Putaran 9 = cukup-sulit', R.tierForRound(9)==='cukup-sulit');
-check('Putaran 14 = cukup-sulit', R.tierForRound(14)==='cukup-sulit');
-check('Putaran 15 = sulit', R.tierForRound(15)==='sulit');
-check('Putaran 20 = sulit', R.tierForRound(20)==='sulit');
+console.log('\n=== 2. JUMLAH PUTARAN DINAMIS DARI BANK SKD ===');
+const totalSkd = R.bank.TWK.length + R.bank.TIU.length + R.bank.TKP.length;
+const expectedRounds = Math.ceil(totalSkd / 110);
+check('Total bank SKD = TWK + TIU + TKP', R.getBankInfo().total === totalSkd, String(totalSkd));
+check('Per putaran = 110 soal', R.getBankInfo().perRound === 110);
+check('ROLLING_ROUNDS = ceil(bank SKD / 110)', R.getRounds() === expectedRounds, `${R.getRounds()} vs ${expectedRounds}`);
+check('Bank saat ini menghasilkan lebih dari 20 putaran', R.getRounds() > 20, `${R.getRounds()} putaran`);
 
-console.log('\n=== 3. PUTARAN 1 ===');
+console.log('\n=== 3. PROGRESI LEVEL PER PUTARAN (proporsional) ===');
+const N = R.getRounds();
+check('Putaran 1 = mudah', R.tierForRound(1)==='mudah');
+check('Putaran terakhir = sulit', R.tierForRound(N)==='sulit');
+check('Tier 20 putaran tetap kompatibel (1/4 mudah, 5/8 menengah, 9/14 cukup-sulit, 15/20 sulit)',
+  R.tierForRound(1,20)==='mudah' && R.tierForRound(4,20)==='mudah' &&
+  R.tierForRound(5,20)==='menengah' && R.tierForRound(8,20)==='menengah' &&
+  R.tierForRound(9,20)==='cukup-sulit' && R.tierForRound(14,20)==='cukup-sulit' &&
+  R.tierForRound(15,20)==='sulit' && R.tierForRound(20,20)==='sulit');
+const tierOrder = ['mudah','menengah','cukup-sulit','sulit'];
+let monotonic = true;
+for (let r=2;r<=N;r++) {
+  if (tierOrder.indexOf(R.tierForRound(r)) < tierOrder.indexOf(R.tierForRound(r-1))) monotonic = false;
+}
+check('Level naik monoton mudah → sulit', monotonic);
+const tierCounts = { mudah:0, menengah:0, 'cukup-sulit':0, sulit:0 };
+for (let r=1;r<=N;r++) tierCounts[R.tierForRound(r)]++;
+const expCounts = {
+  mudah: Math.floor(N*0.20),
+  menengah: Math.floor(N*0.40) - Math.floor(N*0.20),
+  'cukup-sulit': Math.floor(N*0.70) - Math.floor(N*0.40),
+  sulit: N - Math.floor(N*0.70)
+};
+check('Proporsi tier 20/20/30/30 sesuai', JSON.stringify(tierCounts)===JSON.stringify(expCounts), JSON.stringify(tierCounts));
+
+console.log('\n=== 4. PUTARAN 1 ===');
 R.startRollingCAT();
 check('Mode rolling aktif', R.getMode()===true);
 check('Putaran = 1', R.getRound()===1);
@@ -62,7 +87,7 @@ check('Tidak ada duplikat dalam putaran', new Set(qs1.map(q=>q._id)).size===110)
 const usedAfter1 = new Set(R.getUsed());
 check('rollingUsed terisi 110', usedAfter1.size===110, String(usedAfter1.size));
 
-console.log('\n=== 4. PUTARAN 2 (anti-pengulangan) ===');
+console.log('\n=== 5. PUTARAN 2 (anti-pengulangan) ===');
 R.nextRollingRound();
 check('Putaran = 2', R.getRound()===2);
 const qs2 = R.getQuestions();
@@ -71,20 +96,24 @@ const overlap = qs2.filter(q => usedAfter1.has(q._id));
 check('Tidak mengulang soal putaran 1', overlap.length===0, `overlap ${overlap.length}`);
 check('rollingUsed bertambah jadi 220', R.getUsed().size===220, String(R.getUsed().size));
 
-console.log('\n=== 5. SEMUA 20 PUTARAN (mechanism + reuse) ===');
-let okAll = true;
-for (let r=3; r<=20; r++) {
+console.log(`\n=== 6. SEMUA ${N} PUTARAN (mekanisme + reuse) ===`);
+let okAll = true, dupRound = 0;
+for (let r=3; r<=N; r++) {
   R.nextRollingRound();
-  const n = R.getQuestions().length;
-  if (n !== 110) okAll = false;
+  const qs = R.getQuestions();
+  if (qs.length !== 110) okAll = false;
+  if (new Set(qs.map(q=>q._id)).size !== 110) dupRound++;
 }
-check('Semua 20 putaran tetap menghasilkan 110 soal (reuse saat bank habis, tidak crash)', okAll);
-check('Putaran terakhir = 20', R.getRound()===20);
+check(`Semua ${N} putaran tetap menghasilkan 110 soal (reuse saat bank habis, tidak crash)`, okAll);
+check('Tidak ada duplikat dalam satu putaran sepanjang rolling', dupRound===0, `duplikat ${dupRound}`);
+check(`Putaran terakhir = ${N}`, R.getRound()===N, String(R.getRound()));
 const bankSize = R.bank.TWK.length + R.bank.TIU.length + R.bank.TKP.length;
-console.log('  Bank TWK+TIU+TKP =', bankSize, '| used setelah 20 putaran =', R.getUsed().size);
+console.log('  Bank TWK+TIU+TKP =', bankSize, `| used setelah ${N} putaran =`, R.getUsed().size);
 check('Used <= bank (reuse bila bank habis)', R.getUsed().size <= bankSize);
+const expectedUsed = Math.min(30*N, R.bank.TWK.length) + Math.min(35*N, R.bank.TIU.length) + Math.min(45*N, R.bank.TKP.length);
+check('Cakupan maksimal: soal belum keluar dipakai lebih dulu per kategori', R.getUsed().size===expectedUsed, `${R.getUsed().size} vs ${expectedUsed}`);
 
-console.log('\n=== 6. STOP ===');
+console.log('\n=== 7. STOP ===');
 R.stopRolling();
 check('Mode nonaktif', R.getMode()===false);
 

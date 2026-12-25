@@ -29,15 +29,20 @@ const S=box.__S;
 let fail=0;
 function check(l,c,d=''){console.log(`${c?'✓':'✗'} ${l}${d?' — '+d:''}`);if(!c)fail++;}
 
-console.log('=== 1. KONFIGURASI (strata & rolling 20) ===');
+console.log('=== 1. KONFIGURASI (strata & rolling dinamis) ===');
 check('SKB_SIM_COUNT = 100', S.getSkb().n === 100);
 check('SKB_SIM_DURATION = 5400 dtk (90 menit)', S.getSkb().dur === 5400);
-check('ROLLING_ROUNDS = 20', S.getRounds() === 20);
-check('Tier 20 putaran: 1&4 mudah, 5&8 menengah, 9&14 cukup-sulit, 15&20 sulit',
-  S.tierForRound(1)==='mudah' && S.tierForRound(4)==='mudah' &&
-  S.tierForRound(5)==='menengah' && S.tierForRound(8)==='menengah' &&
-  S.tierForRound(9)==='cukup-sulit' && S.tierForRound(14)==='cukup-sulit' &&
-  S.tierForRound(15)==='sulit' && S.tierForRound(20)==='sulit');
+const totalSkd = S.bank.TWK.length + S.bank.TIU.length + S.bank.TKP.length;
+const expectedRounds = Math.ceil(totalSkd / 110);
+check('ROLLING_ROUNDS = ceil(bank SKD / 110)', S.getRounds() === expectedRounds, `${S.getRounds()} vs ${expectedRounds}`);
+check('ROLLING_ROUNDS > 20 (bank SKD > 2200)', S.getRounds() > 20, `${S.getRounds()} putaran`);
+check('Tier 20 putaran tetap kompatibel (1&4 mudah, 5&8 menengah, 9&14 cukup-sulit, 15&20 sulit)',
+  S.tierForRound(1,20)==='mudah' && S.tierForRound(4,20)==='mudah' &&
+  S.tierForRound(5,20)==='menengah' && S.tierForRound(8,20)==='menengah' &&
+  S.tierForRound(9,20)==='cukup-sulit' && S.tierForRound(14,20)==='cukup-sulit' &&
+  S.tierForRound(15,20)==='sulit' && S.tierForRound(20,20)==='sulit');
+check('Tier dinamis: awal mudah, akhir sulit',
+  S.tierForRound(1)==='mudah' && S.tierForRound(S.getRounds())==='sulit');
 
 console.log('\n=== 2. STRATIFIED PICK ===');
 S.startQuiz('FULL');
