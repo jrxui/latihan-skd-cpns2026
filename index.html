@@ -41412,7 +41412,7 @@ function renderCatQuestion() {
       li.appendChild(box);
     } else {
       const t = document.createElement('div');
-      t.textContent = (opt && typeof opt === 'object') ? (opt.text || '') : cleanOptionText(opt);
+      t.textContent = (opt && typeof opt === 'object') ? (opt.text || '') : cleanOptionText(opt, idx);
       li.appendChild(t);
     }
     li.onclick = () => selectOption(idx);
@@ -41737,7 +41737,7 @@ function renderQuestion() {
     } else {
       // Text option (prefix "A. " dll. dihapus agar tidak dobel dengan label huruf)
       const text = document.createElement('div');
-      text.textContent = (opt && typeof opt === 'object') ? (opt.text || '') : cleanOptionText(opt);
+      text.textContent = (opt && typeof opt === 'object') ? (opt.text || '') : cleanOptionText(opt, idx);
       li.appendChild(text);
     }
     
@@ -42197,12 +42197,12 @@ function showReviewDetail(idx) {
   const ua = userAnswers[idx];
   const isCorrect = ua === q.correct;
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const optHTML = (opt) => {
+  const optHTML = (opt, idx) => {
     if (opt && typeof opt === 'object') {
-      if (opt.figural !== undefined) return opt.figural ? createSVG(opt.figural) : `<span>${esc(cleanOptionText(opt.text || ''))}</span>`;
-      return esc(cleanOptionText(opt.text || ''));
+      if (opt.figural !== undefined) return opt.figural ? createSVG(opt.figural) : `<span>${esc(cleanOptionText(opt.text || '', idx))}</span>`;
+      return esc(cleanOptionText(opt.text || '', idx));
     }
-    return esc(cleanOptionText(opt));
+    return esc(cleanOptionText(opt, idx));
   };
 
   document.getElementById('reviewModalTitle').textContent = `Soal ${idx + 1} · ${q.category} - ${q.subCategory}`;
@@ -42218,7 +42218,7 @@ function showReviewDetail(idx) {
     let tags = '';
     if (j === q.correct) tags += `<span class="rv-tag">Kunci</span>`;
     if (j === ua) tags += `<span class="rv-tag user">Jawaban Anda</span>`;
-    html += `<li class="${cls}"><span class="rv-label">${String.fromCharCode(65 + j)}</span><span class="rv-content">${optHTML(opt)}</span>${tags}</li>`;
+    html += `<li class="${cls}"><span class="rv-label">${String.fromCharCode(65 + j)}</span><span class="rv-content">${optHTML(opt, j)}</span>${tags}</li>`;
   });
   html += `</ul>`;
   html += `<div class="rv-explain">${renderExplanationSheet(q, idx + 1)}</div>`;
