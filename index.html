@@ -868,123 +868,176 @@
       </div>
     </details>
 
-    <div class="menu-grid">
-      <div class="menu-item" onclick="showSubCategories('TWK')">
-        <div class="icon">🏛️</div>
-        <h3>TWK</h3>
-        <p>Tes Wawasan Kebangsaan</p>
-        <div class="stat">5 sub-kategori | 924 soal | Max 4620 poin</div>
+    <section class="menu-section" aria-labelledby="secLatihan">
+      <div class="menu-section-head">
+        <h3 id="secLatihan">🎯 Latihan &amp; Simulasi</h3>
+        <p>Mulai dari simulasi CAT atau pilih kategori untuk fokus.</p>
       </div>
-      <div class="menu-item" onclick="showSubCategories('TIU')">
-        <div class="icon">🧠</div>
-        <h3>TIU</h3>
-        <p>Tes Intelegensia Umum</p>
-        <div class="stat">10 sub-kategori | 909 soal | Max 4545 poin</div>
+      <div class="menu-grid">
+        <div class="menu-item featured" onclick="startQuiz('FULL')" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <div class="menu-body">
+            <h3>Simulasi CAT SKD</h3>
+            <p>110 soal · 100 menit · sesuai kisi-kisi resmi</p>
+            <div class="stat">TWK 30 · TIU 35 · TKP 45 | Max 550 | NAB 311</div>
+            <span class="menu-cta">Mulai simulasi →</span>
+          </div>
+        </div>
+        <div class="menu-item cat-twk" onclick="showSubCategories('TWK')" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🏛️</div>
+          <div class="menu-body">
+            <h3>TWK</h3>
+            <p>Tes Wawasan Kebangsaan</p>
+            <div class="stat">5 sub-kategori | 924 soal | Max 4620 poin</div>
+          </div>
+        </div>
+        <div class="menu-item cat-tiu" onclick="showSubCategories('TIU')" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🧠</div>
+          <div class="menu-body">
+            <h3>TIU</h3>
+            <p>Tes Intelegensia Umum</p>
+            <div class="stat">10 sub-kategori | 909 soal | Max 4545 poin</div>
+          </div>
+        </div>
+        <div class="menu-item cat-tkp" onclick="showSubCategories('TKP')" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">👤</div>
+          <div class="menu-body">
+            <h3>TKP</h3>
+            <p>Tes Karakteristik Pribadi</p>
+            <div class="stat">6 sub-kategori | 378 soal | Max 1890 poin</div>
+          </div>
+        </div>
+        <div class="menu-item cat-skb" onclick="showSubCategories('SKB')" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">📂</div>
+          <div class="menu-body">
+            <h3>SKB Pengadministrasi</h3>
+            <p>Surat, Arsip, Data, Administrasi</p>
+            <div class="stat">4 sub-kategori | 200 soal | Max 1000 poin</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="startRollingCAT()" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🔁</div>
+          <div class="menu-body">
+            <h3 id="rollingMenuTitle">CAT Rolling 21 Putaran</h3>
+            <p>Mudah → sulit, utamakan soal yang belum keluar</p>
+            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.211 soal</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="startSKBSim()" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🗂️</div>
+          <div class="menu-body">
+            <h3>Simulasi SKB</h3>
+            <p>100 soal · 90 menit · strata 4 sub-kategori</p>
+            <div class="stat">Surat · Kearsipan · Data · Dukungan Adm | Max 500</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="openStudyPlan()" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🗓️</div>
+          <div class="menu-body">
+            <h3>Rencana Belajar Harian</h3>
+            <p>Jadwal hari-per-hari dari hasil IRT + hitung mundur SKD</p>
+            <div class="stat" id="studyPlanMenuStat">Hitung mundur SKD 2 Feb 2027 · rencana s.d. H-1</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="openAnalytics()" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">📊</div>
+          <div class="menu-body">
+            <h3>Analitik IRT Pribadi</h3>
+            <p>Prioritas belajar &amp; kuadran diagnostik</p>
+            <div class="stat">Mastery · Urgensi · Tren θ</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="startSKBPraktik()" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">⌨️</div>
+          <div class="menu-body">
+            <h3>SKB Praktik &amp; Wawancara</h3>
+            <p>40% praktik kerja + 10% wawancara</p>
+            <div class="stat">Mengetik · Excel · Urutan kerja · BerAKHLAK</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="startTypingPractice()" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">✍️</div>
+          <div class="menu-body">
+            <h3>Latih Mengetik ≥40 WPM</h3>
+            <p>Uji kecepatan &amp; akurasi mengetik teks administrasi</p>
+            <div class="stat" id="typingStat">Target 40 WPM · 60 detik</div>
+          </div>
+        </div>
       </div>
-      <div class="menu-item" onclick="showSubCategories('TKP')">
-        <div class="icon">👤</div>
-        <h3>TKP</h3>
-        <p>Tes Karakteristik Pribadi</p>
-        <div class="stat">6 sub-kategori | 378 soal | Max 1890 poin</div>
+    </section>
+
+    <section class="menu-section" aria-labelledby="secReferensi">
+      <div class="menu-section-head">
+        <h3 id="secReferensi">📚 Persiapan &amp; Referensi</h3>
+        <p>Strategi, materi lengkap, dan dokumen pendukung.</p>
       </div>
-      <div class="menu-item" onclick="showSubCategories('SKB')">
-        <div class="icon">📂</div>
-        <h3>SKB Pengadministrasi</h3>
-        <p>Surat, Arsip, Data, Administrasi</p>
-        <div class="stat">4 sub-kategori | 200 soal | Max 1000 poin</div>
+      <div class="menu-grid">
+        <div class="menu-item" onclick="startStrategi()" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <div class="menu-body">
+            <h3>Target &amp; Strategi SKD</h3>
+            <p>KemenHAM · Pengadministrasi Perkantoran (SLTA)</p>
+            <div class="stat">425→435+ · 3 skenario · 100 menit · bobot 40:60</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="window.location='materi-twk.html'" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">📖</div>
+          <div class="menu-body">
+            <h3>Materi TWK</h3>
+            <p>Nasionalisme s.d. Bahasa Indonesia</p>
+            <div class="stat">Buka panduan lengkap →</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="window.location='materi-tiu.html'" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">📖</div>
+          <div class="menu-body">
+            <h3>Materi TIU</h3>
+            <p>Verbal, Numerik, Figural</p>
+            <div class="stat">Buka panduan lengkap →</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="window.location='materi-tkp.html'" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">📖</div>
+          <div class="menu-body">
+            <h3>Materi TKP</h3>
+            <p>6 Aspek + Rahasia Skor 5</p>
+            <div class="stat">Buka panduan lengkap →</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="window.location='skb-pengadministrasi.html'" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">📚</div>
+          <div class="menu-body">
+            <h3>Materi SKB Pengadministrasi</h3>
+            <p>Surat, Arsip, Data + Checklist</p>
+            <div class="stat">Buka panduan lengkap →</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="window.location='cheatsheet-cpns-2026.html'" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">📌</div>
+          <div class="menu-body">
+            <h3>Cheat Sheet 1 Halaman</h3>
+            <p>Ringkasan padat + cetak</p>
+            <div class="stat">Buka / cetak →</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="window.location='laporan-audit-2026.html'" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">📋</div>
+          <div class="menu-body">
+            <h3>Laporan Audit 2026</h3>
+            <p>Kepatuhan kisi-kisi + beda tahun</p>
+            <div class="stat">Buka laporan verifikasi →</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="window.location='skills-cpns-2026.html'" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🤖</div>
+          <div class="menu-body">
+            <h3>Skill AI cpns_2026</h3>
+            <p>Penyelenggara &amp; Guru Tes</p>
+            <div class="stat">Buka kerangka skill →</div>
+          </div>
+        </div>
       </div>
-      <div class="menu-item" onclick="window.location='materi-twk.html'">
-        <div class="icon">📖</div>
-        <h3>Materi TWK</h3>
-        <p>Nasionalisme s.d. Bahasa Indonesia</p>
-        <div class="stat">Buka panduan lengkap →</div>
-      </div>
-      <div class="menu-item" onclick="window.location='materi-tiu.html'">
-        <div class="icon">📖</div>
-        <h3>Materi TIU</h3>
-        <p>Verbal, Numerik, Figural</p>
-        <div class="stat">Buka panduan lengkap →</div>
-      </div>
-      <div class="menu-item" onclick="window.location='materi-tkp.html'">
-        <div class="icon">📖</div>
-        <h3>Materi TKP</h3>
-        <p>6 Aspek + Rahasia Skor 5</p>
-        <div class="stat">Buka panduan lengkap →</div>
-      </div>
-      <div class="menu-item" onclick="window.location='skb-pengadministrasi.html'">
-        <div class="icon">📚</div>
-        <h3>Materi SKB Pengadministrasi</h3>
-        <p>Surat, Arsip, Data + Checklist</p>
-        <div class="stat">Buka panduan lengkap →</div>
-      </div>
-      <div class="menu-item" onclick="window.location='laporan-audit-2026.html'">
-        <div class="icon">📋</div>
-        <h3>Laporan Audit 2026</h3>
-        <p>Kepatuhan kisi-kisi + beda tahun</p>
-        <div class="stat">Buka laporan verifikasi →</div>
-      </div>
-      <div class="menu-item" onclick="window.location='skills-cpns-2026.html'">
-        <div class="icon">🤖</div>
-        <h3>Skill AI cpns_2026</h3>
-        <p>Penyelenggara & Guru Tes</p>
-        <div class="stat">Buka kerangka skill →</div>
-      </div>
-      <div class="menu-item" onclick="window.location='cheatsheet-cpns-2026.html'">
-        <div class="icon">📌</div>
-        <h3>Cheat Sheet 1 Halaman</h3>
-        <p>Ringkasan padat + cetak</p>
-        <div class="stat">Buka / cetak →</div>
-      </div>
-      <div class="menu-item" onclick="startSKBPraktik()">
-        <div class="icon">⌨️</div>
-        <h3>SKB Praktik &amp; Wawancara</h3>
-        <p>40% praktik kerja + 10% wawancara</p>
-        <div class="stat">Mengetik · Excel · Urutan kerja · BerAKHLAK</div>
-      </div>
-      <div class="menu-item" onclick="startTypingPractice()">
-        <div class="icon">✍️</div>
-        <h3>Latih Mengetik ≥40 WPM</h3>
-        <p>Uji kecepatan &amp; akurasi mengetik teks administrasi</p>
-        <div class="stat" id="typingStat">Target 40 WPM · 60 detik</div>
-      </div>
-      <div class="menu-item" onclick="startStrategi()">
-        <div class="icon">🎯</div>
-        <h3>Target &amp; Strategi SKD</h3>
-        <p>KemenHAM · Pengadministrasi Perkantoran (SLTA)</p>
-        <div class="stat">425→435+ · 3 skenario · 100 menit · bobot 40:60</div>
-      </div>
-      <div class="menu-item" onclick="startRollingCAT()">
-        <div class="icon">🔁</div>
-        <h3 id="rollingMenuTitle">CAT Rolling 21 Putaran</h3>
-        <p>Mudah → sulit, utamakan soal yang belum keluar</p>
-        <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.211 soal</div>
-      </div>
-      <div class="menu-item" onclick="openStudyPlan()">
-        <div class="icon">🗓️</div>
-        <h3>Rencana Belajar Harian</h3>
-        <p>Jadwal hari-per-hari dari hasil IRT + hitung mundur SKD</p>
-        <div class="stat" id="studyPlanMenuStat">Hitung mundur SKD 2 Feb 2027 · rencana s.d. H-1</div>
-      </div>
-      <div class="menu-item" onclick="openAnalytics()">
-        <div class="icon">📊</div>
-        <h3>Analitik IRT Pribadi</h3>
-        <p>Prioritas belajar &amp; kuadran diagnostik</p>
-        <div class="stat">Mastery · Urgensi · Tren θ</div>
-      </div>
-      <div class="menu-item" onclick="startQuiz('FULL')">
-        <div class="icon">🎯</div>
-        <h3>Simulasi CAT SKD</h3>
-        <p>110 soal · 100 menit · sesuai kisi-kisi resmi</p>
-        <div class="stat">TWK 30 · TIU 35 · TKP 45 | Max 550 | NAB 311</div>
-      </div>
-      <div class="menu-item" onclick="startSKBSim()">
-        <div class="icon">🗂️</div>
-        <h3>Simulasi SKB</h3>
-        <p>100 soal · 90 menit · strata 4 sub-kategori</p>
-        <div class="stat">Surat · Kearsipan · Data · Dukungan Adm | Max 500</div>
-      </div>
-    </div>
-  </div>
+    </section>
 
   <!-- HALAMAN PEMILIH SUB-KATEGORI -->
   <div id="subPage" class="card hidden">
