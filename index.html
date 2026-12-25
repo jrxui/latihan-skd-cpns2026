@@ -42227,6 +42227,18 @@ function closeReviewDetail() {
   document.getElementById('reviewModal').classList.add('hidden');
 }
 
+// Aksesibilitas keyboard: kartu menu & sub-kategori bisa diaktifkan dengan Enter / Spasi
+document.addEventListener('keydown', function (e) {
+  const key = e.key;
+  if (key !== 'Enter' && key !== ' ' && key !== 'Spacebar') return;
+  const t = e.target;
+  if (!t || !t.classList) return;
+  const isCard = t.classList && (t.classList.contains('menu-item') || t.classList.contains('sub-card'));
+  if (!isCard) return;
+  e.preventDefault();
+  if (typeof t.click === 'function') t.click();
+});
+
 // Initialize
 assignDifficulty();
 updateRollingMenuInfo();
