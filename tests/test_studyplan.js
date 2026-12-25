@@ -186,9 +186,9 @@ check('Halaman rencana belajar tampil', !els.studyPlanPage.classList.contains('h
 check('Halaman lain tersembunyi saat rencana tampil', els.menuPage.classList.contains('hidden') && els.analyticsPage.classList.contains('hidden') && els.quizPage.classList.contains('hidden'));
 check('Konten memuat hero hitung mundur', planHtml.includes('Menuju Pelaksanaan SKD') && planHtml.includes('H-39'));
 check('Konten memuat sumber jadwal resmi', planHtml.includes('9002/B-KS.04.01/SD/K/2026') && planHtml.includes('Kepmenpan RB No. 613 Tahun 2026'));
-check('Konten menampilkan 27 tahapan', planHtml.includes('27 Tahapan') && (planHtml.match(/class="sp-stage /g) || []).length + (planHtml.match(/class="sp-stage( now| skd| past)/g) || []).length >= 27);
+check('Konten menampilkan 27 tahapan', planHtml.includes('27 Tahapan') && (planHtml.match(/class="sp-stage(?: [^"]*)?"/g) || []).length === 27, String((planHtml.match(/class="sp-stage(?: [^"]*)?"/g) || []).length));
 check('Konten memuat ringkasan IRT & prioritas', planHtml.includes('Ringkasan IRT') && planHtml.includes('Nasionalisme') && planHtml.includes('skor prioritas'));
-check('Konten memuat rencana 39 hari', planHtml.includes('Rencana Hari per Hari') && planHtml.includes('39 Hari') && (planHtml.match(/class="sp-day/g) || []).length === 39);
+check('Konten memuat rencana 39 hari', planHtml.includes('Rencana Hari per Hari') && planHtml.includes('39 Hari') && (planHtml.match(/class="sp-day(?: [^"]*)?"/g) || []).length === 39, String((planHtml.match(/class="sp-day(?: [^"]*)?"/g) || []).length));
 check('Konten memuat simulasi & H-1', planHtml.includes('Simulasi CAT SKD 110 soal') && planHtml.includes('H-1 · Besok SKD'));
 check('Konten memakai desimal koma', planHtml.includes('mastery') && !/mastery \d+\.\d+%/.test(planHtml));
 check('Konten bebas jadwal lama', !planHtml.includes('27 Nov–21 Des 2026') && !planHtml.includes('27 Nov - 21 Des 2026'));
