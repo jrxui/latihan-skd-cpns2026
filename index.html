@@ -40816,6 +40816,223 @@ function showResults() {
   reviewDiv.appendChild(reviewGrid);
 }
 
+// ====== PEMBAHASAN GAYA "LEMBAR RUMUS KILAT" ======
+// Mengubah teks explanation bank (Kunci ..., Topik/Langkah/Jebakan/Tips, Rumus ...,
+// Skor tiap opsi, label [..], pecahan a/b) menjadi kartu .sheet bergaya lembar rumus.
+function explainEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function explainFmtFractions(escaped) {
+  // ubah pecahan angka "a/b" (1-3 digit) menjadi pecahan bertumpuk .frac
+  return escaped.replace(/(^|[^\d/])(\d{1,3})\s*\/\s*(\d{1,3})(?![\d/])/g, function (m, pre, a, b) {
+    if (b === '0') return m;
+    return pre + '<span class="frac"><span class="num">' + a + '</span><span class="den">' + b + '</span></span>';
+  });
+}
+
+function explainSplitSentences(text) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!s) return [];
+  const out = [];
+  let start = 0;
+  const re = /[.!?]\s+/g;
+  let m;
+  while ((m = re.exec(s))) {
+    const punctIdx = m.index;
+    // jangan potong singkatan/istilah (No., UU, Pasal, dll.)
+    if (/\b(?:No|UU|Pasal|ayat|hlm|dkk|dsb|tsb|dll|s\.d|a\.n|mis|hal|Vol|Rp|Dr|Ir|Prof|Yth)$/i.test(s.slice(start, punctIdx))) continue;
+    const nextCh = s.charAt(re.lastIndex);
+    if (!/[A-Z0-9(\[{"'“]/.test(nextCh)) continue;
+    out.push(s.slice(start, punctIdx + 1).trim());
+    start = re.lastIndex;
+  }
+  const rest = s.slice(start).trim();
+  if (rest) out.push(rest);
+  return out;
+}
+
+function explainBlocks(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return [];
+  const startsBullet = /^\s*•/.test(raw);
+  const pieces = raw.split(/\s*•\s*/).map(function (t) { return t.trim(); }).filter(Boolean);
+  return pieces.map(function (t, i) { return { text: t, bullet: pieces.length > 1 && (i > 0 || startsBullet) }; });
+}
+
+function explainLineSegments(text, st) {
+  // Pisah pada " = ", " → ", " ↔ " agar rumus berwarna merah-biru bergantian.
+  const tokens = String(text).split(/(\s+=\s+|\s+→\s+|\s+↔\s+)/).filter(function (t) { return t.trim() !== ''; });
+  if (!tokens.length) return '';
+  return tokens.map(function (tok) {
+    const t = tok.trim();
+    const cls = (st.color++ % 2 === 0) ? 't-red' : 't-blue';
+    if (/^(=|→|↔)$/.test(t)) return '<span class="' + cls + '">' + explainEsc(t) + '</span>';
+    return '<span class="' + cls + '">' + explainFmtFractions(explainEsc(t)) + '</span>';
+  }).join(' ');
+}
+
+function explainStepsHTML(text, st) {
+  const html = [];
+  explainBlocks(text).forEach(function (b) {
+    explainSplitSentences(b.text).forEach(function (sent, j) {
+      const prefix = (b.bullet && j === 0) ? '<span class="es-bullet">•</span> ' : '';
+      html.push('<div class="sol-line">' + prefix + explainLineSegments(sent, st) + '</div>');
+    });
+  });
+  return html.join('');
+}
+
+function buildExplanationModel(raw, q) {
+  const letter = String.fromCharCode(65 + (q && Number.isInteger(q.correct) ? q.correct : 0));
+  let text = String(raw == null ? '' : raw).replace(/\r/g, ' ').replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
+  const model = {
+    kunci: letter,
+    skor: (q && q.category === 'TKP') ? 5 : null,
+    topic: '', labelTitle: '', labelSub: '', ruleName: '', ruleText: '',
+    steps: [], jebakan: '', tips: '', tipsTitle: '', skorMap: null, source: ''
+  };
+  let m;
+  // Catatan sumber di ujung: [Figural Serial #1; ...] / [Deret Tabel Paket 1 Q21; ...]
+  while ((m = text.match(/\s*\[([^\[\]]{4,})\]\s*$/))) {
+    model.source = m[1].trim() + (model.source ? ' · ' + model.source : '');
+    text = text.slice(0, m.index).trim();
+  }
+  // Label topik di awal: [Kesimpulan Paragraf] / [Gagasan & Kalimat Utama — Ide Pokok]
+  m = text.match(/^\[([^\]]+)\]\s*/);
+  if (m) {
+    const parts = m[1].split(/\s+[—–]\s+/);
+    model.labelTitle = parts[0].trim();
+    model.labelSub = parts.slice(1).join(' — ').trim();
+    text = text.slice(m[0].length).trim();
+  }
+  // Kunci di awal: "Kunci B." / "Kunci B (skor 5)." / "Kunci: B." / "Kunci resmi: B."
+  m = text.match(/^Kunci(?:\s+resmi)?\s*:?\s*([A-E])\b(?:\s*\(skor\s*([1-5])\))?\s*\.?\s*/);
+  if (m) {
+    model.kunci = m[1];
+    if (m[2]) model.skor = Number(m[2]);
+    text = text.slice(m[0].length).trim();
+  }
+  // Skor tiap opsi TKP: "Skor tiap opsi: A=3, B=4, C=5, D=1, E=2."
+  m = text.match(/Skor tiap opsi\s*:\s*((?:[A-E]\s*=\s*\d+\s*[,;.]?\s*){3,5})\.?/i);
+  if (m) {
+    const map = {};
+    const reS = /([A-E])\s*=\s*(\d+)/g;
+    let ms;
+    while ((ms = reS.exec(m[1]))) map[ms[1]] = Number(ms[2]);
+    if (Object.keys(map).length) model.skorMap = map;
+    text = (text.slice(0, m.index) + ' ' + text.slice(m.index + m[0].length)).replace(/\s+/g, ' ').trim();
+  }
+  // Topik (format Soal Cerita: "Topik Berpapasan Jam Sama. Langkah: ...")
+  m = text.match(/^Topik\s*:?\s*(.*?)\.\s*(?=Langkah\s*:|Jebakan\s*:|Tips\s*:|$)/);
+  if (m) {
+    model.topic = m[1].replace(/\.+$/, '').trim();
+    text = text.slice(m[0].length).trim();
+  }
+  // Bagian berlabel Langkah / Jebakan / Tips
+  const bodyTexts = [];
+  const markerRe = /\b(Langkah|Jebakan|Tips)\s*:\s*/g;
+  const markers = [];
+  let mm;
+  while ((mm = markerRe.exec(text))) markers.push({ type: mm[1].toLowerCase(), start: mm.index, end: markerRe.lastIndex });
+  if (markers.length) {
+    const pre = text.slice(0, markers[0].start).trim();
+    if (pre) bodyTexts.push(pre);
+    for (let i = 0; i < markers.length; i++) {
+      const seg = text.slice(markers[i].end, i + 1 < markers.length ? markers[i + 1].start : text.length).trim();
+      if (!seg) continue;
+      if (markers[i].type === 'langkah') bodyTexts.push(seg);
+      else if (markers[i].type === 'jebakan') model.jebakan = model.jebakan ? model.jebakan + ' ' + seg : seg;
+      else if (markers[i].type === 'tips') {
+        if (!model.tips) {
+          const tm = seg.match(/^([^.:!?]{3,72}):\s+(.*)$/);
+          if (tm && !/[.!?]/.test(tm[1])) { model.tipsTitle = tm[1].trim(); model.tips = tm[2].trim(); }
+          else model.tips = seg;
+        } else {
+          model.tips += ' ' + seg;
+        }
+      }
+    }
+  } else if (text) {
+    bodyTexts.push(text);
+  }
+  // Pisahkan "Rumus ...: ..." menjadi kotak rumus kilat
+  bodyTexts.forEach(function (seg) {
+    if (!model.ruleText) {
+      const rm = seg.match(/(?:^|\s)(Rumus\s+([^:]{1,70}))\s*:\s*/);
+      if (rm) {
+        const after = seg.slice(rm.index + rm[0].length).trim();
+        const before = seg.slice(0, rm.index).trim();
+        if (after) {
+          model.ruleName = rm[2].trim();
+          model.ruleText = after;
+          if (before) model.steps.push(before);
+          return;
+        }
+      }
+    }
+    model.steps.push(seg);
+  });
+  return model;
+}
+
+function renderExplanationSheet(q, number) {
+  const data = q || {};
+  const model = buildExplanationModel(data.explanation, data);
+  const numLabel = (number === undefined || number === null) ? model.kunci : String(number);
+  const title = model.topic || model.labelTitle || data.subCategory || 'Pembahasan';
+  let extra = model.labelSub || model.tipsTitle || (model.ruleName ? 'Rumus ' + model.ruleName : '');
+  if (extra.length > 58) extra = extra.slice(0, 55).replace(/\s+\S*$/, '') + '…';
+  const ruleNote = 'Kunci ' + model.kunci + (extra ? ' · ' + extra : '');
+  const subLabel = [data.category, data.subCategory].filter(Boolean).join(' · ') || 'CPNS 2026';
+  const st = { color: 0 };
+  let html = '';
+  html += '<div class="sheet explain-sheet">';
+  html += '<div class="es-top"><div>';
+  html += '<div class="es-title">PEMBAHASAN KILAT</div>';
+  html += '<div class="es-subtitle">' + explainEsc(subLabel) + ' — kunci &amp; langkah cepat!</div>';
+  html += '</div></div>';
+  html += '<div class="item es-item">';
+  html += '<div class="item-head"><span class="num-badge">' + explainEsc(numLabel) + '</span>';
+  html += '<span class="item-title">' + explainEsc(title) + '</span>';
+  html += '<span class="rule-note">' + explainEsc(ruleNote) + '</span></div>';
+  html += '<div class="sol-wrap">';
+  model.steps.forEach(function (seg) { html += explainStepsHTML(seg, st); });
+  if (model.skorMap) {
+    html += '<div class="es-skor-row"><span class="es-skor-label">Skor tiap opsi:</span>';
+    const keys = ['A', 'B', 'C', 'D', 'E'];
+    const maxVal = Math.max.apply(null, keys.map(function (k) { return model.skorMap[k] || 0; }));
+    keys.forEach(function (k) {
+      if (model.skorMap[k] === undefined) return;
+      const v = model.skorMap[k];
+      html += '<span class="es-skor-chip' + (v === maxVal ? ' top' : '') + '"><span class="ltr">' + k + '</span>' + v + '</span>';
+    });
+    html += '</div>';
+  }
+  const answerText = 'Kunci ' + model.kunci + (data.category === 'TKP' ? ' · skor ' + (model.skor || 5) : '');
+  html += '<div class="sol-line ans-line"><span class="t-blue">Jadi, jawabannya:</span> <span class="ans-oval">' + explainEsc(answerText) + '</span> <span class="check">✓</span></div>';
+  html += '</div>';
+  if (model.ruleText) {
+    html += '<div class="es-rule"><span class="es-rule-title">⚡ Rumus Kilat — ' + explainEsc(model.ruleName) + '</span>' + explainFmtFractions(explainEsc(model.ruleText)) + '</div>';
+  }
+  if (model.jebakan) {
+    html += '<div class="es-warn"><b>⚠ Jebakan:</b> ' + explainFmtFractions(explainEsc(model.jebakan)) + '</div>';
+  }
+  html += '</div>';
+  if (model.tips) {
+    html += '<div class="bottom-note"><span>💡 ' + (model.tipsTitle ? '<b>' + explainEsc(model.tipsTitle) + ':</b> ' : '<b>Tips:</b> ') + explainFmtFractions(explainEsc(model.tips)) + '</span></div>';
+  }
+  if (model.source) {
+    html += '<div class="es-src">📎 ' + explainEsc(model.source) + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
 // Modal ulasan per soal: soal (+figural/grid) + opsi + kunci + pembahasan dalam satu layar
 function showReviewDetail(idx) {
   const q = questions[idx];
@@ -40846,7 +41063,7 @@ function showReviewDetail(idx) {
     html += `<li class="${cls}"><span class="rv-label">${String.fromCharCode(65 + j)}</span><span class="rv-content">${optHTML(opt)}</span>${tags}</li>`;
   });
   html += `</ul>`;
-  html += `<div class="rv-explain">💡 <strong>Pembahasan:</strong> ${esc(q.explanation)}</div>`;
+  html += `<div class="rv-explain">${renderExplanationSheet(q, idx + 1)}</div>`;
   document.getElementById('reviewModalBody').innerHTML = html;
 
   renderFigural(q.figural, 'rvFigural');
