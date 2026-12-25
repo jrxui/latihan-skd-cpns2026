@@ -39583,6 +39583,511 @@ function renderAnalytics() {
     '<div style="margin-top:12px"><button class="btn btn-secondary" onclick="resetAnalytics()">🗑 Reset Data Analitik</button></div></div>';
 }
 
+// ---------- JADWAL RESMI CPNS 2026 & RENCANA BELAJAR HARIAN ----------
+const JADWAL_SOURCE = 'Surat Dinas BKN No. 9002/B-KS.04.01/SD/K/2026 tanggal 21 Desember 2026';
+const JADWAL_SOURCE_POKOK = 'Permenpan RB No. 18 Tahun 2026 · Kepmenpan RB No. 674 Tahun 2026 · Kepmenpan RB No. 672 Tahun 2026 · Kepmenpan RB No. 613 Tahun 2026';
+const JADWAL_CPNS_2026 = [
+  { no: 1, id: 'pengumuman', tahap: 'Persiapan', kegiatan: 'Pengumuman Seleksi', mulai: '2026-11-25', selesai: '2026-12-09' },
+  { no: 2, id: 'pendaftaran', tahap: 'Persiapan', kegiatan: 'Pendaftaran Seleksi', mulai: '2026-11-27', selesai: '2026-12-27', catatan: 'diperpanjang dari 21 Des' },
+  { no: 3, id: 'seleksi-administrasi', tahap: 'Seleksi Administrasi', kegiatan: 'Seleksi Administrasi', mulai: '2026-11-27', selesai: '2027-01-04' },
+  { no: 4, id: 'pengumuman-adm', tahap: 'Seleksi Administrasi', kegiatan: 'Pengumuman Hasil Seleksi Administrasi', mulai: '2027-01-05', selesai: '2027-01-08' },
+  { no: 5, id: 'masa-sanggah', tahap: 'Seleksi Administrasi', kegiatan: 'Masa Sanggah', mulai: '2027-01-09', selesai: '2027-01-11' },
+  { no: 6, id: 'jawab-sanggah', tahap: 'Seleksi Administrasi', kegiatan: 'Jawab Sanggah', mulai: '2027-01-09', selesai: '2027-01-13' },
+  { no: 7, id: 'pasca-sanggah', tahap: 'Seleksi Administrasi', kegiatan: 'Pengumuman Pasca Masa Sanggah', mulai: '2027-01-14', selesai: '2027-01-16' },
+  { no: 8, id: 'pemetaan-skd', tahap: 'SKD', kegiatan: 'Pemetaan Lokasi SKD CPNS', mulai: '2027-01-17', selesai: '2027-01-22' },
+  { no: 9, id: 'penjadwalan-skd', tahap: 'SKD', kegiatan: 'Penjadwalan SKD CPNS', mulai: '2027-01-23', selesai: '2027-01-26' },
+  { no: 10, id: 'pengumuman-peserta-skd', tahap: 'SKD', kegiatan: 'Pengumuman Daftar Peserta, Waktu dan Tempat Seleksi SKD CPNS', mulai: '2027-01-27', selesai: '2027-02-01' },
+  { no: 11, id: 'pelaksanaan-skd', tahap: 'SKD', kegiatan: 'Pelaksanaan SKD CPNS', mulai: '2027-02-02', selesai: '2027-02-21' },
+  { no: 12, id: 'pengolahan-nilai-skd', tahap: 'SKD', kegiatan: 'Pengolahan Nilai SKD CPNS', mulai: '2027-02-17', selesai: '2027-02-28' },
+  { no: 13, id: 'hasil-skd', tahap: 'SKD', kegiatan: 'Pengumuman Hasil SKD CPNS', mulai: '2027-03-01', selesai: '2027-03-07' },
+  { no: 14, id: 'pemetaan-titik-skb', tahap: 'SKB', kegiatan: 'Pemetaan Titik Lokasi SKB CPNS dengan CAT', mulai: '2027-03-16', selesai: '2027-03-17' },
+  { no: 15, id: 'pemilihan-titik-skb', tahap: 'SKB', kegiatan: 'Pemilihan Titik Lokasi SKB CPNS dengan CAT oleh Peserta', mulai: '2027-03-18', selesai: '2027-03-20' },
+  { no: 16, id: 'penjadwalan-skb', tahap: 'SKB', kegiatan: 'Penjadwalan SKB CPNS dengan CAT', mulai: '2027-03-21', selesai: '2027-03-23' },
+  { no: 17, id: 'pengumuman-peserta-skb', tahap: 'SKB', kegiatan: 'Pengumuman Daftar Peserta, Waktu dan Tempat SKB CPNS dengan CAT', mulai: '2027-03-24', selesai: '2027-03-29' },
+  { no: 18, id: 'pelaksanaan-skb-cat', tahap: 'SKB', kegiatan: 'Pelaksanaan SKB CPNS dengan CAT', mulai: '2027-03-30', selesai: '2027-04-06' },
+  { no: 19, id: 'pelaksanaan-skb-noncat', tahap: 'SKB', kegiatan: 'Pelaksanaan SKB CPNS Non-CAT', mulai: '2027-04-03', selesai: '2027-04-12' },
+  { no: 20, id: 'integrasi-nilai', tahap: 'Hasil & DRH', kegiatan: 'Integrasi Nilai SKD dan SKB CPNS', mulai: '2027-04-13', selesai: '2027-04-17' },
+  { no: 21, id: 'pengumuman-hasil', tahap: 'Hasil & DRH', kegiatan: 'Pengumuman Hasil CPNS', mulai: '2027-04-15', selesai: '2027-04-20' },
+  { no: 22, id: 'masa-sanggah-akhir', tahap: 'Hasil & DRH', kegiatan: 'Masa Sanggah', mulai: '2027-04-21', selesai: '2027-04-23' },
+  { no: 23, id: 'jawab-sanggah-akhir', tahap: 'Hasil & DRH', kegiatan: 'Jawab Sanggah', mulai: '2027-04-21', selesai: '2027-04-24' },
+  { no: 24, id: 'pengolahan-sanggah', tahap: 'Hasil & DRH', kegiatan: 'Pengolahan Seleksi Hasil Sanggah', mulai: '2027-04-25', selesai: '2027-04-28' },
+  { no: 25, id: 'pasca-sanggah-akhir', tahap: 'Hasil & DRH', kegiatan: 'Pengumuman Pasca Masa Sanggah', mulai: '2027-04-29', selesai: '2027-05-02' },
+  { no: 26, id: 'pengisian-drh', tahap: 'Hasil & DRH', kegiatan: 'Pengisian DRH NIP CPNS', mulai: '2027-05-03', selesai: '2027-05-17' },
+  { no: 27, id: 'usul-nip', tahap: 'Hasil & DRH', kegiatan: 'Usul Penetapan NIP CPNS', mulai: '2027-05-08', selesai: '2027-05-22' }
+];
+const JADWAL_BULAN_PENDEK = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const JADWAL_BULAN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const JADWAL_HARI_PENDEK = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+const SKD_MULAI_ISO = '2027-02-02';
+const SKD_SELESAI_ISO = '2027-02-21';
+const RENCANA_AKHIR_ISO = '2027-02-01';
+const SKD_MULAI_MS = Date.UTC(2027, 1, 1, 17, 0, 0);    // 2 Feb 2027 00:00 WIB
+const SKD_SELESAI_MS = Date.UTC(2027, 1, 21, 17, 0, 0); // 22 Feb 2027 00:00 WIB (akhir 21 Feb)
+
+function jadwalParseIso(iso) {
+  const p = String(iso || '').split('-').map(Number);
+  return new Date(Date.UTC(p[0] || 1970, (p[1] || 1) - 1, p[2] || 1));
+}
+function jadwalNowDate(now) {
+  if (now === undefined || now === null) return new Date();
+  if (now instanceof Date) return now;
+  if (typeof now === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(now)) {
+    const p = now.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+  }
+  return new Date(now);
+}
+function jadwalHariIniUTC(now) {
+  if (typeof now === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(now)) return jadwalParseIso(now);
+  const d = jadwalNowDate(now);
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+}
+function jadwalIsoDariUTC(d) {
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  return y + '-' + m + '-' + dd;
+}
+function jadwalHariSampai(iso, now) {
+  return Math.round((jadwalParseIso(iso).getTime() - jadwalHariIniUTC(now).getTime()) / 86400000);
+}
+function formatTanggalIndo(iso) {
+  const d = jadwalParseIso(iso);
+  return d.getUTCDate() + ' ' + JADWAL_BULAN_PENDEK[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+}
+function formatTanggalLengkap(iso) {
+  const d = jadwalParseIso(iso);
+  return JADWAL_HARI_PENDEK[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + JADWAL_BULAN_PANJANG[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+}
+function formatRentangJadwal(item) {
+  const a = jadwalParseIso(item.mulai), b = jadwalParseIso(item.selesai);
+  const aD = a.getUTCDate(), bD = b.getUTCDate();
+  const aM = JADWAL_BULAN_PENDEK[a.getUTCMonth()], bM = JADWAL_BULAN_PENDEK[b.getUTCMonth()];
+  const aY = a.getUTCFullYear(), bY = b.getUTCFullYear();
+  if (aY === bY && aM === bM && aD === bD) return `${aD} ${aM} ${aY}`;
+  if (aY === bY && aM === bM) return `${aD}–${bD} ${aM} ${aY}`;
+  if (aY === bY) return `${aD} ${aM}–${bD} ${bM} ${aY}`;
+  return `${aD} ${aM} ${aY}–${bD} ${bM} ${bY}`;
+}
+function statusJadwal(item, now) {
+  const hari = jadwalHariIniUTC(now).getTime();
+  const a = jadwalParseIso(item.mulai).getTime();
+  const b = jadwalParseIso(item.selesai).getTime();
+  if (hari < a) return { key: 'akan', label: 'Akan datang', cls: 'soon' };
+  if (hari > b) return { key: 'selesai', label: 'Selesai', cls: 'done' };
+  return { key: 'berlangsung', label: 'Berlangsung', cls: 'now' };
+}
+function ringkasanJadwal(now) {
+  const aktif = [], berikut = [];
+  JADWAL_CPNS_2026.forEach(item => {
+    const st = statusJadwal(item, now);
+    if (st.key === 'berlangsung') aktif.push(item);
+    else if (st.key === 'akan') berikut.push(item);
+  });
+  return { aktif: aktif, berikutnya: berikut.length ? berikut[0] : null, terakhir: JADWAL_CPNS_2026[JADWAL_CPNS_2026.length - 1] };
+}
+function countdownSkd(now) {
+  const d = jadwalNowDate(now);
+  const t = d.getTime();
+  let fase, targetMs;
+  if (t < SKD_MULAI_MS) { fase = 'menuju'; targetMs = SKD_MULAI_MS; }
+  else if (t < SKD_SELESAI_MS) { fase = 'berlangsung'; targetMs = SKD_SELESAI_MS; }
+  else { fase = 'selesai'; targetMs = SKD_SELESAI_MS; }
+  const diff = Math.max(0, targetMs - t);
+  return {
+    fase: fase,
+    targetMs: targetMs,
+    sisaMs: diff,
+    hari: Math.floor(diff / 86400000),
+    jam: Math.floor((diff % 86400000) / 3600000),
+    menit: Math.floor((diff % 3600000) / 60000),
+    detik: Math.floor((diff % 60000) / 1000),
+    hKalender: jadwalHariSampai(SKD_MULAI_ISO, d)
+  };
+}
+function spEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function spAngka(n, desimal) {
+  const x = Number(n);
+  if (!isFinite(x)) return '-';
+  return x.toFixed(desimal === undefined ? 1 : desimal).replace('.', ',');
+}
+function bankSubRegistry() {
+  const out = [];
+  ['TWK', 'TIU', 'TKP'].forEach(cat => {
+    const pool = (typeof questionBank !== 'undefined' && questionBank[cat]) ? questionBank[cat] : [];
+    const counts = {};
+    pool.forEach(q => { counts[q.subCategory] = (counts[q.subCategory] || 0) + 1; });
+    Object.keys(counts).forEach(sub => out.push({ cat: cat, sub: sub, count: counts[sub] }));
+  });
+  return out;
+}
+function spEnrichStat(s) {
+  const mastery = masteryOf(s);
+  const avgTime = s.total ? s.timeSum / s.total : 0;
+  const urgency = urgencyOf(mastery, avgTime);
+  const quad = classifyQuadrant(mastery, avgTime);
+  const theta = thetaIRTOf(s);
+  const bRaw = (typeof s.personalB === 'number') ? s.personalB : 0;
+  const qWeight = { 1: 1.35, 2: 1.25, 3: 1.12, 4: 0.55, 0: 1.0 }[quad.q] || 1.0;
+  const bWeight = Math.max(0.86, Math.min(1.22, 1 + 0.16 * bRaw));
+  return {
+    cat: s.cat, sub: s.sub, total: s.total || 0, correct: s.correct || 0,
+    totalScore: s.totalScore || 0, maxScore: s.maxScore || 0, timeSum: s.timeSum || 0,
+    personalB: (typeof s.personalB === 'number') ? s.personalB : null, calibN: s.calibN || 0,
+    mastery: mastery, avgTime: avgTime, urgency: urgency, quad: quad, theta: theta,
+    priority: (urgency + 2) * qWeight * bWeight, unseen: false, rank: 0, weight: 1, score: 0
+  };
+}
+function spUnseenStat(r) {
+  return {
+    cat: r.cat, sub: r.sub, total: 0, correct: 0, totalScore: 0, maxScore: 0, timeSum: 0,
+    personalB: null, calibN: 0, mastery: null, avgTime: 0, urgency: 0,
+    quad: { q: 0, label: 'Belum terdiagnosis', cls: 'b-netral', rec: 'Kerjakan diagnostik untuk mendapatkan data mastery dan kecepatan.' },
+    theta: null, priority: 0, unseen: true, rank: 0, weight: 1.35, score: 0
+  };
+}
+function spBuatTugas(s, mode) {
+  if (s.unseen) {
+    return { jenis: 'diagnostik', tag: 'Diagnostik', title: 'Diagnostik ' + s.sub, cat: s.cat, sub: s.sub, qty: 8, menit: 20, alasan: 'Belum ada data IRT — 8 soal untuk memetakan mastery & kecepatan awal.', aksi: 'drill' };
+  }
+  if (mode === 'pemanasan') {
+    return { jenis: 'pemanasan', tag: 'Pemanasan', title: 'Pemanasan ringan — ' + s.sub, cat: s.cat, sub: s.sub, qty: 8, menit: 15, alasan: 'Prioritas #' + s.rank + ' · ' + s.quad.label + ' — jaga ritme tanpa materi baru.', aksi: 'drill' };
+  }
+  const map = {
+    1: { jenis: 'fokus', tag: 'Perbaiki konsep', qty: 10, menit: 30 },
+    2: { jenis: 'fokus', tag: 'Latih ketelitian', qty: 10, menit: 25 },
+    3: { jenis: 'drill', tag: 'Speed drill', qty: 10, menit: 20 },
+    4: { jenis: 'maintenance', tag: 'Maintenance', qty: 6, menit: 15 },
+    0: { jenis: 'drill', tag: 'Latihan terarah', qty: 8, menit: 22 }
+  };
+  const m = map[s.quad.q] || map[0];
+  const bNote = (s.personalB !== null && s.personalB !== undefined) ? ' · b ' + spAngka(s.personalB, 2) : '';
+  return {
+    jenis: m.jenis, tag: m.tag, title: m.tag + ' — ' + s.sub, cat: s.cat, sub: s.sub, qty: m.qty, menit: m.menit,
+    alasan: 'Prioritas #' + s.rank + ' · ' + s.cat + ' · mastery ' + spAngka(s.mastery, 1) + '% · ' + spAngka(s.avgTime, 0) + ' dtk/soal · urgensi ' + spAngka(s.urgency, 1) + bNote,
+    aksi: 'drill'
+  };
+}
+function buildStudyPlan(stats, now, opts) {
+  opts = opts || {};
+  const nowDate = jadwalNowDate(now);
+  const hariIni = jadwalHariIniUTC(nowDate);
+  const hariIniIso = jadwalIsoDariUTC(hariIni);
+  const akhir = jadwalParseIso(RENCANA_AKHIR_ISO);
+  const cd = countdownSkd(nowDate);
+  const enriched = (Array.isArray(stats) ? stats : [])
+    .filter(s => s && ['TWK', 'TIU', 'TKP'].indexOf(s.cat) >= 0 && (s.total || 0) > 0)
+    .map(spEnrichStat);
+  enriched.sort((a, b) => (b.priority - a.priority) || a.cat.localeCompare(b.cat) || a.sub.localeCompare(b.sub));
+  enriched.forEach((s, i) => { s.rank = i + 1; });
+  const hasil = {
+    hariIni: hariIniIso,
+    tanggalAkhir: RENCANA_AKHIR_ISO,
+    fase: cd.fase,
+    hasData: enriched.length > 0,
+    prioritas: enriched.map(s => ({
+      rank: s.rank, cat: s.cat, sub: s.sub, mastery: s.mastery, avgTime: s.avgTime,
+      urgency: s.urgency, priority: s.priority, quad: s.quad, personalB: s.personalB,
+      total: s.total, theta: s.theta
+    })),
+    jumlahHari: 0, jumlahTugas: 0, totalMenit: 0, hariSimulasi: 0, subTercover: 0, days: []
+  };
+  if (!enriched.length) return hasil;
+
+  const terlihat = {};
+  enriched.forEach(s => { terlihat[s.cat + '|' + s.sub] = true; });
+  const semua = enriched.slice();
+  (Array.isArray(opts.registry) ? opts.registry : []).forEach(r => {
+    if (!r || ['TWK', 'TIU', 'TKP'].indexOf(r.cat) < 0) return;
+    const k = r.cat + '|' + r.sub;
+    if (!terlihat[k]) { terlihat[k] = true; semua.push(spUnseenStat(r)); }
+  });
+  const maxPrioritas = enriched[0].priority || 1;
+  semua.forEach(s => {
+    if (s.unseen) s.weight = 1.35;
+    else {
+      const rel = Math.max(0, Math.min(1, s.priority / maxPrioritas));
+      s.weight = Math.max(0.55, Math.min(3.2, 0.5 + rel * 2.7));
+    }
+    s.score = 0;
+  });
+  const totalBobot = semua.reduce((a, s) => a + s.weight, 0) || 1;
+
+  function pilihSub(terpakaiSub, terpakaiCat) {
+    const pools = [
+      semua.filter(s => !terpakaiSub[s.cat + '|' + s.sub] && !terpakaiCat[s.cat]),
+      semua.filter(s => !terpakaiSub[s.cat + '|' + s.sub]),
+      semua
+    ];
+    const pool = pools.find(p => p.length) || semua;
+    let pilih = null, skor = -Infinity;
+    pool.forEach(s => { if (s.score > skor + 1e-9) { skor = s.score; pilih = s; } });
+    if (!pilih) return null;
+    semua.forEach(s => { s.score += s.weight; });
+    pilih.score -= totalBobot;
+    return pilih;
+  }
+
+  hasil.subTercover = semua.length;
+  const kursor = new Date(hariIni.getTime());
+  while (kursor.getTime() <= akhir.getTime()) {
+    const iso = jadwalIsoDariUTC(kursor);
+    const dow = kursor.getUTCDay();
+    const sisaKeSkd = Math.round((jadwalParseIso(SKD_MULAI_ISO).getTime() - kursor.getTime()) / 86400000);
+    const hariTerakhir = iso === RENCANA_AKHIR_ISO;
+    const hariSimulasi = dow === 0 && !hariTerakhir;
+    const tugas = [];
+    if (hariTerakhir) {
+      tugas.push({ jenis: 'review', tag: 'Review', title: 'Review kartu kesalahan & rumus cepat', cat: 'Semua', sub: '', qty: 0, menit: 25, alasan: 'Konsolidasi pola salah dan strategi waktu; jangan menambah materi baru.', aksi: 'analitik' });
+      const puncak = enriched[0];
+      if (puncak) tugas.push(spBuatTugas(puncak, 'pemanasan'));
+    } else if (hariSimulasi) {
+      tugas.push({ jenis: 'simulasi', tag: 'Simulasi', title: 'Simulasi CAT SKD 110 soal', cat: 'SKD', sub: '', qty: 110, menit: 100, alasan: 'Uji ritme 100 menit, manajemen waktu, dan ketahanan konsentrasi.', aksi: 'simulasi' });
+      tugas.push({ jenis: 'review', tag: 'Review', title: 'Review pembahasan simulasi', cat: 'Semua', sub: '', qty: 0, menit: 20, alasan: 'Tandai soal salah/ragu dan catat pola jebakannya untuk latihan berikutnya.', aksi: 'analitik' });
+    } else {
+      const terpakaiSub = {}, terpakaiCat = {};
+      for (let i = 0; i < 2; i++) {
+        const s = pilihSub(terpakaiSub, terpakaiCat);
+        if (!s) break;
+        terpakaiSub[s.cat + '|' + s.sub] = true;
+        terpakaiCat[s.cat] = true;
+        tugas.push(spBuatTugas(s, 'drill'));
+      }
+    }
+    const dayMenit = tugas.reduce((a, t) => a + t.menit, 0);
+    const daySoal = tugas.reduce((a, t) => a + t.qty, 0);
+    const catatan = hariTerakhir
+      ? 'H-1 SKD: fokus review ringan, siapkan dokumen/KTP, dan istirahat cukup.'
+      : (hariSimulasi ? 'Hari simulasi: kerjakan tanpa jeda, evaluasi setelah selesai.'
+        : (sisaKeSkd === 1 ? 'Besok hari-H SKD — jaga energi dan kepercayaan diri.' : ''));
+    hasil.days.push({
+      date: iso, dow: dow, label: formatTanggalLengkap(iso),
+      isToday: iso === hariIniIso, isSimulasi: hariSimulasi, isFinal: hariTerakhir,
+      hKeSkd: sisaKeSkd, tasks: tugas, totalMenit: dayMenit, totalSoal: daySoal, catatan: catatan
+    });
+    if (hariSimulasi) hasil.hariSimulasi++;
+    hasil.jumlahTugas += tugas.length;
+    hasil.totalMenit += dayMenit;
+    kursor.setUTCDate(kursor.getUTCDate() + 1);
+  }
+  hasil.jumlahHari = hasil.days.length;
+  return hasil;
+}
+
+let studyPlanTimer = null;
+function stopStudyPlanClock() {
+  if (studyPlanTimer) { clearInterval(studyPlanTimer); studyPlanTimer = null; }
+}
+function hideStudyPlan() {
+  const page = document.getElementById('studyPlanPage');
+  if (page && page.classList) page.classList.add('hidden');
+  stopStudyPlanClock();
+}
+function updateCountdownBadges(now) {
+  const date = now || new Date();
+  const c = countdownSkd(date);
+  const badge = document.getElementById('headerCountdown');
+  if (badge) {
+    if (c.fase === 'menuju') badge.textContent = '⏳ H-' + Math.max(0, c.hKalender) + ' menuju SKD · ' + c.hari + ' hari ' + c.jam + ' jam ' + c.menit + ' menit';
+    else if (c.fase === 'berlangsung') badge.textContent = '🔥 SKD berlangsung · sisa ' + c.hari + ' hari ' + c.jam + ' jam';
+    else badge.textContent = '✅ SKD selesai · lanjut tahap SKB';
+  }
+  const stat = document.getElementById('studyPlanMenuStat');
+  if (stat) {
+    if (c.fase === 'menuju') stat.textContent = 'H-' + Math.max(0, c.hKalender) + ' menuju SKD 2 Feb 2027 · rencana harian dari IRT';
+    else if (c.fase === 'berlangsung') stat.textContent = 'SKD berlangsung · rencana & jadwal resmi';
+    else stat.textContent = 'SKD selesai · jadwal SKB & hasil';
+  }
+}
+function spRenderCountdownHTML(now) {
+  const c = countdownSkd(now);
+  const snap = ringkasanJadwal(now);
+  const aktifTxt = snap.aktif.length ? snap.aktif.map(x => x.kegiatan + ' (' + formatRentangJadwal(x) + ')').join(' · ') : 'Tidak ada tahap aktif';
+  const nextTxt = snap.berikutnya ? snap.berikutnya.kegiatan + ' (' + formatRentangJadwal(snap.berikutnya) + ')' : 'Seluruh tahapan selesai';
+  let judul, sub, meta, grid;
+  if (c.fase === 'menuju') {
+    judul = '⏳ Menuju Pelaksanaan SKD';
+    sub = c.hKalender <= 0 ? 'Hari ini SKD dimulai!' : 'H-' + c.hKalender + ' · ' + c.hKalender + ' hari kalender menuju 2 Feb 2027 (WIB)';
+    meta = '<span>🎯 SKD: 2–21 Feb 2027</span><span>📍 Tahap aktif: ' + spEsc(aktifTxt) + '</span><span>⏭️ Berikutnya: ' + spEsc(nextTxt) + '</span>';
+  } else if (c.fase === 'berlangsung') {
+    judul = '🔥 SKD Sedang Berlangsung';
+    sub = 'SKD berlangsung 2–21 Feb 2027. Hitung mundur sisa jadwal SKD:';
+    meta = '<span>📍 Tahap aktif: ' + spEsc(aktifTxt) + '</span><span>⏭️ Berikutnya: ' + spEsc(nextTxt) + '</span>';
+  } else {
+    judul = '✅ SKD Telah Selesai';
+    const nDays = snap.berikutnya ? jadwalHariSampai(snap.berikutnya.mulai, now) : null;
+    sub = snap.berikutnya ? 'Tahap berikutnya: ' + nextTxt + (nDays !== null ? ' · H-' + Math.max(0, nDays) : '') : 'Seluruh tahapan seleksi telah selesai.';
+    meta = '<span>📌 Jadwal berikutnya: ' + spEsc(nextTxt) + '</span>';
+  }
+  grid = c.fase === 'selesai' ? '' :
+    '<div class="sp-count-grid" aria-label="Hitung mundur SKD">' +
+      '<div class="sp-count-box"><strong>' + String(c.hari).padStart(2, '0') + '</strong><span>Hari</span></div>' +
+      '<div class="sp-count-box"><strong>' + String(c.jam).padStart(2, '0') + '</strong><span>Jam</span></div>' +
+      '<div class="sp-count-box"><strong>' + String(c.menit).padStart(2, '0') + '</strong><span>Menit</span></div>' +
+      '<div class="sp-count-box"><strong>' + String(c.detik).padStart(2, '0') + '</strong><span>Detik</span></div>' +
+    '</div>';
+  return '<div class="sp-hero">' +
+    '<h3>' + judul + '</h3>' +
+    '<div class="sp-hero-sub">' + spEsc(sub) + '</div>' +
+    '<div class="sp-source">📎 ' + spEsc(JADWAL_SOURCE) + ' · ' + spEsc(JADWAL_SOURCE_POKOK) + '</div>' +
+    grid +
+    '<div class="sp-hero-meta">' + meta + '</div>' +
+    '</div>';
+}
+function updateStudyPlanCountdown() {
+  const box = document.getElementById('spCountdownBox');
+  const now = new Date();
+  if (box) box.innerHTML = spRenderCountdownHTML(now);
+  updateCountdownBadges(now);
+}
+function startStudyPlanClock() {
+  stopStudyPlanClock();
+  if (typeof setInterval === 'function') studyPlanTimer = setInterval(updateStudyPlanCountdown, 1000);
+}
+function spRenderJadwal(now) {
+  const rows = JADWAL_CPNS_2026.map(item => {
+    const st = statusJadwal(item, now);
+    const isSkd = item.id === 'pelaksanaan-skd';
+    const cls = 'sp-stage' + (st.key === 'berlangsung' ? ' now' : '') + (st.key === 'selesai' ? ' past' : '') + (isSkd ? ' skd' : '');
+    return '<div class="' + cls + '">' +
+      '<div class="sp-stage-l"><span class="sp-stage-no">' + item.no + '</span><span><strong>' + spEsc(item.kegiatan) + '</strong>' +
+      (item.catatan ? ' <em style="color:#8d6e63;font-size:.92em">(' + spEsc(item.catatan) + ')</em>' : '') + '</span></div>' +
+      '<div class="sp-stage-r">' + spEsc(formatRentangJadwal(item)) + ' <span class="sp-badge ' + st.cls + '">' + st.label + '</span></div>' +
+      '</div>';
+  }).join('');
+  return '<div class="ana-card">' +
+    '<h3>🗓️ Jadwal Resmi Terbaru — 27 Tahapan</h3>' +
+    '<p class="sp-note" style="margin-bottom:10px;">Sumber jadwal: <strong>' + spEsc(JADWAL_SOURCE) + '</strong>, tindak lanjut <strong>Kepmenpan RB No. 613 Tahun 2026</strong>. Perubahan utama: pendaftaran diperpanjang dari 21 Des menjadi <strong>27 Des 2026</strong>; tahapan selanjutnya mengikuti jadwal ini.</p>' +
+    '<div class="sp-stages">' + rows + '</div>' +
+    '<p class="sp-note" style="margin-top:10px;">Acuan aturan: ' + spEsc(JADWAL_SOURCE_POKOK) + '. Pengumuman KemenHAM: SEK-1143.KP.02.01/2026. Jadwal dapat berubah bila ada kebijakan resmi berikutnya — selalu cek sscasn.bkn.go.id dan kemenham.go.id.</p>' +
+    '</div>';
+}
+function spTagClass(t) {
+  if (t.jenis === 'simulasi') return 'sp-task-tag sim';
+  if (t.jenis === 'review') return 'sp-task-tag rev';
+  if (t.jenis === 'diagnostik') return 'sp-task-tag diag';
+  return 'sp-task-tag';
+}
+function spRenderDay(day) {
+  const tasks = day.tasks.map(t => {
+    const scope = (t.cat && t.cat !== 'Semua') ? (t.cat + (t.sub ? ' — ' + t.sub : '')) : '';
+    const metaTop = [scope, t.qty ? t.qty + ' soal' : '', '±' + t.menit + ' menit'].filter(Boolean).join(' · ');
+    const btnLabel = t.aksi === 'simulasi' ? 'Mulai Simulasi →' : t.aksi === 'analitik' ? 'Buka Analitik →' : 'Mulai ' + t.qty + ' soal →';
+    const btn = '<button type="button" class="sp-task-btn" data-aksi="' + spEsc(t.aksi) + '" data-cat="' + spEsc(t.cat || '') + '" data-sub="' + spEsc(t.sub || '') + '" onclick="mulaiTugasRencana(this)">' + btnLabel + '</button>';
+    return '<div class="sp-task">' +
+      '<div class="sp-task-top"><div class="sp-task-title"><span class="' + spTagClass(t) + '">' + spEsc(t.tag) + '</span>' + spEsc(t.title) + '</div>' + btn + '</div>' +
+      '<div class="sp-task-meta">' + spEsc(metaTop) + '<br>' + spEsc(t.alasan) + '</div>' +
+      '</div>';
+  }).join('');
+  const headBadge = day.isFinal ? 'H-1 · Besok SKD' : (day.isSimulasi ? 'Hari Simulasi' : 'H-' + day.hKeSkd);
+  const cls = 'sp-day' + (day.isToday ? ' today' : '') + (day.isSimulasi ? ' sim' : '') + (day.isFinal ? ' final' : '');
+  return '<div class="' + cls + '">' +
+    '<div class="sp-day-head"><strong>' + spEsc(day.label) + (day.isToday ? ' · Hari ini' : '') + '</strong><span>' + headBadge + '</span></div>' +
+    '<div class="sp-tasks">' + tasks + '</div>' +
+    '<div class="sp-day-foot"><span>' + day.tasks.length + ' tugas · ±' + day.totalMenit + ' menit' + (day.totalSoal ? ' · ' + day.totalSoal + ' soal' : '') + '</span>' + (day.catatan ? '<span>' + spEsc(day.catatan) + '</span>' : '') + '</div>' +
+    '</div>';
+}
+function spRenderRingkasan(plan, data) {
+  const attempts = (data && Array.isArray(data.attempts)) ? data.attempts.length : 0;
+  const sessions = (data && Array.isArray(data.sessions)) ? data.sessions : [];
+  const last = sessions.length ? sessions[sessions.length - 1] : null;
+  const thetaNote = (last && typeof last.theta === 'number')
+    ? '<p class="sp-note" style="margin-bottom:10px;">📈 Sesi terakhir: θ <strong>' + spAngka(last.theta, 1) + '</strong> · mastery ' + spAngka(last.mastery, 1) + '% · ' + sessions.length + ' sesi tercatat.</p>'
+    : '';
+  const prioHtml = plan.prioritas.slice(0, 5).map(s => {
+    const bTxt = (s.personalB !== null && s.personalB !== undefined) ? ' · b ' + spAngka(s.personalB, 2) : '';
+    return '<div class="sp-prio"><div><strong>#' + s.rank + ' ' + spEsc(s.sub) + '</strong> ' +
+      '<span class="ana-badge ' + s.quad.cls + '">K' + s.quad.q + ' · ' + spEsc(s.quad.label) + '</span>' +
+      '<small>' + s.cat + ' · mastery ' + spAngka(s.mastery, 1) + '% · ' + spAngka(s.avgTime, 0) + ' dtk/soal · urgensi ' + spAngka(s.urgency, 1) + bTxt + '</small></div>' +
+      '<div style="text-align:right;white-space:nowrap;font-weight:700;color:#0d47a1;">' + spAngka(s.priority, 1) + '<br><small style="font-weight:400;color:#607d8b;">skor prioritas</small></div></div>';
+  }).join('');
+  return '<div class="ana-card">' +
+    '<h3>🧠 Ringkasan IRT &amp; Prioritas</h3>' +
+    '<div class="sp-summary">' +
+      '<div class="sp-stat"><strong>' + plan.jumlahHari + '</strong><span>hari rencana s.d. H-1</span></div>' +
+      '<div class="sp-stat"><strong>' + plan.subTercover + '</strong><span>sub-kategori tercover</span></div>' +
+      '<div class="sp-stat"><strong>' + attempts + '</strong><span>attempt tercatat</span></div>' +
+      '<div class="sp-stat"><strong>' + plan.hariSimulasi + '</strong><span>hari simulasi</span></div>' +
+      '<div class="sp-stat"><strong>' + spAngka(plan.totalMenit / 60, 1) + '</strong><span>jam total belajar</span></div>' +
+    '</div>' + thetaNote +
+    '<h4 style="margin:6px 0 8px;color:#0d47a1;font-size:.95em;">5 prioritas teratas</h4>' +
+    '<div class="sp-prio-list">' + prioHtml + '</div>' +
+    '<p class="sp-note">Skor prioritas = (urgensi + 2) × bobot kuadran × bobot b. Urgensi = (100 − mastery) × (rata-waktu ÷ 54). K1/K2/K3 diprioritaskan, K4 untuk maintenance, dan b tinggi (sering salah) menaikkan bobot. Fokus rencana ini TWK/TIU/TKP sampai H-1 SKD; data SKB dipakai setelah SKD.</p>' +
+    '</div>';
+}
+function spRenderRencanaKosong(plan, data) {
+  const adaDataLain = data && Array.isArray(data.attempts) && data.attempts.length > 0;
+  return '<div class="ana-card sp-empty">' +
+    '<h3>📚 Rencana Harian Menunggu Data IRT</h3>' +
+    '<p>' + (adaDataLain ? 'Data IRT yang ada baru berasal dari SKB. Rencana harian menuju SKD disusun dari hasil TWK, TIU, dan TKP.' : 'Belum ada riwayat latihan TWK/TIU/TKP di perangkat ini. Kerjakan minimal satu sesi agar rencana hari-per-hari bisa dihitung dari mastery, kecepatan, kuadran, dan kalibrasi b Anda.') + '</p>' +
+    '<div class="prak-actions" style="justify-content:center;">' +
+      '<button class="btn btn-primary" onclick="startQuiz(\'FULL\')">🎯 Mulai Simulasi SKD</button>' +
+      '<button class="btn btn-secondary" onclick="startQuiz(\'TKP\')">📝 Latihan TKP</button>' +
+      '<button class="btn btn-secondary" onclick="openAnalytics()">📊 Buka Analitik IRT</button>' +
+    '</div>' +
+    '<p class="sp-note" style="margin-top:12px;">Setelah selesai, buka kembali Rencana Belajar — jadwal harian otomatis tersusun ulang dari data terbaru.</p>' +
+    '</div>';
+}
+function spRenderRencanaSelesai(plan) {
+  const isRun = plan.fase === 'berlangsung';
+  return '<div class="ana-card sp-empty">' +
+    '<h3>' + (isRun ? '🔥 SKD Sedang Berlangsung' : '✅ SKD Telah Selesai') + '</h3>' +
+    '<p>' + (isRun ? 'Rencana harian menuju SKD sudah berakhir karena pelaksanaan SKD 2–21 Feb 2027 sedang berjalan. Jaga ritme, istirahat cukup, dan siapkan tahap SKB.' : 'Rencana harian menuju SKD sudah berakhir. Lanjutkan persiapan SKB CAT 30 Mar–6 Apr 2027 dan SKB Non-CAT 3–12 Apr 2027.') + '</p>' +
+    '<div class="prak-actions" style="justify-content:center;">' +
+      '<button class="btn btn-primary" onclick="openAnalytics()">📊 Buka Analitik IRT</button>' +
+      '<button class="btn btn-secondary" onclick="startSKBPraktik()">⌨️ Simulasi Praktik SKB</button>' +
+    '</div>' +
+    '</div>';
+}
+function spRenderRencana(plan, data) {
+  if (!plan.hasData) return spRenderRencanaKosong(plan, data);
+  if (!plan.days.length) return spRenderRencanaSelesai(plan);
+  return spRenderRingkasan(plan, data) +
+    '<div class="ana-card">' +
+      '<h3>🗓️ Rencana Hari per Hari — ' + plan.jumlahHari + ' Hari</h3>' +
+      '<p class="sp-note" style="margin-bottom:10px;">Disusun dari data IRT nyata di perangkat ini. Dua tugas per hari (Sen–Sab), hari Minggu untuk simulasi 110 soal + review, dan H-1 untuk review ringan. Sub-kategori yang belum pernah dilatih otomatis mendapat tugas diagnostik.</p>' +
+      '<div class="sp-days">' + plan.days.map(spRenderDay).join('') + '</div>' +
+    '</div>';
+}
+function renderStudyPlan() {
+  const box = document.getElementById('studyPlanContent');
+  if (!box) return;
+  const now = new Date();
+  const data = irtLoad();
+  const plan = buildStudyPlan(computeSubStats(), now, { registry: bankSubRegistry() });
+  box.innerHTML = spRenderCountdownHTML(now) + spRenderJadwal(now) + spRenderRencana(plan, data);
+  updateCountdownBadges(now);
+}
+function mulaiTugasRencana(el) {
+  if (!el || typeof el.getAttribute !== 'function') return;
+  const aksi = el.getAttribute('data-aksi');
+  const cat = el.getAttribute('data-cat') || '';
+  const sub = el.getAttribute('data-sub') || '';
+  if (aksi === 'simulasi') startQuiz('FULL');
+  else if (aksi === 'analitik') openAnalytics();
+  else if (cat && sub) startSubQuiz(cat, sub);
+}
+function openStudyPlan() {
+  stopStudyPlanClock();
+  document.getElementById('menuPage').classList.add('hidden');
+  document.getElementById('quizPage').classList.add('hidden');
+  document.getElementById('resultPage').classList.add('hidden');
+  document.getElementById('subPage').classList.add('hidden');
+  document.getElementById('prakPage').classList.add('hidden');
+  document.getElementById('analyticsPage').classList.add('hidden');
+  document.getElementById('typingPage').classList.add('hidden');
+  document.getElementById('strategiPage').classList.add('hidden');
+  document.getElementById('catIntro').classList.add('hidden');
+  document.getElementById('catExam').classList.add('hidden');
+  document.getElementById('catFinish').classList.add('hidden');
+  document.getElementById('studyPlanPage').classList.remove('hidden');
+  renderStudyPlan();
+  startStudyPlanClock();
+  if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+}
+
 // ---------- SIMULASI PRAKTIK & WAWANCARA SKB ----------
 const PRAK_TYPING_TEXT = 'Dengan hormat, kami sampaikan bahwa pendaftaran telah dibuka mulai hari ini. Berkas dikirimkan melalui laman resmi sebelum tanggal yang ditentukan. Terima kasih atas perhatian Bapak dan Ibu.';
 const PRAK_FORMULAS = [
@@ -41216,6 +41721,7 @@ function closeReviewDetail() {
 // Initialize
 assignDifficulty();
 updateRollingMenuInfo();
+updateCountdownBadges();
 
 document.addEventListener('DOMContentLoaded', () => {
   // Preload
