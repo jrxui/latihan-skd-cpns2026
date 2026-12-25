@@ -38994,12 +38994,26 @@ const CAT_DURATION = 100 * 60;                        // 100 menit
 const SKB_SIM_COUNT = 100;                            // Simulasi SKB: 100 soal strata 4 sub-kategori
 const SKB_SIM_DURATION = 90 * 60;                     // 90 menit
 
-// ---------- LEVEL KESULITAN & CAT ROLLING (10 PUTARAN) ----------
+// ---------- LEVEL KESULITAN & CAT ROLLING (DINAMIS DARI JUMLAH BANK SKD) ----------
 const DIFF_TIERS = ['mudah', 'menengah', 'cukup-sulit', 'sulit'];
-const ROLLING_ROUNDS = 20;
+
+function rollingBankInfo() {
+  const bank = questionBank || {};
+  const twk = Array.isArray(bank.TWK) ? bank.TWK.length : 0;
+  const tiu = Array.isArray(bank.TIU) ? bank.TIU.length : 0;
+  const tkp = Array.isArray(bank.TKP) ? bank.TKP.length : 0;
+  const total = twk + tiu + tkp; // SKB tidak ikut CAT SKD
+  const perRound = (CAT_PLAN.TWK || 0) + (CAT_PLAN.TIU || 0) + (CAT_PLAN.TKP || 0) || 110;
+  // Jumlah putaran mengikuti kapasitas bank SKD: ceil(total soal / 110 soal per putaran).
+  return { TWK: twk, TIU: tiu, TKP: tkp, total, perRound, rounds: Math.max(1, Math.ceil(total / perRound)) };
+}
+
+const ROLLING_BANK = rollingBankInfo();
+const ROLLING_ROUNDS = ROLLING_BANK.rounds;
 let rollingMode = false;
 let rollingRound = 0;
 let rollingUsed = new Set();
+let rollingLastRound = {};
 let rollingStats = [];
 
 function estimateDifficulty(q) {
@@ -39031,10 +39045,14 @@ function assignDifficulty() {
   }));
 }
 
-function rollingTierForRound(r) {
-  if (r <= 4) return 'mudah';
-  if (r <= 8) return 'menengah';
-  if (r <= 14) return 'cukup-sulit';
+function rollingTierForRound(r, totalRounds) {
+  // Proporsi tetap: 20% mudah, 20% menengah, 30% cukup-sulit, 30% sulit.
+  // Untuk 20 putaran hasilnya identik dengan 1-4 mudah, 5-8 menengah, 9-14 cukup-sulit, 15-20 sulit.
+  const total = Math.max(1, totalRounds || ROLLING_ROUNDS);
+  const p = r / total;
+  if (p <= 0.20 + 1e-9) return 'mudah';
+  if (p <= 0.40 + 1e-9) return 'menengah';
+  if (p <= 0.70 + 1e-9) return 'cukup-sulit';
   return 'sulit';
 }
 
@@ -39059,7 +39077,10 @@ function rollingSelect(pool, n, round) {
   });
   const picked = ordered.slice(0, n);
   if (picked.length < n) {
-    const reuse = shuffleArray([...pool]).filter(q => !picked.includes(q));
+    // Bank kategori habis: pakai ulang soal yang paling lama tidak muncul (least recently used).
+    const pickedIds = new Set(picked.map(q => q._id));
+    const reuse = shuffleArray(pool.filter(q => !pickedIds.has(q._id)));
+    reuse.sort((a, b) => (rollingLastRound[a._id] || 0) - (rollingLastRound[b._id] || 0));
     picked.push(...reuse.slice(0, n - picked.length));
   }
   return shuffleArray(picked);
@@ -39069,6 +39090,7 @@ function startRollingCAT() {
   rollingMode = true;
   rollingRound = 1;
   rollingUsed = new Set();
+  rollingLastRound = {};
   rollingStats = [];
   startQuiz('FULL');
 }
@@ -39102,6 +39124,19 @@ function stopRolling() {
   rollingMode = false;
   rollingRound = 0;
   rollingUsed = new Set();
+  rollingLastRound = {};
+}
+
+function formatRibuan(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+function updateRollingMenuInfo() {
+  const info = ROLLING_BANK;
+  const titleEl = document.getElementById('rollingMenuTitle');
+  const statEl = document.getElementById('rollingMenuStat');
+  if (titleEl) titleEl.textContent = 'CAT Rolling ' + info.rounds + ' Putaran';
+  if (statEl) statEl.textContent = info.rounds + ' putaran × ' + info.perRound + ' soal | bank SKD ' + formatRibuan(info.total) + ' soal';
 }
 
 // ============================================================
@@ -39149,7 +39184,7 @@ function startQuiz(mode) {
       let picked;
       if (rollingMode) {
         picked = rollingSelect(questionBank[cat], CAT_PLAN[cat], rollingRound);
-        picked.forEach(q => rollingUsed.add(q._id));
+        picked.forEach(q => { rollingUsed.add(q._id); rollingLastRound[q._id] = rollingRound; });
       } else {
         picked = stratifiedPick(questionBank[cat], CAT_PLAN[cat]);
       }
@@ -41077,9 +41112,11 @@ function closeReviewDetail() {
 
 // Initialize
 assignDifficulty();
+updateRollingMenuInfo();
 
 document.addEventListener('DOMContentLoaded', () => {
   // Preload
+  updateRollingMenuInfo();
 });
 </script>
 
