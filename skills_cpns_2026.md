@@ -1,7 +1,7 @@
 # SKILLS: `cpns_2026` — Penyelenggara & Guru Tes CPNS 2026
 
 > **Versi:** 1.0 · **Bahasa:** Indonesia · **Target pengguna:** AI/agent
-> **Dasar hukum terverifikasi:** Kepmenpan RB No. 674/2026 · Permenpan RB No. 18/2026 · Kepmenpan RB No. 672/2026 · Pengumuman KemenHAM No. SEK-1143.KP.02.01/2026
+> **Dasar hukum terverifikasi:** Kepmenpan RB No. 674/2026 · Permenpan RB No. 18/2026 · Kepmenpan RB No. 672/2026 · Kepmenpan RB No. 613/2026 · Pengumuman KemenHAM No. SEK-1143.KP.02.01/2026 · Surat Dinas BKN No. 9002/B-KS.04.01/SD/K/2026 (jadwal terbaru)
 
 ---
 
@@ -25,7 +25,8 @@ Skill ini memberi AI **dua kapabilitas sekaligus**:
 2. **Permenpan RB No. 18/2026** — induk pengadaan ASN
 3. **Kepmenpan RB No. 672/2026** — penetapan kebutuhan PNS KemenHAM
 4. **Pengumuman KemenHAM SEK-1143.KP.02.01/2026** — formasi, mekanisme SKB, syarat, jadwal
-5. **SSCASN / cat.bkn.go.id** — verifikasi operasional terkini
+5. **Surat Dinas BKN No. 9002/B-KS.04.01/SD/K/2026** (21 Des 2026) — penyesuaian jadwal: pendaftaran diperpanjang s.d. 27 Des 2026; tindak lanjut Kepmenpan RB No. 613/2026
+6. **SSCASN / cat.bkn.go.id** — verifikasi operasional terkini
 
 ### 1.2 Fakta kunci 2026 (HAFAL — jangan salah)
 ```
@@ -239,7 +240,8 @@ Layer 4: Tindakan TEPAT + CARA TEPAT
 ### 5.3 Syarat & dokumen (untuk pembimbing peserta)
 - Usia 18–35 · sehat jasmani-rohani · bebas NAPZA · WNI taat Pancasila
 - Dokumen: surat lamaran bermeterai Rp10.000, ijazah & transkrip SLTA, KTP/KK; saat DRH: surat sehat + bebas narkoba
-- **Pendaftaran: 27 Nov – 21 Des 2026** di daftar-sscasn.bkn.go.id
+- **Pendaftaran: 27 Nov – 27 Des 2026** (diperpanjang dari 21 Des) di daftar-sscasn.bkn.go.id
+- **Jadwal resmi terbaru:** Seleksi administrasi s.d. 4 Jan 2027 · SKD 2–21 Feb 2027 · SKB CAT 30 Mar–6 Apr 2027 · SKB Non-CAT 3–12 Apr 2027 · Hasil 15–20 Apr 2027 · DRH NIP 3–17 Mei 2027
 
 ---
 
