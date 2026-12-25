@@ -40039,13 +40039,14 @@ function renderAnalytics() {
   stats.forEach(s => qc[s.quad.q]++);
 
   const rows = stats.map((s, i) =>
-    '<tr><td>' + (i + 1) + '</td>' +
-    '<td><strong>' + s.sub + '</strong><br><span style="color:#888; font-size:.85em">' + s.cat + (s.personalB !== null && s.personalB !== undefined ? ' · b pribadi ' + s.personalB.toFixed(2) : '') + '</span></td>' +
-    '<td>' + s.mastery.toFixed(1) + '%</td>' +
-    '<td>' + s.avgTime.toFixed(0) + 's</td>' +
-    '<td>' + s.urgency.toFixed(1) + '</td>' +
-    '<td><span class="ana-badge ' + s.quad.cls + '">K' + s.quad.q + ' · ' + s.quad.label + '</span></td>' +
-    '<td style="font-size:.9em">' + s.quad.rec + '</td></tr>').join('');
+    '<tr>' +
+    '<td data-label="Prioritas"><span class="ana-cell">' + (i + 1) + '</span></td>' +
+    '<td data-label="Sub-kategori"><span class="ana-cell"><strong>' + s.sub + '</strong><br><span style="color:#888; font-size:.85em">' + s.cat + (s.personalB !== null && s.personalB !== undefined ? ' · b pribadi ' + s.personalB.toFixed(2) : '') + '</span></span></td>' +
+    '<td data-label="Mastery"><span class="ana-cell">' + s.mastery.toFixed(1) + '%</span></td>' +
+    '<td data-label="Rata-waktu"><span class="ana-cell">' + s.avgTime.toFixed(0) + 's</span></td>' +
+    '<td data-label="Urgensi"><span class="ana-cell">' + s.urgency.toFixed(1) + '</span></td>' +
+    '<td data-label="Kuadran"><span class="ana-cell"><span class="ana-badge ' + s.quad.cls + '">K' + s.quad.q + ' · ' + s.quad.label + '</span></span></td>' +
+    '<td data-label="Rekomendasi"><span class="ana-cell" style="font-size:.9em">' + s.quad.rec + '</span></td></tr>').join('');
 
   const topRecs = stats.slice(0, 3).map(s => '<li><strong>' + s.sub + '</strong> (' + s.cat + ') — ' + s.quad.rec + '</li>').join('');
   const catM = last.catMastery || {};
@@ -40062,7 +40063,7 @@ function renderAnalytics() {
 
     '<div class="ana-card"><h3>🎯 Prioritas Belajar (urgensi tertinggi)</h3>' +
     '<p style="font-size:.85em; color:#666">Urgensi = (100 − Mastery) × (rata-waktu ÷ 54). Semakin tinggi, semakin mendesak untuk ditingkatkan.</p>' +
-    '<table class="ana-table"><tr><th>#</th><th>Sub-kategori</th><th>Mastery</th><th>Avg Waktu</th><th>Urgensi</th><th>Kuadran</th><th>Rekomendasi</th></tr>' + rows + '</table></div>' +
+    '<div class="ana-table-wrap"><table class="ana-table"><thead><tr><th>#</th><th>Sub-kategori</th><th>Mastery</th><th>Avg Waktu</th><th>Urgensi</th><th>Kuadran</th><th>Rekomendasi</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
 
     '<div class="ana-card"><h3>🧩 Matriks 4 Kuadran Diagnostik</h3><div class="quad-grid">' +
     '<div class="quad q1"><strong>K1 · Prioritas Kritis</strong> (akurasi&lt;65% &amp; lambat)<br>' + qc[1] + ' sub-kategori</div>' +
