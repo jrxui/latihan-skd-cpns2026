@@ -42185,12 +42185,12 @@ function showReviewDetail(idx) {
   const ua = userAnswers[idx];
   const isCorrect = ua === q.correct;
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const stripPrefix = (s) => String(s).replace(/^[A-E]\.\s*/, '');
   const optHTML = (opt) => {
-    if (opt && typeof opt === 'object' && opt.figural !== undefined) {
-      return opt.figural ? createSVG(opt.figural) : `<span>${esc(opt.text || '')}</span>`;
+    if (opt && typeof opt === 'object') {
+      if (opt.figural !== undefined) return opt.figural ? createSVG(opt.figural) : `<span>${esc(cleanOptionText(opt.text || ''))}</span>`;
+      return esc(cleanOptionText(opt.text || ''));
     }
-    return esc(stripPrefix(opt));
+    return esc(cleanOptionText(opt));
   };
 
   document.getElementById('reviewModalTitle').textContent = `Soal ${idx + 1} · ${q.category} - ${q.subCategory}`;
