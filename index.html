@@ -743,6 +743,74 @@
   .b-kritis { background: #ffcdd2; } .b-tinggi { background: #ffe0b2; } .b-kecepatan { background: #bbdefb; } .b-aman { background: #c8e6c9; } .b-netral { background: #eceff1; }
   .ana-empty { text-align: center; color: #888; padding: 30px; }
 
+  /* ===== RENCANA BELAJAR & HITUNG MUNDUR ===== */
+  .sp-wrap { max-width: 1020px; margin: 0 auto; }
+  .sp-hero { background: linear-gradient(135deg, #0d47a1, #1976d2); color: #fff; border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+  .sp-hero h3 { margin: 0 0 4px; font-size: 1.25em; }
+  .sp-hero-sub { font-size: .88em; opacity: .92; line-height: 1.55; }
+  .sp-source { display: inline-block; margin-top: 7px; background: rgba(255,255,255,.16); padding: 3px 10px; border-radius: 999px; font-size: .76em; line-height: 1.5; }
+  .sp-count-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 8px; }
+  .sp-count-box { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 10px 4px; text-align: center; }
+  .sp-count-box strong { display: block; font-size: 2em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .sp-count-box span { font-size: .74em; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+  .sp-hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: .8em; line-height: 1.5; }
+  .sp-hero-meta span { background: rgba(0,0,0,.16); border-radius: 999px; padding: 4px 10px; }
+  .sp-stages { display: flex; flex-direction: column; gap: 6px; }
+  .sp-stage { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 7px 10px; border: 1px solid #e1e8f0; border-radius: 8px; font-size: .85em; background: #fafcff; }
+  .sp-stage.now { background: #fff8e1; border-color: #f9a825; }
+  .sp-stage.skd { background: #e8f5e9; border-color: #66bb6a; }
+  .sp-stage.past { opacity: .58; }
+  .sp-stage-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sp-stage-no { width: 24px; height: 24px; border-radius: 50%; background: #0d47a1; color: #fff; font-size: .78em; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sp-stage.past .sp-stage-no { background: #90a4ae; }
+  .sp-stage.skd .sp-stage-no { background: #2e7d32; }
+  .sp-stage-r { white-space: nowrap; color: #455a64; font-size: .84em; text-align: right; }
+  .sp-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .76em; font-weight: 700; }
+  .sp-badge.now { background: #f9a825; color: #4a2c00; }
+  .sp-badge.soon { background: #e3f2fd; color: #0d47a1; }
+  .sp-badge.done { background: #eceff1; color: #607d8b; }
+  .sp-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .sp-stat { background: #f5f8fc; border-radius: 8px; padding: 12px; text-align: center; }
+  .sp-stat strong { display: block; font-size: 1.35em; color: #0d47a1; }
+  .sp-stat span { font-size: .77em; color: #607d8b; }
+  .sp-prio-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .sp-prio { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 10px; background: #f8fafd; border-left: 4px solid #1565c0; border-radius: 0 8px 8px 0; font-size: .86em; }
+  .sp-prio small { color: #607d8b; display: block; margin-top: 2px; }
+  .sp-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .sp-day { background: #fff; border: 1px solid #d7dfe9; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .sp-day.today { border-color: #1565c0; box-shadow: 0 0 0 2px rgba(21,101,192,.18); }
+  .sp-day.sim { border-color: #f9a825; }
+  .sp-day.final { border-color: #2e7d32; }
+  .sp-day-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; background: #f3f7fc; border-bottom: 1px solid #e1e8f0; }
+  .sp-day-head strong { color: #0d47a1; font-size: .94em; }
+  .sp-day-head span { font-size: .76em; color: #607d8b; }
+  .sp-day.today .sp-day-head { background: #e3f2fd; }
+  .sp-day.sim .sp-day-head { background: #fff8e1; }
+  .sp-day.final .sp-day-head { background: #e8f5e9; }
+  .sp-tasks { padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .sp-task { border: 1px solid #e6edf5; border-radius: 8px; padding: 9px 10px; background: #fbfdff; }
+  .sp-task-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .sp-task-title { font-weight: 700; font-size: .88em; color: #1a237e; }
+  .sp-task-meta { font-size: .76em; color: #546e7a; margin: 4px 0; line-height: 1.45; }
+  .sp-task-tag { display: inline-block; background: #e8eaf6; color: #283593; border-radius: 999px; padding: 1px 7px; font-size: .68em; font-weight: 700; margin-right: 4px; }
+  .sp-task-tag.diag { background: #f3e5f5; color: #6a1b9a; }
+  .sp-task-tag.sim { background: #fff3e0; color: #e65100; }
+  .sp-task-tag.rev { background: #e8f5e9; color: #1b5e20; }
+  .sp-task-btn { border: 0; background: #1565c0; color: #fff; border-radius: 6px; padding: 5px 10px; font-size: .76em; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .sp-task-btn:hover { background: #0d47a1; }
+  .sp-day-foot { padding: 7px 12px; background: #fafcff; border-top: 1px solid #eef2f7; font-size: .76em; color: #607d8b; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .sp-empty { text-align: center; padding: 22px 14px; }
+  .sp-empty p { color: #546e7a; font-size: .9em; line-height: 1.6; max-width: 650px; margin: 0 auto 12px; }
+  .sp-note { font-size: .8em; color: #607d8b; line-height: 1.55; }
+  .sp-details summary { cursor: pointer; font-weight: 700; color: #0d47a1; margin-bottom: 8px; }
+  @media (max-width: 640px) {
+    .sp-count-box strong { font-size: 1.55em; }
+    .sp-stage { align-items: flex-start; flex-direction: column; gap: 3px; }
+    .sp-stage-r { text-align: left; white-space: normal; }
+    .sp-days { grid-template-columns: 1fr; }
+    .sp-hero { padding: 16px; }
+  }
+
 </style>
 </head>
 <body>
@@ -750,8 +818,9 @@
 <div class="container">
   <div class="header">
     <h1>📝 Simulasi SKD CPNS 2026</h1>
-    <p>Berdasarkan Keputusan Menpan RB No. 674 Tahun 2026</p>
+    <p>Acuan resmi: Permenpan RB 18/2026 · Kepmenpan RB 674/2026 &amp; 672/2026 · Jadwal: Surat Dinas BKN 9002/2026</p>
     <div class="badge">🎯 2411 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
+    <div class="badge" id="headerCountdown" style="margin-left:6px;">⏳ Hitung mundur SKD…</div>
   </div>
 
   <!-- MENU UTAMA -->
@@ -760,12 +829,18 @@
     <p style="color:#666; margin-bottom:20px;">Pilih kategori soal yang ingin dilatih. Setiap kategori mencakup semua poin kisi-kisi resmi 2026.</p>
     
     <div class="info-box">
-      <h4>📋 Ketentuan SKD CPNS 2026 (Menpan RB 674/2026):</h4>
+      <h4>📋 Ketentuan SKD CPNS 2026 (Permenpan RB 18/2026 · Kepmenpan RB 674/2026):</h4>
       <p>
         <strong>TWK:</strong> 30 soal, bobot benar=5, salah=0, max=150 | NAB=65<br>
         <strong>TIU:</strong> 35 soal, bobot benar=5, salah=0, max=175 | NAB=80<br>
         <strong>TKP:</strong> 45 soal, bobot benar=1-5, salah=0, max=225 | NAB=166<br>
         <strong>Total:</strong> 110 soal, nilai max=550, NAB kumulatif=311
+      </p>
+      <p style="margin-top:8px; border-top:1px dashed #c5cae9; padding-top:8px;">
+        <strong>🗓️ Jadwal resmi terbaru</strong> (Surat Dinas BKN No. 9002/B-KS.04.01/SD/K/2026, tindak lanjut Kepmenpan RB 613/2026):
+        Pendaftaran <strong>27 Nov–27 Des 2026</strong> (diperpanjang dari 21 Des) · Seleksi administrasi s.d. 4 Jan 2027 ·
+        <strong>SKD 2–21 Feb 2027</strong> · SKB CAT 30 Mar–6 Apr 2027 · SKB Non-CAT 3–12 Apr 2027 ·
+        Hasil akhir 15–20 Apr 2027 · DRH NIP 3–17 Mei 2027.
       </p>
     </div>
 
@@ -859,6 +934,12 @@
         <h3 id="rollingMenuTitle">CAT Rolling 21 Putaran</h3>
         <p>Mudah → sulit, utamakan soal yang belum keluar</p>
         <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.211 soal</div>
+      </div>
+      <div class="menu-item" onclick="openStudyPlan()">
+        <div class="icon">🗓️</div>
+        <h3>Rencana Belajar Harian</h3>
+        <p>Jadwal hari-per-hari dari hasil IRT + hitung mundur SKD</p>
+        <div class="stat" id="studyPlanMenuStat">Hitung mundur SKD 2 Feb 2027 · rencana s.d. H-1</div>
       </div>
       <div class="menu-item" onclick="openAnalytics()">
         <div class="icon">📊</div>
@@ -1055,7 +1136,7 @@
     <div class="cat-intro-card">
       <div class="cat-intro-brand">🏛️ <strong>CAT</strong> <span>Computer Assisted Test</span></div>
       <h2>Simulasi SKD CPNS 2026</h2>
-      <p class="cat-intro-sub">Kepmenpan RB No. 674/2026 · Formasi Pengadministrasi Perkantoran KemenHAM</p>
+      <p class="cat-intro-sub">Permenpan RB 18/2026 · Kepmenpan RB 674/2026 &amp; 672/2026 · Jadwal resmi BKN 9002/2026</p>
       <div class="cat-identity">
         <div><label>Nama Peserta</label><input id="catNama" type="text" value="Peserta" maxlength="60"></div>
         <div><label>NIK</label><input id="catNik" type="text" placeholder="16 digit NIK" maxlength="16" inputmode="numeric"></div>
