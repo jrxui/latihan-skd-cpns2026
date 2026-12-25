@@ -833,25 +833,40 @@
   </header>
 
   <!-- MENU UTAMA -->
-  <div id="menuPage" class="card">
-    <h2 style="color:#1a237e; margin-bottom:10px;">Pilih Mode Latihan</h2>
-    <p style="color:#666; margin-bottom:20px;">Pilih kategori soal yang ingin dilatih. Setiap kategori mencakup semua poin kisi-kisi resmi 2026.</p>
-    
-    <div class="info-box">
-      <h4>📋 Ketentuan SKD CPNS 2026 (Permenpan RB 18/2026 · Kepmenpan RB 674/2026):</h4>
-      <p>
-        <strong>TWK:</strong> 30 soal, bobot benar=5, salah=0, max=150 | NAB=65<br>
-        <strong>TIU:</strong> 35 soal, bobot benar=5, salah=0, max=175 | NAB=80<br>
-        <strong>TKP:</strong> 45 soal, bobot benar=1-5, salah=0, max=225 | NAB=166<br>
-        <strong>Total:</strong> 110 soal, nilai max=550, NAB kumulatif=311
-      </p>
-      <p style="margin-top:8px; border-top:1px dashed #c5cae9; padding-top:8px;">
-        <strong>🗓️ Jadwal resmi terbaru</strong> (Surat Dinas BKN No. 9002/B-KS.04.01/SD/K/2026, tindak lanjut Kepmenpan RB 613/2026):
-        Pendaftaran <strong>27 Nov–27 Des 2026</strong> (diperpanjang dari 21 Des) · Seleksi administrasi s.d. 4 Jan 2027 ·
-        <strong>SKD 2–21 Feb 2027</strong> · SKB CAT 30 Mar–6 Apr 2027 · SKB Non-CAT 3–12 Apr 2027 ·
-        Hasil akhir 15–20 Apr 2027 · DRH NIP 3–17 Mei 2027.
-      </p>
+  <div id="menuPage" class="card menu-card">
+    <div class="menu-hero">
+      <div class="menu-hero-text">
+        <span class="eyebrow">Ruang belajar mandiri · tanpa login</span>
+        <h2>Pilih Mode Latihan</h2>
+        <p>Pilih kategori soal yang ingin dilatih. Setiap kategori mencakup semua poin kisi-kisi resmi 2026.</p>
+      </div>
+      <div class="menu-facts" aria-label="Ringkasan bank soal">
+        <div class="menu-fact"><strong>2.411</strong><span>total soal</span></div>
+        <div class="menu-fact"><strong>924</strong><span>TWK</span></div>
+        <div class="menu-fact"><strong>909</strong><span>TIU</span></div>
+        <div class="menu-fact"><strong>378</strong><span>TKP</span></div>
+        <div class="menu-fact"><strong>200</strong><span>SKB</span></div>
+      </div>
     </div>
+
+    <details class="info-box">
+      <summary>📋 Ketentuan SKD &amp; jadwal resmi 2026 <span class="info-sum">TWK 30 · TIU 35 · TKP 45 · 100 menit · NAB 311</span></summary>
+      <div class="info-body">
+        <h4>📋 Ketentuan SKD CPNS 2026 (Permenpan RB 18/2026 · Kepmenpan RB 674/2026):</h4>
+        <p>
+          <strong>TWK:</strong> 30 soal, bobot benar=5, salah=0, max=150 | NAB=65<br>
+          <strong>TIU:</strong> 35 soal, bobot benar=5, salah=0, max=175 | NAB=80<br>
+          <strong>TKP:</strong> 45 soal, bobot benar=1-5, salah=0, max=225 | NAB=166<br>
+          <strong>Total:</strong> 110 soal, nilai max=550, NAB kumulatif=311
+        </p>
+        <p>
+          <strong>🗓️ Jadwal resmi terbaru</strong> (Surat Dinas BKN No. 9002/B-KS.04.01/SD/K/2026, tindak lanjut Kepmenpan RB 613/2026):
+          Pendaftaran <strong>27 Nov–27 Des 2026</strong> (diperpanjang dari 21 Des) · Seleksi administrasi s.d. 4 Jan 2027 ·
+          <strong>SKD 2–21 Feb 2027</strong> · SKB CAT 30 Mar–6 Apr 2027 · SKB Non-CAT 3–12 Apr 2027 ·
+          Hasil akhir 15–20 Apr 2027 · DRH NIP 3–17 Mei 2027.
+        </p>
+      </div>
+    </details>
 
     <div class="menu-grid">
       <div class="menu-item" onclick="showSubCategories('TWK')">
