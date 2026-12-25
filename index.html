@@ -1552,8 +1552,32 @@
       </div>
 
       <div class="stg-card">
-        <h3>4️⃣ Bobot Nilai Akhir (SKD 40% + SKB 60%)</h3>
-        <p style="font-size:.9em;color:#444;">Rumus: <strong>Nilai akhir = 40% × (SKD ÷ 550 × 100) + 60% × SKB</strong> (asumsi skala SKB 0–100). Konversi penting: <strong>1 poin SKD ≈ 0,12 poin SKB</strong> — sebaliknya <strong>SKB +5 poin ≈ SKD +41 poin</strong>. SKB adalah tuas paling efisien.</p>
+        <h3>4️⃣ Bobot Nilai Akhir &amp; Kalibrasi SKD–SKB (bobot resmi)</h3>
+        <p style="font-size:.9em;color:#444;">Rumus: <strong>Nilai akhir = 40% × (SKD ÷ 550 × 100) + 60% × SKB</strong> (skala 0–100). Sesuai <strong>Pengumuman Pengadaan CPNS KemenHAM TA 2026 · Bab VI</strong>: SKB terdiri dari <strong>Substansi jabatan (CAT BKN) bobot 50%</strong> + <strong>Tes Praktik Kerja bobot 40%</strong> + <strong>Wawancara bobot 10%</strong> dari total nilai SKB.</p>
+        <div class="stg-scroll">
+        <table class="stg-table">
+          <tr><th>Komponen</th><th>Bobot dalam SKB</th><th>Bobot efektif → nilai akhir</th><th>Naik +1 poin nilai akhir butuh</th><th>Efisiensi vs SKD</th></tr>
+          <tr><td><strong>SKD</strong> (TWK+TIU+TKP · maks 550)</td><td class="num">—</td><td class="num">40%</td><td class="num">+13,75 poin SKD</td><td class="num">1,00×</td></tr>
+          <tr><td><strong>Substansi jabatan</strong> (CAT · 0–100)</td><td class="num">50%</td><td class="num">30% = 60%×50%</td><td class="num">+3,33 poin</td><td class="num">4,13×</td></tr>
+          <tr><td><strong>Tes Praktik Kerja</strong> (0–100)</td><td class="num">40%</td><td class="num">24% = 60%×40%</td><td class="num">+4,17 poin</td><td class="num">3,30×</td></tr>
+          <tr><td><strong>Wawancara</strong> (0–100)</td><td class="num">10%</td><td class="num">6% = 60%×10%</td><td class="num">+16,67 poin</td><td class="num">0,83×</td></tr>
+        </table>
+        </div>
+        <div class="stg-note"><strong>Konversi silang:</strong> SKD +1 ≈ nilai SKB +0,12 ≈ Substansi CAT +0,24 ≈ Praktik +0,30 ≈ Wawancara +1,21 (sebaliknya SKB +5 ≈ SKD +41). Tuas paling efisien = <strong>Substansi CAT SKB</strong> (4,1× SKD), kedua <strong>Praktik Kerja</strong> (3,3×); wawancara bobotnya kecil (6%) — cukup jaga ≥ 80, jangan habiskan waktu di sana.</div>
+        <p style="font-size:.9em;color:#444;margin:12px 0 4px;"><strong>Kalibrasi: target SKD → nilai SKB total yang dibutuhkan</strong> (dibulatkan ke atas 0,1):</p>
+        <div class="stg-scroll">
+        <table class="stg-table">
+          <tr><th>Target SKD</th><th>Skala 100</th><th>Kontribusi (40%)</th><th>SKB min · akhir 80,0</th><th>SKB min · akhir 81,0</th><th>SKB min · akhir 82,0</th></tr>
+          <tr><td class="num">420</td><td class="num">76,4</td><td class="num">30,5</td><td class="num">≥ 82,5</td><td class="num">≥ 84,1</td><td class="num">≥ 85,8</td></tr>
+          <tr><td class="num">425 (batas tembus)</td><td class="num">77,3</td><td class="num">30,9</td><td class="num">≥ 81,9</td><td class="num">≥ 83,5</td><td class="num">≥ 85,2</td></tr>
+          <tr><td class="num">430</td><td class="num">78,2</td><td class="num">31,3</td><td class="num">≥ 81,3</td><td class="num">≥ 82,9</td><td class="num">≥ 84,6</td></tr>
+          <tr><td class="num">435 (zona aman)</td><td class="num">79,1</td><td class="num">31,6</td><td class="num">≥ 80,7</td><td class="num">≥ 82,3</td><td class="num">≥ 83,9</td></tr>
+          <tr><td class="num">440</td><td class="num">80,0</td><td class="num">32,0</td><td class="num">≥ 80,0</td><td class="num">≥ 81,7</td><td class="num">≥ 83,3</td></tr>
+          <tr><td class="num">445</td><td class="num">80,9</td><td class="num">32,4</td><td class="num">≥ 79,4</td><td class="num">≥ 81,1</td><td class="num">≥ 82,7</td></tr>
+          <tr><td class="num">450 (kuat)</td><td class="num">81,8</td><td class="num">32,7</td><td class="num">≥ 78,8</td><td class="num">≥ 80,5</td><td class="num">≥ 82,1</td></tr>
+        </table>
+        </div>
+        <div class="stg-note"><strong>Contoh sebaran komponen (SKB total 83):</strong> Substansi CAT 82×50% + Praktik Kerja 85×40% + Wawancara 80×10% = 41 + 34 + 8 = <strong>83</strong>. Dengan SKD 435 → nilai akhir ≈ 31,6 + 49,8 = <strong>81,4</strong>, melampaui profil rival SKD 445 · SKB 78 (≈ 79,2).</div>
         <div class="stg-scroll">
         <table class="stg-table">
           <tr><th>SKD Anda</th><th>Skala 100</th><th>Kontribusi (40%)</th><th>SKB min. salip Rival A<br><small>SKD 445 · SKB 78</small></th><th>Rival B<br><small>SKD 460 · SKB 75</small></th><th>Rival C<br><small>SKD 480 · SKB 72</small></th></tr>
@@ -39673,7 +39697,7 @@ function startRollingCAT() {
 function startSKBSim() {
   const info = document.getElementById('skbSimInfo');
   if (info) {
-    info.textContent = '100 soal strata dari bank SKB (25 masing-masing: Pengelolaan Surat, Kearsipan, Pengelolaan Data, Dukungan Administrasi) · 90 menit · nilai 0–500 (benar = 5, salah/kosong = 0). Simulasi latihan — format resmi SKB mengikuti pengumuman instansi.';
+    info.textContent = '100 soal strata dari bank SKB (25 masing-masing: Pengelolaan Surat, Kearsipan, Pengelolaan Data, Dukungan Administrasi) · 90 menit · nilai 0–500 (benar = 5, salah/kosong = 0). Bobot resmi (Pengumuman KemenHAM 2026 Bab VI): substansi CAT = 50% nilai SKB = 30% nilai akhir. Simulasi latihan — format resmi SKB mengikuti pengumuman instansi.';
   }
   const m = document.getElementById('skbSimModal');
   if (m) m.classList.remove('hidden');
@@ -40618,6 +40642,7 @@ const WAW_Q = [
 let prakStep = 0, prakStart = 0, prakTimer = null, prakTyped = '';
 let prakFormula = ['', '', ''], prakOrder = [-1, -1, -1], prakWaw = ['', '', ''], prakSelf = [3, 3, 3];
 let prakScores = {};
+let prakSubst = 80, prakSkdTarget = 435; // kalibrasi: estimasi substansi CAT (0–100) & target SKD (0–550)
 
 function startSKBPraktik() {
   setFocusMode(false);
@@ -40751,7 +40776,22 @@ function renderPrak() {
           <button class="btn btn-secondary" onclick="startSKBPraktik()">Ulangi</button>
           <button class="btn btn-primary" onclick="goToMenu()">Kembali ke Menu</button>
         </div>
+      </div>
+      <div class="prak-card" style="background:#f8faff;">
+        <h3>🧮 Kalibrasi ke Nilai Akhir (bobot resmi KemenHAM 2026)</h3>
+        <p style="font-size:.85em;color:#555;margin-bottom:10px;">Nilai akhir = 40% × (SKD ÷ 5,5) + 60% × SKB, dengan SKB = 50% Substansi CAT + 40% Praktik Kerja + 10% Wawancara. Isi estimasi substansi CAT Anda dan target SKD:</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <label style="flex:1 1 170px;font-size:.82em;font-weight:700;color:#33507a;">Estimasi Substansi CAT (0–100)
+            <input id="prakSubstInput" type="number" min="0" max="100" value="${prakSubst}" oninput="prakSubst=this.value;prakRecalc()" style="display:block;width:100%;margin-top:4px;padding:8px 10px;border:2px solid #b9c6d6;border-radius:8px;font-size:1.15em;">
+          </label>
+          <label style="flex:1 1 170px;font-size:.82em;font-weight:700;color:#33507a;">Target SKD Anda (0–550)
+            <input id="prakSkdInput" type="number" min="0" max="550" value="${prakSkdTarget}" oninput="prakSkdTarget=this.value;prakRecalc()" style="display:block;width:100%;margin-top:4px;padding:8px 10px;border:2px solid #b9c6d6;border-radius:8px;font-size:1.15em;">
+          </label>
+        </div>
+        <div class="prak-score" id="prakKalibrasiOut"></div>
+        <p class="stg-note" id="prakKalibrasiNote" style="margin-top:10px;"></p>
       </div>`;
+    prakRecalc();
   }
 }
 
@@ -40787,6 +40827,25 @@ function prakNext() {
     prakScores.akhir = Math.round(prakScores.praktik * 0.8 + prakScores.wawancara * 0.2);
   }
   if (prakStep < 5) { prakStep++; renderPrak(); }
+}
+
+// Kalkulator kalibrasi: hasil praktik+wawancara → estimasi SKB total & nilai akhir (bobot resmi Bab VI)
+function prakRecalc() {
+  const out = document.getElementById('prakKalibrasiOut');
+  const note = document.getElementById('prakKalibrasiNote');
+  if (!out || !note) return;
+  const t = prakScores || {};
+  const subst = Math.max(0, Math.min(100, parseFloat(prakSubst) || 0));
+  const skd = Math.max(0, Math.min(550, parseFloat(prakSkdTarget) || 0));
+  const fmt1 = (n) => (Math.round(n * 10) / 10).toFixed(1).replace('.', ',');
+  const skb = subst * 0.5 + (t.praktik || 0) * 0.4 + (t.wawancara || 0) * 0.1;
+  const kontribSkd = skd / 5.5 * 0.4;
+  const akhir = kontribSkd + skb * 0.6;
+  out.innerHTML =
+    '<div><span>SKB total (estimasi)</span><strong>' + fmt1(skb) + '</strong><small>50% substansi + 40% praktik + 10% wawancara</small></div>' +
+    '<div><span>Kontribusi SKD</span><strong>' + fmt1(kontribSkd) + '</strong><small>40% × (SKD ÷ 5,5)</small></div>' +
+    '<div><span>Estimasi nilai akhir</span><strong>' + fmt1(akhir) + '</strong><small>skala 0–100</small></div>';
+  note.innerHTML = 'Bobot efektif ke nilai akhir: <strong>Substansi CAT 30%</strong> · <strong>Praktik Kerja 24%</strong> · <strong>Wawancara 6%</strong>. Untuk naik +1 poin nilai akhir: SKD +13,75 · Substansi CAT +3,33 · Praktik +4,17 · Wawancara +16,67.';
 }
 
 // ---------- LATIH MENGETIK >=40 WPM ----------
