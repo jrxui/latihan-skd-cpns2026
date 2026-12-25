@@ -39722,10 +39722,16 @@ function setFocusMode(on) {
   document.body.classList.toggle('in-quiz', !!on);
 }
 
-// Opsi di bank soal umumnya sudah berprefix "A. " dst.; renderer sudah punya label huruf sendiri.
-function cleanOptionText(opt) {
+// Opsi di bank soal sudah berprefix "A. " dst. (sebagian dobel: "A. A. "); renderer punya label huruf sendiri.
+// Prefix yang dilepas selalu huruf sesuai indeks opsi, jadi teks yang kebetulan diawali huruf lain aman.
+function cleanOptionText(opt, idx) {
   if (opt && typeof opt === 'object') return opt;
-  return String(opt == null ? '' : opt).replace(/^\s*[A-E]\.\s*/, '');
+  let s = String(opt == null ? '' : opt);
+  const letter = (typeof idx === 'number' && idx >= 0 && idx < 26) ? String.fromCharCode(65 + idx) : '';
+  const re = letter ? new RegExp('^\\s*' + letter + '\\s*\\.\\s*') : /^\s*[A-E]\s*\.\s*/;
+  let guard = 0;
+  while (re.test(s) && guard++ < 4) s = s.replace(re, '');
+  return s.replace(/^\s+/, '');
 }
 
 function goToMenu() {
