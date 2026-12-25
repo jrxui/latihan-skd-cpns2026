@@ -1006,7 +1006,8 @@
       <div class="stg-card">
         <h3>📊 Data &amp; Asumsi Dasar</h3>
         <div class="stg-chips">
-          <span class="stg-chip">KemenHAM: 1.000 kursi · 207.855 pelamar · 166.041 submit (21/12/2026)</span>
+          <span class="stg-chip">KemenHAM: 1.000 kursi · 207.855 pelamar · 166.041 submit (data per 21 Des 2026)</span>
+          <span class="stg-chip">Jadwal resmi: pendaftaran 27 Nov–27 Des 2026 · SKD 2–21 Feb 2027 · SKB CAT 30 Mar–6 Apr 2027 · hasil 15–20 Apr 2027</span>
           <span class="stg-chip">Rasio rata-rata instansi ± 1 : 166</span>
           <span class="stg-chip">Admin Perkantoran SLTA: 267 kursi (245 umum + 22 khusus Putra/Putri Papua)</span>
           <span class="stg-chip">Satu-satunya formasi SMA · tanpa syarat tinggi badan/tes fisik</span>
@@ -1114,7 +1115,7 @@
           <li><strong>Uji ritme 100 menit:</strong> Simulasi CAT 110 soal dengan pembagian waktu bagian 3.</li>
           <li><strong>SKB (bobot 60%!):</strong> menu SKB Praktik &amp; Wawancara + Latih Mengetik ≥40 WPM — jalankan paralel sejak hari ini.</li>
         </ul>
-        <p style="font-size:.8em;color:#888;margin-top:8px;">Disclaimer: analisis estimatif berbasis kalibrasi kurva SKD 2024 dan data kuota/rasio (asumsi per 21 Desember 2026). Bukan pengumuman resmi BKN/Kemenham; kebijakan final mengikuti seleksi resmi 2026.</p>
+        <p style="font-size:.8em;color:#888;margin-top:8px;">Disclaimer: analisis estimatif berbasis kalibrasi kurva SKD 2024 dan data kuota/rasio (data per 21 Desember 2026). Jadwal resmi mengikuti Surat Dinas BKN No. 9002/B-KS.04.01/SD/K/2026 tanggal 21 Desember 2026 (tindak lanjut Kepmenpan RB 613/2026). Bukan pengumuman resmi BKN/Kemenham; kebijakan final mengikuti seleksi resmi 2026.</p>
       </div>
     </div>
   </div>
@@ -1127,6 +1128,17 @@
         <h2 style="color:#0d47a1; margin:0;">📊 Analitik IRT Pribadi &amp; Diagnostik</h2>
       </div>
       <div id="anaContent"></div>
+    </div>
+  </div>
+
+  <!-- HALAMAN RENCANA BELAJAR HARIAN & HITUNG MUNDUR -->
+  <div id="studyPlanPage" class="card hidden">
+    <div class="sp-wrap">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="goToMenu()">← Kembali ke Menu</button>
+        <h2 style="color:#0d47a1; margin:0;">🗓️ Rencana Belajar Harian &amp; Hitung Mundur</h2>
+      </div>
+      <div id="studyPlanContent"></div>
     </div>
   </div>
 
@@ -39225,6 +39237,8 @@ function updateRollingMenuInfo() {
 // ============================================================
 
 function goToMenu() {
+  hideStudyPlan();
+  updateCountdownBadges();
   document.getElementById('analyticsPage').classList.add('hidden');
   if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
   document.getElementById('typingPage').classList.add('hidden');
@@ -39251,6 +39265,7 @@ function goToMenu() {
 }
 
 function startQuiz(mode) {
+  hideStudyPlan();
   currentMode = mode;
   resetTimeTracking();
   const brandSpan = typeof document.querySelector === 'function' ? document.querySelector('.cat-brand span') : null;
@@ -39499,6 +39514,7 @@ function thetaTrendSVG(sessions) {
 }
 
 function openAnalytics() {
+  hideStudyPlan();
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('quizPage').classList.add('hidden');
   document.getElementById('resultPage').classList.add('hidden');
@@ -39595,6 +39611,7 @@ let prakFormula = ['', '', ''], prakOrder = [-1, -1, -1], prakWaw = ['', '', '']
 let prakScores = {};
 
 function startSKBPraktik() {
+  hideStudyPlan();
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('subPage').classList.add('hidden');
   document.getElementById('quizPage').classList.add('hidden');
@@ -39799,6 +39816,7 @@ function updateTypingStat() {
 }
 
 function startTypingPractice() {
+  hideStudyPlan();
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('subPage').classList.add('hidden');
   document.getElementById('quizPage').classList.add('hidden');
@@ -40064,6 +40082,7 @@ function confirmFinishPractice() {
 
 // ---------- HALAMAN TARGET & STRATEGI SKD ----------
 function startStrategi() {
+  hideStudyPlan();
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('subPage').classList.add('hidden');
   document.getElementById('quizPage').classList.add('hidden');
@@ -40141,6 +40160,7 @@ function renderStrategiIrt() {
 
 // ---------- PEMILIH SUB-KATEGORI ----------
 function showSubCategories(cat) {
+  hideStudyPlan();
   currentSubCategory = null;
   document.getElementById('menuPage').classList.add('hidden');
   document.getElementById('resultPage').classList.add('hidden');
@@ -40256,6 +40276,7 @@ function buildCalibratedSet(cat) {
 
 function startCalibratedQuiz(cat) {
   if (typeof CAT_PLAN === 'undefined' || !CAT_PLAN[cat]) return;
+  hideStudyPlan();
   currentMode = cat;
   currentSubCategory = null;
   resetTimeTracking();
@@ -40752,6 +40773,7 @@ function prevQuestion() {
 }
 
 function showResults() {
+  hideStudyPlan();
   if (timerInterval) clearInterval(timerInterval);
   logCurrentQuestionTime();
   recordIRTSession();
