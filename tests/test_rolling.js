@@ -12,6 +12,8 @@ s += `;globalThis.__R = {
   getRounds: () => ROLLING_ROUNDS,
   getBankInfo: () => ROLLING_BANK,
   tierForRound: rollingTierForRound,
+  setAnswers: a => { userAnswers = a; },
+  showResults,
   assignDifficulty,
   bank: questionBank
 };`;
@@ -47,6 +49,13 @@ check('Total bank SKD = TWK + TIU + TKP', R.getBankInfo().total === totalSkd, St
 check('Per putaran = 110 soal', R.getBankInfo().perRound === 110);
 check('ROLLING_ROUNDS = ceil(bank SKD / 110)', R.getRounds() === expectedRounds, `${R.getRounds()} vs ${expectedRounds}`);
 check('Bank saat ini menghasilkan lebih dari 20 putaran', R.getRounds() > 20, `${R.getRounds()} putaran`);
+const totalStr = String(totalSkd).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+check('Label menu mengikuti jumlah putaran dinamis',
+  !!(els.rollingMenuTitle && els.rollingMenuTitle.textContent === `CAT Rolling ${R.getRounds()} Putaran`),
+  els.rollingMenuTitle ? els.rollingMenuTitle.textContent : '');
+check('Statistik menu menyebut bank SKD aktual',
+  !!(els.rollingMenuStat && els.rollingMenuStat.textContent === `${R.getRounds()} putaran × 110 soal | bank SKD ${totalStr} soal`),
+  els.rollingMenuStat ? els.rollingMenuStat.textContent : '');
 
 console.log('\n=== 3. PROGRESI LEVEL PER PUTARAN (proporsional) ===');
 const N = R.getRounds();
@@ -113,7 +122,17 @@ check('Used <= bank (reuse bila bank habis)', R.getUsed().size <= bankSize);
 const expectedUsed = Math.min(30*N, R.bank.TWK.length) + Math.min(35*N, R.bank.TIU.length) + Math.min(45*N, R.bank.TKP.length);
 check('Cakupan maksimal: soal belum keluar dipakai lebih dulu per kategori', R.getUsed().size===expectedUsed, `${R.getUsed().size} vs ${expectedUsed}`);
 
-console.log('\n=== 7. STOP ===');
+console.log('\n=== 7. HASIL PUTARAN TERAKHIR (UI DINAMIS) ===');
+R.setAnswers(new Array(110).fill(null));
+R.showResults();
+check('Tombol lanjut berubah jadi selesai di putaran terakhir',
+  /Selesai Rolling/.test(els.rollingNextBtn ? els.rollingNextBtn.textContent : ''),
+  els.rollingNextBtn ? els.rollingNextBtn.textContent : '');
+check(`Info hasil menyebut Putaran ${N}/${N}`,
+  els.scoreInfo ? els.scoreInfo.innerHTML.includes(`Putaran ${N}/${N}`) : false,
+  els.scoreInfo ? (els.scoreInfo.innerHTML.match(/Putaran \d+\/\d+/) || [''])[0] : '');
+
+console.log('\n=== 8. STOP ===');
 R.stopRolling();
 check('Mode nonaktif', R.getMode()===false);
 
