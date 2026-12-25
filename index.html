@@ -41191,6 +41191,8 @@ function showSubCategories(cat) {
 
   const all = document.createElement('div');
   all.className = 'sub-card all';
+  all.setAttribute('role', 'button');
+  all.setAttribute('tabindex', '0');
   all.innerHTML = '<div class="sub-icon">📚</div><h3>Semua Sub-Kategori</h3>' +
     `<p>Latih seluruh soal ${cat} sekaligus</p>` +
     `<div class="sub-stat">${names.length} sub-kategori · ${questionBank[cat].length} soal</div>`;
@@ -41201,6 +41203,8 @@ function showSubCategories(cat) {
   if (typeof CAT_PLAN !== 'undefined' && CAT_PLAN[cat]) {
     const ad = document.createElement('div');
     ad.className = 'sub-card adaptive';
+    ad.setAttribute('role', 'button');
+    ad.setAttribute('tabindex', '0');
     ad.innerHTML = '<div class="sub-icon">🧠</div><h3>Latihan Adaptif · Kalibrasi b</h3>' +
       `<p>${CAT_PLAN[cat]} soal sesuai SKD, merata ke semua sub-kategori, tingkat kesulitan disesuaikan kalibrasi b Anda</p>` +
       `<div class="sub-stat">${CAT_PLAN[cat]} soal · ${names.length} sub-kategori</div>`;
@@ -41212,6 +41216,8 @@ function showSubCategories(cat) {
     const qs = groups[name];
     const card = document.createElement('div');
     card.className = 'sub-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
     card.innerHTML = '<div class="sub-icon">🎯</div><h3>' + name + '</h3>' +
       '<p>Fokus latihan pada sub-kategori ini</p>' +
       `<div class="sub-stat">${qs.length} soal · Max ${qs.length * 5} poin</div>`;
