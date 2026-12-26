@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penyelesaian Digital Root &amp; Modulo 9 — TIU CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --paper: #ffffff;
+      --grid: #e8edf4;
+      --purple: #4c2d96;
+      --red: #c82333;
+      --blue: #1565c0;
+      --teal: #0e7c86;
+      --green: #16803c;
+      --ink: #111827;
+      --divider: #cbd5e1;
+
+      /* Place value digit colors */
+      --c-rib: #7c3aed; /* Ribuan - Ungu */
+      --c-rat: #dc2626; /* Ratusan - Merah */
+      --c-pul: #2563eb; /* Puluhan - Biru */
+      --c-sat: #16a34a; /* Satuan - Hijau */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 14px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-radius: 18px;
+      padding: 32px 34px 36px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+      border: 1px solid #dbe2ec;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.95rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--purple);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--red);
+      display: inline-block;
+      padding-bottom: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 5 Q 10 0, 20 5 T 40 5' fill='none' stroke='%231565c0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom;
+    }
+
+    .btn {
+      border: 1.5px solid var(--purple);
+      background: var(--purple);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+
+    /* Place Value Color Legend */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .d-rib { color: var(--c-rib); font-weight: 800; }
+    .d-rat { color: var(--c-rat); font-weight: 800; }
+    .d-pul { color: var(--c-pul); font-weight: 800; }
+    .d-sat { color: var(--c-sat); font-weight: 800; }
+    .d-dot { color: #64748b; font-weight: 700; }
+
+    .item {
+      padding: 18px 0 22px;
+      border-bottom: 2px solid var(--divider);
+      page-break-inside: avoid;
+    }
+    .item:last-of-type { border-bottom: none; padding-bottom: 8px; }
+
+    .item-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .item-title { font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+    .rule-note {
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    .soal {
+      margin: 4px 0 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .step-banner {
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--purple);
+      margin: 12px 0 8px;
+    }
+
+    .sat-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      font-size: 0.95rem;
+    }
+    .sat-row { padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+    .sat-row:last-child { border-bottom: none; }
+
+    .opt-block {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
+      page-break-inside: avoid;
+    }
+    .opt-block.match-block {
+      border: 2px solid var(--green);
+      background: rgba(236, 253, 245, 0.72);
+    }
+    .opt-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .opt-letter.win { background: var(--green); color: #fff; }
+    .arrow-silang {
+      font-family: "Comic Sans MS", "Segoe Print", cursive, sans-serif;
+      color: var(--teal);
+      font-size: 0.9rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .col-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      font-size: 0.98rem;
+    }
+    .col-label {
+      font-family: system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .math-line { margin: 2px 0; }
+    .bold-line { margin-top: 5px; padding-top: 4px; border-top: 1px dashed #cbd5e1; font-weight: 800; }
+
+    .verdict-line {
+      margin-top: 9px;
+      font-family: "Comic Sans MS", "Segoe Print", cursive, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ans-oval {
+      display: inline-block;
+      color: var(--green);
+      border: 2.5px solid var(--green);
+      border-radius: 999px / 80%;
+      padding: 2px 14px;
+      background: #ecfdf5;
+      font-weight: 800;
+    }
+    .check { color: var(--green); font-size: 1.3rem; font-weight: 900; }
+    .bad-tag {
+      display: inline-block;
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+    }
+    .keep-tag {
+      display: inline-block;
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+    }
+
+    .bottom-note {
+      text-align: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--divider);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .bottom-note span {
+      background: #fef3c7;
+      padding: 5px 14px;
+      border-radius: 8px;
+      border: 1px solid #f59e0b;
+      display: inline-block;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; max-width: 100%; }
+      .btn { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="top-bar">
+      <header>
+        <h1>SOAL TIU CPNS</h1>
+        <p class="subtitle">Trik Kilat Digital Root &amp; Modulo 9!</p>
+      </header>
+      <button class="btn" onclick="window.print()">Cetak / PDF</button>
+    </div>
+
+    <div class="legend-bar">
+      <span>Kode Warna Digit:</span>
+      <span class="leg-item"><span class="dot" style="background:var(--c-rib)"></span><span class="d-rib">Ribuan</span></span>
+      <span class="leg-item"><span class="dot" style="background:var(--c-rat)"></span><span class="d-rat">Ratusan</span></span>
+      <span class="leg-item"><span class="dot" style="background:var(--c-pul)"></span><span class="d-pul">Puluhan</span></span>
+      <span class="leg-item"><span class="dot" style="background:var(--c-sat)"></span><span class="d-sat">Satuan</span></span>
+    </div>
+
+    <!-- SOAL 1: PEMBAGIAN SETARA -->
+    <section class="item">
+      <div class="item-head">
+        <span class="num-badge">1</span>
+        <span class="item-title">Kesetaraan Pembagian</span>
+        <span class="rule-note">ubah jadi kali silang (A &times; D = C &times; B), lalu cek Digital Root!</span>
+      </div>
+      <p class="soal">Pasangan pembagian yang hasilnya sama adalah ...</p>
+      
+      <div class="opt-block ">
+        <div class="opt-title">
+          <span class="opt-letter ">A</span>
+          <span><span class="d-rib">2</span><span class="d-dot">.</span><span class="d-rat">2</span><span class="d-pul">2</span><span class="d-sat">0</span> &divide; <span class="d-pul">3</span><span class="d-sat">7</span> = <span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">8</span><span class="d-pul">6</span><span class="d-sat">0</span> &divide; <span class="d-pul">3</span><span class="d-sat">0</span></span>
+          <span class="arrow-silang">&rArr; Kali silang:</span>
+          <span><span class="d-rib">2</span><span class="d-dot">.</span><span class="d-rat">2</span><span class="d-pul">2</span><span class="d-sat">0</span> &times; <span class="d-pul">3</span><span class="d-sat">0</span> vs <span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">8</span><span class="d-pul">6</span><span class="d-sat">0</span> &times; <span class="d-pul">3</span><span class="d-sat">7</span></span>
+        </div>
+        <div class="two-col">
+          <div class="col-box">
+            <div class="col-label">Sisi Kiri (<span class="d-rib">2</span><span class="d-dot">.</span><span class="d-rat">2</span><span class="d-pul">2</span><span class="d-sat">0</span> &times; <span class="d-pul">3</span><span class="d-sat">0</span>)</div>
+            <div class="math-line"><span class="d-rib">2</span> + <span class="d-rat">2</span> + <span class="d-pul">2</span> + <span class="d-sat">0</span> = <span class="d-sat">6</span></div>
+            <div class="math-line"><span class="d-pul">3</span> + <span class="d-sat">0</span> = <span class="d-sat">3</span></div>
+            <div class="math-line bold-line">DR Kiri: <span class="d-sat">6</span> &times; <span class="d-sat">3</span> = <span class="d-pul">1</span><span class="d-sat">8</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">8</span> = <span class="d-sat">9</span></div>
+          </div>
+          <div class="col-box">
+            <div class="col-label">Sisi Kanan (<span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">8</span><span class="d-pul">6</span><span class="d-sat">0</span> &times; <span class="d-pul">3</span><span class="d-sat">7</span>)</div>
+            <div class="math-line"><span class="d-rib">1</span> + <span class="d-rat">8</span> + <span class="d-pul">6</span> + <span class="d-sat">0</span> = <span class="d-pul">1</span><span class="d-sat">5</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">5</span> = <span class="d-sat">6</span></div>
+            <div class="math-line"><span class="d-pul">3</span> + <span class="d-sat">7</span> = <span class="d-pul">1</span><span class="d-sat">0</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">0</span> = <span class="d-sat">1</span></div>
+            <div class="math-line bold-line">DR Kanan: <span class="d-sat">6</span> &times; <span class="d-sat">1</span> = <span class="d-sat">6</span></div>
+          </div>
+        </div>
+        <div class="verdict-line">Hasil Modulo 9: <span class="bad-tag">9 &ne; 6 &rarr; Coret</span></div>
+      </div>
+    
+      <div class="opt-block ">
+        <div class="opt-title">
+          <span class="opt-letter ">B</span>
+          <span><span class="d-rat">7</span><span class="d-pul">6</span><span class="d-sat">8</span> &divide; <span class="d-pul">3</span><span class="d-sat">2</span> = <span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">5</span><span class="d-pul">1</span><span class="d-sat">2</span> &divide; <span class="d-pul">5</span><span class="d-sat">6</span></span>
+          <span class="arrow-silang">&rArr; Kali silang:</span>
+          <span><span class="d-rat">7</span><span class="d-pul">6</span><span class="d-sat">8</span> &times; <span class="d-pul">5</span><span class="d-sat">6</span> vs <span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">5</span><span class="d-pul">1</span><span class="d-sat">2</span> &times; <span class="d-pul">3</span><span class="d-sat">2</span></span>
+        </div>
+        <div class="two-col">
+          <div class="col-box">
+            <div class="col-label">Sisi Kiri (<span class="d-rat">7</span><span class="d-pul">6</span><span class="d-sat">8</span> &times; <span class="d-pul">5</span><span class="d-sat">6</span>)</div>
+            <div class="math-line"><span class="d-rat">7</span> + <span class="d-pul">6</span> + <span class="d-sat">8</span> = <span class="d-pul">2</span><span class="d-sat">1</span> &rarr; <span class="d-pul">2</span> + <span class="d-sat">1</span> = <span class="d-sat">3</span></div>
+            <div class="math-line"><span class="d-pul">5</span> + <span class="d-sat">6</span> = <span class="d-pul">1</span><span class="d-sat">1</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">1</span> = <span class="d-sat">2</span></div>
+            <div class="math-line bold-line">DR Kiri: <span class="d-sat">3</span> &times; <span class="d-sat">2</span> = <span class="d-sat">6</span></div>
+          </div>
+          <div class="col-box">
+            <div class="col-label">Sisi Kanan (<span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">5</span><span class="d-pul">1</span><span class="d-sat">2</span> &times; <span class="d-pul">3</span><span class="d-sat">2</span>)</div>
+            <div class="math-line"><span class="d-rib">1</span> + <span class="d-rat">5</span> + <span class="d-pul">1</span> + <span class="d-sat">2</span> = <span class="d-sat">9</span></div>
+            <div class="math-line"><span class="d-pul">3</span> + <span class="d-sat">2</span> = <span class="d-sat">5</span></div>
+            <div class="math-line bold-line">DR Kanan: <span class="d-sat">9</span> &times; <span class="d-sat">5</span> = <span class="d-pul">4</span><span class="d-sat">5</span> &rarr; <span class="d-pul">4</span> + <span class="d-sat">5</span> = <span class="d-sat">9</span></div>
+          </div>
+        </div>
+        <div class="verdict-line">Hasil Modulo 9: <span class="bad-tag">6 &ne; 9 &rarr; Coret</span></div>
+      </div>
+    
+      <div class="opt-block ">
+        <div class="opt-title">
+          <span class="opt-letter ">C</span>
+          <span><span class="d-rib">2</span><span class="d-dot">.</span><span class="d-rat">2</span><span class="d-pul">5</span><span class="d-sat">5</span> &divide; <span class="d-pul">4</span><span class="d-sat">1</span> = <span class="d-rat">7</span><span class="d-pul">2</span><span class="d-sat">8</span> &divide; <span class="d-pul">1</span><span class="d-sat">3</span></span>
+          <span class="arrow-silang">&rArr; Kali silang:</span>
+          <span><span class="d-rib">2</span><span class="d-dot">.</span><span class="d-rat">2</span><span class="d-pul">5</span><span class="d-sat">5</span> &times; <span class="d-pul">1</span><span class="d-sat">3</span> vs <span class="d-rat">7</span><span class="d-pul">2</span><span class="d-sat">8</span> &times; <span class="d-pul">4</span><span class="d-sat">1</span></span>
+        </div>
+        <div class="two-col">
+          <div class="col-box">
+            <div class="col-label">Sisi Kiri (<span class="d-rib">2</span><span class="d-dot">.</span><span class="d-rat">2</span><span class="d-pul">5</span><span class="d-sat">5</span> &times; <span class="d-pul">1</span><span class="d-sat">3</span>)</div>
+            <div class="math-line"><span class="d-rib">2</span> + <span class="d-rat">2</span> + <span class="d-pul">5</span> + <span class="d-sat">5</span> = <span class="d-pul">1</span><span class="d-sat">4</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">4</span> = <span class="d-sat">5</span></div>
+            <div class="math-line"><span class="d-pul">1</span> + <span class="d-sat">3</span> = <span class="d-sat">4</span></div>
+            <div class="math-line bold-line">DR Kiri: <span class="d-sat">5</span> &times; <span class="d-sat">4</span> = <span class="d-pul">2</span><span class="d-sat">0</span> &rarr; <span class="d-pul">2</span> + <span class="d-sat">0</span> = <span class="d-sat">2</span></div>
+          </div>
+          <div class="col-box">
+            <div class="col-label">Sisi Kanan (<span class="d-rat">7</span><span class="d-pul">2</span><span class="d-sat">8</span> &times; <span class="d-pul">4</span><span class="d-sat">1</span>)</div>
+            <div class="math-line"><span class="d-rat">7</span> + <span class="d-pul">2</span> + <span class="d-sat">8</span> = <span class="d-pul">1</span><span class="d-sat">7</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">7</span> = <span class="d-sat">8</span></div>
+            <div class="math-line"><span class="d-pul">4</span> + <span class="d-sat">1</span> = <span class="d-sat">5</span></div>
+            <div class="math-line bold-line">DR Kanan: <span class="d-sat">8</span> &times; <span class="d-sat">5</span> = <span class="d-pul">4</span><span class="d-sat">0</span> &rarr; <span class="d-pul">4</span> + <span class="d-sat">0</span> = <span class="d-sat">4</span></div>
+          </div>
+        </div>
+        <div class="verdict-line">Hasil Modulo 9: <span class="bad-tag">2 &ne; 4 &rarr; Coret</span></div>
+      </div>
+    
+      <div class="opt-block ">
+        <div class="opt-title">
+          <span class="opt-letter ">D</span>
+          <span><span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">1</span><span class="d-pul">9</span><span class="d-sat">7</span> &divide; <span class="d-pul">5</span><span class="d-sat">7</span> = <span class="d-rat">9</span><span class="d-pul">8</span><span class="d-sat">8</span> &divide; <span class="d-pul">5</span><span class="d-sat">2</span></span>
+          <span class="arrow-silang">&rArr; Kali silang:</span>
+          <span><span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">1</span><span class="d-pul">9</span><span class="d-sat">7</span> &times; <span class="d-pul">5</span><span class="d-sat">2</span> vs <span class="d-rat">9</span><span class="d-pul">8</span><span class="d-sat">8</span> &times; <span class="d-pul">5</span><span class="d-sat">7</span></span>
+        </div>
+        <div class="two-col">
+          <div class="col-box">
+            <div class="col-label">Sisi Kiri (<span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">1</span><span class="d-pul">9</span><span class="d-sat">7</span> &times; <span class="d-pul">5</span><span class="d-sat">2</span>)</div>
+            <div class="math-line"><span class="d-rib">1</span> + <span class="d-rat">1</span> + <span class="d-pul">9</span> + <span class="d-sat">7</span> = <span class="d-pul">1</span><span class="d-sat">8</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">8</span> = <span class="d-sat">9</span></div>
+            <div class="math-line"><span class="d-pul">5</span> + <span class="d-sat">2</span> = <span class="d-sat">7</span></div>
+            <div class="math-line bold-line">DR Kiri: <span class="d-sat">9</span> &times; <span class="d-sat">7</span> = <span class="d-pul">6</span><span class="d-sat">3</span> &rarr; <span class="d-pul">6</span> + <span class="d-sat">3</span> = <span class="d-sat">9</span></div>
+          </div>
+          <div class="col-box">
+            <div class="col-label">Sisi Kanan (<span class="d-rat">9</span><span class="d-pul">8</span><span class="d-sat">8</span> &times; <span class="d-pul">5</span><span class="d-sat">7</span>)</div>
+            <div class="math-line"><span class="d-rat">9</span> + <span class="d-pul">8</span> + <span class="d-sat">8</span> = <span class="d-pul">2</span><span class="d-sat">5</span> &rarr; <span class="d-pul">2</span> + <span class="d-sat">5</span> = <span class="d-sat">7</span></div>
+            <div class="math-line"><span class="d-pul">5</span> + <span class="d-sat">7</span> = <span class="d-pul">1</span><span class="d-sat">2</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">2</span> = <span class="d-sat">3</span></div>
+            <div class="math-line bold-line">DR Kanan: <span class="d-sat">7</span> &times; <span class="d-sat">3</span> = <span class="d-pul">2</span><span class="d-sat">1</span> &rarr; <span class="d-pul">2</span> + <span class="d-sat">1</span> = <span class="d-sat">3</span></div>
+          </div>
+        </div>
+        <div class="verdict-line">Hasil Modulo 9: <span class="bad-tag">9 &ne; 3 &rarr; Coret</span></div>
+      </div>
+    
+      <div class="opt-block match-block">
+        <div class="opt-title">
+          <span class="opt-letter win">E</span>
+          <span><span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">5</span><span class="d-pul">9</span><span class="d-sat">8</span> &divide; <span class="d-pul">4</span><span class="d-sat">7</span> = <span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">7</span><span class="d-pul">0</span><span class="d-sat">0</span> &divide; <span class="d-pul">5</span><span class="d-sat">0</span></span>
+          <span class="arrow-silang">&rArr; Kali silang:</span>
+          <span><span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">5</span><span class="d-pul">9</span><span class="d-sat">8</span> &times; <span class="d-pul">5</span><span class="d-sat">0</span> vs <span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">7</span><span class="d-pul">0</span><span class="d-sat">0</span> &times; <span class="d-pul">4</span><span class="d-sat">7</span></span>
+        </div>
+        <div class="two-col">
+          <div class="col-box">
+            <div class="col-label">Sisi Kiri (<span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">5</span><span class="d-pul">9</span><span class="d-sat">8</span> &times; <span class="d-pul">5</span><span class="d-sat">0</span>)</div>
+            <div class="math-line"><span class="d-rib">1</span> + <span class="d-rat">5</span> + <span class="d-pul">9</span> + <span class="d-sat">8</span> = <span class="d-pul">2</span><span class="d-sat">3</span> &rarr; <span class="d-pul">2</span> + <span class="d-sat">3</span> = <span class="d-sat">5</span></div>
+            <div class="math-line"><span class="d-pul">5</span> + <span class="d-sat">0</span> = <span class="d-sat">5</span></div>
+            <div class="math-line bold-line">DR Kiri: <span class="d-sat">5</span> &times; <span class="d-sat">5</span> = <span class="d-pul">2</span><span class="d-sat">5</span> &rarr; <span class="d-pul">2</span> + <span class="d-sat">5</span> = <span class="d-sat">7</span></div>
+          </div>
+          <div class="col-box">
+            <div class="col-label">Sisi Kanan (<span class="d-rib">1</span><span class="d-dot">.</span><span class="d-rat">7</span><span class="d-pul">0</span><span class="d-sat">0</span> &times; <span class="d-pul">4</span><span class="d-sat">7</span>)</div>
+            <div class="math-line"><span class="d-rib">1</span> + <span class="d-rat">7</span> + <span class="d-pul">0</span> + <span class="d-sat">0</span> = <span class="d-sat">8</span></div>
+            <div class="math-line"><span class="d-pul">4</span> + <span class="d-sat">7</span> = <span class="d-pul">1</span><span class="d-sat">1</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">1</span> = <span class="d-sat">2</span></div>
+            <div class="math-line bold-line">DR Kanan: <span class="d-sat">8</span> &times; <span class="d-sat">2</span> = <span class="d-pul">1</span><span class="d-sat">6</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">6</span> = <span class="d-sat">7</span></div>
+          </div>
+        </div>
+        <div class="verdict-line">Hasil Modulo 9: <span class="ans-oval">7 = 7 (Opsi E)</span> <span class="check">&#10003;</span></div>
+      </div>
+    
+      <div class="verdict-line" style="margin-top:12px;">
+        <span>Kesimpulan Soal 1:</span>
+        <span class="ans-oval">Kunci E (keduanya = 34)</span>
+        <span class="check">&#10003;</span>
+      </div>
+    </section>
+
+    <!-- SOAL 2: PERKALIAN SETARA -->
+    <section class="item">
+      <div class="item-head">
+        <span class="num-badge">2</span>
+        <span class="item-title">Kesetaraan Perkalian</span>
+        <span class="rule-note">kunci dulu yang satuannya sama, lalu uji Digital Root (Modulo 9)!</span>
+      </div>
+      <p class="soal">Mana pasangan perkalian yang setara?</p>
+
+      <div class="step-banner">Langkah 1: Cek Angka Satuan (warna hijau)</div>
+      <div class="sat-box">
+        
+      <div class="sat-row">
+        <strong>A.</strong> <span class="d-rat">5</span><span class="d-pul">0</span><span class="d-sat">1</span> &times; <span class="d-pul">3</span><span class="d-sat">8</span> vs <span class="d-rat">4</span><span class="d-pul">1</span><span class="d-sat">3</span> &times; <span class="d-pul">4</span><span class="d-sat">6</span>
+        &nbsp;|&nbsp; Satuan: <span class="d-sat">1</span>&times;<span class="d-sat">8</span>&rarr;<span class="d-sat">8</span> vs <span class="d-sat">3</span>&times;<span class="d-sat">6</span>&rarr;<span class="d-sat">8</span>
+        &nbsp; <span class="keep-tag">Satuan sama (8) &rarr; Uji DR!</span>
+      </div>
+    
+      <div class="sat-row">
+        <strong>B.</strong> <span class="d-rat">5</span><span class="d-pul">9</span><span class="d-sat">1</span> &times; <span class="d-pul">4</span><span class="d-sat">3</span> vs <span class="d-rat">5</span><span class="d-pul">4</span><span class="d-sat">6</span> &times; <span class="d-pul">4</span><span class="d-sat">7</span>
+        &nbsp;|&nbsp; Satuan: <span class="d-sat">1</span>&times;<span class="d-sat">3</span>&rarr;<span class="d-sat">3</span> vs <span class="d-sat">6</span>&times;<span class="d-sat">7</span>&rarr;<span class="d-sat">2</span>
+        &nbsp; <span class="bad-tag">3 &ne; 2 &rarr; Coret</span>
+      </div>
+    
+      <div class="sat-row">
+        <strong>C.</strong> <span class="d-rat">4</span><span class="d-pul">3</span><span class="d-sat">5</span> &times; <span class="d-pul">2</span><span class="d-sat">7</span> vs <span class="d-rat">5</span><span class="d-pul">0</span><span class="d-sat">8</span> &times; <span class="d-pul">2</span><span class="d-sat">3</span>
+        &nbsp;|&nbsp; Satuan: <span class="d-sat">5</span>&times;<span class="d-sat">7</span>&rarr;<span class="d-sat">5</span> vs <span class="d-sat">8</span>&times;<span class="d-sat">3</span>&rarr;<span class="d-sat">4</span>
+        &nbsp; <span class="bad-tag">5 &ne; 4 &rarr; Coret</span>
+      </div>
+    
+      <div class="sat-row">
+        <strong>D.</strong> <span class="d-rat">6</span><span class="d-pul">4</span><span class="d-sat">4</span> &times; <span class="d-pul">2</span><span class="d-sat">2</span> vs <span class="d-rat">5</span><span class="d-pul">0</span><span class="d-sat">6</span> &times; <span class="d-pul">2</span><span class="d-sat">8</span>
+        &nbsp;|&nbsp; Satuan: <span class="d-sat">4</span>&times;<span class="d-sat">2</span>&rarr;<span class="d-sat">8</span> vs <span class="d-sat">6</span>&times;<span class="d-sat">8</span>&rarr;<span class="d-sat">8</span>
+        &nbsp; <span class="keep-tag">Satuan sama (8) &rarr; Uji DR!</span>
+      </div>
+    
+      <div class="sat-row">
+        <strong>E.</strong> <span class="d-rat">3</span><span class="d-pul">8</span><span class="d-sat">6</span> &times; <span class="d-pul">3</span><span class="d-sat">1</span> vs <span class="d-rat">5</span><span class="d-pul">9</span><span class="d-sat">0</span> &times; <span class="d-pul">2</span><span class="d-sat">0</span>
+        &nbsp;|&nbsp; Satuan: <span class="d-sat">6</span>&times;<span class="d-sat">1</span>&rarr;<span class="d-sat">6</span> vs <span class="d-sat">0</span>&times;<span class="d-sat">0</span>&rarr;<span class="d-sat">0</span>
+        &nbsp; <span class="bad-tag">6 &ne; 0 &rarr; Coret</span>
+      </div>
+    
+      </div>
+
+      <div class="step-banner">Langkah 2: Uji Digital Root (Modulo 9) pada Opsi Tersisa (A &amp; D)</div>
+      
+      <div class="opt-block ">
+        <div class="opt-title">
+          <span class="opt-letter ">A</span>
+          <span><span class="d-rat">5</span><span class="d-pul">0</span><span class="d-sat">1</span> &times; <span class="d-pul">3</span><span class="d-sat">8</span> = <span class="d-rat">4</span><span class="d-pul">1</span><span class="d-sat">3</span> &times; <span class="d-pul">4</span><span class="d-sat">6</span></span>
+        </div>
+        <div class="two-col">
+          <div class="col-box">
+            <div class="col-label">Sisi Kiri (<span class="d-rat">5</span><span class="d-pul">0</span><span class="d-sat">1</span> &times; <span class="d-pul">3</span><span class="d-sat">8</span>)</div>
+            <div class="math-line"><span class="d-rat">5</span> + <span class="d-pul">0</span> + <span class="d-sat">1</span> = <span class="d-sat">6</span></div>
+            <div class="math-line"><span class="d-pul">3</span> + <span class="d-sat">8</span> = <span class="d-pul">1</span><span class="d-sat">1</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">1</span> = <span class="d-sat">2</span></div>
+            <div class="math-line bold-line">DR Kiri: <span class="d-sat">6</span> &times; <span class="d-sat">2</span> = <span class="d-pul">1</span><span class="d-sat">2</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">2</span> = <span class="d-sat">3</span></div>
+          </div>
+          <div class="col-box">
+            <div class="col-label">Sisi Kanan (<span class="d-rat">4</span><span class="d-pul">1</span><span class="d-sat">3</span> &times; <span class="d-pul">4</span><span class="d-sat">6</span>)</div>
+            <div class="math-line"><span class="d-rat">4</span> + <span class="d-pul">1</span> + <span class="d-sat">3</span> = <span class="d-sat">8</span></div>
+            <div class="math-line"><span class="d-pul">4</span> + <span class="d-sat">6</span> = <span class="d-pul">1</span><span class="d-sat">0</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">0</span> = <span class="d-sat">1</span></div>
+            <div class="math-line bold-line">DR Kanan: <span class="d-sat">8</span> &times; <span class="d-sat">1</span> = <span class="d-sat">8</span></div>
+          </div>
+        </div>
+        <div class="verdict-line">Hasil Modulo 9: <span class="bad-tag">3 &ne; 8 &rarr; Coret</span></div>
+      </div>
+    
+      <div class="opt-block match-block">
+        <div class="opt-title">
+          <span class="opt-letter win">D</span>
+          <span><span class="d-rat">6</span><span class="d-pul">4</span><span class="d-sat">4</span> &times; <span class="d-pul">2</span><span class="d-sat">2</span> = <span class="d-rat">5</span><span class="d-pul">0</span><span class="d-sat">6</span> &times; <span class="d-pul">2</span><span class="d-sat">8</span></span>
+        </div>
+        <div class="two-col">
+          <div class="col-box">
+            <div class="col-label">Sisi Kiri (<span class="d-rat">6</span><span class="d-pul">4</span><span class="d-sat">4</span> &times; <span class="d-pul">2</span><span class="d-sat">2</span>)</div>
+            <div class="math-line"><span class="d-rat">6</span> + <span class="d-pul">4</span> + <span class="d-sat">4</span> = <span class="d-pul">1</span><span class="d-sat">4</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">4</span> = <span class="d-sat">5</span></div>
+            <div class="math-line"><span class="d-pul">2</span> + <span class="d-sat">2</span> = <span class="d-sat">4</span></div>
+            <div class="math-line bold-line">DR Kiri: <span class="d-sat">5</span> &times; <span class="d-sat">4</span> = <span class="d-pul">2</span><span class="d-sat">0</span> &rarr; <span class="d-pul">2</span> + <span class="d-sat">0</span> = <span class="d-sat">2</span></div>
+          </div>
+          <div class="col-box">
+            <div class="col-label">Sisi Kanan (<span class="d-rat">5</span><span class="d-pul">0</span><span class="d-sat">6</span> &times; <span class="d-pul">2</span><span class="d-sat">8</span>)</div>
+            <div class="math-line"><span class="d-rat">5</span> + <span class="d-pul">0</span> + <span class="d-sat">6</span> = <span class="d-pul">1</span><span class="d-sat">1</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">1</span> = <span class="d-sat">2</span></div>
+            <div class="math-line"><span class="d-pul">2</span> + <span class="d-sat">8</span> = <span class="d-pul">1</span><span class="d-sat">0</span> &rarr; <span class="d-pul">1</span> + <span class="d-sat">0</span> = <span class="d-sat">1</span></div>
+            <div class="math-line bold-line">DR Kanan: <span class="d-sat">2</span> &times; <span class="d-sat">1</span> = <span class="d-sat">2</span></div>
+          </div>
+        </div>
+        <div class="verdict-line">Hasil Modulo 9: <span class="ans-oval">2 = 2 (Jawaban D)</span> <span class="check">&#10003;</span></div>
+      </div>
+    
+
+      <div class="verdict-line" style="margin-top:12px;">
+        <span>Kesimpulan Soal 2:</span>
+        <span class="ans-oval">Kunci D (keduanya = 14.168)</span>
+        <span class="check">&#10003;</span>
+      </div>
+    </section>
+
+    <div class="bottom-note">
+      <span>Aturan Emas: Jika Digital Root kiri &ne; kanan, 100% PASTI BEDA!</span>
+    </div>
+  </main>
+</body>
+</html>
