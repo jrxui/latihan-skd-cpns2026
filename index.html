@@ -557,6 +557,9 @@
   .cat-topright { display: flex; align-items: center; gap: 12px; }
   .cat-timer { background: #fff; color: #c62828; font-family: 'Courier New', monospace; font-size: 1.25em; font-weight: 800; padding: 6px 12px; border-radius: 6px; min-width: 118px; text-align: center; }
   .cat-finish { background: #e53935; color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
+  .cat-exit { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: 8px 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .cat-exit:hover { background: rgba(255,255,255,.28); }
+  .cat-intro-back { display: block; margin: 16px auto 0; background: none; border: 0; color: #1565c0; font-weight: 700; font-size: .92em; cursor: pointer; text-decoration: underline; }
   .cat-layout { display: grid; grid-template-columns: minmax(0,1fr) 330px; border: 1px solid #d7dfe9; border-top: 0; border-radius: 0 0 8px 8px; overflow: hidden; background: #fff; }
   .cat-main { padding: 22px 26px; min-height: 480px; }
   .cat-question-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: .9em; }
@@ -1101,6 +1104,7 @@
     .cat-topright { order: 2; margin-left: 0; }
     .cat-timer { font-size: 1em; padding: 5px 8px; }
     .cat-finish { padding: 7px 10px; font-size: .84em; }
+    .cat-exit { order: 1; padding: 6px 9px; font-size: .8em; }
     .cat-session { order: 3; flex: 1 1 100%; text-align: left; font-size: .78em; background: rgba(255, 255, 255, .12); border-radius: 6px; padding: 3px 8px; }
     .cat-main { padding: 15px 13px 16px; min-height: 0; }
     .cat-question { font-size: .95em; }
