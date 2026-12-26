@@ -42571,6 +42571,40 @@ function buildDRCheck(q) {
       return h2;
     }
 
+    if (!model) {
+      m = qt.match(/Harga(?:\s+sebuah\s+barang)?\s+(?:Rp)?([\d.,]+)\s+naik\s+(\d+)%,?\s*lalu\s+turun\s+(\d+)%/);
+      if (m && opts.every(numChoice)) {
+        var H2 = drParse(m[1]), up = drParse(m[2]), dn = drParse(m[3]);
+        var lv2 = H2 * (100 + up) * (100 - dn);
+        var E2 = lv2 / 10000;
+        if (Number.isInteger(E2) && E2 === valOf(opts[K])) {
+          model = { title: 'Harga Naik Lalu Turun', note: 'H naik p% lalu turun d% ⟺ H × (100+p) × (100−d) = jawaban × 10.000.', leftExpr: drId(H2) + ' × ' + drId(100 + up) + ' × ' + drId(100 - dn), leftVal: lv2, rExpr: function (v) { return drId(v) + ' × 10.000'; }, rVal: function (v) { return v * 10000; }, expected: E2 };
+        }
+      }
+    }
+    if (!model) {
+      m = qt.match(/Permen seharga\s+(?:Rp)?([\d.,]+)\/kg\s+sebanyak\s+([\d.,]+)\s*kg\s+dicampur\s+dengan\s+permen\s+seharga\s+(?:Rp)?([\d.,]+)\/kg\s+sebanyak\s+([\d.,]+)\s*kg/);
+      if (m && opts.every(numChoice)) {
+        var p1 = drParse(m[1]), w1 = drParse(m[2]), p2 = drParse(m[3]), w2 = drParse(m[4]);
+        var totV = p1 * w1 + p2 * w2, totW = w1 + w2;
+        var Em = totV / totW;
+        if (totW !== 0 && Number.isInteger(Em) && Em === valOf(opts[K])) {
+          model = { title: 'Harga Rata-Rata Campuran', note: 'total biaya = (p₁ × w₁) + (p₂ × w₂) = jawaban × (w₁ + w₂).', leftExpr: drId(p1) + ' × ' + drId(w1) + ' + ' + drId(p2) + ' × ' + drId(w2), leftVal: totV, rExpr: function (v) { return drId(v) + ' × ' + drId(totW); }, rVal: function (v) { return v * totW; }, expected: Em };
+        }
+      }
+    }
+    if (!model) {
+      m = qt.match(/[Bb]arang(?:\s+berharga|\s+seharga)?\s+(?:Rp)?([\d.,]+)\s+mendapat\s+diskon\s+(\d+)%/);
+      if (m && opts.every(numChoice)) {
+        var H3 = drParse(m[1]), d3 = drParse(m[2]);
+        var lv3 = H3 * (100 - d3);
+        var E3 = lv3 / 100;
+        if (Number.isInteger(E3) && E3 === valOf(opts[K])) {
+          model = { title: 'Diskon Tunggal', note: 'H lalu −d% ⟺ H × (100−d) = jawaban × 100.', leftExpr: drId(H3) + ' × ' + drId(100 - d3), leftVal: lv3, rExpr: function (v) { return drId(v) + ' × 100'; }, rVal: function (v) { return v * 100; }, expected: E3 };
+        }
+      }
+    }
+
     // POLA 3 — Bandingkan kuantitas (p% atau a/b dari n; hanya jika aritmetika riil)
     var mA = qt.match(/Kuantitas A:\s*([^\n]+)/i);
     var mB = qt.match(/Kuantitas B:\s*([^\n]+)/i);
