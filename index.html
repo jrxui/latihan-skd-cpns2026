@@ -39888,6 +39888,8 @@ function goToMenu() {
   document.getElementById('catIntro').classList.add('hidden');
   document.getElementById('catExam').classList.add('hidden');
   document.getElementById('catFinish').classList.add('hidden');
+  const catExitMenu = document.getElementById('catExit');
+  if (catExitMenu) catExitMenu.classList.add('hidden');
   document.getElementById('quizPage').classList.remove('cat-mode');
   document.getElementById('menuPage').classList.remove('hidden');
   document.getElementById('quizPage').classList.add('hidden');
@@ -39947,6 +39949,8 @@ function startQuiz(mode) {
   document.getElementById('subPage').classList.add('hidden');
   document.getElementById('quizPage').classList.remove('hidden');
   document.getElementById('catFinish').classList.add('hidden');
+  const catExitStart = document.getElementById('catExit');
+  if (catExitStart) catExitStart.classList.add('hidden');
   peekedQuestions = new Set();
   const navPanelInit = document.getElementById('practiceNavPanel');
   if (navPanelInit) navPanelInit.classList.add('hidden');
@@ -41543,6 +41547,25 @@ function askFinish() {
 }
 function closeFinish() { document.getElementById('catFinish').classList.add('hidden'); }
 function confirmFinish() { closeFinish(); showResults(); }
+
+// Tombol "← Menu" di topbar CAT / CAT Rolling: konfirmasi dulu agar jawaban tidak hilang tanpa sengaja.
+function askExitCAT() {
+  const answered = Array.isArray(userAnswers) ? userAnswers.filter(a => a !== null).length : 0;
+  const info = document.getElementById('catExitInfo');
+  if (info) {
+    const rollNote = (typeof rollingMode !== 'undefined' && rollingMode)
+      ? ` Mode CAT Rolling — putaran ${rollingRound}/${ROLLING_ROUNDS}. `
+      : '';
+    info.textContent = `${rollNote}Sudah dijawab ${answered} dari ${Array.isArray(questions) ? questions.length : 0} soal. Progres putaran/ujian ini tidak akan disimpan. Yakin ingin kembali ke menu?`;
+  }
+  document.getElementById('catExit').classList.remove('hidden');
+}
+function closeExitCAT() { document.getElementById('catExit').classList.add('hidden'); }
+function confirmExitCAT() {
+  closeExitCAT();
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  goToMenu();
+}
 function toggleReview() {
   const r = document.getElementById('reviewList');
   const b = document.getElementById('reviewToggle');
