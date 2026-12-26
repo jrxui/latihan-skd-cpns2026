@@ -42549,28 +42549,6 @@ function buildDRCheck(q) {
         }
       }
     }
-    if (model) {
-      var vals = opts.map(valOf);
-      if (vals.some(function (v) { return v === null; })) return null;
-      var drLeft = drOf(model.leftVal);
-      var h2 = '<div class="es-dr"><span class="es-dr-title">🔢 Verifikasi Digital Root & Modulo 9 — ' + explainEsc(model.title) + '</span>';
-      h2 += '<div class="dr-note">' + explainEsc(model.note) + '</div>';
-      h2 += '<div class="dr-cols">';
-      h2 += drColHTML('Sisi Kiri', explainEsc(model.leftExpr), model.leftVal);
-      h2 += drColHTML('Sisi Kanan (kunci ' + String.fromCharCode(65 + K) + ')', explainEsc(model.rExpr(model.expected)), model.rVal(model.expected));
-      h2 += '</div>';
-      vals.forEach(function (v, j) {
-        var drR = drOf(model.rVal(v));
-        h2 += '<div class="dr-row' + (j === K ? ' key-row' : '') + '"><span class="dr-opt-ltr">' + String.fromCharCode(65 + j) + '</span> ' + explainEsc(opts[j]) + ' → DR: ' + drInlineSteps(model.rVal(v));
-        if (j === K) h2 += ' → <b>' + drR + '</b> = DR kiri (' + drLeft + ') ' + drPill('ok', 'COCOK ✓ KUNCI');
-        else if (drR !== drLeft) h2 += ' → <b>' + drR + ' ≠ ' + drLeft + '</b> ' + drPill('bad', 'PASTI BEDA, coret');
-        else h2 += ' → DR sama (' + drR + ') tapi nilai beda ' + drPill('warn', 'mod 9 tak cukup → hitung langsung, coret');
-        h2 += '</div>';
-      });
-      h2 += drGoldenHTML() + '</div>';
-      return h2;
-    }
-
     if (!model) {
       m = qt.match(/Harga(?:\s+sebuah\s+barang)?\s+(?:Rp)?([\d.,]+)\s+naik\s+(\d+)%,?\s*lalu\s+turun\s+(\d+)%/);
       if (m && opts.every(numChoice)) {
@@ -42604,6 +42582,28 @@ function buildDRCheck(q) {
         }
       }
     }
+    if (model) {
+      var vals = opts.map(valOf);
+      if (vals.some(function (v) { return v === null; })) return null;
+      var drLeft = drOf(model.leftVal);
+      var h2 = '<div class="es-dr"><span class="es-dr-title">🔢 Verifikasi Digital Root & Modulo 9 — ' + explainEsc(model.title) + '</span>';
+      h2 += '<div class="dr-note">' + explainEsc(model.note) + '</div>';
+      h2 += '<div class="dr-cols">';
+      h2 += drColHTML('Sisi Kiri', explainEsc(model.leftExpr), model.leftVal);
+      h2 += drColHTML('Sisi Kanan (kunci ' + String.fromCharCode(65 + K) + ')', explainEsc(model.rExpr(model.expected)), model.rVal(model.expected));
+      h2 += '</div>';
+      vals.forEach(function (v, j) {
+        var drR = drOf(model.rVal(v));
+        h2 += '<div class="dr-row' + (j === K ? ' key-row' : '') + '"><span class="dr-opt-ltr">' + String.fromCharCode(65 + j) + '</span> ' + explainEsc(opts[j]) + ' → DR: ' + drInlineSteps(model.rVal(v));
+        if (j === K) h2 += ' → <b>' + drR + '</b> = DR kiri (' + drLeft + ') ' + drPill('ok', 'COCOK ✓ KUNCI');
+        else if (drR !== drLeft) h2 += ' → <b>' + drR + ' ≠ ' + drLeft + '</b> ' + drPill('bad', 'PASTI BEDA, coret');
+        else h2 += ' → DR sama (' + drR + ') tapi nilai beda ' + drPill('warn', 'mod 9 tak cukup → hitung langsung, coret');
+        h2 += '</div>';
+      });
+      h2 += drGoldenHTML() + '</div>';
+      return h2;
+    }
+
 
     // POLA 3 — Bandingkan kuantitas (p% atau a/b dari n; hanya jika aritmetika riil)
     var mA = qt.match(/Kuantitas A:\s*([^\n]+)/i);
