@@ -67,6 +67,7 @@
       <a href="#deret-tabel">7c. Deret Tabel (Grid)</a>
       <a href="#cerita">8. Soal Cerita</a>
       <a href="#pola-cerita">8a. 6 Pola Soal Cerita + Rumus Kilat</a>
+      <a href="#digital-root">8b. Digital Root & Modulo 9</a>
       <a href="#figural">9. Figural (Serial/Analogi/Matriks)</a>
       <a href="#serial-lanjutan">9a. Serial Lanjutan (30 pola)</a>
       <a href="#tips">10. Tips Mengerjakan TIU</a>
@@ -393,6 +394,42 @@ Kedua pola konsisten → jawaban 12 ✓</div>
     </div>
     <div class="warning-box"><strong>⚠ Jebakan paling sering:</strong> (a) kecepatan rata-rata jarak sama dijawab (v1+v2)÷2 — salah, gunakan harmonis 2·v1·v2÷(v1+v2); (b) pekerjaan bersama dijawab dengan menjumlahkan hari — salah, yang dijumlah laju lalu dibalik; (c) untung/rugi dihitung dengan mengalikan — salah, harga beli dicari dengan membagi pengali persentase.</div>
     <div class="success-box"><strong>💡 Kunci skor:</strong> Rugi 10% → pengali 90%; untung 25% → pengali 125%; berhadapan → kecepatan dijumlah, mengejar → kecepatan dikurang; kran menguras/membocorkan → laju dikurangi.</div>
+  </div>
+
+  <!-- 8b. DIGITAL ROOT & MODULO 9 -->
+  <div class="section" id="digital-root">
+    <h2>🔢 8b. Digital Root & Modulo 9 — Verifikasi Kilat Jawaban Hitungan</h2>
+    <p><strong>Digital Root (DR)</strong> = jumlah digit sebuah bilangan yang diulang_until satu digit. Contoh: 1.860 → 1+8+6+0 = 15 → 1+5 = <strong>6</strong>. Setara dengan sisa bagi 9 (mod 9), dengan catatan hasil 0 ditulis 9.</p>
+    <div class="success-box"><strong>⭐ Aturan Emas:</strong> Jika Digital Root sisi kiri ≠ sisi kanan, nilai keduanya <strong>PASTI BEDA</strong> (opsi pasti salah → coret!). Sebaliknya DR sama <em>belum tentu</em> nilai sama (48 & 39 sama-sama DR 3) — jadi DR hanya alat eliminasi cepat, bukan pembukti.</div>
+    <h3>Kode Warna Digit (dipakai di lembar & pembahasan aplikasi):</h3>
+    <table>
+      <tr><th>Posisi</th><th>Warna</th><th>Contoh pada 1.860</th></tr>
+      <tr><td>Ribuan</td><td><span style="color:#7c3aed;font-weight:800;">Ungu</span></td><td><span style="color:#7c3aed;font-weight:800;">1</span>.860</td></tr>
+      <tr><td>Ratusan</td><td><span style="color:#dc2626;font-weight:800;">Merah</span></td><td>1.<span style="color:#dc2626;font-weight:800;">8</span>60</td></tr>
+      <tr><td>Puluhan</td><td><span style="color:#2563eb;font-weight:800;">Biru</span></td><td>1.8<span style="color:#2563eb;font-weight:800;">6</span>0</td></tr>
+      <tr><td>Satuan</td><td><span style="color:#16a34a;font-weight:800;">Hijau</span></td><td>1.86<span style="color:#16a34a;font-weight:800;">0</span></td></tr>
+    </table>
+    <h3>Di Aplikasi: Blok Verifikasi DR Otomatis</h3>
+    <p>Setiap <strong>pembahasan soal hitungan TIU</strong> (modal review jawaban) kini memuat blok <strong>"🔢 Verifikasi Digital Root & Modulo 9"</strong> yang dibangun otomatis dari angka soal — lengkap dengan kolom Sisi Kiri vs Sisi Kanan, rantai jumlah digit, tag <span style="color:#991b1b;font-weight:700;">PASTI BEDA, coret</span> / <span style="color:#166534;font-weight:700;">COCOK ✓ KUNCI</span>, dan aturan emas. Pola yang tercakup:</p>
+    <table>
+      <tr><th>Pola Soal</th><th>Identitas yang Diuji</th><th>Contoh DR</th></tr>
+      <tr><td><strong>Kesetaraan pembagian</strong> (a ÷ b = c ÷ d?)</td><td>Kali silang: a × d = c × b</td><td>1.053 ÷ 27 dan 1.872 ÷ 48 → 1.053×48 = 50.544 (DR 9) vs 1.872×27 = 50.544 (DR 9) → setara ✓ (39 = 39)</td></tr>
+      <tr><td><strong>Kesetaraan perkalian</strong></td><td>Langkah 1 satuan sama; langkah 2 DR kedua ruas</td><td>501 × 38 vs 413 × 46 → DR 3 ≠ 8 → coret</td></tr>
+      <tr><td><strong>Persen dari bilangan</strong> (p% dari n)</td><td>p × n = jawaban × 100</td><td>40% dari 1.000 → 40×1.000 = 40.000 (DR 4) = 400×100 (DR 4) ✓</td></tr>
+      <tr><td><strong>Persen dari kelompok</strong></td><td>n × p% = jawaban × 100</td><td>40% dari 120 ASN → 120×40 = 4.800 (DR 3) = 48×100 (DR 3) ✓</td></tr>
+      <tr><td><strong>Diskon berantai</strong></td><td>H × (100−d1) × (100−d2) = jawaban × 10.000</td><td>Rp250.000 −20% −5% → 250.000×80×95 = 1.900.000.000 (DR 1) = 190.000×10.000 (DR 1) ✓</td></tr>
+      <tr><td><strong>Fraksi sisanya</strong></td><td>n × (k − pembilang) = jawaban × k</td><td>100 buah, 1/5 rusak → 100×4 (DR 4) = 80×5 (DR 4) ✓</td></tr>
+      <tr><td><strong>Jarak = v × t</strong></td><td>kecepatan × waktu = jawaban</td><td>70 km/jam × 2 jam = 140 km (DR 5 = DR 5) ✓</td></tr>
+      <tr><td><strong>Umur akan datang</strong></td><td>umur sekarang + tahun = jawaban</td><td>15 + 9 = 24 (DR 6 = DR 6) ✓</td></tr>
+      <tr><td><strong>Pembagian merata</strong></td><td>n = jawaban × k</td><td>40 : 4 kelompok → 40 (DR 4) = 10×4 (DR 4) ✓</td></tr>
+      <tr><td><strong>Kerja berbalik nilai</strong></td><td>pekerja₁ × hari₁ = pekerja₂ × hari₂</td><td>4 pekerja × 6 hari = 8 pekerja × 3 hari (DR 6 = DR 6) ✓</td></tr>
+      <tr><td><strong>Bandingkan kuantitas</strong></td><td>Nilai A & Nilai B di-DR lalu dibandingkan</td><td>A = 75%×200 = 150 (DR 6); B = 60%×100 = 60 (DR 6); 150 &gt; 60 → A lebih besar</td></tr>
+    </table>
+    <div class="info-box">
+      <strong>🖨️ Lembar latihan interaktif</strong> (mode latihan sembunyikan jawaban + cetak/PDF):
+      <a href="digital-root-modulo9-tiu.html"><strong>Buka "Digital Root & Modulo 9"</strong></a>
+    </div>
+    <div class="warning-box"><strong>⚠ Batasan:</strong> Digital Root hanya berlaku untuk soal <em>hitungan</em> (numerik). Soal verbal (silogisme, induktif, analitis) dan figural (serial, analogi, matriks) tidak punya identitas aritmetika untuk diuji — gunakan strategi sub-tes masing-masing. DR juga tak cukup sendiri: opsi dengan DR sama tetap harus dihitung/ dicek nilainya.</div>
   </div>
 
   <!-- 9. FIGURAL -->

@@ -460,6 +460,36 @@
     line-height: 1.5;
   }
   .explain-sheet .es-src { margin-top: 10px; color: #64748b; font-size: 0.78rem; line-height: 1.4; font-style: italic; }
+  /* ===== VERIFIKASI DIGITAL ROOT & MODULO 9 (TIU) ===== */
+  .explain-sheet .es-dr { margin-top: 12px; padding: 10px 13px; border-radius: 10px; background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid #7c3aed; }
+  .explain-sheet .es-dr-title { display: block; font-weight: 800; color: #4c2d96; margin-bottom: 4px; font-size: 1.02em; }
+  .explain-sheet .dr-note { font-size: .88em; color: #5b21b6; margin-bottom: 8px; font-weight: 600; }
+  .explain-sheet .dr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+  .explain-sheet .dr-col { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 11px; font-family: "Comic Sans MS", "Segoe Print", cursive, sans-serif; font-size: .95em; }
+  .explain-sheet .dr-col-label { font-family: system-ui, sans-serif; font-size: .78em; font-weight: 700; color: #475569; margin-bottom: 4px; }
+  .explain-sheet .dr-step { margin: 2px 0; }
+  .explain-sheet .dr-eq { margin-top: 5px; padding-top: 4px; border-top: 1px dashed #cbd5e1; font-weight: 800; color: #0e7c86; }
+  .explain-sheet .dr-row { margin: 6px 0; font-size: .95em; }
+  .explain-sheet .dr-row.key-row { background: #ecfdf5; border: 1px solid #86efac; border-radius: 8px; padding: 6px 9px; }
+  .explain-sheet .dr-opt { margin: 8px 0; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 8px; background: rgba(255,255,255,.75); }
+  .explain-sheet .dr-opt.key { border: 2px solid #16803c; background: rgba(236,253,245,.85); }
+  .explain-sheet .dr-opt-ltr { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 6px; background: #e2e8f0; color: #334155; font-weight: 800; font-size: .82em; margin-right: 4px; }
+  .explain-sheet .dr-opt.key .dr-opt-ltr { background: #16803c; color: #fff; }
+  .explain-sheet .dr-arrow { color: #0e7c86; font-weight: 700; }
+  .explain-sheet .dr-pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .84em; font-weight: 700; }
+  .explain-sheet .dr-bad { color: #991b1b; background: #fee2e2; border: 1px solid #fca5a5; }
+  .explain-sheet .dr-ok { color: #166534; background: #dcfce7; border: 1px solid #86efac; }
+  .explain-sheet .dr-warn { color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; }
+  .explain-sheet .dr-golden { margin-top: 10px; text-align: center; }
+  .explain-sheet .dr-golden span { background: #fef3c7; padding: 5px 14px; border-radius: 8px; border: 1px solid #f59e0b; font-weight: 800; display: inline-block; }
+  .explain-sheet .dr-caveat { margin-top: 6px; font-size: .82em; color: #64748b; text-align: center; }
+  .d-rib { color: #7c3aed; font-weight: 800; }
+  .d-rat { color: #dc2626; font-weight: 800; }
+  .d-pul { color: #2563eb; font-weight: 800; }
+  .d-sat { color: #16a34a; font-weight: 800; }
+  @media (max-width: 560px) {
+    .explain-sheet .dr-cols { grid-template-columns: 1fr; }
+  }
   @media (max-width: 560px) {
     .explain-sheet { padding: 18px 16px 20px; border-radius: 14px; }
     .explain-sheet .es-title { font-size: 1.42rem; }
@@ -42329,6 +42359,271 @@ function buildExplanationModel(raw, q) {
   return model;
 }
 
+// ===== VERIFIKASI DIGITAL ROOT & MODULO 9 (TIU) =====
+// Blok dibangun SAAT RENDER langsung dari angka soal & opsi di bank — tanpa
+// menyalin hitungan ke data. Hanya muncul bila (1) pola soal dikenali persis
+// dan (2) nilai hitungan === kunci bank, sehingga mustahil menampilkan DR salah.
+function drOf(n) {
+  n = Math.abs(Math.round(n));
+  if (n === 0) return 0;
+  var r = n % 9;
+  return r === 0 ? 9 : r;
+}
+function drId(n) {
+  return String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+function drSteps(n) {
+  var cur = String(Math.abs(Math.round(n)));
+  var steps = [];
+  while (cur.length > 1) {
+    var ds = cur.split('').map(Number);
+    var s = ds.reduce(function (a, b) { return a + b; }, 0);
+    steps.push(ds.join(' + ') + ' = ' + s);
+    cur = String(s);
+  }
+  return steps;
+}
+function drInlineSteps(n) {
+  var s = drSteps(n);
+  return s.length ? s.join(' → ') : String(Math.abs(Math.round(n)));
+}
+function drNum(s) {
+  var str = String(s);
+  var cls = ['d-sat', 'd-pul', 'd-rat', 'd-rib'];
+  var pos = 0, out = '';
+  for (var i = str.length - 1; i >= 0; i--) {
+    var ch = str[i];
+    if (ch >= '0' && ch <= '9') { out = '<span class="' + cls[pos % 4] + '">' + ch + '</span>' + out; pos++; }
+    else out = ch + out;
+  }
+  return out;
+}
+function drParse(s) {
+  var t = String(s).trim().replace(/\./g, '').replace(',', '.');
+  var v = parseFloat(t);
+  return isFinite(v) ? v : null;
+}
+function drPill(kind, txt) { return '<span class="dr-pill dr-' + kind + '">' + txt + '</span>'; }
+function drColHTML(label, exprHTML, prodVal) {
+  var h = '<div class="dr-col"><div class="dr-col-label">' + label + ' (' + exprHTML + ')</div>';
+  h += '<div class="dr-step">' + exprHTML + ' = ' + drNum(drId(prodVal)) + '</div>';
+  drSteps(prodVal).forEach(function (s) { h += '<div class="dr-step">' + s + '</div>'; });
+  h += '<div class="dr-eq">DR: ' + drOf(prodVal) + '</div></div>';
+  return h;
+}
+function drGoldenHTML() {
+  return '<div class="dr-golden"><span>Aturan Emas: Jika Digital Root kiri ≠ kanan, 100% PASTI BEDA!</span></div>' +
+    '<div class="dr-caveat">DR sama belum tentu nilai sama (48 & 39 sama-sama DR 3) — verifikasi nilai tetap perlu.</div>';
+}
+function buildDRCheck(q) {
+  try {
+    if (!q || q.category !== 'TIU' || !Array.isArray(q.options) || !Number.isInteger(q.correct)) return null;
+    var opts = q.options.map(function (o, i) { return cleanOptionText(o, i); });
+    if (!opts.every(function (o) { return typeof o === 'string' && o; })) return null;
+    var qt = String(q.question || '');
+    var K = q.correct;
+    var valOf = function (s) {
+      var m = String(s).trim().match(/^(?:Rp\s?)?(-?\d{1,3}(?:\.\d{3})*(?:,\d+)?)/);
+      return m ? drParse(m[1]) : null;
+    };
+    var numChoice = function (s) {
+      return /^(?:Rp\s?)?-?\d{1,3}(?:\.\d{3})*(?:,\d+)?\s*[a-z]*\s*$/i.test(String(s).trim());
+    };
+
+    // POLA 1 — kesetaraan "a ÷ b dan c ÷ d" (kali silang) / "a × b dan c × d"
+    var reDiv = /^(.+?)\s*÷\s*([\d.,]+)\s+dan\s+(.+?)\s*÷\s*([\d.,]+)$/;
+    var reMul = /^(.+?)\s*[×x]\s*([\d.,]+)\s+dan\s+(.+?)\s*[×x]\s*([\d.,]+)$/;
+    var parsed = opts.map(function (o) {
+      var m = o.match(reDiv), op = '÷';
+      if (!m) { m = o.match(reMul); op = '×'; }
+      if (!m) return null;
+      var a = drParse(m[1]), b = drParse(m[2]), c = drParse(m[3]), d = drParse(m[4]);
+      if (a === null || b === null || c === null || d === null) return null;
+      return { a: a, b: b, c: c, d: d, op: op };
+    });
+    if (parsed.every(Boolean)) {
+      var eqs = parsed.map(function (p) { return p.op === '÷' ? p.a * p.d === p.c * p.b : p.a * p.b === p.c * p.d; });
+      if (eqs.filter(Boolean).length !== 1 || !eqs[K]) return null;
+      var isDiv = parsed[K].op === '÷';
+      var h = '<div class="es-dr"><span class="es-dr-title">🔢 Verifikasi Digital Root & Modulo 9 — Kesetaraan ' + (isDiv ? 'Pembagian' : 'Perkalian') + '</span>';
+      h += '<div class="dr-note">' + (isDiv ? 'a ÷ b = c ÷ d ⟺ a × d = c × b (kali silang) — uji Digital Root kedua ruas!' : 'kunci dulu angka satuan, lalu uji Digital Root kedua ruas!') + '</div>';
+      parsed.forEach(function (p, j) {
+        var cross = p.op === '÷';
+        var L = cross ? p.a * p.d : p.a * p.b;
+        var R = cross ? p.c * p.b : p.c * p.d;
+        var exprL = drNum(drId(p.a)) + ' × ' + drNum(drId(cross ? p.d : p.b));
+        var exprR = drNum(drId(p.c)) + ' × ' + drNum(drId(cross ? p.b : p.d));
+        h += '<div class="dr-opt' + (j === K ? ' key' : '') + '">';
+        h += '<div class="dr-row"><span class="dr-opt-ltr">' + String.fromCharCode(65 + j) + '</span> ' + explainEsc(opts[j]) + ' <span class="dr-arrow">→ ' + (cross ? 'kali silang' : 'kedua ruas') + ':</span> ' + exprL + ' vs ' + exprR + '</div>';
+        h += '<div class="dr-cols">' + drColHTML('Sisi Kiri', exprL, L) + drColHTML('Sisi Kanan', exprR, R) + '</div>';
+        var drL = drOf(L), drR = drOf(R);
+        if (j === K) h += '<div class="dr-row">Hasil Modulo 9: ' + drPill('ok', drL + ' = ' + drR + ' dan nilai sama (' + drId(L) + ' = ' + drId(R) + ') → KUNCI ✓') + '</div>';
+        else if (drL !== drR) h += '<div class="dr-row">Hasil Modulo 9: ' + drPill('bad', drL + ' ≠ ' + drR + ' → PASTI BEDA, coret') + '</div>';
+        else h += '<div class="dr-row">Hasil Modulo 9: ' + drPill('warn', drL + ' = ' + drR + ' tapi ' + drId(L) + ' ≠ ' + drId(R) + ' → mod 9 tak cukup, hitung langsung → coret') + '</div>';
+        h += '</div>';
+      });
+      h += drGoldenHTML() + '</div>';
+      return h;
+    }
+
+    // POLA 2 — identitas kesetaraan untuk jawaban numerik
+    var model = null, m;
+    m = qt.match(/^Berapakah\s+(\d+(?:,\d+)?)%\s+dari\s+([\d.,]+)\s*\?/);
+    if (m && opts.every(function (o) { return /^-?\d{1,3}(?:\.\d{3})*(?:,\d+)?$/.test(o.trim()); })) {
+      var p = drParse(m[1]), n = drParse(m[2]);
+      var E = p * n / 100;
+      if (p !== null && n !== null && Number.isInteger(E) && E === valOf(opts[K])) {
+        model = { title: 'Persen dari Bilangan', note: 'p% dari n ⟺ p × n = jawaban × 100 — uji DR kedua ruas.', leftExpr: drId(p) + ' × ' + drId(n), leftVal: p * n, rExpr: function (v) { return drId(v) + ' × 100'; }, rVal: function (v) { return v * 100; }, expected: E };
+      }
+    }
+    if (!model) {
+      m = qt.match(/memiliki\s+([\d.,]+)\s+\w+\.\s+(\d+)%\s+di\s+antaranya/);
+      if (m && opts.every(numChoice)) {
+        var nk = drParse(m[1]), pk = drParse(m[2]);
+        var Ek = nk * pk / 100;
+        if (Number.isInteger(Ek) && Ek === valOf(opts[K])) {
+          model = { title: 'Persen dari Kelompok', note: 'p% dari n ⟺ n × p = jawaban × 100 — uji DR kedua ruas.', leftExpr: drId(nk) + ' × ' + drId(pk), leftVal: nk * pk, rExpr: function (v) { return drId(v) + ' × 100'; }, rVal: function (v) { return v * 100; }, expected: Ek };
+        }
+      }
+    }
+    if (!model) {
+      m = qt.match(/Harga(?:\s+sebuah\s+barang)?\s+(?:Rp)?([\d.,]+)\s+mendapat\s+diskon\s+(\d+)%,\s*kemudian\s+diskon\s+(\d+)%\s+lagi/);
+      if (m && opts.every(numChoice)) {
+        var H = drParse(m[1]), d1 = drParse(m[2]), d2 = drParse(m[3]);
+        var leftV = H * (100 - d1) * (100 - d2);
+        var Ef = leftV / 10000;
+        if (Number.isInteger(Ef) && Ef === valOf(opts[K])) {
+          model = { title: 'Diskon Berantai', note: 'H lalu −d1% −d2% ⟺ H × (100−d1) × (100−d2) = jawaban × 10.000.', leftExpr: drId(H) + ' × ' + drId(100 - d1) + ' × ' + drId(100 - d2), leftVal: leftV, rExpr: function (v) { return drId(v) + ' × 10.000'; }, rVal: function (v) { return v * 10000; }, expected: Ef };
+        }
+      }
+    }
+    if (!model) {
+      m = qt.match(/memiliki\s+([\d.,]+)\s+\w+\.?\s*Sebanyak\s+(\d+)\/(\d+)\s+bagian/);
+      if (m && opts.every(numChoice)) {
+        var nn = drParse(m[1]), nu = drParse(m[2]), kk = drParse(m[3]);
+        var lv = nn * (kk - nu);
+        var Es = kk !== 0 ? lv / kk : null;
+        if (Es !== null && Number.isInteger(Es) && Es === valOf(opts[K])) {
+          model = { title: 'Fraksi Sisanya', note: 'n × (k − bagianrusak) = jawaban × k.', leftExpr: drId(nn) + ' × ' + drId(kk - nu), leftVal: lv, rExpr: function (v) { return drId(v) + ' × ' + drId(kk); }, rVal: function (v) { return v * kk; }, expected: Es };
+        }
+      }
+    }
+    if (!model) {
+      m = qt.match(/kecepatan rata-rata\s+([\d.,]+)\s*km\/jam\s+selama\s+([\d.,]+)\s*jam/i);
+      if (m && opts.every(numChoice)) {
+        var v1 = drParse(m[1]), t1 = drParse(m[2]);
+        var jv = v1 * t1;
+        if (Number.isInteger(jv) && jv === valOf(opts[K])) {
+          model = { title: 'Jarak = v × t', note: 'jarak = kecepatan × waktu.', leftExpr: drId(v1) + ' × ' + drId(t1), leftVal: jv, rExpr: function (v) { return drId(v); }, rVal: function (v) { return v; }, expected: jv };
+        }
+      }
+    }
+    if (!model) {
+      m = qt.match(/[Uu]mur\s+\w+\s+sekarang\s+([\d.,]+)\s+tahun\.\s*[Uu]mur\s+\w+\s+([\d.,]+)\s+tahun yang akan datang/);
+      if (m && opts.every(numChoice)) {
+        var u1 = drParse(m[1]), t2 = drParse(m[2]);
+        var uv = u1 + t2;
+        if (uv === valOf(opts[K])) {
+          model = { title: 'Umur yang Akan Datang', note: 'umur sekarang + tahun = jawaban; DR jumlah = DR(u) + DR(t), kurangi 9 bila ≥ 10.', leftExpr: drId(u1) + ' + ' + drId(t2), leftVal: uv, rExpr: function (v) { return drId(v); }, rVal: function (v) { return v; }, expected: uv };
+        }
+      }
+    }
+    if (!model) {
+      m = qt.match(/([\d.,]+)\s+(?:barang|buku|paket)\s+dibagikan\s+merata\s+ke\s+([\d.,]+)\s+kelompok/i);
+      if (m && opts.every(numChoice)) {
+        var nb = drParse(m[1]), kb = drParse(m[2]);
+        var Eb = (kb !== 0 && nb % kb === 0) ? nb / kb : null;
+        if (Eb !== null && Eb === valOf(opts[K])) {
+          model = { title: 'Pembagian Merata', note: 'n = jawaban × k.', leftExpr: drId(nb), leftVal: nb, rExpr: function (v) { return drId(v) + ' × ' + drId(kb); }, rVal: function (v) { return v * kb; }, expected: Eb };
+        }
+      }
+    }
+    if (!model) {
+      m = qt.match(/^([\d.,]+)\s+pekerja\s+menyelesaikan\s+sebuah\s+tugas\s+dalam\s+([\d.,]+)\s+hari\.\s+Dengan\s+([\d.,]+)\s+pekerja/) ||
+        qt.match(/^Jika\s+([\d.,]+)\s+ASN\s+dapat\s+menyelesaikan\s+sebuah\s+proyek\s+dalam\s+([\d.,]+)\s+hari,\s+berapa\s+hari\s+yang\s+dibutuhkan\s+([\d.,]+)\s+ASN/);
+      if (m && opts.every(numChoice)) {
+        var w1 = drParse(m[1]), dd1 = drParse(m[2]), w2 = drParse(m[3]);
+        var Ew = (w2 !== 0 && (w1 * dd1) % w2 === 0) ? w1 * dd1 / w2 : null;
+        if (Ew !== null && Ew === valOf(opts[K])) {
+          model = { title: 'Kerja Berbalik Nilai', note: 'pekerja₁ × hari₁ = pekerja₂ × hari₂.', leftExpr: drId(w1) + ' × ' + drId(dd1), leftVal: w1 * dd1, rExpr: function (v) { return drId(v) + ' × ' + drId(w2); }, rVal: function (v) { return v * w2; }, expected: Ew };
+        }
+      }
+    }
+    if (model) {
+      var vals = opts.map(valOf);
+      if (vals.some(function (v) { return v === null; })) return null;
+      var drLeft = drOf(model.leftVal);
+      var h2 = '<div class="es-dr"><span class="es-dr-title">🔢 Verifikasi Digital Root & Modulo 9 — ' + explainEsc(model.title) + '</span>';
+      h2 += '<div class="dr-note">' + explainEsc(model.note) + '</div>';
+      h2 += '<div class="dr-cols">';
+      h2 += drColHTML('Sisi Kiri', explainEsc(model.leftExpr), model.leftVal);
+      h2 += drColHTML('Sisi Kanan (kunci ' + String.fromCharCode(65 + K) + ')', explainEsc(model.rExpr(model.expected)), model.rVal(model.expected));
+      h2 += '</div>';
+      vals.forEach(function (v, j) {
+        var drR = drOf(model.rVal(v));
+        h2 += '<div class="dr-row' + (j === K ? ' key-row' : '') + '"><span class="dr-opt-ltr">' + String.fromCharCode(65 + j) + '</span> ' + explainEsc(opts[j]) + ' → DR: ' + drInlineSteps(model.rVal(v));
+        if (j === K) h2 += ' → <b>' + drR + '</b> = DR kiri (' + drLeft + ') ' + drPill('ok', 'COCOK ✓ KUNCI');
+        else if (drR !== drLeft) h2 += ' → <b>' + drR + ' ≠ ' + drLeft + '</b> ' + drPill('bad', 'PASTI BEDA, coret');
+        else h2 += ' → DR sama (' + drR + ') tapi nilai beda ' + drPill('warn', 'mod 9 tak cukup → hitung langsung, coret');
+        h2 += '</div>';
+      });
+      h2 += drGoldenHTML() + '</div>';
+      return h2;
+    }
+
+    // POLA 3 — Bandingkan kuantitas (p% atau a/b dari n; hanya jika aritmetika riil)
+    var mA = qt.match(/Kuantitas A:\s*([^\n]+)/i);
+    var mB = qt.match(/Kuantitas B:\s*([^\n]+)/i);
+    if (mA && mB) {
+      var parseQty = function (s) {
+        s = String(s).trim();
+        var r1 = s.match(/^(\d+(?:,\d+)?)%\s+dari\s+([\d.,]+)$/);
+        if (r1) {
+          var pp = drParse(r1[1]), nn = drParse(r1[2]);
+          if (pp === null || nn === null) return null;
+          var vv = pp * nn / 100;
+          return Number.isInteger(vv) ? { val: vv, expr: pp + '% dari ' + nn, idL: drId(pp) + ' × ' + drId(nn), valL: pp * nn, idR: drId(vv) + ' × 100', valR: vv * 100 } : null;
+        }
+        var r2 = s.match(/^(\d+)\/(\d+)\s+dari\s+([\d.,]+)$/);
+        if (r2) {
+          var aa = +r2[1], bb = +r2[2], dd = drParse(r2[3]);
+          if (dd === null || bb === 0) return null;
+          var v2 = aa * dd / bb;
+          return Number.isInteger(v2) ? { val: v2, expr: r2[1] + '/' + r2[2] + ' dari ' + r2[3], idL: drId(aa) + ' × ' + drId(dd), valL: aa * dd, idR: drId(v2) + ' × ' + drId(bb), valR: v2 * bb } : null;
+        }
+        return null;
+      };
+      var qA = parseQty(mA[1]), qB = parseQty(mB[1]);
+      if (qA && qB) {
+        var rel = qA.val > qB.val ? 'A' : (qA.val < qB.val ? 'B' : 'S');
+        var keyTxt = String(opts[K]);
+        var relOk = (rel === 'A' && /A lebih besar/i.test(keyTxt)) ||
+          (rel === 'B' && /B lebih besar/i.test(keyTxt) && !/tidak/i.test(keyTxt)) ||
+          (rel === 'S' && /sama/i.test(keyTxt));
+        if (relOk) {
+          var hc = '<div class="es-dr"><span class="es-dr-title">🔢 Verifikasi Digital Root & Modulo 9 — Bandingkan Kuantitas</span>';
+          hc += '<div class="dr-note">Hitung tiap kuantitas, uji DR perkaliannya (p × n = nilai × 100 atau a × d = nilai × b), lalu bandingkan nilainya.</div>';
+          hc += '<div class="dr-cols">';
+          [qA, qB].forEach(function (qq, qi) {
+            var nm = qi === 0 ? 'Kuantitas A' : 'Kuantitas B';
+            hc += '<div class="dr-col"><div class="dr-col-label">' + nm + ' — ' + explainEsc(qq.expr) + '</div>';
+            hc += '<div class="dr-step">' + explainEsc(qq.idL) + ' = ' + drNum(drId(qq.valL)) + ' → DR ' + drOf(qq.valL) + '</div>';
+            hc += '<div class="dr-step">' + explainEsc(qq.idR) + ' → DR ' + drOf(qq.valR) + (drOf(qq.valL) === drOf(qq.valR) ? ' ✓ sama' : ' ≠ MENCURIGAKAN!') + '</div>';
+            hc += '<div class="dr-eq">Nilai ' + (qi === 0 ? 'A' : 'B') + ' = ' + drNum(drId(qq.val)) + ' (DR ' + drOf(qq.val) + ')</div></div>';
+          });
+          hc += '</div>';
+          var relTxt = rel === 'S' ? 'Keduanya sama (' + drId(qA.val) + ' = ' + drId(qB.val) + ')' : (rel === 'A' ? 'A lebih besar (' + drId(qA.val) + ' > ' + drId(qB.val) + ')' : 'B lebih besar (' + drId(qB.val) + ' > ' + drId(qA.val) + ')');
+          hc += '<div class="dr-row key-row"><span class="dr-opt-ltr">' + String.fromCharCode(65 + K) + '</span> ' + explainEsc(keyTxt) + ' → ' + drPill('ok', relTxt + ' → KUNCI ✓') + '</div>';
+          hc += '<div class="dr-golden"><span>Aturan Emas: Jika Digital Root kiri ≠ kanan, 100% PASTI BEDA!</span></div>';
+          hc += '<div class="dr-caveat">Perbandingan memakai NILAI, bukan DR — DR hanya memverifikasi perhitungan tiap kuantitas.</div></div>';
+          return hc;
+        }
+      }
+    }
+    return null;
+  } catch (e) { return null; }
+}
+
 function renderExplanationSheet(q, number) {
   const data = q || {};
   const model = buildExplanationModel(data.explanation, data);
@@ -42371,6 +42666,11 @@ function renderExplanationSheet(q, number) {
   if (model.jebakan) {
     html += '<div class="es-warn"><b>⚠ Jebakan:</b> ' + explainFmtFractions(explainEsc(model.jebakan)) + '</div>';
   }
+  // Verifikasi Digital Root & Modulo 9 — otomatis untuk soal hitungan TIU; dibangun dari angka bank saat render.
+  try {
+    const drHtml = (typeof buildDRCheck === 'function') ? buildDRCheck(data) : null;
+    if (drHtml) html += drHtml;
+  } catch (e) { /* jangan gagalkan pembahasan */ }
   html += '</div>';
   if (model.tips) {
     html += '<div class="bottom-note"><span>💡 ' + (model.tipsTitle ? '<b>' + explainEsc(model.tipsTitle) + ':</b> ' : '<b>Tips:</b> ') + explainFmtFractions(explainEsc(model.tips)) + '</span></div>';
