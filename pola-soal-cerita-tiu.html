@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soal TIU CPNS — 6 Pola Soal Cerita, 6 Rumus Kilat</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --paper: #ffffff;
+      --grid: #e8edf4;
+      --purple: #4c2d96;
+      --red: #c82333;
+      --blue: #1565c0;
+      --teal: #0e7c86;
+      --green: #16803c;
+      --ink: #111827;
+      --muted: #475569;
+      --divider: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 14px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    .sheet {
+      max-width: 760px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-radius: 18px;
+      padding: 32px 34px 36px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+      border: 1px solid #dbe2ec;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--purple);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--red);
+      display: inline-block;
+      padding-bottom: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 5 Q 10 0, 20 5 T 40 5' fill='none' stroke='%231565c0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: bottom;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1.5px solid var(--purple);
+      background: #fff;
+      color: var(--purple);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #f3efff; }
+    .btn.primary { background: var(--purple); color: #fff; }
+    .btn.primary:hover { opacity: 0.92; }
+
+    .item {
+      padding: 16px 0 18px;
+      border-bottom: 1.5px solid var(--divider);
+      page-break-inside: avoid;
+    }
+
+    .item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 8px;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .rule-note {
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .soal {
+      margin: 4px 0 12px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #1f2937;
+    }
+
+    .sol-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 4px 2px;
+      transition: opacity 0.15s ease;
+    }
+
+    .sol-wrap.hidden {
+      display: none;
+    }
+
+    .t-red { color: var(--red); }
+    .t-blue { color: var(--blue); }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      margin: 0 2px;
+    }
+
+    .frac .num {
+      padding: 0 5px 2px;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .frac .den {
+      padding: 2px 5px 0;
+    }
+
+    .ans-oval {
+      display: inline-block;
+      color: var(--green);
+      border: 2.5px solid var(--green);
+      border-radius: 999px / 80%;
+      padding: 2px 15px;
+      background: rgba(236, 253, 245, 0.85);
+      font-weight: 800;
+      box-shadow: 0 1px 0 rgba(22, 128, 60, 0.25);
+    }
+
+    .check {
+      color: var(--green);
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-left: 2px;
+    }
+
+    .reveal-btn {
+      display: none;
+      margin-top: 6px;
+      border: 1px dashed var(--teal);
+      background: #f0fdfa;
+      color: var(--teal);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .practice-mode .reveal-btn {
+      display: inline-block;
+    }
+
+    .bottom-note {
+      text-align: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--divider);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .bottom-note span {
+      background: #fef3c7;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid #f59e0b;
+    }
+
+    @media (max-width: 560px) {
+      .sheet { padding: 22px 18px 26px; }
+      header h1 { font-size: 1.65rem; }
+      .subtitle { font-size: 1.12rem; }
+      .sol-wrap { font-size: 1rem; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; max-width: 100%; }
+      .controls, .reveal-btn { display: none !important; }
+      .sol-wrap.hidden { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet" id="sheet">
+    <div class="top-bar">
+      <header>
+        <h1>SOAL TIU CPNS</h1>
+        <p class="subtitle">6 pola soal cerita, 6 rumus kilat!</p>
+      </header>
+      <div class="controls">
+        <button class="btn primary" id="btnMode">Mode Latihan (Sembunyikan Jawaban)</button>
+        <button class="btn" onclick="window.print()">Cetak / PDF</button>
+      </div>
+    </div>
+
+    <!-- 1. Jarak-Kecepatan-Waktu -->
+    <section class="item">
+      <div class="item-head">
+        <span class="num-badge">1</span>
+        <span class="item-title">Jarak–Kecepatan–Waktu</span>
+        <span class="rule-note">berhadapan: kecepatan dijumlah</span>
+      </div>
+      <p class="soal">Jarak 150 km. A (40 km/jam) dan B (60 km/jam) berangkat berhadapan. Kapan bertemu?</p>
+      <button class="reveal-btn" onclick="toggleSol(this)">Lihat Rumus &amp; Jawaban</button>
+      <div class="sol-wrap">
+        <span class="t-red">waktu = 150 ÷</span>
+        <span class="t-blue">(40 + 60)</span>
+        <span class="t-red">= 150 ÷</span>
+        <span class="t-blue">100</span>
+        <span class="t-red">=</span>
+        <span class="ans-oval">1,5 jam</span>
+        <span class="check">✓</span>
+      </div>
+    </section>
+
+    <!-- 2. Pekerjaan Bersama -->
+    <section class="item">
+      <div class="item-head">
+        <span class="num-badge">2</span>
+        <span class="item-title">Pekerjaan Bersama</span>
+        <span class="rule-note">jumlahkan kerja per hari</span>
+      </div>
+      <p class="soal">A selesai 6 hari, B selesai 3 hari. Jika bekerja bersama, berapa hari selesai?</p>
+      <button class="reveal-btn" onclick="toggleSol(this)">Lihat Rumus &amp; Jawaban</button>
+      <div class="sol-wrap">
+        <span class="frac t-red"><span class="num">1</span><span class="den">6</span></span>
+        <span class="t-red">+</span>
+        <span class="frac t-red"><span class="num">1</span><span class="den">3</span></span>
+        <span class="t-red">=</span>
+        <span class="frac t-red"><span class="num">1</span><span class="den">6</span></span>
+        <span class="t-red">+</span>
+        <span class="frac t-blue"><span class="num">2</span><span class="den">6</span></span>
+        <span class="t-red">=</span>
+        <span class="frac t-red"><span class="num">3</span><span class="den">6</span></span>
+        <span class="t-red">=</span>
+        <span class="frac t-red"><span class="num">1</span><span class="den">2</span></span>
+        <span class="t-blue" style="margin-left:8px;">dibalik:</span>
+        <span class="ans-oval">2 hari</span>
+        <span class="check">✓</span>
+      </div>
+    </section>
+
+    <!-- 3. Usia -->
+    <section class="item">
+      <div class="item-head">
+        <span class="num-badge">3</span>
+        <span class="item-title">Usia</span>
+        <span class="rule-note">selisih umur selalu tetap</span>
+      </div>
+      <p class="soal">Ayah 40 tahun, anak 10 tahun. Berapa tahun lagi umur ayah 2× umur anak?</p>
+      <button class="reveal-btn" onclick="toggleSol(this)">Lihat Rumus &amp; Jawaban</button>
+      <div class="sol-wrap">
+        <span class="t-red">selisih</span>
+        <span class="t-blue">40 − 10 = 30</span><span class="t-red">, anak nanti 30, 30 − 10 =</span>
+        <span class="ans-oval">20 tahun</span>
+        <span class="check">✓</span>
+      </div>
+    </section>
+
+    <!-- 4. Kecepatan Rata-rata -->
+    <section class="item">
+      <div class="item-head">
+        <span class="num-badge">4</span>
+        <span class="item-title">Kecepatan Rata-rata</span>
+        <span class="rule-note">jarak sama: bukan (60+40)÷2</span>
+      </div>
+      <p class="soal">Pergi 60 km/jam, pulang 40 km/jam. Berapa kecepatan rata-ratanya?</p>
+      <button class="reveal-btn" onclick="toggleSol(this)">Lihat Rumus &amp; Jawaban</button>
+      <div class="sol-wrap">
+        <span class="t-red">2 × 60 × 40 ÷</span>
+        <span class="t-blue">(60 + 40)</span>
+        <span class="t-red">= 4.800 ÷ 100 =</span>
+        <span class="ans-oval">48 km/jam</span>
+        <span class="check">✓</span>
+      </div>
+    </section>
+
+    <!-- 5. Campuran -->
+    <section class="item">
+      <div class="item-head">
+        <span class="num-badge">5</span>
+        <span class="item-title">Campuran</span>
+        <span class="rule-note">yang mengosongkan: dikurangi</span>
+      </div>
+      <p class="soal">Kran A mengisi bak 6 jam, kran B mengosongkan 12 jam. Dibuka bersamaan, penuh berapa jam?</p>
+      <button class="reveal-btn" onclick="toggleSol(this)">Lihat Rumus &amp; Jawaban</button>
+      <div class="sol-wrap">
+        <span class="frac t-red"><span class="num">1</span><span class="den">6</span></span>
+        <span class="t-blue">−</span>
+        <span class="frac t-red"><span class="num">1</span><span class="den">12</span></span>
+        <span class="t-red">=</span>
+        <span class="frac t-blue"><span class="num">2</span><span class="den">12</span></span>
+        <span class="t-red">−</span>
+        <span class="frac t-red"><span class="num">1</span><span class="den">12</span></span>
+        <span class="t-red">=</span>
+        <span class="frac t-red"><span class="num">1</span><span class="den">12</span></span>
+        <span class="t-blue" style="margin-left:8px;">dibalik:</span>
+        <span class="ans-oval">12 jam</span>
+        <span class="check">✓</span>
+      </div>
+    </section>
+
+    <!-- 6. Untung-Rugi -->
+    <section class="item">
+      <div class="item-head">
+        <span class="num-badge">6</span>
+        <span class="item-title">Untung–Rugi</span>
+        <span class="rule-note">rugi 10% dari harga beli</span>
+      </div>
+      <p class="soal">Dijual Rp90.000 dan rugi 10%. Berapa harga belinya?</p>
+      <button class="reveal-btn" onclick="toggleSol(this)">Lihat Rumus &amp; Jawaban</button>
+      <div class="sol-wrap">
+        <span class="t-red">90.000 =</span>
+        <span class="t-blue">90% × beli</span><span class="t-red">, beli = 90.000 ÷ 0,9 =</span>
+        <span class="ans-oval">Rp100.000</span>
+        <span class="check">✓</span>
+      </div>
+    </section>
+
+    <div class="bottom-note">
+      <span>Rugi 10%: pengali 90%</span>
+    </div>
+  </main>
+
+  <script>
+    const sheet = document.getElementById('sheet');
+    const btnMode = document.getElementById('btnMode');
+    let practice = false;
+
+    btnMode.addEventListener('click', () => {
+      practice = !practice;
+      sheet.classList.toggle('practice-mode', practice);
+      document.querySelectorAll('.sol-wrap').forEach(el => {
+        el.classList.toggle('hidden', practice);
+      });
+      document.querySelectorAll('.reveal-btn').forEach(b => {
+        b.textContent = 'Lihat Rumus & Jawaban';
+      });
+      btnMode.textContent = practice
+        ? 'Tampilkan Semua Jawaban'
+        : 'Mode Latihan (Sembunyikan Jawaban)';
+    });
+
+    function toggleSol(btn) {
+      const sol = btn.nextElementSibling;
+      const isHidden = sol.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Lihat Rumus & Jawaban' : 'Sembunyikan Jawaban';
+    }
+  </script>
+</body>
+</html>

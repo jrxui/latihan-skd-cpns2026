@@ -93,12 +93,12 @@
   <!-- STATUS TERKINI -->
   <div class="section" id="status">
     <h2>📊 Status Terkini (sync dengan SKILL.md)</h2>
-    <div class="info-box"><strong>Bank soal:</strong> <strong>2.411 soal</strong>, 4 kategori resmi — TWK 924 · TIU 909 · TKP 378 (SKD 2.211) · SKB 200. JS syntax valid, 0 struktur error, gap kisi-kisi = 0 temuan. Setiap soal memiliki <b>level kesulitan</b> (mudah/menengah/cukup-sulit/sulit).</div>
+    <div class="info-box"><strong>Bank soal:</strong> <strong>2.417 soal</strong>, 4 kategori resmi — TWK 924 · TIU 915 · TKP 378 (SKD 2.217) · SKB 200. JS syntax valid, 0 struktur error, gap kisi-kisi = 0 temuan. Setiap soal memiliki <b>level kesulitan</b> (mudah/menengah/cukup-sulit/sulit).</div>
     <table>
       <tr><th>Fitur</th><th>Status</th><th>Keterangan</th></tr>
       <tr><td>Pemilih sub-kategori</td><td>✅ SIAP</td><td>Klik kategori → pilih sub-kategori untuk fokus belajar; kartu "Semua Sub-Kategori" tetap ada.</td></tr>
       <tr><td>Simulasi CAT SKD</td><td>✅ SIAP</td><td>110 soal (TWK 30 · TIU 35 · TKP 45), bobot resmi, maks 550, NAB 65/80/166 + 311, durasi 100 menit, UI bergaya CAT BKN.</td></tr>
-      <tr><td>CAT Rolling 21 putaran (dinamis)</td><td>✅ SIAP</td><td>Jumlah putaran dihitung dari kapasitas bank SKD (ceil 2.211 ÷ 110 = 21); level proporsional mudah→sulit antar putaran, anti-pengulangan soal, reuse LRU bila bank habis. Field <code>difficulty</code> di tiap soal.</td></tr>
+      <tr><td>CAT Rolling 21 putaran (dinamis)</td><td>✅ SIAP</td><td>Jumlah putaran dihitung dari kapasitas bank SKD (ceil 2.217 ÷ 110 = 21); level proporsional mudah→sulit antar putaran, anti-pengulangan soal, reuse LRU bila bank habis. Field <code>difficulty</code> di tiap soal.</td></tr>
       <tr><td>Personal IRT &amp; Diagnostic Analytics</td><td>✅ SIAP</td><td>Self-calibrated IRT single-user (localStorage): Mastery, θ IRT-triwira, Urgensi (100−Mastery)×(waktu/54), Δθ antar sesi, Kuadran diagnostik 4-kuadran + rekomendasi, grafik tren θ, waktu per soal (standar 54s). <b>Kalibrasi <code>b</code> dinamis</b> per-soal &amp; per-sub-kategori dari riwayat (benar→<code>b</code> turun, salah→naik), dipakai CAT rolling memilih butir sesuai level pengguna.</td></tr>
       <tr><td>Rencana Belajar Harian &amp; Hitung Mundur</td><td>✅ SIAP</td><td>Jadwal resmi 27 tahapan (Surat Dinas BKN 9002/2026), hitung mundur live ke SKD 2 Feb 2027, dan rencana hari-per-hari s.d. H-1 dari data IRT (prioritas, mastery, kecepatan, kuadran, kalibrasi b, diagnostik sub-kategori baru, simulasi Minggu, review H-1).</td></tr>
       <tr><td>CAT adaptif IRT</td><td>❌ Belum (tidak diminta)</td><td>Tidak ada estimasi θ / penyesuaian real-time; yang dipakai simulasi fixed-form + rolling berlevel.</td></tr>

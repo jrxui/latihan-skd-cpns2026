@@ -1229,7 +1229,7 @@
         </div>
       </div>
       <div class="header-badges">
-        <div class="badge">🎯 2411 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
+        <div class="badge">🎯 2417 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
         <div class="badge" id="headerCountdown">⏳ Hitung mundur SKD…</div>
       </div>
     </div>
@@ -1244,9 +1244,9 @@
         <p>Pilih kategori soal yang ingin dilatih. Setiap kategori mencakup semua poin kisi-kisi resmi 2026.</p>
       </div>
       <div class="menu-facts" aria-label="Ringkasan bank soal">
-        <div class="menu-fact"><strong>2.411</strong><span>total soal</span></div>
+        <div class="menu-fact"><strong>2.417</strong><span>total soal</span></div>
         <div class="menu-fact"><strong>924</strong><span>TWK</span></div>
-        <div class="menu-fact"><strong>909</strong><span>TIU</span></div>
+        <div class="menu-fact"><strong>915</strong><span>TIU</span></div>
         <div class="menu-fact"><strong>378</strong><span>TKP</span></div>
         <div class="menu-fact"><strong>200</strong><span>SKB</span></div>
       </div>
@@ -1299,7 +1299,7 @@
           <div class="menu-body">
             <h3>TIU</h3>
             <p>Tes Intelegensia Umum</p>
-            <div class="stat">10 sub-kategori | 909 soal | Max 4545 poin</div>
+            <div class="stat">10 sub-kategori | 915 soal | Max 4575 poin</div>
           </div>
         </div>
         <div class="menu-item cat-tkp" onclick="showSubCategories('TKP')" role="button" tabindex="0">
@@ -1323,7 +1323,7 @@
           <div class="menu-body">
             <h3 id="rollingMenuTitle">CAT Rolling 21 Putaran</h3>
             <p>Mudah → sulit, utamakan soal yang belum keluar</p>
-            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.211 soal</div>
+            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.217 soal</div>
           </div>
         </div>
         <div class="menu-item" onclick="startSKBSim()" role="button" tabindex="0">
@@ -31038,6 +31038,97 @@ const questionBank = {
       correct: 3,
       explanation: "Kunci D. Objek di dalam dicerminkan kiri↔kanan, dan garis lingkaran luar dibalik jenisnya (utuh ↔ putus-putus). Maka huruf L dibalik horizontal dan lingkaran putus-putus menjadi garis utuh. Cermin kiri↔kanan + garis putus-putus berubah jadi utuh → D. Perhatikan sifat pembalikan (toggle): utuh→putus-putus berarti sebaliknya putus-putus→utuh.",
       difficulty: "sulit"
+    },
+    // === POLA SOAL CERITA + RUMUS KILAT (6 pola, lampiran 2026-12-26) ===
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak dua kota adalah 150 km. Mobil A (40 km/jam) dan Mobil B (60 km/jam) berangkat bersamaan dari kedua kota secara berhadapan. Kapan keduanya bertemu?",
+      options: [
+        "A. 1 jam",
+        "B. 1,25 jam",
+        "C. 1,5 jam",
+        "D. 2 jam",
+        "E. 2,5 jam"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Jarak–Kecepatan–Waktu (Berpapasan Berlawanan Arah). Langkah: Benda bergerak berhadapan maka kecepatan dijumlahkan = 40 + 60 = 100 km/jam. Waktu bertemu = jarak ÷ kecepatan gabungan = 150 ÷ 100 = 1,5 jam (= 1 jam 30 menit). Rumus Berpapasan: waktu = jarak ÷ (vA + vB). Jebakan: Mengurangkan kecepatan (60 − 40) itu salah — selisih hanya untuk kasus mengejar/menyalip! Tips: Berhadapan → kecepatan dijumlah; mengejar → kecepatan dikurang.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pekerja A menyelesaikan sebuah pekerjaan dalam 6 hari, pekerja B menyelesaikan pekerjaan yang sama dalam 3 hari. Jika mereka bekerja bersama-sama, pekerjaan tersebut selesai dalam...",
+      options: [
+        "A. 1,5 hari",
+        "B. 2 hari",
+        "C. 2,5 hari",
+        "D. 4,5 hari",
+        "E. 9 hari"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Pekerjaan Bersama. Langkah: Laju kerja A = 1/6 pekerjaan per hari, laju B = 1/3 pekerjaan per hari. Laju gabungan = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 pekerjaan per hari. Waktu selesai = kebalikan laju gabungan = 2 hari. Rumus Pekerjaan Bersama: waktu = 1 ÷ (1/tA + 1/tB). Jebakan: Menjumlahkan hari langsung (6 + 3 = 9) itu salah — yang dijumlahkan adalah laju per hari, lalu hasilnya dibalik! Tips: Jumlahkan laju → balik untuk dapat waktu.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Umur ayah sekarang 40 tahun dan umur anak 10 tahun. Berapa tahun lagi umur ayah tepat dua kali umur anak?",
+      options: [
+        "A. 10 tahun",
+        "B. 15 tahun",
+        "C. 20 tahun",
+        "D. 30 tahun",
+        "E. 40 tahun"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Soal Usia (Perbandingan Umur). Langkah: Selisih umur selalu tetap = 40 − 10 = 30 tahun. Ketika umur ayah = 2 × umur anak, selisih keduanya sama dengan umur anak saat itu → umur anak nanti = 30 tahun. Tahun yang dibutuhkan = 30 − 10 = 20 tahun. Rumus Usia (rasio n×): umur anak nanti = selisih ÷ (n − 1); tahun = umur anak nanti − umur anak sekarang. Jebakan: Menjawab 30 tahun (umur anak nanti) padahal yang ditanya berapa tahun lagi (20)! Tips: Selisih umur tidak pernah berubah — jadikan selisih jangkar perhitungan.",
+      difficulty: "menengah"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang kurir dinas berangkat dari kota X ke kota Y dengan kecepatan 60 km/jam, lalu pulang melalui rute yang sama dengan kecepatan 40 km/jam. Kecepatan rata-rata untuk perjalanan pergi-pulang adalah...",
+      options: [
+        "A. 45 km/jam",
+        "B. 48 km/jam",
+        "C. 50 km/jam",
+        "D. 52 km/jam",
+        "E. 55 km/jam"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Kecepatan Rata-Rata (Jarak Sama). Langkah: Karena jarak pergi = jarak pulang, kecepatan rata-rata BUKAN (60 + 40) ÷ 2. Gunakan rata-rata harmonis = 2 × 60 × 40 ÷ (60 + 40) = 4.800 ÷ 100 = 48 km/jam. Rumus Rata-Rata (jarak sama): v = 2 × v1 × v2 ÷ (v1 + v2). Jebakan: Opsi 50 km/jam adalah jebakan klasik — rata-rata hitung (v1+v2)÷2 hanya sah jika WAKTUnya sama, bukan jaraknya! Tips: Jarak sama → harmonis; waktu sama → hitung biasa.",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Kran A dapat mengisi bak penuh dalam 6 jam, sedangkan kran B dapat mengosongkan bak penuh dalam 12 jam. Jika kedua kran dibuka bersamaan saat bak masih kosong, bak akan penuh dalam...",
+      options: [
+        "A. 4 jam",
+        "B. 6 jam",
+        "C. 8 jam",
+        "D. 12 jam",
+        "E. 18 jam"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Campuran (Isi–Kuras). Langkah: Laju mengisi A = 1/6 bak per jam; laju mengosongkan B = 1/12 bak per jam. Yang mengosongkan DIKURANGKAN: laju bersih = 1/6 − 1/12 = 2/12 − 1/12 = 1/12 bak per jam. Waktu penuh = kebalikan laju bersih = 12 jam. Rumus Isi–Kuras: laju bersih = 1/t_isi − 1/t_kuras; waktu = 1 ÷ laju bersih. Jebakan: Menjumlahkan kedua laju (1/6 + 1/12 = 1/4 → 4 jam) itu salah karena kran B menguras, bukan mengisi! Tips: Tandai kran mengisi (+) dan menguras/membocorkan (−) sebelum menghitung.",
+      difficulty: "sulit"
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang pedagang menjual sepasang sepatu seharga Rp90.000 dan mengalami kerugian 10%. Harga beli sepatu tersebut adalah...",
+      options: [
+        "A. Rp81.000",
+        "B. Rp90.000",
+        "C. Rp99.000",
+        "D. Rp100.000",
+        "E. Rp110.000"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Untung–Rugi (Mencari Harga Beli). Langkah: Rugi 10% berarti harga jual = 90% dari harga beli. Maka 90% × harga beli = 90.000 → harga beli = 90.000 ÷ 0,9 = Rp100.000. Rumus Rugi: harga beli = harga jual ÷ (100% − %rugi). Jebakan: Mengalikan 90.000 × 0,9 = 81.000 itu salah — persentase dihitung dari harga BELI (yang belum diketahui), maka harga jual harus DIVIDI pengali! Tips: Rugi 10% → pengali 90%; untung 25% → pengali 125%.",
+      difficulty: "menengah"
     }
   ],
   TKP: [
