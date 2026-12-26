@@ -1677,6 +1677,7 @@
       </div>
       <button id="catStartBtn" class="cat-start" onclick="catBegin()" disabled>Mulai Ujian →</button>
       <p class="cat-note">Simulasi latihan — bukan ujian resmi BKN/SSCASN.</p>
+      <button class="cat-intro-back" onclick="goToMenu()">← Kembali ke Menu</button>
     </div>
   </div>
 
@@ -1730,6 +1731,17 @@
       <div class="cat-modal-actions">
         <button class="cat-btn-back" onclick="closeFinish()">Kembali ke Ujian</button>
         <button class="cat-btn-yes" onclick="confirmFinish()">Ya, Selesaikan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="catExit" class="cat-modal hidden">
+    <div class="cat-modal-card">
+      <h3>Kembali ke Menu?</h3>
+      <p id="catExitInfo"></p>
+      <div class="cat-modal-actions">
+        <button class="cat-btn-back" onclick="closeExitCAT()">Lanjut Mengerjakan</button>
+        <button class="cat-btn-yes" onclick="confirmExitCAT()">Ya, Kembali ke Menu</button>
       </div>
     </div>
   </div>
