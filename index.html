@@ -1263,7 +1263,7 @@
         </div>
       </div>
       <div class="header-badges">
-        <div class="badge">🎯 2417 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
+        <div class="badge">🎯 2444 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
         <div class="badge" id="headerCountdown">⏳ Hitung mundur SKD…</div>
       </div>
     </div>
@@ -1278,9 +1278,9 @@
         <p>Pilih kategori soal yang ingin dilatih. Setiap kategori mencakup semua poin kisi-kisi resmi 2026.</p>
       </div>
       <div class="menu-facts" aria-label="Ringkasan bank soal">
-        <div class="menu-fact"><strong>2.417</strong><span>total soal</span></div>
+        <div class="menu-fact"><strong>2.444</strong><span>total soal</span></div>
         <div class="menu-fact"><strong>924</strong><span>TWK</span></div>
-        <div class="menu-fact"><strong>915</strong><span>TIU</span></div>
+        <div class="menu-fact"><strong>942</strong><span>TIU</span></div>
         <div class="menu-fact"><strong>378</strong><span>TKP</span></div>
         <div class="menu-fact"><strong>200</strong><span>SKB</span></div>
       </div>
@@ -1333,7 +1333,15 @@
           <div class="menu-body">
             <h3>TIU</h3>
             <p>Tes Intelegensia Umum</p>
-            <div class="stat">10 sub-kategori | 915 soal | Max 4575 poin</div>
+            <div class="stat">10 sub-kategori | 942 soal | Max 4710 poin</div>
+          </div>
+        </div>
+        <div class="menu-item" onclick="startFormulaDrill()" role="button" tabindex="0">
+          <div class="icon" aria-hidden="true">🧮</div>
+          <div class="menu-body">
+            <h3>Hafalan Rumus TIU</h3>
+            <p>27 soal: pilih rumus yang tepat — berpapasan, menyusul, pekerjaan selesai, kecepatan rata-rata</p>
+            <div class="stat">TIU · Soal Cerita | 27 soal | opsi berupa rumus</div>
           </div>
         </div>
         <div class="menu-item cat-tkp" onclick="showSubCategories('TKP')" role="button" tabindex="0">
@@ -1357,7 +1365,7 @@
           <div class="menu-body">
             <h3 id="rollingMenuTitle">CAT Rolling 21 Putaran</h3>
             <p>Mudah → sulit, utamakan soal yang belum keluar</p>
-            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.217 soal</div>
+            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.244 soal</div>
           </div>
         </div>
         <div class="menu-item" onclick="startSKBSim()" role="button" tabindex="0">
@@ -31176,6 +31184,440 @@ const questionBank = {
       correct: 3,
       explanation: "Kunci D. Topik Untung–Rugi (Mencari Harga Beli). Langkah: Rugi 10% berarti harga jual = 90% dari harga beli. Maka 90% × harga beli = 90.000 → harga beli = 90.000 ÷ 0,9 = Rp100.000. Rumus Rugi: harga beli = harga jual ÷ (100% − %rugi). Jebakan: Mengalikan 90.000 × 0,9 = 81.000 itu salah — persentase dihitung dari harga BELI (yang belum diketahui), maka harga jual harus DIVIDI pengali! Tips: Rugi 10% → pengali 90%; untung 25% → pengali 125%.",
       difficulty: "menengah"
+    },
+    // === HAFALAN RUMUS TIU (27 soal duplikat, opsi berupa rumus — 2026-12-30) ===
+    // Berpapasan (8) · Menyusul (6) · Pekerjaan Selesai (8) · Kecepatan Rata-Rata (5)
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota A – Kota B = 220 km. Pukul 08.30, Bus A berangkat dari Kota A (50 km/jam) dan pada saat yang sama Bus B berangkat dari Kota B (60 km/jam) saling mendekat. Jika s = jarak total dan v₁, v₂ = kecepatan kedua kendaraan, rumus waktu sampai keduanya berpapasan (t) adalah ...",
+      options: [
+        "A. t = s ÷ (v₁ + v₂)",
+        "B. t = s ÷ (v₂ − v₁)",
+        "C. t = s × (v₁ + v₂)",
+        "D. t = (v₁ + v₂) ÷ s",
+        "E. t = s ÷ (v₁ × v₂)"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Berpapasan Berlawanan Arah (Berangkat Sama). Langkah: Karena kedua kendaraan saling mendekat, kecepatan dijumlahkan: v_gabung = v₁ + v₂. Waktu bertemu = jarak total ÷ kecepatan gabungan → t = s ÷ (v₁ + v₂). Untuk soal ini: t = 220 ÷ (50 + 60) = 2 jam, sehingga keduanya berpapasan pukul 10.30. Rumus Berpapasan (Berangkat Sama): t = s ÷ (v₁ + v₂). Jebakan: v₂ − v₁ (selisih kecepatan) hanya dipakai untuk menyusul searah, bukan berpapasan berlawanan arah! Tips: Berhadapan → kecepatan dijumlah; searah menyusul → kecepatan dikurang.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak dua kota adalah 150 km. Mobil A (40 km/jam) dan Mobil B (60 km/jam) berangkat bersamaan dari kedua kota secara berhadapan. Rumus waktu bertemu (t) kedua mobil adalah ...",
+      options: [
+        "A. t = s ÷ (v₂ − v₁)",
+        "B. t = s × (v₁ + v₂)",
+        "C. t = s ÷ (v₁ + v₂)",
+        "D. t = (s × v₁) ÷ (v₁ + v₂)",
+        "E. t = s ÷ v₁ + s ÷ v₂"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Berpapasan Berlawanan Arah (Berangkat Sama). Langkah: Kecepatan gabungan karena saling mendekat = 40 + 60 = 100 km/jam. Waktu bertemu = s ÷ (v₁ + v₂) = 150 ÷ 100 = 1,5 jam. Rumus Berpapasan (Berangkat Sama): t = s ÷ (v₁ + v₂). Jebakan: Opsi E (s ÷ v₁ + s ÷ v₂) adalah waktu jika masing-masing menempuh seluruh jarak sendiri, bukan waktu bertemu! Tips: Jumlahkan kecepatan dulu, baru bagi jarak total.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota P – Kota Q = 290 km. Pukul 07.30 Mobil A berangkat dari Kota P (60 km/jam). Pukul 08.00 Mobil B berangkat dari Kota Q menuju Kota P (70 km/jam). Jika Δt = selisih waktu berangkat dan t = waktu bertemu dihitung sejak Mobil B berangkat, rumus yang benar adalah ...",
+      options: [
+        "A. t = (s − v₁ × Δt) ÷ (v₁ + v₂)",
+        "B. t = (s + v₁ × Δt) ÷ (v₁ + v₂)",
+        "C. t = (s − v₂ × Δt) ÷ (v₁ + v₂)",
+        "D. t = s ÷ (v₁ + v₂) − Δt",
+        "E. t = (s − v₁ × Δt) ÷ (v₂ − v₁)"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Berpapasan Berlawanan Arah (Beda Jam Berangkat). Langkah: Mobil A berangkat lebih dulu Δt = 0,5 jam → jarak duluan = v₁ × Δt = 60 × 0,5 = 30 km. Sisa jarak = s − v₁ × Δt = 290 − 30 = 260 km. Kecepatan saling mendekat = v₁ + v₂ = 130 km/jam → t = 260 ÷ 130 = 2 jam (pukul 10.00). Rumus Berpapasan (Beda Jam): t = (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Lupa mengurangi jarak duluan v₁ × Δt, atau membagi selisih kecepatan (opsi E) yang hanya untuk menyusul searah! Tips: Kurangi jarak duluan dulu, baru bagi dengan jumlah kecepatan.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota R – Kota S = 265 km. Pukul 08.20 Truk A berangkat dari Kota R (60 km/jam). Pukul 08.40 Truk B berangkat dari Kota S menuju Kota R (80 km/jam). Jika Δt = selisih waktu berangkat dan t = waktu bertemu sejak Truk B berangkat, rumus yang tepat adalah ...",
+      options: [
+        "A. t = (s + v₁ × Δt) ÷ (v₁ + v₂)",
+        "B. t = s ÷ (v₁ + v₂)",
+        "C. t = (s − v₂ × Δt) ÷ (v₁ + v₂)",
+        "D. t = (s − v₁ × Δt) ÷ (v₁ + v₂)",
+        "E. t = (s − v₁ × Δt) ÷ (v₂ − v₁)"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Berpapasan Berlawanan Arah (Beda Jam Berangkat). Langkah: Δt = 20 menit = 1/3 jam → jarak duluan Truk A = 60 × 1/3 = 20 km. Sisa jarak = 265 − 20 = 245 km. Kecepatan mendekat = 60 + 80 = 140 km/jam → t = 245 ÷ 140 = 1,75 jam = 1 jam 45 menit (pukul 10.25). Rumus Berpapasan (Beda Jam): t = (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Opsi B mengabaikan jarak duluan; opsi E memakai selisih kecepatan padahal arahnya berlawanan (harus dijumlah)! Tips: Jika Δt dalam menit, ubah dulu ke jam (20 menit = 20/60 jam).",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Denpasar – Singaraja = 188 km. Pukul 08.15 Kereta A berangkat dari Denpasar (72 km/jam). Pukul 08.45 Kereta B berangkat dari Singaraja menuju Denpasar (80 km/jam). Jika Δt = selisih waktu berangkat, rumus jarak dari Denpasar saat kedua kereta berpapasan adalah ...",
+      options: [
+        "A. d_A = v₁ × (s − v₂ × Δt) ÷ (v₁ + v₂)",
+        "B. d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂)",
+        "C. d_A = v₁ × s ÷ (v₁ + v₂)",
+        "D. d_A = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂)",
+        "E. d_A = v₁ × (s + v₁ × Δt) ÷ (v₁ + v₂)"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Jarak Titik Berpapasan (dari Kota yang Berangkat Lebih Awal). Langkah: Kereta A sudah melaju Δt = 0,5 jam sebelum B berangkat. Waktu tempuh A sampai berpapasan = Δt + (s − v₁ × Δt) ÷ (v₁ + v₂) = (s + v₂ × Δt) ÷ (v₁ + v₂). Maka d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂) = 72 × (188 + 80 × 0,5) ÷ 152 = 72 × 228 ÷ 152 = 108 km. Rumus Jarak dari Kota A: d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂). Jebakan: Opsi C lupa tambahan jarak duluan v₁ × Δt; opsi D malah menghitung jarak dari kota B (v₂ × t = 80 km)! Tips: Jarak dari kota yang berangkat LEBIH AWAL memakai (s + v₂ × Δt); dari kota yang berangkat BELAKANGAN cukup v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂).",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Pontianak – Singkawang = 316 km. Pukul 06.15 Mobil Dinas berangkat dari Pontianak (48 km/jam). Pukul 06.35 Bus Pariwisata berangkat dari Singkawang menuju Pontianak (72 km/jam). Jika Δt = selisih waktu berangkat, rumus jarak dari Singkawang saat berpapasan adalah ...",
+      options: [
+        "A. d_B = v₂ × (s + v₁ × Δt) ÷ (v₁ + v₂)",
+        "B. d_B = v₂ × s ÷ (v₁ + v₂)",
+        "C. d_B = v₁ × (s − v₂ × Δt) ÷ (v₁ + v₂)",
+        "D. d_B = v₂ × (s − v₂ × Δt) ÷ (v₁ + v₂)",
+        "E. d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂)"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Jarak Titik Berpapasan (dari Kota yang Berangkat Belakangan). Langkah: Jarak duluan Mobil Dinas = v₁ × Δt = 48 × (20/60) = 16 km. Sisa jarak = 316 − 16 = 300 km. Waktu Bus Pariwisata sampai berpapasan = (s − v₁ × Δt) ÷ (v₁ + v₂) = 300 ÷ (48 + 72) = 2,5 jam. Jarak dari Singkawang = v₂ × t = 72 × 2,5 = 180 km. Rumus Jarak dari Kota B: d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Opsi A keliru menambah jarak duluan; opsi C tertukar memakai v₁ sebagai pengali (padahal yang ditanya jarak dari Singkawang → pakai v₂)! Tips: Kendaraan yang berangkat belakangan tidak punya jarak duluan — cukup kalikan kecepatannya dengan t sisa.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Malang – Kediri = 204 km. Pukul 09.15 Motor A berangkat dari Malang (48 km/jam) dan sempat berhenti 30 menit di perjalanan. Pukul 10.15 Motor B berangkat dari Kediri (72 km/jam). Jika Δt = selisih jam berangkat dan r = lama berhenti Motor A, rumus waktu bertemu sejak B berangkat adalah ...",
+      options: [
+        "A. t = [s − v₁ × (Δt + r)] ÷ (v₁ + v₂)",
+        "B. t = [s − v₁ × (Δt − r)] ÷ (v₁ + v₂)",
+        "C. t = [s + v₁ × (Δt − r)] ÷ (v₁ + v₂)",
+        "D. t = [s − v₁ × Δt] ÷ (v₁ + v₂)",
+        "E. t = [s − v₂ × (Δt − r)] ÷ (v₁ + v₂)"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Berpapasan + Kendaraan Berhenti Sejenak. Langkah: Selama berhenti r, Motor A tidak menambah jarak → jarak duluan efektif = v₁ × (Δt − r) = 48 × (1 − 0,5) = 24 km. Sisa jarak = 204 − 24 = 180 km. Kecepatan mendekat = 48 + 72 = 120 km/jam → t = 180 ÷ 120 = 1,5 jam (pukul 11.45). Rumus Berpapasan + Berhenti: t = [s − v₁ × (Δt − r)] ÷ (v₁ + v₂). Jebakan: Opsi A menjumlahkan r sehingga jarak duluan terlalu besar; opsi D mengabaikan waktu berhenti sama sekali! Tips: Waktu berhenti MENGURANGI keunggulan kendaraan yang berhenti — setara menggeser jam berangkatnya maju selama r.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Padang – Bukittinggi = 315 km. Pukul 06.30 Mobil Dinas berangkat dari Padang dengan kecepatan 90 km/jam. Setelah melaju 30 menit, kecepatannya berkurang menjadi 75 km/jam. Pukul 07.00 Bus Pariwisata berangkat dari Bukittinggi menuju Padang (60 km/jam). Jika v₁ = kecepatan awal Mobil Dinas, v₁' = kecepatan setelah berubah, v₂ = kecepatan Bus, dan t₁ = lama melaju sebelum perubahan, rumus sisa jarak pada pukul 07.00 (saat Bus berangkat) adalah ...",
+      options: [
+        "A. sisa = s − v₁ × t₁",
+        "B. sisa = s − v₁' × t₁",
+        "C. sisa = s + v₁ × t₁",
+        "D. sisa = s − (v₁ + v₂) × t₁",
+        "E. sisa = s − v₂ × t₁"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Berpapasan + Kecepatan Berubah (Metode Snapshot). Langkah: Ambil patokan pukul 07.00, yaitu saat Bus berangkat dan perubahan kecepatan Mobil Dinas sudah terjadi. Sampai pukul 07.00 Mobil Dinas sudah menempuh v₁ × t₁ = 90 × 0,5 = 45 km, sedangkan Bus belum berangkat. Sisa jarak = s − v₁ × t₁ = 315 − 45 = 270 km. Setelah itu berlaku berpapasan biasa dengan kecepatan terbaru: t = 270 ÷ (75 + 60) = 2 jam → pukul 09.00. Rumus Sisa Jarak (Snapshot): sisa = s − v₁ × t₁. Jebakan: Opsi B keliru memakai kecepatan baru v₁' untuk menghitung jarak yang sudah ditempuh (padahal 30 menit pertama masih 90 km/jam); memakai 90 km/jam terus-menerus juga salah (jawaban meleset 08.48)! Tips: Hitung jarak yang sudah ditempuh sampai jam patokan, kurangi dari jarak total, lalu pakai kecepatan TERBARU untuk sisa perjalanan.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 07.00 Motor A berangkat dari Kota A menuju Kota B (40 km/jam). Pukul 08.00 Motor B berangkat dari Kota A pada rute searah (55 km/jam). Jika Δt = selisih waktu berangkat, rumus waktu yang dibutuhkan B untuk menyusul A (dihitung sejak B berangkat) adalah ...",
+      options: [
+        "A. t = (v₁ × Δt) ÷ (v₁ + v₂)",
+        "B. t = (v₂ × Δt) ÷ (v₂ − v₁)",
+        "C. t = (v₁ × Δt) ÷ (v₁ − v₂)",
+        "D. t = (v₂ − v₁) ÷ (v₁ × Δt)",
+        "E. t = (v₁ × Δt) ÷ (v₂ − v₁)"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Menyusul Searah (Beda Jam Berangkat). Langkah: Jarak duluan Motor A = v₁ × Δt = 40 × 1 = 40 km. Karena searah, kecepatan pengejar mendekat = v₂ − v₁ = 55 − 40 = 15 km/jam. Waktu menyusul = 40 ÷ 15 = 2 jam 40 menit (pukul 10.40). Rumus Menyusul: t = (v₁ × Δt) ÷ (v₂ − v₁). Jebakan: Opsi A menjumlahkan kecepatan (itu untuk berpapasan berlawanan arah); opsi B keliru memakai kecepatan pengejar untuk jarak duluan! Tips: Jarak duluan selalu v_yang_dikejar × Δt, lalu bagi dengan selisih kecepatan.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 09.30 Kereta A berangkat dari Kota X menuju Kota Y (60 km/jam). Pukul 10.30 Kereta B berangkat dari Kota X pada rute searah (75 km/jam). Jika t₀ = jam berangkat B, Δt = selisih waktu berangkat, dan t_B = pukul berapa B menyusul A, rumus yang benar adalah ...",
+      options: [
+        "A. t_B = t₀ + (v₂ × Δt) ÷ (v₂ − v₁)",
+        "B. t_B = t₀ + (v₁ × Δt) ÷ (v₁ + v₂)",
+        "C. t_B = t₀ − (v₁ × Δt) ÷ (v₂ − v₁)",
+        "D. t_B = t₀ + (v₁ × Δt) ÷ (v₂ − v₁)",
+        "E. t_B = t₀ + (v₂ − v₁) ÷ (v₁ × Δt)"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Menyusul Searah (Menentukan Jam). Langkah: Jarak duluan = 60 × 1 = 60 km; selisih kecepatan = 75 − 60 = 15 km/jam; waktu menyusul = 60 ÷ 15 = 4 jam. Jam menyusul = 10.30 + 4 jam = 14.30 → t_B = t₀ + (v₁ × Δt) ÷ (v₂ − v₁). Rumus Jam Menyusul: t_B = t₀ + (v₁ × Δt) ÷ (v₂ − v₁). Jebakan: Opsi C mengurangkan waktu dari jam berangkat (mustahil); beberapa peserta juga keliru menambahkan 4 jam ke 09.30 (jam berangkat A) sehingga menjawab 13.30! Tips: Tambahkan waktu menyusul ke jam berangkat kendaraan PENGKEJAR (yang belakangan), bukan ke jam berangkat yang dikejar.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 08.00 Mobil Dinas berangkat dari Kota M menuju Kota N (60 km/jam). Pukul 09.00 Bus Pariwisata berangkat dari Kota M pada rute searah (75 km/jam). Jika Δt = selisih waktu berangkat, rumus jarak dari Kota M saat Bus menyusul Mobil Dinas adalah ...",
+      options: [
+        "A. d = v₁ × (v₁ × Δt) ÷ (v₂ − v₁)",
+        "B. d = v₂ × (v₁ × Δt) ÷ (v₂ − v₁)",
+        "C. d = v₂ × (v₁ × Δt) ÷ (v₁ + v₂)",
+        "D. d = (v₁ + v₂) × Δt",
+        "E. d = v₂ × Δt"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Menyusul Searah (Jarak Titik Susul). Langkah: Jarak duluan = 60 × 1 = 60 km; selisih kecepatan = 75 − 60 = 15 km/jam; waktu menyusul = 60 ÷ 15 = 4 jam. Saat tersusul, kedua kendaraan berada di titik yang sama: d = v₂ × t = 75 × 4 = 300 km (dari Kota M) → d = v₂ × (v₁ × Δt) ÷ (v₂ − v₁). Rumus Jarak Titik Susul: d = v₂ × (v₁ × Δt) ÷ (v₂ − v₁) (sama dengan v₁ × (Δt + t)). Jebakan: Opsi A memakai kecepatan A untuk jarak titik susul (padahal t dihitung sejak B berangkat); opsi E (v₂ × Δt = 75 km) bukan titik susul, melainkan jarak yang ditempuh B selama Δt! Tips: Saat tersusul, jarak dari titik awal = kecepatan pengejar × waktu susul.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 07.30 Mobil Dinas berangkat dari Malang menuju Kediri (60 km/jam) dan sempat berhenti 15 menit di perjalanan. Pukul 08.15 Bus Pariwisata berangkat dari Malang searah (75 km/jam). Jika Δt = selisih jam berangkat dan r = lama berhenti Mobil Dinas, rumus waktu Bus menyusul Mobil Dinas (sejak Bus berangkat) adalah ...",
+      options: [
+        "A. t = [v₁ × (Δt + r)] ÷ (v₂ − v₁)",
+        "B. t = [v₂ × (Δt − r)] ÷ (v₂ − v₁)",
+        "C. t = [v₁ × (Δt − r)] ÷ (v₂ − v₁)",
+        "D. t = [v₁ × (Δt − r)] ÷ (v₂ + v₁)",
+        "E. t = (v₂ − v₁) ÷ [v₁ × (Δt − r)]"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Menyusul Searah + Kendaraan Berhenti Sejenak. Langkah: Δt = 45 menit = 0,75 jam; r = 15 menit = 0,25 jam → keunggulan waktu efektif = Δt − r = 0,5 jam. Jarak duluan efektif = v₁ × (Δt − r) = 60 × 0,5 = 30 km. Selisih kecepatan = 75 − 60 = 15 km/jam → t = 30 ÷ 15 = 2 jam (pukul 10.15). Rumus Menyusul + Berhenti: t = [v₁ × (Δt − r)] ÷ (v₂ − v₁). Jebakan: Opsi A menjumlahkan r sehingga jarak duluan terlalu besar (jawaban meleset ke 11.15); lupa bahwa berhenti MENGURANGI jarak keunggulan A! Tips: Kendaraan yang dikejar berhenti r menit → jarak keunggulannya berkurang v₁ × r, sehingga lebih cepat tersusul.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 06.00 Truk A berangkat dari Padang menuju Bukittinggi (70 km/jam). Tepat pukul 07.00 kecepatannya berkurang menjadi 50 km/jam. Pada pukul 07.00 pula, Mobil B berangkat dari Padang menyusul dengan kecepatan 70 km/jam. Jika v₁ = kecepatan awal A, t₁ = lama A melaju sebelum berubah, v₁' = kecepatan A setelah berubah, dan v₂ = kecepatan B, rumus waktu B menyusul A (sejak B berangkat) adalah ...",
+      options: [
+        "A. t = (v₁' × t₁) ÷ (v₂ − v₁')",
+        "B. t = (v₁ × t₁) ÷ (v₂ + v₁')",
+        "C. t = (v₂ − v₁') ÷ (v₁ × t₁)",
+        "D. t = (v₁ × t₁) ÷ (v₁' − v₂)",
+        "E. t = (v₁ × t₁) ÷ (v₂ − v₁')"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Menyusul Searah + Kecepatan A Berkurang. Langkah: Sampai pukul 07.00 (t₁ = 1 jam) Truk A sudah menempuh v₁ × t₁ = 70 × 1 = 70 km. Mulai saat itu kecepatan A menjadi v₁' = 50 km/jam, sehingga selisih kecepatan terhadap B = v₂ − v₁' = 70 − 50 = 20 km/jam. Waktu menyusul = 70 ÷ 20 = 3,5 jam → pukul 10.30. Rumus Menyusul + Kecepatan Berubah: t = (v₁ × t₁) ÷ (v₂ − v₁'). Jebakan: Memakai selisih kecepatan lama (70 − 70 = 0) membuat seolah-olah tidak pernah tersusul; opsi A keliru memakai kecepatan baru untuk jarak duluan! Tips: Jarak duluan dihitung dengan kecepatan LAMA (v₁), selisih kecepatan dihitung dengan kecepatan BARU (v₁').",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 06.00 Mobil A berangkat dari Semarang menuju Surabaya (40 km/jam). Pukul 07.00 Mobil B berangkat dari Semarang pada rute searah (65 km/jam). Jika Δt = selisih waktu berangkat, rumus waktu yang dibutuhkan Mobil B untuk menyusul Mobil A (dihitung sejak B berangkat) adalah ...",
+      options: [
+        "A. t = (v₁ × Δt) ÷ (v₁ + v₂)",
+        "B. t = (v₂ × Δt) ÷ (v₂ − v₁)",
+        "C. t = (v₁ × Δt) ÷ (v₂ − v₁)",
+        "D. t = (v₂ − v₁) ÷ (v₁ × Δt)",
+        "E. t = (v₁ + v₂) × Δt ÷ (v₂ − v₁)"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Menyusul Searah (Beda Jam Berangkat). Langkah: Jarak duluan = 40 × 1 = 40 km; selisih kecepatan = 65 − 40 = 25 km/jam; waktu menyusul = 40 ÷ 25 = 1,6 jam = 1 jam 36 menit (pukul 08.36). Rumus Menyusul: t = (v₁ × Δt) ÷ (v₂ − v₁). Jebakan: Opsi B memakai kecepatan B untuk jarak duluan; ingat yang berangkat lebih dulu adalah A dengan kecepatan v₁! Tips: Selalu tulis \"jarak duluan = v_pendahulu × Δt\" sebelum menghitung.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pekerja A menyelesaikan sebuah pekerjaan dalam 6 hari, pekerja B menyelesaikan pekerjaan yang sama dalam 3 hari. Jika mereka bekerja bersama-sama, rumus waktu selesai (t) adalah ...",
+      options: [
+        "A. t = (t_A × t_B) ÷ (t_A + t_B)",
+        "B. t = t_A + t_B",
+        "C. t = (t_A + t_B) ÷ (t_A × t_B)",
+        "D. t = (t_A × t_B) ÷ (t_B − t_A)",
+        "E. t = 1 ÷ (t_A × t_B)"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Pekerjaan Bersama (Dua Pekerja). Langkah: Laju A = 1/t_A = 1/6 pekerjaan/hari; laju B = 1/t_B = 1/3 pekerjaan/hari. Laju gabungan = 1/6 + 1/3 = 1/2 pekerjaan/hari → waktu = 1 ÷ (1/2) = 2 hari. Bentuk ringkasnya: t = (t_A × t_B) ÷ (t_A + t_B) = (6 × 3) ÷ 9 = 2 hari. Rumus Pekerjaan Bersama: t = (t_A × t_B) ÷ (t_A + t_B) = 1 ÷ (1/t_A + 1/t_B). Jebakan: Menjumlahkan hari langsung (t_A + t_B = 9 hari) itu salah — yang dijumlahkan adalah laju per hari, bukan waktunya! Tips: Ingat pola \"kali ÷ jumlah\" untuk dua pekerja bersama.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pekerja A menyelesaikan sebuah pekerjaan dalam 8 hari, pekerja B dalam 10 hari. Jika mereka bekerja bersama-sama, rumus laju kerja gabungan mereka (bagian pekerjaan yang selesai per hari) adalah ...",
+      options: [
+        "A. 1/t_A − 1/t_B",
+        "B. t_A + t_B",
+        "C. 1 ÷ (t_A + t_B)",
+        "D. 1/t_A + 1/t_B",
+        "E. (t_A × t_B) ÷ (t_A + t_B)"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Pekerjaan Bersama (Laju Kerja). Langkah: Laju A = 1/t_A = 1/8 pekerjaan/hari; laju B = 1/t_B = 1/10 pekerjaan/hari. Karena bekerja bersama, lajunya dijumlahkan: 1/8 + 1/10 = 5/40 + 4/40 = 9/40 pekerjaan/hari. Waktu selesai = kebalikan laju gabungan = 40/9 hari. Rumus Laju Gabungan: laju = 1/t_A + 1/t_B. Jebakan: Opsi E adalah rumus WAKTU selesai, bukan laju per hari; opsi B menjumlahkan hari (tidak berdimensi laju)! Tips: Laju selalu berbentuk \"1 per waktu\" — jumlahkan laju, lalu balik untuk mendapat waktu.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "4 pekerja menyelesaikan sebuah tugas dalam 6 hari. Dengan 8 pekerja (kecepatan sama), tugas yang sama selesai dalam ... Jika P₁, P₂ = jumlah pekerja dan t₁, t₂ = waktu penyelesaian, rumus t₂ adalah ...",
+      options: [
+        "A. t₂ = (P₂ × t₁) ÷ P₁",
+        "B. t₂ = (P₁ × P₂) ÷ t₁",
+        "C. t₂ = P₁ × t₁ × P₂",
+        "D. t₂ = t₁ ÷ (P₁ × P₂)",
+        "E. t₂ = (P₁ × t₁) ÷ P₂"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Perbandingan Berbalik Nilai (Pekerja dan Waktu). Langkah: Beban kerja tetap = P₁ × t₁ = 4 × 6 = 24 orang-hari. Dengan P₂ = 8 pekerja: t₂ = 24 ÷ 8 = 3 hari. Rumus Berbalik Nilai: P₁ × t₁ = P₂ × t₂ → t₂ = (P₁ × t₁) ÷ P₂. Jebakan: Opsi A adalah perbandingan SENILAI (makin banyak pekerja malah makin lama) — keliru; pekerja bertambah → waktu berkurang! Tips: Kalikan jumlah pekerja dengan waktu (orang-hari), lalu bagi dengan jumlah pekerja baru.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jika 5 ASN dapat menyelesaikan sebuah proyek dalam 12 hari, berapa hari yang dibutuhkan 8 ASN untuk menyelesaikan proyek yang sama (asumsi kecepatan sama)? Rumus yang tepat untuk menghitungnya adalah ...",
+      options: [
+        "A. t = (8 × 12) ÷ 5",
+        "B. t = 12 ÷ (5 × 8)",
+        "C. t = (5 × 12) ÷ 8",
+        "D. t = (5 + 8) ÷ 12",
+        "E. t = (12 − 5) × 8"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Perbandingan Berbalik Nilai (Jumlah Pekerja). Langkah: Beban kerja = 5 × 12 = 60 orang-hari. Dengan 8 ASN: t = 60 ÷ 8 = 7,5 hari. Rumus Berbalik Nilai: t₂ = (P₁ × t₁) ÷ P₂. Jebakan: Opsi A membalik posisi P₁ dan P₂ (seolah 5 ASN yang baru) → menghasilkan 19,2 hari; opsi D menjumlahkan pekerja dan waktu tanpa dasar! Tips: Makin banyak pekerja → makin sedikit hari; pastikan hasil t₂ < t₁.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Kran A dapat mengisi bak penuh dalam 6 jam, sedangkan kran B dapat mengosongkan bak penuh dalam 12 jam. Jika kedua kran dibuka bersamaan saat bak masih kosong, rumus waktu sampai bak penuh (t) adalah ...",
+      options: [
+        "A. t = (t_isi × t_kuras) ÷ (t_isi + t_kuras)",
+        "B. t = t_isi + t_kuras",
+        "C. t = 1 ÷ (1/t_isi + 1/t_kuras)",
+        "D. t = (t_isi × t_kuras) ÷ (t_kuras − t_isi)",
+        "E. t = t_kuras − t_isi"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Campuran Isi–Kuras (Waktu). Langkah: Laju mengisi = 1/t_isi = 1/6 bak/jam; laju menguras = 1/t_kuras = 1/12 bak/jam. Laju bersih = 1/6 − 1/12 = 1/12 bak/jam → waktu penuh = 12 jam. Bentuk ringkas: t = (t_isi × t_kuras) ÷ (t_kuras − t_isi) = (6 × 12) ÷ (12 − 6) = 12 jam. Rumus Isi–Kuras (Waktu): t = (t_isi × t_kuras) ÷ (t_kuras − t_isi). Jebakan: Opsi A/C adalah rumus jika kedua kran sama-sama MENGISI (hasilnya 4 jam) — salah karena kran B menguras! Tips: Penyebut memakai SELISIH (t_kuras − t_isi), bukan jumlah.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Kran A dapat mengisi bak penuh dalam t_isi jam dan kran B dapat mengosongkan bak penuh dalam t_kuras jam (t_isi < t_kuras). Jika kedua kran dibuka bersamaan, rumus laju bersih pengisian bak (bagian bak per jam) adalah ...",
+      options: [
+        "A. 1/t_isi + 1/t_kuras",
+        "B. 1/t_isi − 1/t_kuras",
+        "C. 1/t_kuras − 1/t_isi",
+        "D. t_kuras − t_isi",
+        "E. (t_isi × t_kuras) ÷ (t_kuras − t_isi)"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Campuran Isi–Kuras (Laju Bersih). Langkah: Kran A menambah bak 1/t_isi per jam; kran B mengurangi 1/t_kuras per jam. Karena berlawanan, laju bersih = 1/t_isi − 1/t_kuras (positif karena t_isi < t_kuras). Untuk 6 jam dan 12 jam: 1/6 − 1/12 = 1/12 bak per jam → bak penuh dalam 12 jam. Rumus Laju Bersih: laju = 1/t_isi − 1/t_kuras. Jebakan: Opsi C menghasilkan laju negatif (bak malah kosong) — pembilang harus laju pengisi; opsi E adalah rumus WAKTU, bukan laju! Tips: Tandai kran mengisi (+), menguras (−), lalu jumlahkan; laju bersih harus positif agar bak bisa penuh.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah paket dokumen terdiri dari 240 halaman. ASN A dapat menyelesaikan 1/3 paket dalam 2 hari. ASN B menyelesaikan 1/4 paket dalam 3 hari. Jika mereka bekerja bersama, rumus waktu untuk menyelesaikan seluruh paket adalah ...",
+      options: [
+        "A. t = 1 ÷ ((1/3) ÷ 2 + (1/4) ÷ 3)",
+        "B. t = 1 ÷ (1/3 + 1/4)",
+        "C. t = 1 ÷ ((1/3) × 2 + (1/4) × 3)",
+        "D. t = 2 + 3",
+        "E. t = 240 ÷ (2 + 3)"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Pekerjaan Bersama (Fraksi Paket). Langkah: Laju A = (1/3) ÷ 2 = 1/6 paket/hari; laju B = (1/4) ÷ 3 = 1/12 paket/hari. Laju gabungan = 1/6 + 1/12 = 3/12 = 1/4 paket/hari → waktu = 1 ÷ (1/4) = 4 hari. Rumus Pekerjaan Fraksi: t = 1 ÷ ((1/a) ÷ hari_A + (1/b) ÷ hari_B). Jebakan: Opsi C mengalikan fraksi dengan hari (harusnya DIBAGI untuk mendapat laju per hari); opsi B lupa membagi dengan jumlah hari masing-masing! Tips: Ubah setiap \"fraksi dalam sekian hari\" menjadi laju per hari terlebih dahulu.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pekerja A menyelesaikan sebuah pekerjaan dalam 12 hari, pekerja B dalam 6 hari. Jika bersama-sama, rumus waktu selesai yang benar adalah ...",
+      options: [
+        "A. t = (12 + 6) ÷ (12 × 6)",
+        "B. t = 12 + 6",
+        "C. t = (12 × 6) ÷ (12 − 6)",
+        "D. t = (12 × 6) ÷ (12 + 6)",
+        "E. t = 1 ÷ (12 + 6)"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Pekerjaan Bersama (Dua Pekerja). Langkah: Laju A = 1/12 pekerjaan/hari; laju B = 1/6 = 2/12 pekerjaan/hari; gabungan = 3/12 = 1/4 pekerjaan/hari → waktu = 4 hari. Bentuk ringkas: t = (12 × 6) ÷ (12 + 6) = 72 ÷ 18 = 4 hari. Rumus Pekerjaan Bersama: t = (t_A × t_B) ÷ (t_A + t_B). Jebakan: Opsi C memakai selisih waktu (12 − 6) — pola selisih hanya untuk kecepatan menyusul, bukan pekerjaan bersama! Tips: Kali lalu bagi jumlah: (12 × 6) ÷ (12 + 6) = 4 hari.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang kurir dinas berangkat dari kota X ke kota Y dengan kecepatan 60 km/jam, lalu pulang melalui rute yang sama dengan kecepatan 40 km/jam. Untuk jarak pergi-pulang yang sama, rumus kecepatan rata-rata seluruh perjalanan (v_rata) adalah ...",
+      options: [
+        "A. v_rata = (v₁ + v₂) ÷ 2",
+        "B. v_rata = 2 × v₁ × v₂ ÷ (v₁ + v₂)",
+        "C. v_rata = v₁ × v₂ ÷ (v₁ + v₂)",
+        "D. v_rata = 2 × (v₁ + v₂) ÷ (v₁ × v₂)",
+        "E. v_rata = (v₁ × v₂) ÷ 2"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Kecepatan Rata-Rata (Jarak Sama / Harmonis). Langkah: Misal jarak X–Y = s. Total jarak = 2s; total waktu = s/60 + s/40 = (2s + 3s)/120 = 5s/120 = s/24 jam. v_rata = 2s ÷ (s/24) = 48 km/jam. Bentuk ringkas: v_rata = 2 × v₁ × v₂ ÷ (v₁ + v₂) = 2 × 60 × 40 ÷ 100 = 48 km/jam. Rumus Rata-Rata Harmonis (Jarak Sama): v_rata = 2 × v₁ × v₂ ÷ (v₁ + v₂). Jebakan: Opsi A (50 km/jam) adalah rata-rata hitung yang hanya sah jika WAKTU kedua perjalanan sama — di sini jaraknya yang sama, waktunya berbeda! Tips: Jarak sama → harmonis (2 × v₁ × v₂ ÷ (v₁ + v₂)); waktu sama → rata-rata hitung (v₁ + v₂) ÷ 2.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang kurir berangkat dari kota X ke kota Y dengan kecepatan v₁ dan pulang melalui rute yang sama dengan kecepatan v₂. Jika jarak X–Y = s, rumus kecepatan rata-rata perjalanan pergi-pulang adalah ...",
+      options: [
+        "A. v_rata = (v₁ + v₂) ÷ 2",
+        "B. v_rata = (2 × s) ÷ (v₁ + v₂)",
+        "C. v_rata = (s/v₁ + s/v₂) ÷ (2 × s)",
+        "D. v_rata = 2 × s × (v₁ + v₂)",
+        "E. v_rata = (2 × s) ÷ (s/v₁ + s/v₂)"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Kecepatan Rata-Rata (Definisi Total Jarak ÷ Total Waktu). Langkah: Total jarak pergi-pulang = 2 × s. Total waktu = waktu pergi + waktu pulang = s/v₁ + s/v₂. Maka v_rata = total jarak ÷ total waktu = (2 × s) ÷ (s/v₁ + s/v₂). Bentuk ini setara dengan 2 × v₁ × v₂ ÷ (v₁ + v₂): untuk 60 dan 40 km/jam hasilnya 48 km/jam. Rumus Kecepatan Rata-Rata: v_rata = total jarak ÷ total waktu. Jebakan: Opsi A membagi jumlah kecepatan dengan 2 (hanya benar bila waktunya sama); opsi B membagi 2 × s dengan jumlah kecepatan (tidak berdimensi waktu)! Tips: Kecepatan rata-rata SELALU total jarak ÷ total waktu — bukan rata-rata dari kecepatan.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Dua perjalanan berturut-turut ditempuh dengan kecepatan v₁ dan v₂. Rumus kecepatan rata-rata (v₁ + v₂) ÷ 2 hanya boleh dipakai jika ...",
+      options: [
+        "A. jarak kedua perjalanan sama",
+        "B. kecepatan kedua perjalanan sama",
+        "C. waktu kedua perjalanan sama",
+        "D. arah kedua perjalanan sama",
+        "E. jarak dan waktu keduanya sama"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Syarat Rata-Rata Kecepatan. Langkah: Jika waktu kedua perjalanan sama (T), total jarak = v₁T + v₂T dan total waktu = 2T → v_rata = (v₁ + v₂)T ÷ 2T = (v₁ + v₂) ÷ 2. Jika yang sama adalah JARAK (bukan waktu), total waktu berbeda sehingga harus memakai rata-rata harmonis 2 × v₁ × v₂ ÷ (v₁ + v₂). Rumus Rata-Rata Hitung: v_rata = (v₁ + v₂) ÷ 2 → sah hanya bila waktu tempuhnya sama. Jebakan: Opsi A (jarak sama) adalah kondisi paling sering tertukar — untuk jarak sama, rata-rata hitung justru SALAH, gunakan harmonis! Tips: Waktu sama → rata-rata hitung; jarak sama → rata-rata harmonis.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Mobil melaju dengan kecepatan rata-rata 70 km/jam selama 2 jam. Jika s = jarak, v = kecepatan, dan t = waktu, rumus yang digunakan untuk menghitung jarak tempuh adalah ...",
+      options: [
+        "A. s = v × t",
+        "B. s = v ÷ t",
+        "C. s = t ÷ v",
+        "D. s = v + t",
+        "E. s = v × t ÷ 2"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Jarak–Kecepatan–Waktu (Dasar). Langkah: Kecepatan 70 km/jam berarti tiap 1 jam menempuh 70 km. Selama 2 jam: s = v × t = 70 × 2 = 140 km. Rumus Jarak: s = v × t (kecepatan × waktu). Jebakan: Opsi B (s = v ÷ t) dan C (s = t ÷ v) adalah bentuk pembagian yang salah; opsi E membagi 2 tanpa alasan — segitiga JKW tidak punya pembagian 2! Tips: Ingat segitiga JKW: s = v × t; v = s ÷ t; t = s ÷ v.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah mobil menempuh jarak 140 km dalam waktu 2 jam. Jika v = kecepatan rata-rata, s = jarak, dan t = waktu, rumus kecepatan rata-rata mobil tersebut adalah ...",
+      options: [
+        "A. v = s × t",
+        "B. v = s ÷ t",
+        "C. v = t ÷ s",
+        "D. v = s + t",
+        "E. v = (s × t) ÷ 2"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Jarak–Kecepatan–Waktu (Kecepatan). Langkah: Kecepatan = jarak ÷ waktu → v = s ÷ t = 140 ÷ 2 = 70 km/jam. Rumus Kecepatan: v = s ÷ t. Jebakan: Opsi A (s × t) adalah rumus jarak; opsi C (t ÷ s) terbalik dan satuannya jam/km (kebalikan kecepatan)! Tips: Segitiga JKW: tutup huruf yang dicari — v = s ÷ t; s = v × t; t = s ÷ v.",
+      difficulty: "mudah",
+      formulaDrill: true
     }
   ],
   TKP: [
@@ -41517,6 +41959,51 @@ function startCalibratedQuiz(cat) {
   document.getElementById('catIntro').classList.add('hidden');
   document.getElementById('catExam').classList.add('hidden');
   document.getElementById('catFinish').classList.add('hidden');
+  quizStarted = true;
+  startTimer();
+  renderQuestion();
+}
+
+// ---------- DRILL HAFALAN RUMUS TIU (27 soal pilihan rumus) ----------
+function startFormulaDrill() {
+  if (typeof questionBank === 'undefined' || !questionBank.TIU) return;
+  const pool = questionBank.TIU.filter(q => q && q.formulaDrill);
+  if (!pool.length) return;
+  setFocusMode(true);
+  hideStudyPlan();
+  currentMode = 'TIU';
+  currentSubCategory = null;
+  resetTimeTracking();
+  questions = shuffleArray([...pool]);
+  currentQuestion = 0;
+  userAnswers = new Array(questions.length).fill(null);
+  flagged = new Array(questions.length).fill(false);
+  secondsElapsed = 0;
+  timeLimitSeconds = 0;
+  quizStarted = false;
+  peekedQuestions = new Set();
+  document.getElementById('menuPage').classList.add('hidden');
+  document.getElementById('resultPage').classList.add('hidden');
+  document.getElementById('subPage').classList.add('hidden');
+  const anPage = document.getElementById('analyticsPage');
+  if (anPage) anPage.classList.add('hidden');
+  document.getElementById('quizPage').classList.remove('cat-mode');
+  document.getElementById('quizPage').classList.remove('hidden');
+  document.getElementById('catIntro').classList.add('hidden');
+  document.getElementById('catExam').classList.add('hidden');
+  document.getElementById('catFinish').classList.add('hidden');
+  const catExitF = document.getElementById('catExit');
+  if (catExitF) catExitF.classList.add('hidden');
+  const navPanelF = document.getElementById('practiceNavPanel');
+  if (navPanelF) navPanelF.classList.add('hidden');
+  const pfF = document.getElementById('practiceFinish');
+  if (pfF) pfF.classList.add('hidden');
+  const pbF = document.getElementById('peekBanner');
+  if (pbF) pbF.classList.add('hidden');
+  const navBtnF = document.getElementById('navToggleBtn');
+  if (navBtnF && navBtnF.classList) navBtnF.classList.remove('on');
+  const brandSpan = typeof document.querySelector === 'function' ? document.querySelector('.cat-brand span') : null;
+  if (brandSpan) brandSpan.textContent = 'SIMULASI SKD CPNS 2026';
   quizStarted = true;
   startTimer();
   renderQuestion();

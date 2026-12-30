@@ -68,6 +68,7 @@
       <a href="#cerita">8. Soal Cerita</a>
       <a href="#pola-cerita">8a. 6 Pola Soal Cerita + Rumus Kilat</a>
       <a href="#digital-root">8b. Digital Root & Modulo 9</a>
+      <a href="#hafalan-rumus">8c. Hafalan Rumus TIU (Drill Formula)</a>
       <a href="#figural">9. Figural (Serial/Analogi/Matriks)</a>
       <a href="#serial-lanjutan">9a. Serial Lanjutan (30 pola)</a>
       <a href="#tips">10. Tips Mengerjakan TIU</a>
@@ -399,7 +400,7 @@ Kedua pola konsisten → jawaban 12 ✓</div>
   <!-- 8b. DIGITAL ROOT & MODULO 9 -->
   <div class="section" id="digital-root">
     <h2>🔢 8b. Digital Root & Modulo 9 — Verifikasi Kilat Jawaban Hitungan</h2>
-    <p><strong>Digital Root (DR)</strong> = jumlah digit sebuah bilangan yang diulang_until satu digit. Contoh: 1.860 → 1+8+6+0 = 15 → 1+5 = <strong>6</strong>. Setara dengan sisa bagi 9 (mod 9), dengan catatan hasil 0 ditulis 9.</p>
+    <p><strong>Digital Root (DR)</strong> = jumlah digit sebuah bilangan yang diulang sampai satu digit. Contoh: 1.860 → 1+8+6+0 = 15 → 1+5 = <strong>6</strong>. Setara dengan sisa bagi 9 (mod 9), dengan catatan hasil 0 ditulis 9.</p>
     <div class="success-box"><strong>⭐ Aturan Emas:</strong> Jika Digital Root sisi kiri ≠ sisi kanan, nilai keduanya <strong>PASTI BEDA</strong> (opsi pasti salah → coret!). Sebaliknya DR sama <em>belum tentu</em> nilai sama (48 & 39 sama-sama DR 3) — jadi DR hanya alat eliminasi cepat, bukan pembukti.</div>
     <h3>Kode Warna Digit (dipakai di lembar & pembahasan aplikasi):</h3>
     <table>
@@ -432,6 +433,52 @@ Kedua pola konsisten → jawaban 12 ✓</div>
       <a href="digital-root-modulo9-tiu.html"><strong>Buka "Digital Root & Modulo 9"</strong></a>
     </div>
     <div class="warning-box"><strong>⚠ Batasan:</strong> Digital Root hanya berlaku untuk soal <em>hitungan</em> (numerik). Soal verbal (silogisme, induktif, analitis) dan figural (serial, analogi, matriks) tidak punya identitas aritmetika untuk diuji — gunakan strategi sub-tes masing-masing. DR juga tak cukup sendiri: opsi dengan DR sama tetap harus dihitung/ dicek nilainya.</div>
+  </div>
+
+  <!-- 8c. HAFALAN RUMUS TIU -->
+  <div class="section" id="hafalan-rumus">
+    <h2>🧮 8c. Hafalan Rumus TIU — Berpapasan, Menyusul, Pekerjaan, Kecepatan Rata-Rata</h2>
+    <p>Untuk menghafal rumus, tersedia <strong>27 soal duplikat</strong> di bank <strong>TIU → Soal Cerita</strong> yang pilihan gandanya berupa <strong>rumus</strong> (bukan jawaban angka). Bisa juga dilatih khusus lewat menu <strong>🧮 Hafalan Rumus TIU</strong> di halaman utama (27 soal diacak).</p>
+    <h3>A. Berpapasan — berlawanan arah → kecepatan DIJUMLAH</h3>
+    <table>
+      <tr><th>Situasi</th><th>Rumus</th><th>Contoh Cepat</th></tr>
+      <tr><td>Berangkat bersamaan</td><td><strong>t = s ÷ (v₁ + v₂)</strong></td><td>150 km; 40 &amp; 60 km/jam → 150 ÷ 100 = 1,5 jam</td></tr>
+      <tr><td>Berangkat beda jam (B belakangan)</td><td><strong>t = (s − v₁ × Δt) ÷ (v₁ + v₂)</strong></td><td>290 km; A 60 (07.30), B 70 (08.00) → (290 − 30) ÷ 130 = 2 jam</td></tr>
+      <tr><td>Jarak dari kota A <small>(berangkat lebih awal)</small></td><td><strong>d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂)</strong></td><td>188 km; A 72 (08.15), B 80 (08.45) → 72 × 228 ÷ 152 = 108 km</td></tr>
+      <tr><td>Jarak dari kota B <small>(berangkat belakangan)</small></td><td><strong>d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂)</strong></td><td>316 km; A 48 (06.15), B 72 (06.35) → 72 × 300 ÷ 120 = 180 km</td></tr>
+      <tr><td>A berhenti r sebelum bertemu</td><td><strong>t = [s − v₁ × (Δt − r)] ÷ (v₁ + v₂)</strong></td><td>204 km; A 48 berhenti 30 mnt, B 72 → [204 − 48×0,5] ÷ 120 = 1,5 jam</td></tr>
+      <tr><td>Kecepatan A berubah <small>(snapshot)</small></td><td><strong>sisa = s − v₁ × t₁</strong></td><td>315 km; A 90 selama 30 mnt → 315 − 45 = 270 km; lanjut 270 ÷ (75 + 60) = 2 jam</td></tr>
+    </table>
+    <h3>B. Menyusul — searah → kecepatan DIKURANG</h3>
+    <table>
+      <tr><th>Situasi</th><th>Rumus</th><th>Contoh Cepat</th></tr>
+      <tr><td>Waktu menyusul <small>(sejak B berangkat)</small></td><td><strong>t = (v₁ × Δt) ÷ (v₂ − v₁)</strong></td><td>Δt 1 jam; A 40, B 55 → 40 ÷ 15 = 2 jam 40 menit</td></tr>
+      <tr><td>Jam menyusul</td><td><strong>t_B = t₀ + (v₁ × Δt) ÷ (v₂ − v₁)</strong></td><td>B berangkat 10.30; A 60, B 75, Δt 1 → 10.30 + 60 ÷ 15 = 14.30</td></tr>
+      <tr><td>Jarak titik susul dari titik awal</td><td><strong>d = v₂ × (v₁ × Δt) ÷ (v₂ − v₁)</strong></td><td>A 60, B 75, Δt 1 → 75 × 60 ÷ 15 = 300 km</td></tr>
+      <tr><td>Yang dikejar berhenti r</td><td><strong>t = [v₁ × (Δt − r)] ÷ (v₂ − v₁)</strong></td><td>Δt 45 mnt, r 15 mnt; A 60, B 75 → 60 × 0,5 ÷ 15 = 2 jam</td></tr>
+      <tr><td>Kecepatan A turun jadi v₁'</td><td><strong>t = (v₁ × t₁) ÷ (v₂ − v₁')</strong></td><td>A 70 selama 1 jam lalu 50; B 70 → 70 × 1 ÷ 20 = 3,5 jam</td></tr>
+    </table>
+    <h3>C. Pekerjaan Selesai &amp; Isi–Kuras</h3>
+    <table>
+      <tr><th>Situasi</th><th>Rumus</th><th>Contoh Cepat</th></tr>
+      <tr><td>Dua pekerja bersama</td><td><strong>t = (t_A × t_B) ÷ (t_A + t_B) = 1 ÷ (1/t_A + 1/t_B)</strong></td><td>A 6 hari, B 3 hari → (6 × 3) ÷ 9 = 2 hari</td></tr>
+      <tr><td>Laju kerja gabungan</td><td><strong>laju = 1/t_A + 1/t_B</strong></td><td>A 8 hari, B 10 hari → 1/8 + 1/10 = 9/40 pekerjaan/hari</td></tr>
+      <tr><td>Kerja berbalik nilai <small>(pekerja × waktu tetap)</small></td><td><strong>t₂ = (P₁ × t₁) ÷ P₂</strong></td><td>4 pekerja × 6 hari = 24 orang-hari → 8 pekerja: 24 ÷ 8 = 3 hari</td></tr>
+      <tr><td>Isi–kuras (waktu)</td><td><strong>t = (t_isi × t_kuras) ÷ (t_kuras − t_isi)</strong></td><td>Isi 6 jam, kuras 12 jam → (6 × 12) ÷ 6 = 12 jam</td></tr>
+      <tr><td>Isi–kuras (laju bersih)</td><td><strong>laju = 1/t_isi − 1/t_kuras</strong></td><td>1/6 − 1/12 = 1/12 bak/jam → penuh dalam 12 jam</td></tr>
+      <tr><td>Pekerjaan fraksi paket</td><td><strong>t = 1 ÷ ((1/a) ÷ hari_A + (1/b) ÷ hari_B)</strong></td><td>1/3 paket dalam 2 hari; 1/4 paket dalam 3 hari → 1 ÷ (1/6 + 1/12) = 4 hari</td></tr>
+    </table>
+    <h3>D. Kecepatan Rata-Rata &amp; Jarak–Kecepatan–Waktu</h3>
+    <table>
+      <tr><th>Situasi</th><th>Rumus</th><th>Contoh Cepat</th></tr>
+      <tr><td>Pergi-pulang, jarak sama <small>(rata-rata harmonis)</small></td><td><strong>v_rata = 2 × v₁ × v₂ ÷ (v₁ + v₂)</strong></td><td>60 &amp; 40 km/jam → 2 × 60 × 40 ÷ 100 = 48 km/jam</td></tr>
+      <tr><td>Definisi umum</td><td><strong>v_rata = total jarak ÷ total waktu = (2 × s) ÷ (s/v₁ + s/v₂)</strong></td><td>s = jarak satu arah; pergi v₁, pulang v₂</td></tr>
+      <tr><td>Rata-rata hitung <small>(v₁ + v₂) ÷ 2</small></td><td>sah hanya jika <strong>waktu</strong> kedua perjalanan sama</td><td>jarak sama → WAJIB harmonis, bukan (v₁ + v₂) ÷ 2</td></tr>
+      <tr><td>Jarak</td><td><strong>s = v × t</strong></td><td>70 km/jam × 2 jam = 140 km</td></tr>
+      <tr><td>Kecepatan</td><td><strong>v = s ÷ t</strong></td><td>140 km ÷ 2 jam = 70 km/jam</td></tr>
+    </table>
+    <div class="info-box"><strong>🧮 Cara latih:</strong> Menu utama → <strong>🧮 Hafalan Rumus TIU</strong> (27 soal diacak, opsi A–E berupa rumus). Semua soal juga ikut di bank <strong>TIU → Soal Cerita</strong>.</div>
+    <div class="warning-box"><strong>⚠ Jebakan paling sering:</strong> (a) berpapasan → kecepatan DIJUMLAH; menyusul → kecepatan DIKURANG; (b) Δt dipakai untuk jarak duluan v × Δt, dan waktu berhenti r MENGURANGI Δt; (c) pekerjaan bersama → jumlahkan laju 1/t lalu balik, jangan jumlahkan hari; (d) jarak sama → harmonis 2·v₁·v₂ ÷ (v₁ + v₂); waktu sama → rata-rata hitung (v₁ + v₂) ÷ 2.</div>
   </div>
 
   <!-- 9. FIGURAL -->
