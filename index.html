@@ -1263,7 +1263,7 @@
         </div>
       </div>
       <div class="header-badges">
-        <div class="badge">🎯 2457 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
+        <div class="badge">🎯 2478 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
         <div class="badge" id="headerCountdown">⏳ Hitung mundur SKD…</div>
       </div>
     </div>
@@ -1278,9 +1278,9 @@
         <p>Pilih kategori soal yang ingin dilatih. Setiap kategori mencakup semua poin kisi-kisi resmi 2026.</p>
       </div>
       <div class="menu-facts" aria-label="Ringkasan bank soal">
-        <div class="menu-fact"><strong>2.457</strong><span>total soal</span></div>
+        <div class="menu-fact"><strong>2.478</strong><span>total soal</span></div>
         <div class="menu-fact"><strong>924</strong><span>TWK</span></div>
-        <div class="menu-fact"><strong>955</strong><span>TIU</span></div>
+        <div class="menu-fact"><strong>976</strong><span>TIU</span></div>
         <div class="menu-fact"><strong>378</strong><span>TKP</span></div>
         <div class="menu-fact"><strong>200</strong><span>SKB</span></div>
       </div>
@@ -1333,15 +1333,15 @@
           <div class="menu-body">
             <h3>TIU</h3>
             <p>Tes Intelegensia Umum</p>
-            <div class="stat">10 sub-kategori | 955 soal | Max 4775 poin</div>
+            <div class="stat">10 sub-kategori | 976 soal | Max 4880 poin</div>
           </div>
         </div>
         <div class="menu-item" onclick="startFormulaDrill()" role="button" tabindex="0">
           <div class="icon" aria-hidden="true">🧮</div>
           <div class="menu-body">
             <h3>Hafalan Rumus TIU</h3>
-            <p>40 soal: pilih rumus yang tepat — berpapasan, menyusul, pukul berapa, pekerjaan &amp; proyek terhenti, kecepatan rata-rata</p>
-            <div class="stat">TIU · Soal Cerita | 40 soal | opsi berupa rumus</div>
+            <p>61 soal: pilih rumus yang tepat — berpapasan, menyusul, pukul berapa, pekerjaan &amp; proyek terhenti, kecepatan, campuran harga, persen, diskon, untung-rugi, usia, isi-kuras</p>
+            <div class="stat">TIU · Soal Cerita | 61 soal | opsi berupa rumus</div>
           </div>
         </div>
         <div class="menu-item cat-tkp" onclick="showSubCategories('TKP')" role="button" tabindex="0">
@@ -1365,7 +1365,7 @@
           <div class="menu-body">
             <h3 id="rollingMenuTitle">CAT Rolling 21 Putaran</h3>
             <p>Mudah → sulit, utamakan soal yang belum keluar</p>
-            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.257 soal</div>
+            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.278 soal</div>
           </div>
         </div>
         <div class="menu-item" onclick="startSKBSim()" role="button" tabindex="0">
@@ -31185,8 +31185,8 @@ const questionBank = {
       explanation: "Kunci D. Topik Untung–Rugi (Mencari Harga Beli). Langkah: Rugi 10% berarti harga jual = 90% dari harga beli. Maka 90% × harga beli = 90.000 → harga beli = 90.000 ÷ 0,9 = Rp100.000. Rumus Rugi: harga beli = harga jual ÷ (100% − %rugi). Jebakan: Mengalikan 90.000 × 0,9 = 81.000 itu salah — persentase dihitung dari harga BELI (yang belum diketahui), maka harga jual harus DIVIDI pengali! Tips: Rugi 10% → pengali 90%; untung 25% → pengali 125%.",
       difficulty: "menengah"
     },
-    // === HAFALAN RUMUS TIU (40 soal duplikat, opsi berupa rumus — 2026-12-30) ===
-    // Berpapasan (8) · Menyusul (6) · Pekerjaan Selesai (8) · Kecepatan Rata-Rata (5) · Pukul Berpapasan (7) · Pukul Menyusul (4) · Proyek Terhenti (2)
+    // === HAFALAN RUMUS TIU (61 soal duplikat, opsi berupa rumus — 2026-12-30) ===
+    // Berpapasan (8) · Menyusul (6) · Pekerjaan Selesai (8) · Kecepatan Rata-Rata (5) · Pukul Berpapasan (7) · Pukul Menyusul (4) · Proyek Terhenti (2) · Campuran Harga (4) · Persen Naik–Turun (4) · Diskon Bertingkat (4) · Untung–Rugi (4) · Soal Usia (3) · Isi–Kuras (2)
     {
       category: "TIU",
       subCategory: "Soal Cerita",
@@ -31826,6 +31826,343 @@ const questionBank = {
       correct: 2,
       explanation: "Kunci C. Topik Proyek Terhenti (Total Pekerja Baru). Langkah: Ambil contoh T = 24 hari, P = 15 pekerja, h_kerja = 8 hari, h_berhenti = 4 hari. Sisa hari = 24 − 8 − 4 = 12 hari. Beban kerja yang BELUM dikerjakan = P × (T − h_kerja) = 15 × 16 = 240 orang-hari. Total pekerja yang diperlukan untuk sisa pekerjaan = 240 ÷ sisa_hari = 240 ÷ 12 = 20 pekerja. Ini sama dengan P + tambahan = 15 + (15 × 4 ÷ 12) = 15 + 5 = 20. Rumus Total Pekerja Baru Proyek Terhenti: P' = P × (T − h_kerja) ÷ sisa_hari = P + (P × h_berhenti) ÷ sisa_hari. Jebakan: Opsi A hanya menghitung tambahan (5 pekerja), lupa menambahkan P; opsi B memakai T − h_berhenti (20) sehingga hasilnya salah; opsi E memakai penyebut T − h_kerja (16) sehingga tambahannya kurang (3,75 pekerja); opsi D membalik pembagian! Tips: Beban yang belum dikerjakan = P × (T − h_kerja); bagi dengan sisa_hari untuk mendapat total pekerja baru; pastikan P' > P.",
       difficulty: "sulit",
+      formulaDrill: true
+    },
+    // --- Formula lanjutan (21): campuran harga (4) · persen naik-turun (4) · diskon bertingkat (4) · untung-rugi (4) · soal usia (3) · isi-kuras (2) — 2026-12-30 ---
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Permen seharga Rp8.000/kg sebanyak 3 kg dicampur dengan permen seharga Rp6.000/kg sebanyak 2 kg. Jika m₁, m₂ = massa masing-masing permen (kg), h₁, h₂ = harga per kg masing-masing, dan H = harga rata-rata per kg campuran, rumus yang benar adalah ...",
+      options: [
+        "A. H = (h₁ + h₂) ÷ 2",
+        "B. H = (m₁ × h₁ + m₂ × h₂) ÷ (m₁ + m₂)",
+        "C. H = (m₁ × h₁ + m₂ × h₂) ÷ (m₁ × m₂)",
+        "D. H = (m₁ + m₂) × (h₁ + h₂)",
+        "E. H = (m₁ × h₂ + m₂ × h₁) ÷ (m₁ + m₂)"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Campuran Harga (Rata-Rata Tertimbang). Langkah: Total biaya = m₁ × h₁ + m₂ × h₂ = 3 × 8.000 + 2 × 6.000 = 24.000 + 12.000 = Rp36.000. Total massa = m₁ + m₂ = 3 + 2 = 5 kg. Harga rata-rata = 36.000 ÷ 5 = Rp7.200 per kg. Rumus Campuran Harga (Rata-Rata Tertimbang): H = (m₁ × h₁ + m₂ × h₂) ÷ (m₁ + m₂). Jebakan: Opsi A menjumlah lalu membagi dua (Rp7.000) — rata-rata biasa itu hanya benar bila massa kedua jenis SAMA; di sini 3 kg vs 2 kg! Opsi E menukar h₁ dan h₂ sehingga harga yang lebih murah justru dikali massa lebih besar. Tips: Kalikan tiap harga dengan massanya (total nilai), jumlahkan, baru bagi total massa — bukan menjumlah harga lalu dibagi dua.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang penjual membuat campuran dari tiga jenis kopi: kopi A 2 kg (Rp30.000/kg), kopi B 3 kg (Rp24.000/kg), dan kopi C 5 kg (Rp18.000/kg). Jika m₁, m₂, m₃ = massa tiap jenis, h₁, h₂, h₃ = harga per kg, dan H = harga rata-rata per kg campuran, rumus H adalah ...",
+      options: [
+        "A. H = (h₁ + h₂ + h₃) ÷ 3",
+        "B. H = (m₁ + m₂ + m₃) × (h₁ + h₂ + h₃)",
+        "C. H = (m₁ × h₁ + m₂ × h₂ + m₃ × h₃) ÷ 3",
+        "D. H = (m₁ × h₁ + m₂ × h₂ + m₃ × h₃) ÷ (m₁ × m₂ × m₃)",
+        "E. H = (m₁ × h₁ + m₂ × h₂ + m₃ × h₃) ÷ (m₁ + m₂ + m₃)"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Campuran Harga (Tiga Komponen). Langkah: Nilai kopi A = 2 × 30.000 = Rp60.000; kopi B = 3 × 24.000 = Rp72.000; kopi C = 5 × 18.000 = Rp90.000. Total nilai = 60.000 + 72.000 + 90.000 = Rp222.000; total massa = 2 + 3 + 5 = 10 kg. Harga rata-rata = 222.000 ÷ 10 = Rp22.200 per kg. Rumus Campuran Harga (Tiga Komponen): H = (m₁ × h₁ + m₂ × h₂ + m₃ × h₃) ÷ (m₁ + m₂ + m₃). Jebakan: Opsi A menjumlah ketiga harga lalu dibagi 3 (Rp24.000) — rata-rata biasa yang mengabaikan massa tiap jenis! Opsi C membagi total nilai dengan 3 (banyak jenis), bukan dengan total massa 10 kg. Tips: Untuk berapa pun jenis barang, polanya sama: jumlahkan (massa × harga) semua jenis, lalu bagi dengan jumlah seluruh massa.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Permen seharga Rp8.000/kg sebanyak 3 kg dicampur dengan permen jenis lain sebanyak 2 kg. Jika harga rata-rata campuran Rp7.200/kg, m₁, m₂ = massa masing-masing, h₁ = harga jenis pertama, dan H = harga rata-rata campuran, rumus mencari h₂ (harga per kg jenis kedua) adalah ...",
+      options: [
+        "A. h₂ = [(m₁ + m₂) × H − m₁ × h₁] ÷ m₁",
+        "B. h₂ = [m₁ × h₁ − (m₁ + m₂) × H] ÷ m₂",
+        "C. h₂ = [(m₁ + m₂) × H + m₁ × h₁] ÷ m₂",
+        "D. h₂ = [(m₁ + m₂) × H − m₁ × h₁] ÷ m₂",
+        "E. h₂ = (m₁ + m₂) × H ÷ m₂"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Campuran Harga (Mencari Harga Jenis Kedua). Langkah: Total nilai campuran = (m₁ + m₂) × H = (3 + 2) × 7.200 = Rp36.000. Nilai permen pertama = m₁ × h₁ = 3 × 8.000 = Rp24.000. Sisa nilai untuk permen kedua = 36.000 − 24.000 = Rp12.000, lalu dibagi massanya 2 kg → h₂ = 12.000 ÷ 2 = Rp6.000/kg. Rumus Campuran Harga (Cari Harga Kedua): h₂ = [(m₁ + m₂) × H − m₁ × h₁] ÷ m₂. Jebakan: Opsi C menjumlahkan nilai (padahal nilai jenis pertama harus DIKURANGI dari total); opsi A membagi dengan m₁ (3 kg) alih-alih m₂ (2 kg); opsi B membalik pengurangan sehingga hasilnya negatif. Tips: Total nilai campuran selalu (m₁ + m₂) × H; kurangi nilai yang sudah diketahui, sisanya milik jenis yang dicari.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Beras jenis A seharga Rp8.000/kg dan beras jenis B seharga Rp6.000/kg. Jika kedua jenis dicampur dengan massa yang SAMA BANYAK (m₁ = m₂), harga rata-rata per kg campuran dirumuskan dengan ...",
+      options: [
+        "A. H = (h₁ + h₂) ÷ 2",
+        "B. H = (h₁ × h₂) ÷ 2",
+        "C. H = 2 × (h₁ + h₂)",
+        "D. H = (h₁ + h₂) ÷ (h₁ × h₂)",
+        "E. H = (h₁ × h₂) ÷ (h₁ + h₂)"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Campuran Harga (Massa Sama). Langkah: Karena m₁ = m₂ = m, rumus umum menjadi H = (m × h₁ + m × h₂) ÷ (m + m) = m(h₁ + h₂) ÷ 2m = (h₁ + h₂) ÷ 2. Hasilnya = (8.000 + 6.000) ÷ 2 = Rp7.000/kg. Rumus Campuran Harga (Massa Sama): H = (h₁ + h₂) ÷ 2. Jebakan: Opsi E adalah rata-rata harmonis (untuk kecepatan dengan jarak sama), bukan untuk campuran bermassa sama; opsi B mengalikan lalu membagi 2 sehingga hasilnya jutaan rupiah. Tips: Massa sama → cukup rata-rata biasa (h₁ + h₂) ÷ 2; massa beda → wajib rata-rata tertimbang.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Harga sebuah barang Rp500.000 naik 20%, lalu turun 20% dari harga setelah kenaikan. Jika H₀ = harga awal, p₁ = persentase kenaikan (%), p₂ = persentase penurunan (%), dan H_akhir = harga akhir, rumus H_akhir adalah ...",
+      options: [
+        "A. H_akhir = H₀ × [(100 + p₁ − p₂) ÷ 100]",
+        "B. H_akhir = H₀ × [(100 + p₁) ÷ 100] × [(100 + p₂) ÷ 100]",
+        "C. H_akhir = H₀ × [(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100]",
+        "D. H_akhir = H₀ × [(100 − p₁) ÷ 100] × [(100 − p₂) ÷ 100]",
+        "E. H_akhir = H₀ × [(100 + p₁) ÷ 100] ÷ [(100 − p₂) ÷ 100]"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Persen Naik lalu Turun (Harga Akhir). Langkah: Setelah naik 20%: H₀ × (100 + 20) ÷ 100 = 500.000 × 1,2 = Rp600.000. Setelah turun 20% dari Rp600.000: 600.000 × (100 − 20) ÷ 100 = 600.000 × 0,8 = Rp480.000. Perhatikan: naik 20% lalu turun 20% TIDAK kembali ke Rp500.000! Rumus Persen Naik lalu Turun (Harga Akhir): H_akhir = H₀ × [(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100]. Jebakan: Opsi A menganggap kenaikan dan penurunan saling menghapus (20% − 20% = 0 → Rp500.000) — padahal persentase turun dihitung dari harga yang SUDAH naik! Opsi D mengurangkan kedua persen sehingga hasilnya Rp320.000. Tips: Kenaikan dan penurunan berurutan selalu dikalikan sebagai faktor, bukan dijumlahkan atau dikurangkan.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Harga sebuah barang Rp500.000 naik 20%, lalu turun 10% dari harga setelah kenaikan. Jika H₀ = harga awal, p₁ = persentase kenaikan (%), p₂ = persentase penurunan (%), dan Δ% = persentase perubahan total dari harga awal, rumus Δ% adalah ...",
+      options: [
+        "A. Δ% = ([(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100] − 1) × 100",
+        "B. Δ% = ([(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100]) × 100",
+        "C. Δ% = p₁ − p₂",
+        "D. Δ% = ([(100 + p₁) ÷ 100] + [(100 − p₂) ÷ 100] − 1) × 100",
+        "E. Δ% = (1 − [(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100]) × 100"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Persen Naik lalu Turun (Perubahan Total). Langkah: Faktor kenaikan = (100 + 20) ÷ 100 = 1,2; faktor penurunan = (100 − 10) ÷ 100 = 0,9. Faktor total = 1,2 × 0,9 = 1,08, artinya harga akhir = 108% dari harga awal. Perubahan total = (1,08 − 1) × 100 = +8% (500.000 → 540.000). Rumus Persen Naik lalu Turun (Perubahan Total): Δ% = ([(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100] − 1) × 100. Jebakan: Opsi C menjawab 20% − 10% = 10% — salah karena penurunan 10% dihitung dari harga yang sudah naik, bukan dari harga awal! Opsi B lupa mengurangkan 1 sehingga menghasilkan 108, bukan 8. Tips: Kalikan faktornya dulu, baru kurangi 1 dan kalikan 100 untuk membaca persentase perubahan.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Setelah naik 20% lalu turun 10%, harga sebuah barang menjadi Rp540.000. Jika H₀ = harga awal, p₁ = persentase kenaikan (%), p₂ = persentase penurunan (%), dan H_akhir = harga akhir, rumus mencari H₀ adalah ...",
+      options: [
+        "A. H₀ = H_akhir × [(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100]",
+        "B. H₀ = H_akhir ÷ [(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100]",
+        "C. H₀ = H_akhir × [(100 + p₁) ÷ 100] ÷ [(100 − p₂) ÷ 100]",
+        "D. H₀ = H_akhir × [(100 − p₁) ÷ 100] × [(100 + p₂) ÷ 100]",
+        "E. H₀ = H_akhir ÷ ([(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100])"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Persen Naik lalu Turun (Mencari Harga Awal). Langkah: Faktor kenaikan = (100 + 20) ÷ 100 = 1,2; faktor penurunan = (100 − 10) ÷ 100 = 0,9. Faktor total = 1,2 × 0,9 = 1,08, sehingga H_akhir = 1,08 × H₀. Maka H₀ = 540.000 ÷ 1,08 = Rp500.000. Rumus Persen Naik lalu Turun (Cari Harga Awal): H₀ = H_akhir ÷ ([(100 + p₁) ÷ 100] × [(100 − p₂) ÷ 100]). Jebakan: Opsi A MENGALIKAN harga akhir dengan faktor (540.000 × 1,08 = 583.200) — padahal harga awal pasti lebih kecil dari harga akhir yang sudah naik 8%! Opsi B hanya membagi faktor pertama lalu mengalikan faktor kedua (405.000). Tips: Jika harga akhir diketahui, balik operasinya: BAGI dengan hasil kali kedua faktor.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Harga sebuah barang naik 25%. Agar harga kembali sama dengan harga awal, berapa persen harga setelah kenaikan itu harus diturunkan? Jika p₁ = persentase kenaikan (%) dan p₂ = persentase penurunan yang diperlukan (%), rumus p₂ adalah ...",
+      options: [
+        "A. p₂ = p₁",
+        "B. p₂ = [p₁ ÷ (100 + p₁)] × 100",
+        "C. p₂ = [p₁ ÷ (100 − p₁)] × 100",
+        "D. p₂ = [(100 − p₁) ÷ 100] × 100",
+        "E. p₂ = [100 ÷ (100 + p₁)] × 100"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Persen Naik lalu Turun (Turun agar Kembali). Langkah: Misalkan harga awal Rp100. Setelah naik 25% menjadi Rp125. Agar kembali ke Rp100, harga Rp125 harus diturunkan Rp25, yaitu 25 ÷ 125 = 0,2 = 20%. Jadi p₂ = [p₁ ÷ (100 + p₁)] × 100 = [25 ÷ 125] × 100 = 20%. Rumus Persen Naik lalu Turun (Turun agar Kembali): p₂ = [p₁ ÷ (100 + p₁)] × 100. Jebakan: Opsi A menjawab 25% — padahal turun 25% dari 125 adalah 31,25 sehingga harga menjadi 93,75 (tidak kembali ke 100)! Naik p% tidak dibalik oleh turun p%, melainkan oleh turun p ÷ (100 + p) × 100%. Tips: Uji dengan harga 100: naik 25% → 125, lalu 125 × (1 − 0,20) = 100. Ingat, persentase turun dihitung dari harga yang LEBIH BESAR.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Harga sebuah laptop Rp8.000.000 mendapat diskon 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Jika H₀ = harga awal, d₁, d₂ = persentase diskon pertama dan kedua (%), dan H_akhir = harga akhir, rumus H_akhir adalah ...",
+      options: [
+        "A. H_akhir = H₀ × [(100 − d₁ − d₂) ÷ 100]",
+        "B. H_akhir = H₀ × [(100 − d₁) ÷ 100] × [(100 + d₂) ÷ 100]",
+        "C. H_akhir = H₀ × [100 ÷ ((100 − d₁) × (100 − d₂))]",
+        "D. H_akhir = H₀ × [(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100]",
+        "E. H_akhir = H₀ × [(100 − d₁) ÷ 100] ÷ [(100 − d₂) ÷ 100]"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Diskon Bertingkat (Dua Diskon Berurutan). Langkah: Diskon pertama 20% → harga menjadi 8.000.000 × (100 − 20) ÷ 100 = 8.000.000 × 0,8 = Rp6.400.000. Diskon kedua 10% dihitung dari Rp6.400.000 → 6.400.000 × (100 − 10) ÷ 100 = 6.400.000 × 0,9 = Rp5.760.000. Rumus Diskon Bertingkat (Dua Diskon): H_akhir = H₀ × [(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100]. Jebakan: Opsi A menjumlahkan diskon menjadi 30% (8.000.000 × 0,7 = Rp5.600.000) — padahal diskon kedua dihitung dari harga yang SUDAH didiskon, bukan dari harga awal! Tips: Diskon bertingkat tidak pernah sama dengan jumlah persen diskonnya; kalikan faktor sisanya satu per satu.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Harga sebuah barang mendapat diskon 20%, kemudian diskon 10% lagi dari harga setelah diskon pertama. Jika d₁, d₂ = persentase kedua diskon (%) dan D_total = persentase diskon total (setara satu diskon tunggal, dalam %), rumus D_total adalah ...",
+      options: [
+        "A. D_total = d₁ + d₂",
+        "B. D_total = [1 − ((100 − d₁) ÷ 100) × ((100 − d₂) ÷ 100)] × 100",
+        "C. D_total = [((100 − d₁) ÷ 100) × ((100 − d₂) ÷ 100)] × 100",
+        "D. D_total = [1 − ((100 + d₁) ÷ 100) × ((100 − d₂) ÷ 100)] × 100",
+        "E. D_total = [1 − ((100 − d₁) ÷ 100) − ((100 − d₂) ÷ 100)] × 100"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Diskon Bertingkat (Diskon Tunggal Setara). Langkah: Faktor bayar setelah diskon pertama = (100 − 20) ÷ 100 = 0,8; setelah diskon kedua = (100 − 10) ÷ 100 = 0,9. Faktor bayar total = 0,8 × 0,9 = 0,72, artinya pembeli membayar 72% dari harga awal. Maka diskon total = 100% − 72% = 28%. Rumus Diskon Bertingkat (Diskon Tunggal Setara): D_total = [1 − ((100 − d₁) ÷ 100) × ((100 − d₂) ÷ 100)] × 100. Jebakan: Opsi A menjawab 20% + 10% = 30% — padahal diskon bertingkat selalu LEBIH KECIL dari jumlah kedua persennya! Opsi C menghasilkan 72 (persen yang dibayar, bukan persen diskon). Tips: Kalikan faktor bayar, kurangi dari 1 (atau 100%), itulah diskon totalnya.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Harga sebuah barang Rp400.000 mendapat diskon berturut-turut 20%, 10%, dan 5% (setiap diskon dihitung dari harga setelah diskon sebelumnya). Jika H₀ = harga awal, d₁, d₂, d₃ = persentase ketiga diskon (%), dan H_akhir = harga akhir, rumus H_akhir adalah ...",
+      options: [
+        "A. H_akhir = H₀ × [(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100] × [(100 − d₃) ÷ 100]",
+        "B. H_akhir = H₀ × [(100 − d₁ − d₂ − d₃) ÷ 100]",
+        "C. H_akhir = H₀ × [(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100] ÷ [(100 − d₃) ÷ 100]",
+        "D. H_akhir = H₀ × [(100 − d₁) ÷ 100] + [(100 − d₂) ÷ 100] + [(100 − d₃) ÷ 100]",
+        "E. H_akhir = H₀ × [(100 + d₁) ÷ 100] × [(100 − d₂) ÷ 100] × [(100 − d₃) ÷ 100]"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Diskon Bertingkat (Tiga Diskon Berurutan). Langkah: Diskon 1 (20%) → 400.000 × 0,8 = Rp320.000. Diskon 2 (10%) → 320.000 × 0,9 = Rp288.000. Diskon 3 (5%) → 288.000 × 0,95 = Rp273.600. Rumus Diskon Bertingkat (Tiga Diskon): H_akhir = H₀ × [(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100] × [(100 − d₃) ÷ 100]. Jebakan: Opsi B menjumlahkan diskon 20% + 10% + 5% = 35% → Rp260.000, padahal diskon bertingkat selalu lebih kecil dari jumlahnya! Opsi E menambahkan d₁ alih-alih mengurangkannya. Tips: Setiap diskon hanya mengalikan faktor sisa (100 − d) ÷ 100; tidak ada penjumlahan persen.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Harga sebuah barang setelah diskon 20% lalu diskon 10% lagi adalah Rp288.000. Jika H₀ = harga awal, d₁, d₂ = persentase kedua diskon (%), dan H_akhir = harga akhir, rumus mencari H₀ adalah ...",
+      options: [
+        "A. H₀ = H_akhir × [(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100]",
+        "B. H₀ = H_akhir × [(100 + d₁) ÷ 100] × [(100 + d₂) ÷ 100]",
+        "C. H₀ = H_akhir ÷ ([(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100])",
+        "D. H₀ = H_akhir ÷ [(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100]",
+        "E. H₀ = H_akhir ÷ [(100 − d₁ − d₂) ÷ 100]"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Diskon Bertingkat (Mencari Harga Awal). Langkah: Faktor bayar = [(100 − 20) ÷ 100] × [(100 − 10) ÷ 100] = 0,8 × 0,9 = 0,72. Artinya H_akhir = 0,72 × H₀, sehingga H₀ = 288.000 ÷ 0,72 = Rp400.000. Rumus Diskon Bertingkat (Cari Harga Awal): H₀ = H_akhir ÷ ([(100 − d₁) ÷ 100] × [(100 − d₂) ÷ 100]). Jebakan: Opsi A mengalikan harga akhir dengan 0,72 (207.360) — padahal harga awal harus lebih besar dari harga akhir karena sudah didiskon 28%! Opsi E membagi dengan 0,7 (menganggap diskon 20% + 10% = 30%). Tips: Jika harga setelah diskon diketahui, balik dengan MEMBAGI hasil kali faktor sisa.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah koperasi membeli 40 dus buku seharga total Rp4.000.000. Seluruhnya terjual dengan total Rp4.650.000. Jika HB = harga beli total, HJ = harga jual total, dan pu = persentase untung total (%), rumus pu adalah ...",
+      options: [
+        "A. pu = (HJ − HB) ÷ HJ × 100",
+        "B. pu = HB ÷ (HJ − HB) × 100",
+        "C. pu = (HJ + HB) ÷ HB × 100",
+        "D. pu = (HJ − HB) ÷ (HB + HJ) × 100",
+        "E. pu = (HJ − HB) ÷ HB × 100"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Untung–Rugi (Persentase Untung Total). Langkah: Untung total = HJ − HB = 4.650.000 − 4.000.000 = Rp650.000. Persentase untung dihitung dari harga BELI (modal): 650.000 ÷ 4.000.000 = 0,1625 = 16,25%. Rumus Untung Total: pu = (HJ − HB) ÷ HB × 100. Jebakan: Opsi A membagi untung dengan harga JUAL (650.000 ÷ 4.650.000 ≈ 14%) — padahal persentase untung/rugi selalu dihitung dari harga BELI (modal)! Opsi C menjumlahkan harga jual dan beli. Tips: Ingat jangkar persentase: untung/rugi = selisih ÷ harga beli × 100%.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah koperasi membeli 50 paket sembako. Sebanyak 40 paket dijual dengan untung 20%, sedangkan 10 paket sisanya dijual dengan rugi 10%. Jika m₁, m₂ = banyak paket masing-masing kelompok, p₁ = persentase untung kelompok pertama (%), p₂ = persentase rugi kelompok kedua (%), dan pu = persentase untung total (%), rumus pu adalah ...",
+      options: [
+        "A. pu = (p₁ − p₂) ÷ 2",
+        "B. pu = (m₁ × p₁ + m₂ × p₂) ÷ (m₁ + m₂)",
+        "C. pu = (m₁ × p₁ − m₂ × p₂) ÷ (m₁ × m₂)",
+        "D. pu = (m₁ × p₁ − m₂ × p₂) ÷ (m₁ + m₂)",
+        "E. pu = m₁ × p₁ − m₂ × p₂"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Untung–Rugi (Rata-Rata Tertimbang Persen). Langkah: Kelompok untung: 40 × 20% = +800. Kelompok rugi: 10 × 10% = −100 (rugi bertanda NEGATIF). Total tertimbang = 800 − 100 = 700; bagi total paket 40 + 10 = 50 → 700 ÷ 50 = +14%. Rumus Untung–Rugi Campuran (Rata-Rata Tertimbang): pu = (m₁ × p₁ − m₂ × p₂) ÷ (m₁ + m₂). Jebakan: Opsi B menjumlahkan 800 + 100 = 900 → 18% — lupa bahwa kelompok kedua RUGI sehingga harus dikurangi! Opsi E lupa membagi dengan total paket (700%). Tips: Beri tanda + untuk untung dan − untuk rugi, kalikan dengan jumlah barang, jumlahkan, lalu bagi total barang.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang pedagang menjual sebuah barang seharga Rp125.000 dan memperoleh untung 25%. Jika HJ = harga jual, HB = harga beli, dan u = persentase untung (%), rumus mencari HB adalah ...",
+      options: [
+        "A. HB = HJ × (1 + u ÷ 100)",
+        "B. HB = HJ × (1 − u ÷ 100)",
+        "C. HB = HJ ÷ (1 + u ÷ 100)",
+        "D. HB = HJ ÷ (1 − u ÷ 100)",
+        "E. HB = HJ × u ÷ 100"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Untung–Rugi (Mencari Harga Beli jika Untung). Langkah: Untung 25% berarti harga jual = 125% dari harga beli, sehingga HB = 125.000 ÷ 1,25 = Rp100.000. Periksa: untung = 125.000 − 100.000 = 25.000 = 25% × 100.000. Rumus Cari Harga Beli (Untung): HB = HJ ÷ (1 + u ÷ 100). Jebakan: Opsi A mengalikan 125.000 × 1,25 = 156.250 — padahal harga beli harus LEBIH KECIL dari harga jual (karena pedagang untung)! Opsi D membagi dengan 0,75 (rumus untuk RUGI, bukan untung). Tips: Untung → pembagi (1 + u/100) atau (100 + u)/100; rugi → pembagi (1 − r/100) atau (100 − r)/100.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Seorang pedagang menjual sepasang sepatu seharga Rp90.000 dan mengalami kerugian 10%. Jika HJ = harga jual, HB = harga beli, dan r = persentase rugi (%), rumus mencari HB adalah ...",
+      options: [
+        "A. HB = HJ ÷ (1 − r ÷ 100)",
+        "B. HB = HJ × (1 − r ÷ 100)",
+        "C. HB = HJ × (1 + r ÷ 100)",
+        "D. HB = HJ ÷ (1 + r ÷ 100)",
+        "E. HB = HJ ÷ r × 100"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Untung–Rugi (Mencari Harga Beli jika Rugi). Langkah: Rugi 10% berarti harga jual = 90% dari harga beli, sehingga HB = 90.000 ÷ 0,9 = Rp100.000. Periksa: rugi = 100.000 − 90.000 = 10.000 = 10% × 100.000. Rumus Cari Harga Beli (Rugi): HB = HJ ÷ (1 − r ÷ 100). Jebakan: Opsi B mengalikan 90.000 × 0,9 = 81.000 — padahal persentase dihitung dari harga BELI yang belum diketahui, sehingga harga jual harus DIBAGI! Opsi C menjawab 99.000 (menganggap untung 10%). Tips: Rugi 10% → pengali 0,9 → HB = HJ ÷ 0,9; untung 25% → pengali 1,25 → HB = HJ ÷ 1,25.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Umur ayah sekarang 40 tahun dan umur anak 10 tahun. Berapa tahun lagi umur ayah tepat 2 kali umur anak? Jika A = umur ayah sekarang, B = umur anak sekarang, n = kelipatan rasio, dan t = tahun yang akan datang, rumus t adalah ...",
+      options: [
+        "A. t = A ÷ n − B",
+        "B. t = (A − B) ÷ (n − 1)",
+        "C. t = (A − n × B) ÷ (n − 1)",
+        "D. t = (n × B − A) ÷ (n − 1)",
+        "E. t = (A + B) ÷ (n + 1)"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Soal Usia (Berapa Tahun Lagi n Kali). Langkah: Selisih umur selalu tetap = A − B = 40 − 10 = 30 tahun. Saat umur ayah = 2 kali umur anak, selisih itu sama dengan (n − 1) kali umur anak → 1 kali umur anak = 30 tahun. Umur anak sekarang 10, jadi t = 30 − 10 = 20 tahun. Perhitungan: t = (A − n × B) ÷ (n − 1) = (40 − 2 × 10) ÷ (2 − 1) = 20. Rumus Usia (Berapa Tahun Lagi): t = (A − n × B) ÷ (n − 1). Jebakan: Opsi B menjawab 30 tahun — itu umur anak NANTI, bukan berapa tahun lagi! Opsi D adalah rumus untuk berapa tahun LALU (hasilnya negatif). Tips: Uji jawaban: 20 tahun lagi ayah 60 dan anak 30 → benar 2 kali.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Selisih umur ayah dan anak adalah 28 tahun. Tiga tahun lagi umur ayah tepat 3 kali umur anak. Jika S = selisih umur, k = kelipatan rasio, t = tahun yang akan datang, dan B = umur anak sekarang, rumus B adalah ...",
+      options: [
+        "A. B = S ÷ (k − 1) + t",
+        "B. B = S ÷ (k + 1) − t",
+        "C. B = (S − t) ÷ (k − 1)",
+        "D. B = S ÷ k − t",
+        "E. B = S ÷ (k − 1) − t"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Soal Usia (Umur Anak Sekarang). Langkah: Selisih umur selalu tetap = 28 tahun. Tiga tahun lagi umur ayah = 3 kali umur anak, sehingga saat itu selisih 28 sama dengan (3 − 1) = 2 kali umur anak → umur anak nanti = 28 ÷ (3 − 1) = 14 tahun. Umur anak sekarang = 14 − 3 = 11 tahun. Rumus Usia (Umur Anak Sekarang): B = S ÷ (k − 1) − t. Jebakan: Opsi A MENAMBAHKAN t (28 ÷ 2 + 3 = 17) — padahal umur nanti sudah diketahui 14, jadi umur SEKARANG harus dikurangi 3! Opsi C mengurangkan t dari selisih sebelum dibagi. Tips: Selisih umur tidak berubah; hitung umur saat rasio berlaku, lalu geser maju/mundur sesuai t.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Umur ayah sekarang 50 tahun dan umur anak 20 tahun. Berapa tahun lalu umur ayah tepat 3 kali umur anak? Jika A = umur ayah sekarang, B = umur anak sekarang, k = kelipatan rasio, dan t = tahun yang lalu, rumus t adalah ...",
+      options: [
+        "A. t = (A − k × B) ÷ (k − 1)",
+        "B. t = (A − B) ÷ (k − 1)",
+        "C. t = (k × B − A) ÷ (k + 1)",
+        "D. t = (k × B − A) ÷ (k − 1)",
+        "E. t = k × B − A"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Soal Usia (Berapa Tahun Lalu k Kali). Langkah: Misalkan t tahun lalu, umur ayah = A − t dan umur anak = B − t, dengan A − t = k(B − t). Selesaikan: A − t = kB − kt → kt − t = kB − A → t = (k × B − A) ÷ (k − 1) = (3 × 20 − 50) ÷ (3 − 1) = 10 ÷ 2 = 5 tahun. Periksa: 5 tahun lalu ayah 45 dan anak 15 → 45 = 3 × 15. Rumus Usia (Berapa Tahun Lalu): t = (k × B − A) ÷ (k − 1). Jebakan: Opsi A adalah rumus untuk tahun yang AKAN DATANG sehingga hasilnya negatif (−5); opsi B menjawab 15 (umur anak 5 tahun lalu), bukan t-nya. Tips: Untuk tahun lalu, susun A − t = k(B − t); untuk tahun nanti, A + t = k(B + t).",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Kran A dapat mengisi bak penuh dalam 6 jam, sedangkan kran B dapat mengosongkan bak penuh dalam 12 jam. Jika kedua kran dibuka bersamaan saat bak kosong, berapa jam bak akan penuh? Jika t_isi = waktu mengisi penuh, t_kuras = waktu mengosongkan penuh, dan t = waktu bak penuh, rumus t adalah ...",
+      options: [
+        "A. t = 1 ÷ (1 ÷ t_isi + 1 ÷ t_kuras)",
+        "B. t = 1 ÷ (1 ÷ t_isi − 1 ÷ t_kuras)",
+        "C. t = 1 ÷ t_isi − 1 ÷ t_kuras",
+        "D. t = t_isi + t_kuras",
+        "E. t = 1 ÷ (1 ÷ t_kuras − 1 ÷ t_isi)"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Campuran Isi–Kuras (Waktu Bak Penuh). Langkah: Laju kran A mengisi = 1 ÷ 6 = 1/6 bak per jam; laju kran B menguras = 1 ÷ 12 = 1/12 bak per jam. Karena berlawanan, laju bersih = 1/6 − 1/12 = 2/12 − 1/12 = 1/12 bak per jam. Waktu sampai penuh = 1 ÷ (1/12) = 12 jam. Rumus Isi–Kuras (Waktu Penuh): t = 1 ÷ (1 ÷ t_isi − 1 ÷ t_kuras). Jebakan: Opsi A MENJUMLAHKAN kedua laju (1/6 + 1/12 = 1/4 → 4 jam) — itu untuk dua kran yang sama-sama MENGISI! Kran yang menguras harus dikurangkan. Opsi C berhenti di laju bersih (1/12), belum dibalik menjadi waktu. Tips: Tandai + untuk mengisi dan − untuk menguras, jumlahkan laju, lalu balik (1 ÷ laju).",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Kran A mengisi bak penuh dalam 6 jam dan kran B mengosongkan bak penuh dalam 12 jam. Keduanya dibuka bersamaan saat bak kosong. Jika a = waktu mengisi penuh dan b = waktu mengosongkan penuh (b > a), rumus cepat waktu bak penuh t adalah ...",
+      options: [
+        "A. t = (a × b) ÷ (b − a)",
+        "B. t = (a × b) ÷ (b + a)",
+        "C. t = (a × b) ÷ (a − b)",
+        "D. t = (a + b) ÷ (b − a)",
+        "E. t = (b − a) ÷ (a × b)"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Campuran Isi–Kuras (Rumus Cepat). Langkah: Laju bersih = 1/a − 1/b = (b − a) ÷ (a × b). Waktu = kebalikannya = (a × b) ÷ (b − a) = (6 × 12) ÷ (12 − 6) = 72 ÷ 6 = 12 jam. Rumus Isi–Kuras Cepat: t = (a × b) ÷ (b − a). Jebakan: Opsi B memakai (b + a) sehingga hasilnya 4 jam — rumus ab ÷ (a + b) itu untuk dua kran yang SAMA-SAMA mengisi, bukan mengisi dan menguras! Opsi C membalik pengurangan sehingga hasilnya negatif. Tips: Hafalkan pola: isi–kuras → ab ÷ (b − a) dengan b = waktu kuras (lebih lama); isi–isi → ab ÷ (a + b).",
+      difficulty: "menengah",
       formulaDrill: true
     }
   ],
@@ -42173,7 +42510,7 @@ function startCalibratedQuiz(cat) {
   renderQuestion();
 }
 
-// ---------- DRILL HAFALAN RUMUS TIU (40 soal pilihan rumus) ----------
+// ---------- DRILL HAFALAN RUMUS TIU (61 soal pilihan rumus) ----------
 function startFormulaDrill() {
   if (typeof questionBank === 'undefined' || !questionBank.TIU) return;
   const pool = questionBank.TIU.filter(q => q && q.formulaDrill);
