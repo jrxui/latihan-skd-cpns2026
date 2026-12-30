@@ -1263,7 +1263,7 @@
         </div>
       </div>
       <div class="header-badges">
-        <div class="badge">🎯 2444 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
+        <div class="badge">🎯 2457 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
         <div class="badge" id="headerCountdown">⏳ Hitung mundur SKD…</div>
       </div>
     </div>
@@ -1278,9 +1278,9 @@
         <p>Pilih kategori soal yang ingin dilatih. Setiap kategori mencakup semua poin kisi-kisi resmi 2026.</p>
       </div>
       <div class="menu-facts" aria-label="Ringkasan bank soal">
-        <div class="menu-fact"><strong>2.444</strong><span>total soal</span></div>
+        <div class="menu-fact"><strong>2.457</strong><span>total soal</span></div>
         <div class="menu-fact"><strong>924</strong><span>TWK</span></div>
-        <div class="menu-fact"><strong>942</strong><span>TIU</span></div>
+        <div class="menu-fact"><strong>955</strong><span>TIU</span></div>
         <div class="menu-fact"><strong>378</strong><span>TKP</span></div>
         <div class="menu-fact"><strong>200</strong><span>SKB</span></div>
       </div>
@@ -1333,15 +1333,15 @@
           <div class="menu-body">
             <h3>TIU</h3>
             <p>Tes Intelegensia Umum</p>
-            <div class="stat">10 sub-kategori | 942 soal | Max 4710 poin</div>
+            <div class="stat">10 sub-kategori | 955 soal | Max 4775 poin</div>
           </div>
         </div>
         <div class="menu-item" onclick="startFormulaDrill()" role="button" tabindex="0">
           <div class="icon" aria-hidden="true">🧮</div>
           <div class="menu-body">
             <h3>Hafalan Rumus TIU</h3>
-            <p>27 soal: pilih rumus yang tepat — berpapasan, menyusul, pekerjaan selesai, kecepatan rata-rata</p>
-            <div class="stat">TIU · Soal Cerita | 27 soal | opsi berupa rumus</div>
+            <p>40 soal: pilih rumus yang tepat — berpapasan, menyusul, pukul berapa, pekerjaan &amp; proyek terhenti, kecepatan rata-rata</p>
+            <div class="stat">TIU · Soal Cerita | 40 soal | opsi berupa rumus</div>
           </div>
         </div>
         <div class="menu-item cat-tkp" onclick="showSubCategories('TKP')" role="button" tabindex="0">
@@ -1365,7 +1365,7 @@
           <div class="menu-body">
             <h3 id="rollingMenuTitle">CAT Rolling 21 Putaran</h3>
             <p>Mudah → sulit, utamakan soal yang belum keluar</p>
-            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.244 soal</div>
+            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.257 soal</div>
           </div>
         </div>
         <div class="menu-item" onclick="startSKBSim()" role="button" tabindex="0">
@@ -29137,7 +29137,7 @@ const questionBank = {
         "E. 10.30"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.00 − 07.30 = 30 menit = 0,5 jam. Jarak duluan Mobil A = 60 × 0,5 = 30 km. Sisa jarak pada pukul 08.00 = 290 − 30 = 260 km. Waktu papasan = 260 ÷ (60 + 70) = 260 ÷ 130 = 2 jam. Tambahkan ke jam berangkat KEDUA: 08.00 + 2 jam = 10.00. Jebakan: 75% peserta menambahkan 2 jam ke jam berangkat Mobil A (07.30 + 2 jam = 09.30 → Opsi A) atau lupa mengurangi jarak duluan 30 km. Tips: Rumus Berpapasan Beda Jam: t = (S_total − S_duluan) ÷ (v₁ + v₂), lalu Jam Papasan = Jam Berangkat KEDUA + t.",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.00 − 07.30 = 30 menit = 0,5 jam. Jarak duluan Mobil A = 60 × 0,5 = 30 km. Sisa jarak pada pukul 08.00 = 290 − 30 = 260 km. Waktu papasan = 260 ÷ (60 + 70) = 260 ÷ 130 = 2 jam. Tambahkan ke jam berangkat KEDUA: 08.00 + 2 jam = 10.00. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: 75% peserta menambahkan 2 jam ke jam berangkat Mobil A (07.30 + 2 jam = 09.30 → Opsi A) atau lupa mengurangi jarak duluan 30 km. Tips: Rumus Berpapasan Beda Jam: t = (S_total − S_duluan) ÷ (v₁ + v₂), lalu Jam Papasan = Jam Berangkat KEDUA + t.",
       difficulty: "mudah"
     },
     {
@@ -29152,7 +29152,7 @@ const questionBank = {
         "E. 08.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 70 + 70 = 140 km/jam. Waktu papasan = 210 ÷ 140 = 1 jam 30 menit. Jam papasan = 06.15 + 1 jam 30 menit = 07.45. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci C. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 70 + 70 = 140 km/jam. Waktu papasan = 210 ÷ 140 = 1 jam 30 menit. Jam papasan = 06.15 + 1 jam 30 menit = 07.45. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29167,7 +29167,7 @@ const questionBank = {
         "E. 11.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 50 + 60 = 110 km/jam. Waktu papasan = 220 ÷ 110 = 2 jam. Jam papasan = 08.30 + 2 jam = 10.30. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci C. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 50 + 60 = 110 km/jam. Waktu papasan = 220 ÷ 110 = 2 jam. Jam papasan = 08.30 + 2 jam = 10.30. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29182,7 +29182,7 @@ const questionBank = {
         "E. 09.30"
       ],
       correct: 1,
-      explanation: "Kunci B. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 50 + 70 = 120 km/jam. Waktu papasan = 360 ÷ 120 = 3 jam. Jam papasan = 06.00 + 3 jam = 09.00. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci B. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 50 + 70 = 120 km/jam. Waktu papasan = 360 ÷ 120 = 3 jam. Jam papasan = 06.00 + 3 jam = 09.00. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29197,7 +29197,7 @@ const questionBank = {
         "E. 09.45"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 60 + 60 = 120 km/jam. Waktu papasan = 360 ÷ 120 = 3 jam. Jam papasan = 06.00 + 3 jam = 09.00. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci C. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 60 + 60 = 120 km/jam. Waktu papasan = 360 ÷ 120 = 3 jam. Jam papasan = 06.00 + 3 jam = 09.00. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29212,7 +29212,7 @@ const questionBank = {
         "E. 12.15"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 60 + 70 = 130 km/jam. Waktu papasan = 325 ÷ 130 = 2 jam 30 menit. Jam papasan = 09.15 + 2 jam 30 menit = 11.45. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci D. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 60 + 70 = 130 km/jam. Waktu papasan = 325 ÷ 130 = 2 jam 30 menit. Jam papasan = 09.15 + 2 jam 30 menit = 11.45. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29227,7 +29227,7 @@ const questionBank = {
         "E. 10.45"
       ],
       correct: 1,
-      explanation: "Kunci B. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 40 + 50 = 90 km/jam. Waktu papasan = 180 ÷ 90 = 2 jam. Jam papasan = 08.15 + 2 jam = 10.15. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci B. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 40 + 50 = 90 km/jam. Waktu papasan = 180 ÷ 90 = 2 jam. Jam papasan = 08.15 + 2 jam = 10.15. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29242,7 +29242,7 @@ const questionBank = {
         "E. 09.30"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 70 + 60 = 130 km/jam. Waktu papasan = 325 ÷ 130 = 2 jam 30 menit. Jam papasan = 06.30 + 2 jam 30 menit = 09.00. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci D. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 70 + 60 = 130 km/jam. Waktu papasan = 325 ÷ 130 = 2 jam 30 menit. Jam papasan = 06.30 + 2 jam 30 menit = 09.00. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29257,7 +29257,7 @@ const questionBank = {
         "E. 10.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 70 + 70 = 140 km/jam. Waktu papasan = 420 ÷ 140 = 3 jam. Jam papasan = 07.00 + 3 jam = 10.00. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci C. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 70 + 70 = 140 km/jam. Waktu papasan = 420 ÷ 140 = 3 jam. Jam papasan = 07.00 + 3 jam = 10.00. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29272,7 +29272,7 @@ const questionBank = {
         "E. 10.30"
       ],
       correct: 1,
-      explanation: "Kunci B. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 70 + 60 = 130 km/jam. Waktu papasan = 390 ÷ 130 = 3 jam. Jam papasan = 07.00 + 3 jam = 10.00. Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
+      explanation: "Kunci B. Topik Berpapasan Jam Sama. Langkah: Karena berangkat bersamaan saling mendekat, kecepatan dijumlahkan: v_total = 70 + 60 = 130 km/jam. Waktu papasan = 390 ÷ 130 = 3 jam. Jam papasan = 07.00 + 3 jam = 10.00. Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Jangan mengurangi kecepatan; pada kasus berlawanan arah (berpapasan), kecepatan selalu dijumlahkan. Tips: Trik Cepat Jam Sama: Langsung bagi S ÷ (v₁ + v₂) lalu tambahkan ke jam berangkat.",
       difficulty: "mudah"
     },
     {
@@ -29287,7 +29287,7 @@ const questionBank = {
         "E. 12.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 09.30 − 09.00 = 30 menit. Jarak duluan Bus A = 70 × 0,5 jam = 35 km. Sisa jarak pukul 09.30 = 360 − 35 = 325 km. Waktu papasan = 325 ÷ (70 + 60) = 325 ÷ 130 = 2 jam 30 menit. Jam papasan = 09.30 + 2 jam 30 menit = 12.00. Jebakan: Hati-hati jebakan 11.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (09.00). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 09.30 − 09.00 = 30 menit. Jarak duluan Bus A = 70 × 0,5 jam = 35 km. Sisa jarak pukul 09.30 = 360 − 35 = 325 km. Waktu papasan = 325 ÷ (70 + 60) = 325 ÷ 130 = 2 jam 30 menit. Jam papasan = 09.30 + 2 jam 30 menit = 12.00. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 11.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (09.00). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29302,7 +29302,7 @@ const questionBank = {
         "E. 09.15"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 06.45 − 06.15 = 30 menit. Jarak duluan Truk A = 50 × 0,5 jam = 25 km. Sisa jarak pukul 06.45 = 285 − 25 = 260 km. Waktu papasan = 260 ÷ (50 + 80) = 260 ÷ 130 = 2 jam. Jam papasan = 06.45 + 2 jam = 08.45. Jebakan: Hati-hati jebakan 08.15 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (06.15). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 06.45 − 06.15 = 30 menit. Jarak duluan Truk A = 50 × 0,5 jam = 25 km. Sisa jarak pukul 06.45 = 285 − 25 = 260 km. Waktu papasan = 260 ÷ (50 + 80) = 260 ÷ 130 = 2 jam. Jam papasan = 06.45 + 2 jam = 08.45. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 08.15 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (06.15). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29317,7 +29317,7 @@ const questionBank = {
         "E. 13.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 10.00 − 09.30 = 30 menit. Jarak duluan Motor A = 60 × 0,5 jam = 30 km. Sisa jarak pukul 10.00 = 330 − 30 = 300 km. Waktu papasan = 300 ÷ (60 + 60) = 300 ÷ 120 = 2 jam 30 menit. Jam papasan = 10.00 + 2 jam 30 menit = 12.30. Jebakan: Hati-hati jebakan 12.00 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (09.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 10.00 − 09.30 = 30 menit. Jarak duluan Motor A = 60 × 0,5 jam = 30 km. Sisa jarak pukul 10.00 = 330 − 30 = 300 km. Waktu papasan = 300 ÷ (60 + 60) = 300 ÷ 120 = 2 jam 30 menit. Jam papasan = 10.00 + 2 jam 30 menit = 12.30. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 12.00 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (09.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29332,7 +29332,7 @@ const questionBank = {
         "E. 11.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 09.30 − 08.30 = 1 jam. Jarak duluan Kereta A = 50 × 1 jam = 50 km. Sisa jarak pukul 09.30 = 160 − 50 = 110 km. Waktu papasan = 110 ÷ (50 + 60) = 110 ÷ 110 = 1 jam. Jam papasan = 09.30 + 1 jam = 10.30. Jebakan: Hati-hati jebakan 09.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (08.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 09.30 − 08.30 = 1 jam. Jarak duluan Kereta A = 50 × 1 jam = 50 km. Sisa jarak pukul 09.30 = 160 − 50 = 110 km. Waktu papasan = 110 ÷ (50 + 60) = 110 ÷ 110 = 1 jam. Jam papasan = 09.30 + 1 jam = 10.30. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 09.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (08.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29347,7 +29347,7 @@ const questionBank = {
         "E. 12.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.30 − 07.30 = 1 jam. Jarak duluan Mobil Dinas = 45 × 1 jam = 45 km. Sisa jarak pukul 08.30 = 330 − 45 = 285 km. Waktu papasan = 285 ÷ (45 + 50) = 285 ÷ 95 = 3 jam. Jam papasan = 08.30 + 3 jam = 11.30. Jebakan: Hati-hati jebakan 10.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (07.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.30 − 07.30 = 1 jam. Jarak duluan Mobil Dinas = 45 × 1 jam = 45 km. Sisa jarak pukul 08.30 = 330 − 45 = 285 km. Waktu papasan = 285 ÷ (45 + 50) = 285 ÷ 95 = 3 jam. Jam papasan = 08.30 + 3 jam = 11.30. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 10.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (07.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29362,7 +29362,7 @@ const questionBank = {
         "E. 10.45"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.45 − 08.15 = 30 menit. Jarak duluan Kurir A = 80 × 0,5 jam = 40 km. Sisa jarak pukul 08.45 = 280 − 40 = 240 km. Waktu papasan = 240 ÷ (80 + 80) = 240 ÷ 160 = 1 jam 30 menit. Jam papasan = 08.45 + 1 jam 30 menit = 10.15. Jebakan: Hati-hati jebakan 09.45 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (08.15). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.45 − 08.15 = 30 menit. Jarak duluan Kurir A = 80 × 0,5 jam = 40 km. Sisa jarak pukul 08.45 = 280 − 40 = 240 km. Waktu papasan = 240 ÷ (80 + 80) = 240 ÷ 160 = 1 jam 30 menit. Jam papasan = 08.45 + 1 jam 30 menit = 10.15. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 09.45 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (08.15). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29377,7 +29377,7 @@ const questionBank = {
         "E. 12.30"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 10.00 − 09.30 = 30 menit. Jarak duluan Truk Logistik = 80 × 0,5 jam = 40 km. Sisa jarak pukul 10.00 = 300 − 40 = 260 km. Waktu papasan = 260 ÷ (80 + 50) = 260 ÷ 130 = 2 jam. Jam papasan = 10.00 + 2 jam = 12.00. Jebakan: Hati-hati jebakan 11.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (09.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 10.00 − 09.30 = 30 menit. Jarak duluan Truk Logistik = 80 × 0,5 jam = 40 km. Sisa jarak pukul 10.00 = 300 − 40 = 260 km. Waktu papasan = 260 ÷ (80 + 50) = 260 ÷ 130 = 2 jam. Jam papasan = 10.00 + 2 jam = 12.00. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 11.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (09.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29392,7 +29392,7 @@ const questionBank = {
         "E. 11.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.30 − 07.30 = 1 jam. Jarak duluan Mobil A = 45 × 1 jam = 45 km. Sisa jarak pukul 08.30 = 295 − 45 = 250 km. Waktu papasan = 250 ÷ (45 + 80) = 250 ÷ 125 = 2 jam. Jam papasan = 08.30 + 2 jam = 10.30. Jebakan: Hati-hati jebakan 09.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (07.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.30 − 07.30 = 1 jam. Jarak duluan Mobil A = 45 × 1 jam = 45 km. Sisa jarak pukul 08.30 = 295 − 45 = 250 km. Waktu papasan = 250 ÷ (45 + 80) = 250 ÷ 125 = 2 jam. Jam papasan = 08.30 + 2 jam = 10.30. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 09.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (07.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29407,7 +29407,7 @@ const questionBank = {
         "E. 11.45"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.00 − 07.30 = 30 menit. Jarak duluan Bus A = 40 × 0,5 jam = 20 km. Sisa jarak pukul 08.00 = 320 − 20 = 300 km. Waktu papasan = 300 ÷ (40 + 60) = 300 ÷ 100 = 3 jam. Jam papasan = 08.00 + 3 jam = 11.00. Jebakan: Hati-hati jebakan 10.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (07.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.00 − 07.30 = 30 menit. Jarak duluan Bus A = 40 × 0,5 jam = 20 km. Sisa jarak pukul 08.00 = 320 − 20 = 300 km. Waktu papasan = 300 ÷ (40 + 60) = 300 ÷ 100 = 3 jam. Jam papasan = 08.00 + 3 jam = 11.00. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 10.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (07.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29422,7 +29422,7 @@ const questionBank = {
         "E. 13.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 09.30 − 08.30 = 1 jam. Jarak duluan Truk A = 65 × 1 jam = 65 km. Sisa jarak pukul 09.30 = 410 − 65 = 345 km. Waktu papasan = 345 ÷ (65 + 50) = 345 ÷ 115 = 3 jam. Jam papasan = 09.30 + 3 jam = 12.30. Jebakan: Hati-hati jebakan 11.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (08.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 09.30 − 08.30 = 1 jam. Jarak duluan Truk A = 65 × 1 jam = 65 km. Sisa jarak pukul 09.30 = 410 − 65 = 345 km. Waktu papasan = 345 ÷ (65 + 50) = 345 ÷ 115 = 3 jam. Jam papasan = 09.30 + 3 jam = 12.30. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂), dengan t₀(B) = jam berangkat kendaraan kedua. Jebakan: Hati-hati jebakan 11.30 jika lupa dan menambahkan waktu papasan ke jam berangkat pertama (08.30). Tips: Aturan Wajib Beda Jam: Hitung jarak duluan → kurangi dari jarak total → bagi jumlah kecepatan → tambahkan ke jam berangkat kedua.",
       difficulty: "mudah"
     },
     {
@@ -29437,7 +29437,7 @@ const questionBank = {
         "E. 11.10"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.00 − 07.00 = 1 jam. Jarak duluan Motor A = 40 × 1 jam = 40 km. Karena searah (menyusul), kecepatan dikurangi: 55 − 40 = 15 km/jam. Waktu menyusul = 40 ÷ 15 = 2 jam 40 menit. Jam menyusul = 08.00 + 2 jam 40 menit = 10.40. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 07.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
+      explanation: "Kunci C. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.00 − 07.00 = 1 jam. Jarak duluan Motor A = 40 × 1 jam = 40 km. Karena searah (menyusul), kecepatan dikurangi: 55 − 40 = 15 km/jam. Waktu menyusul = 40 ÷ 15 = 2 jam 40 menit. Jam menyusul = 08.00 + 2 jam 40 menit = 10.40. Rumus Pukul Menyusul (Beda Jam): t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁), dengan t₀(B) = jam berangkat penyusul. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 07.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
       difficulty: "mudah"
     },
     {
@@ -29452,7 +29452,7 @@ const questionBank = {
         "E. 15.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 10.30 − 09.30 = 1 jam. Jarak duluan Kereta A = 60 × 1 jam = 60 km. Karena searah (menyusul), kecepatan dikurangi: 75 − 60 = 15 km/jam. Waktu menyusul = 60 ÷ 15 = 4 jam. Jam menyusul = 10.30 + 4 jam = 14.30. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 09.30. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
+      explanation: "Kunci C. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 10.30 − 09.30 = 1 jam. Jarak duluan Kereta A = 60 × 1 jam = 60 km. Karena searah (menyusul), kecepatan dikurangi: 75 − 60 = 15 km/jam. Waktu menyusul = 60 ÷ 15 = 4 jam. Jam menyusul = 10.30 + 4 jam = 14.30. Rumus Pukul Menyusul (Beda Jam): t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁), dengan t₀(B) = jam berangkat penyusul. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 09.30. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
       difficulty: "mudah"
     },
     {
@@ -29467,7 +29467,7 @@ const questionBank = {
         "E. 13.30"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 09.00 − 08.00 = 1 jam. Jarak duluan Mobil Dinas = 60 × 1 jam = 60 km. Karena searah (menyusul), kecepatan dikurangi: 75 − 60 = 15 km/jam. Waktu menyusul = 60 ÷ 15 = 4 jam. Jam menyusul = 09.00 + 4 jam = 13.00. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 08.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
+      explanation: "Kunci D. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 09.00 − 08.00 = 1 jam. Jarak duluan Mobil Dinas = 60 × 1 jam = 60 km. Karena searah (menyusul), kecepatan dikurangi: 75 − 60 = 15 km/jam. Waktu menyusul = 60 ÷ 15 = 4 jam. Jam menyusul = 09.00 + 4 jam = 13.00. Rumus Pukul Menyusul (Beda Jam): t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁), dengan t₀(B) = jam berangkat penyusul. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 08.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
       difficulty: "mudah"
     },
     {
@@ -29482,7 +29482,7 @@ const questionBank = {
         "E. 10.00"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.00 − 07.00 = 1 jam. Jarak duluan Kurir A = 45 × 1 jam = 45 km. Karena searah (menyusul), kecepatan dikurangi: 75 − 45 = 30 km/jam. Waktu menyusul = 45 ÷ 30 = 1 jam 30 menit. Jam menyusul = 08.00 + 1 jam 30 menit = 09.30. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 07.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
+      explanation: "Kunci D. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 08.00 − 07.00 = 1 jam. Jarak duluan Kurir A = 45 × 1 jam = 45 km. Karena searah (menyusul), kecepatan dikurangi: 75 − 45 = 30 km/jam. Waktu menyusul = 45 ÷ 30 = 1 jam 30 menit. Jam menyusul = 08.00 + 1 jam 30 menit = 09.30. Rumus Pukul Menyusul (Beda Jam): t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁), dengan t₀(B) = jam berangkat penyusul. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 07.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
       difficulty: "mudah"
     },
     {
@@ -29497,7 +29497,7 @@ const questionBank = {
         "E. 09.20"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 07.30 − 07.00 = 30 menit. Jarak duluan Truk Logistik = 40 × 0,5 jam = 20 km. Karena searah (menyusul), kecepatan dikurangi: 55 − 40 = 15 km/jam. Waktu menyusul = 20 ÷ 15 = 1 jam 20 menit. Jam menyusul = 07.30 + 1 jam 20 menit = 08.50. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 07.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
+      explanation: "Kunci C. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 07.30 − 07.00 = 30 menit. Jarak duluan Truk Logistik = 40 × 0,5 jam = 20 km. Karena searah (menyusul), kecepatan dikurangi: 55 − 40 = 15 km/jam. Waktu menyusul = 20 ÷ 15 = 1 jam 20 menit. Jam menyusul = 07.30 + 1 jam 20 menit = 08.50. Rumus Pukul Menyusul (Beda Jam): t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁), dengan t₀(B) = jam berangkat penyusul. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 07.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
       difficulty: "mudah"
     },
     {
@@ -29512,7 +29512,7 @@ const questionBank = {
         "E. 09.06"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 07.00 − 06.00 = 1 jam. Jarak duluan Mobil A = 40 × 1 jam = 40 km. Karena searah (menyusul), kecepatan dikurangi: 65 − 40 = 25 km/jam. Waktu menyusul = 40 ÷ 25 = 1 jam 36 menit. Jam menyusul = 07.00 + 1 jam 36 menit = 08.36. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 06.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
+      explanation: "Kunci C. Topik Menyusul Beda Jam. Langkah: Selisih waktu berangkat (Δt) = 07.00 − 06.00 = 1 jam. Jarak duluan Mobil A = 40 × 1 jam = 40 km. Karena searah (menyusul), kecepatan dikurangi: 65 − 40 = 25 km/jam. Waktu menyusul = 40 ÷ 25 = 1 jam 36 menit. Jam menyusul = 07.00 + 1 jam 36 menit = 08.36. Rumus Pukul Menyusul (Beda Jam): t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁), dengan t₀(B) = jam berangkat penyusul. Jebakan: Jangan menjumlahkan kecepatan (itu untuk berpapasan) dan jangan tambahkan ke 06.00. Tips: Rumus Menyusul: t = S_duluan ÷ (v_cepat − v_lambat), lalu tambahkan ke jam berangkat penyusul.",
       difficulty: "mudah"
     },
     {
@@ -29527,7 +29527,7 @@ const questionBank = {
         "E. 10.55"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 08.40 − 08.20 = 20 menit (20/60 jam). Jarak duluan Truk A = 60 × (20/60) = 20 km. Sisa jarak pukul 08.40 = 265 − 20 = 245 km. Waktu papasan = 245 ÷ (60 + 80) = 245 ÷ 140 = 1,75 jam = 1 jam 45 menit. Jam papasan = 08.40 + 1 jam 45 menit = 10.25. Jebakan: Kesalahan umum: salah mengubah 1,75 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 08.40 − 08.20 = 20 menit (20/60 jam). Jarak duluan Truk A = 60 × (20/60) = 20 km. Sisa jarak pukul 08.40 = 265 − 20 = 245 km. Waktu papasan = 245 ÷ (60 + 80) = 245 ÷ 140 = 1,75 jam = 1 jam 45 menit. Jam papasan = 08.40 + 1 jam 45 menit = 10.25. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 1,75 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29542,7 +29542,7 @@ const questionBank = {
         "E. 09.23"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 07.15 − 07.00 = 15 menit (15/60 jam). Jarak duluan Motor A = 40 × (15/60) = 10 km. Sisa jarak pukul 07.15 = 199 − 10 = 189 km. Waktu papasan = 189 ÷ (40 + 65) = 189 ÷ 105 = 1,8 jam = 1 jam 48 menit. Jam papasan = 07.15 + 1 jam 48 menit = 09.03. Jebakan: Kesalahan umum: salah mengubah 1,8 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 07.15 − 07.00 = 15 menit (15/60 jam). Jarak duluan Motor A = 40 × (15/60) = 10 km. Sisa jarak pukul 07.15 = 199 − 10 = 189 km. Waktu papasan = 189 ÷ (40 + 65) = 189 ÷ 105 = 1,8 jam = 1 jam 48 menit. Jam papasan = 07.15 + 1 jam 48 menit = 09.03. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 1,8 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29557,7 +29557,7 @@ const questionBank = {
         "E. 08.43"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 06.40 − 06.00 = 40 menit (40/60 jam). Jarak duluan Kereta A = 60 × (40/60) = 40 km. Sisa jarak pukul 06.40 = 229 − 40 = 189 km. Waktu papasan = 189 ÷ (60 + 45) = 189 ÷ 105 = 1,8 jam = 1 jam 48 menit. Jam papasan = 06.40 + 1 jam 48 menit = 08.28. Jebakan: Kesalahan umum: salah mengubah 1,8 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 06.40 − 06.00 = 40 menit (40/60 jam). Jarak duluan Kereta A = 60 × (40/60) = 40 km. Sisa jarak pukul 06.40 = 229 − 40 = 189 km. Waktu papasan = 189 ÷ (60 + 45) = 189 ÷ 105 = 1,8 jam = 1 jam 48 menit. Jam papasan = 06.40 + 1 jam 48 menit = 08.28. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 1,8 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29572,7 +29572,7 @@ const questionBank = {
         "E. 13.10"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 10.25 − 09.45 = 40 menit (40/60 jam). Jarak duluan Mobil Dinas = 66 × (40/60) = 44 km. Sisa jarak pukul 10.25 = 409 − 44 = 365 km. Waktu papasan = 365 ÷ (66 + 80) = 365 ÷ 146 = 2,5 jam = 2 jam 30 menit. Jam papasan = 10.25 + 2 jam 30 menit = 12.55. Jebakan: Kesalahan umum: salah mengubah 2,5 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 10.25 − 09.45 = 40 menit (40/60 jam). Jarak duluan Mobil Dinas = 66 × (40/60) = 44 km. Sisa jarak pukul 10.25 = 409 − 44 = 365 km. Waktu papasan = 365 ÷ (66 + 80) = 365 ÷ 146 = 2,5 jam = 2 jam 30 menit. Jam papasan = 10.25 + 2 jam 30 menit = 12.55. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 2,5 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29587,7 +29587,7 @@ const questionBank = {
         "E. 12.20"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 10.05 − 09.20 = 45 menit (45/60 jam). Jarak duluan Kurir A = 72 × (45/60) = 54 km. Sisa jarak pukul 10.05 = 285 − 54 = 231 km. Waktu papasan = 231 ÷ (72 + 60) = 231 ÷ 132 = 1,75 jam = 1 jam 45 menit. Jam papasan = 10.05 + 1 jam 45 menit = 11.50. Jebakan: Kesalahan umum: salah mengubah 1,75 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 10.05 − 09.20 = 45 menit (45/60 jam). Jarak duluan Kurir A = 72 × (45/60) = 54 km. Sisa jarak pukul 10.05 = 285 − 54 = 231 km. Waktu papasan = 231 ÷ (72 + 60) = 231 ÷ 132 = 1,75 jam = 1 jam 45 menit. Jam papasan = 10.05 + 1 jam 45 menit = 11.50. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 1,75 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29602,7 +29602,7 @@ const questionBank = {
         "E. 11.56"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 09.35 − 09.20 = 15 menit (15/60 jam). Jarak duluan Truk Logistik = 40 × (15/60) = 10 km. Sisa jarak pukul 09.35 = 186 − 10 = 176 km. Waktu papasan = 176 ÷ (40 + 70) = 176 ÷ 110 = 1,6 jam = 1 jam 36 menit. Jam papasan = 09.35 + 1 jam 36 menit = 11.11. Jebakan: Kesalahan umum: salah mengubah 1,6 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 09.35 − 09.20 = 15 menit (15/60 jam). Jarak duluan Truk Logistik = 40 × (15/60) = 10 km. Sisa jarak pukul 09.35 = 186 − 10 = 176 km. Waktu papasan = 176 ÷ (40 + 70) = 176 ÷ 110 = 1,6 jam = 1 jam 36 menit. Jam papasan = 09.35 + 1 jam 36 menit = 11.11. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 1,6 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29617,7 +29617,7 @@ const questionBank = {
         "E. 09.35"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 07.05 − 06.45 = 20 menit (20/60 jam). Jarak duluan Mobil A = 84 × (20/60) = 28 km. Sisa jarak pukul 07.05 = 352 − 28 = 324 km. Waktu papasan = 324 ÷ (84 + 60) = 324 ÷ 144 = 2,25 jam = 2 jam 15 menit. Jam papasan = 07.05 + 2 jam 15 menit = 09.20. Jebakan: Kesalahan umum: salah mengubah 2,25 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 07.05 − 06.45 = 20 menit (20/60 jam). Jarak duluan Mobil A = 84 × (20/60) = 28 km. Sisa jarak pukul 07.05 = 352 − 28 = 324 km. Waktu papasan = 324 ÷ (84 + 60) = 324 ÷ 144 = 2,25 jam = 2 jam 15 menit. Jam papasan = 07.05 + 2 jam 15 menit = 09.20. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 2,25 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29632,7 +29632,7 @@ const questionBank = {
         "E. 13.30"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 11.00 − 10.20 = 40 menit (40/60 jam). Jarak duluan Bus A = 54 × (40/60) = 36 km. Sisa jarak pukul 11.00 = 270 − 36 = 234 km. Waktu papasan = 234 ÷ (54 + 50) = 234 ÷ 104 = 2,25 jam = 2 jam 15 menit. Jam papasan = 11.00 + 2 jam 15 menit = 13.15. Jebakan: Kesalahan umum: salah mengubah 2,25 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 11.00 − 10.20 = 40 menit (40/60 jam). Jarak duluan Bus A = 54 × (40/60) = 36 km. Sisa jarak pukul 11.00 = 270 − 36 = 234 km. Waktu papasan = 234 ÷ (54 + 50) = 234 ÷ 104 = 2,25 jam = 2 jam 15 menit. Jam papasan = 11.00 + 2 jam 15 menit = 13.15. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 2,25 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29647,7 +29647,7 @@ const questionBank = {
         "E. 10.38"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 08.25 − 08.10 = 15 menit (15/60 jam). Jarak duluan Truk A = 80 × (15/60) = 20 km. Sisa jarak pukul 08.25 = 254 − 20 = 234 km. Waktu papasan = 234 ÷ (80 + 50) = 234 ÷ 130 = 1,8 jam = 1 jam 48 menit. Jam papasan = 08.25 + 1 jam 48 menit = 10.13. Jebakan: Kesalahan umum: salah mengubah 1,8 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 08.25 − 08.10 = 15 menit (15/60 jam). Jarak duluan Truk A = 80 × (15/60) = 20 km. Sisa jarak pukul 08.25 = 254 − 20 = 234 km. Waktu papasan = 234 ÷ (80 + 50) = 234 ÷ 130 = 1,8 jam = 1 jam 48 menit. Jam papasan = 08.25 + 1 jam 48 menit = 10.13. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 1,8 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29662,7 +29662,7 @@ const questionBank = {
         "E. 08.09"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 06.25 − 06.10 = 15 menit (15/60 jam). Jarak duluan Motor A = 40 × (15/60) = 10 km. Sisa jarak pukul 06.25 = 150 − 10 = 140 km. Waktu papasan = 140 ÷ (40 + 60) = 140 ÷ 100 = 1,4 jam = 1 jam 24 menit. Jam papasan = 06.25 + 1 jam 24 menit = 07.49. Jebakan: Kesalahan umum: salah mengubah 1,4 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam (Pecahan Menit). Langkah: Selisih waktu berangkat (Δt) = 06.25 − 06.10 = 15 menit (15/60 jam). Jarak duluan Motor A = 40 × (15/60) = 10 km. Sisa jarak pukul 06.25 = 150 − 10 = 140 km. Waktu papasan = 140 ÷ (40 + 60) = 140 ÷ 100 = 1,4 jam = 1 jam 24 menit. Jam papasan = 06.25 + 1 jam 24 menit = 07.49. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂), dengan m = selisih waktu berangkat dalam menit. Jebakan: Kesalahan umum: salah mengubah 1,4 jam menjadi menit (ingat: bagian desimal wajib dikali 60, bukan langsung dibaca menit!). Tips: Hafalan Pecahan Jam: 15 mnt=¼, 20 mnt=⅓, 40 mnt=⅔, 45 mnt=¾; dan 0,1 jam=6 mnt, 0,25=15 mnt, 0,75=45 mnt, 0,8=48 mnt.",
       difficulty: "menengah"
     },
     {
@@ -29677,7 +29677,7 @@ const questionBank = {
         "E. 133 km"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 30 menit → jarak duluan Kereta A = 72 × (30/60) = 36 km. Sisa jarak pukul 08.45 = 188 − 36 = 152 km. Waktu papasan setelah 08.45 = 152 ÷ (72 + 80) = 1 jam. Jarak dari Denpasar = 36 + (72 × 1) = 108 km. Jarak dari Singaraja = 80 × 1 = 80 km. Jadi jarak dari Denpasar adalah 108 km. Jebakan: Jebakan klasik: tertukar antara jarak dari Denpasar (108 km) dan dari Singaraja (80 km), atau lupa menjumlahkan jarak duluan 36 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
+      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 30 menit → jarak duluan Kereta A = 72 × (30/60) = 36 km. Sisa jarak pukul 08.45 = 188 − 36 = 152 km. Waktu papasan setelah 08.45 = 152 ÷ (72 + 80) = 1 jam. Jarak dari Denpasar = 36 + (72 × 1) = 108 km. Jarak dari Singaraja = 80 × 1 = 80 km. Jadi jarak dari Denpasar adalah 108 km. Rumus Jarak Titik Berpapasan: dari kota A (berangkat lebih awal): d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂); dari kota B (belakangan): d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Jebakan klasik: tertukar antara jarak dari Denpasar (108 km) dan dari Singaraja (80 km), atau lupa menjumlahkan jarak duluan 36 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
       difficulty: "menengah"
     },
     {
@@ -29692,7 +29692,7 @@ const questionBank = {
         "E. 210 km"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 20 menit → jarak duluan Mobil Dinas = 48 × (20/60) = 16 km. Sisa jarak pukul 06.35 = 316 − 16 = 300 km. Waktu papasan setelah 06.35 = 300 ÷ (48 + 72) = 2 jam 30 menit. Jarak dari Pontianak = 16 + (48 × 2,5) = 136 km. Jarak dari Singkawang = 72 × 2,5 = 180 km. Jadi jarak dari Singkawang adalah 180 km. Jebakan: Jebakan klasik: tertukar antara jarak dari Pontianak (136 km) dan dari Singkawang (180 km), atau lupa menjumlahkan jarak duluan 16 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
+      explanation: "Kunci D. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 20 menit → jarak duluan Mobil Dinas = 48 × (20/60) = 16 km. Sisa jarak pukul 06.35 = 316 − 16 = 300 km. Waktu papasan setelah 06.35 = 300 ÷ (48 + 72) = 2 jam 30 menit. Jarak dari Pontianak = 16 + (48 × 2,5) = 136 km. Jarak dari Singkawang = 72 × 2,5 = 180 km. Jadi jarak dari Singkawang adalah 180 km. Rumus Jarak Titik Berpapasan: dari kota A (berangkat lebih awal): d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂); dari kota B (belakangan): d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Jebakan klasik: tertukar antara jarak dari Pontianak (136 km) dan dari Singkawang (180 km), atau lupa menjumlahkan jarak duluan 16 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
       difficulty: "menengah"
     },
     {
@@ -29707,7 +29707,7 @@ const questionBank = {
         "E. 174 km"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 60 menit → jarak duluan Kurir A = 72 × (60/60) = 72 km. Sisa jarak pukul 10.30 = 224 − 72 = 152 km. Waktu papasan setelah 10.30 = 152 ÷ (72 + 80) = 1 jam. Jarak dari Palembang = 72 + (72 × 1) = 144 km. Jarak dari Prabumulih = 80 × 1 = 80 km. Jadi jarak dari Palembang adalah 144 km. Jebakan: Jebakan klasik: tertukar antara jarak dari Palembang (144 km) dan dari Prabumulih (80 km), atau lupa menjumlahkan jarak duluan 72 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
+      explanation: "Kunci D. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 60 menit → jarak duluan Kurir A = 72 × (60/60) = 72 km. Sisa jarak pukul 10.30 = 224 − 72 = 152 km. Waktu papasan setelah 10.30 = 152 ÷ (72 + 80) = 1 jam. Jarak dari Palembang = 72 + (72 × 1) = 144 km. Jarak dari Prabumulih = 80 × 1 = 80 km. Jadi jarak dari Palembang adalah 144 km. Rumus Jarak Titik Berpapasan: dari kota A (berangkat lebih awal): d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂); dari kota B (belakangan): d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Jebakan klasik: tertukar antara jarak dari Palembang (144 km) dan dari Prabumulih (80 km), atau lupa menjumlahkan jarak duluan 72 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
       difficulty: "menengah"
     },
     {
@@ -29722,7 +29722,7 @@ const questionBank = {
         "E. 198 km"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 45 menit → jarak duluan Truk Logistik = 72 × (45/60) = 54 km. Sisa jarak pukul 10.55 = 358 − 54 = 304 km. Waktu papasan setelah 10.55 = 304 ÷ (72 + 80) = 2 jam. Jarak dari Kota P = 54 + (72 × 2) = 198 km. Jarak dari Kota Q = 80 × 2 = 160 km. Jadi jarak dari Kota Q adalah 160 km. Jebakan: Jebakan klasik: tertukar antara jarak dari Kota P (198 km) dan dari Kota Q (160 km), atau lupa menjumlahkan jarak duluan 54 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
+      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 45 menit → jarak duluan Truk Logistik = 72 × (45/60) = 54 km. Sisa jarak pukul 10.55 = 358 − 54 = 304 km. Waktu papasan setelah 10.55 = 304 ÷ (72 + 80) = 2 jam. Jarak dari Kota P = 54 + (72 × 2) = 198 km. Jarak dari Kota Q = 80 × 2 = 160 km. Jadi jarak dari Kota Q adalah 160 km. Rumus Jarak Titik Berpapasan: dari kota A (berangkat lebih awal): d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂); dari kota B (belakangan): d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Jebakan klasik: tertukar antara jarak dari Kota P (198 km) dan dari Kota Q (160 km), atau lupa menjumlahkan jarak duluan 54 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
       difficulty: "menengah"
     },
     {
@@ -29737,7 +29737,7 @@ const questionBank = {
         "E. 169 km"
       ],
       correct: 1,
-      explanation: "Kunci B. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 60 menit → jarak duluan Mobil A = 72 × (60/60) = 72 km. Sisa jarak pukul 07.30 = 216 − 72 = 144 km. Waktu papasan setelah 07.30 = 144 ÷ (72 + 72) = 1 jam. Jarak dari Kota A = 72 + (72 × 1) = 144 km. Jarak dari Kota B = 72 × 1 = 72 km. Jadi jarak dari Kota A adalah 144 km. Jebakan: Jebakan klasik: tertukar antara jarak dari Kota A (144 km) dan dari Kota B (72 km), atau lupa menjumlahkan jarak duluan 72 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
+      explanation: "Kunci B. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 60 menit → jarak duluan Mobil A = 72 × (60/60) = 72 km. Sisa jarak pukul 07.30 = 216 − 72 = 144 km. Waktu papasan setelah 07.30 = 144 ÷ (72 + 72) = 1 jam. Jarak dari Kota A = 72 + (72 × 1) = 144 km. Jarak dari Kota B = 72 × 1 = 72 km. Jadi jarak dari Kota A adalah 144 km. Rumus Jarak Titik Berpapasan: dari kota A (berangkat lebih awal): d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂); dari kota B (belakangan): d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Jebakan klasik: tertukar antara jarak dari Kota A (144 km) dan dari Kota B (72 km), atau lupa menjumlahkan jarak duluan 72 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
       difficulty: "menengah"
     },
     {
@@ -29752,7 +29752,7 @@ const questionBank = {
         "E. 80 km"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 30 menit → jarak duluan Bus A = 48 × (30/60) = 24 km. Sisa jarak pukul 07.00 = 132 − 24 = 108 km. Waktu papasan setelah 07.00 = 108 ÷ (48 + 60) = 1 jam. Jarak dari Kota X = 24 + (48 × 1) = 72 km. Jarak dari Kota Y = 60 × 1 = 60 km. Jadi jarak dari Kota Y adalah 60 km. Jebakan: Jebakan klasik: tertukar antara jarak dari Kota X (72 km) dan dari Kota Y (60 km), atau lupa menjumlahkan jarak duluan 24 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
+      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 30 menit → jarak duluan Bus A = 48 × (30/60) = 24 km. Sisa jarak pukul 07.00 = 132 − 24 = 108 km. Waktu papasan setelah 07.00 = 108 ÷ (48 + 60) = 1 jam. Jarak dari Kota X = 24 + (48 × 1) = 72 km. Jarak dari Kota Y = 60 × 1 = 60 km. Jadi jarak dari Kota Y adalah 60 km. Rumus Jarak Titik Berpapasan: dari kota A (berangkat lebih awal): d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂); dari kota B (belakangan): d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Jebakan klasik: tertukar antara jarak dari Kota X (72 km) dan dari Kota Y (60 km), atau lupa menjumlahkan jarak duluan 24 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
       difficulty: "menengah"
     },
     {
@@ -29767,7 +29767,7 @@ const questionBank = {
         "E. 181 km"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 45 menit → jarak duluan Truk A = 48 × (45/60) = 36 km. Sisa jarak pukul 09.05 = 306 − 36 = 270 km. Waktu papasan setelah 09.05 = 270 ÷ (48 + 60) = 2 jam 30 menit. Jarak dari Kota M = 36 + (48 × 2,5) = 156 km. Jarak dari Kota N = 60 × 2,5 = 150 km. Jadi jarak dari Kota M adalah 156 km. Jebakan: Jebakan klasik: tertukar antara jarak dari Kota M (156 km) dan dari Kota N (150 km), atau lupa menjumlahkan jarak duluan 36 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
+      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 45 menit → jarak duluan Truk A = 48 × (45/60) = 36 km. Sisa jarak pukul 09.05 = 306 − 36 = 270 km. Waktu papasan setelah 09.05 = 270 ÷ (48 + 60) = 2 jam 30 menit. Jarak dari Kota M = 36 + (48 × 2,5) = 156 km. Jarak dari Kota N = 60 × 2,5 = 150 km. Jadi jarak dari Kota M adalah 156 km. Rumus Jarak Titik Berpapasan: dari kota A (berangkat lebih awal): d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂); dari kota B (belakangan): d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Jebakan klasik: tertukar antara jarak dari Kota M (156 km) dan dari Kota N (150 km), atau lupa menjumlahkan jarak duluan 36 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
       difficulty: "menengah"
     },
     {
@@ -29782,7 +29782,7 @@ const questionBank = {
         "E. 252 km"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 60 menit → jarak duluan Motor A = 72 × (60/60) = 72 km. Sisa jarak pukul 07.20 = 452 − 72 = 380 km. Waktu papasan setelah 07.20 = 380 ÷ (72 + 80) = 2 jam 30 menit. Jarak dari Kota K = 72 + (72 × 2,5) = 252 km. Jarak dari Kota L = 80 × 2,5 = 200 km. Jadi jarak dari Kota L adalah 200 km. Jebakan: Jebakan klasik: tertukar antara jarak dari Kota K (252 km) dan dari Kota L (200 km), atau lupa menjumlahkan jarak duluan 72 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
+      explanation: "Kunci C. Topik Jarak Titik Berpapasan. Langkah: Selisih waktu berangkat = 60 menit → jarak duluan Motor A = 72 × (60/60) = 72 km. Sisa jarak pukul 07.20 = 452 − 72 = 380 km. Waktu papasan setelah 07.20 = 380 ÷ (72 + 80) = 2 jam 30 menit. Jarak dari Kota K = 72 + (72 × 2,5) = 252 km. Jarak dari Kota L = 80 × 2,5 = 200 km. Jadi jarak dari Kota L adalah 200 km. Rumus Jarak Titik Berpapasan: dari kota A (berangkat lebih awal): d_A = v₁ × (s + v₂ × Δt) ÷ (v₁ + v₂); dari kota B (belakangan): d_B = v₂ × (s − v₁ × Δt) ÷ (v₁ + v₂). Jebakan: Jebakan klasik: tertukar antara jarak dari Kota K (252 km) dan dari Kota L (200 km), atau lupa menjumlahkan jarak duluan 72 km! Tips: Trik Baca Soal: Garis bawahi dari kota mana jarak ditanyakan! Jarak dari kota awal A = S_duluan + v_A × t, sedangkan dari kota B cukup v_B × t.",
       difficulty: "menengah"
     },
     {
@@ -29797,7 +29797,7 @@ const questionBank = {
         "E. 10.03"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 45 menit (45/60 jam) → jarak duluan Kereta A = 48 × (45/60) = 36 km. Selisih kecepatan = 68 − 48 = 20 km/jam. Waktu menyusul = 36 ÷ 20 = 1,8 jam = 1 jam 48 menit. Jam menyusul = 07.45 + 1 jam 48 menit = 09.33. Jebakan: Menggunakan 07.00 sebagai jam patokan akan mengarah ke pengecoh 08.48. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
+      explanation: "Kunci C. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 45 menit (45/60 jam) → jarak duluan Kereta A = 48 × (45/60) = 36 km. Selisih kecepatan = 68 − 48 = 20 km/jam. Waktu menyusul = 36 ÷ 20 = 1,8 jam = 1 jam 48 menit. Jam menyusul = 07.45 + 1 jam 48 menit = 09.33. Rumus Pukul Menyusul (Pecahan Menit): t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁), dengan m = selisih waktu berangkat dalam menit. Jebakan: Menggunakan 07.00 sebagai jam patokan akan mengarah ke pengecoh 08.48. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
       difficulty: "menengah"
     },
     {
@@ -29812,7 +29812,7 @@ const questionBank = {
         "E. 13.00"
       ],
       correct: 1,
-      explanation: "Kunci B. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 20 menit (20/60 jam) → jarak duluan Mobil Dinas = 60 × (20/60) = 20 km. Selisih kecepatan = 72 − 60 = 12 km/jam. Waktu menyusul = 20 ÷ 12 = 1,67 jam = 1 jam 40 menit. Jam menyusul = 10.35 + 1 jam 40 menit = 12.15. Jebakan: Menggunakan 10.15 sebagai jam patokan akan mengarah ke pengecoh 11.55. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
+      explanation: "Kunci B. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 20 menit (20/60 jam) → jarak duluan Mobil Dinas = 60 × (20/60) = 20 km. Selisih kecepatan = 72 − 60 = 12 km/jam. Waktu menyusul = 20 ÷ 12 = 1,67 jam = 1 jam 40 menit. Jam menyusul = 10.35 + 1 jam 40 menit = 12.15. Rumus Pukul Menyusul (Pecahan Menit): t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁), dengan m = selisih waktu berangkat dalam menit. Jebakan: Menggunakan 10.15 sebagai jam patokan akan mengarah ke pengecoh 11.55. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
       difficulty: "menengah"
     },
     {
@@ -29827,7 +29827,7 @@ const questionBank = {
         "E. 14.40"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 40 menit (40/60 jam) → jarak duluan Kurir A = 60 × (40/60) = 40 km. Selisih kecepatan = 72 − 60 = 12 km/jam. Waktu menyusul = 40 ÷ 12 = 3,33 jam = 3 jam 20 menit. Jam menyusul = 11.00 + 3 jam 20 menit = 14.20. Jebakan: Menggunakan 10.20 sebagai jam patokan akan mengarah ke pengecoh 13.40. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
+      explanation: "Kunci C. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 40 menit (40/60 jam) → jarak duluan Kurir A = 60 × (40/60) = 40 km. Selisih kecepatan = 72 − 60 = 12 km/jam. Waktu menyusul = 40 ÷ 12 = 3,33 jam = 3 jam 20 menit. Jam menyusul = 11.00 + 3 jam 20 menit = 14.20. Rumus Pukul Menyusul (Pecahan Menit): t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁), dengan m = selisih waktu berangkat dalam menit. Jebakan: Menggunakan 10.20 sebagai jam patokan akan mengarah ke pengecoh 13.40. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
       difficulty: "menengah"
     },
     {
@@ -29842,7 +29842,7 @@ const questionBank = {
         "E. 11.00"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 40 menit (40/60 jam) → jarak duluan Truk Logistik = 60 × (40/60) = 40 km. Selisih kecepatan = 76 − 60 = 16 km/jam. Waktu menyusul = 40 ÷ 16 = 2,5 jam = 2 jam 30 menit. Jam menyusul = 08.10 + 2 jam 30 menit = 10.40. Jebakan: Menggunakan 07.30 sebagai jam patokan akan mengarah ke pengecoh 10.00. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
+      explanation: "Kunci D. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 40 menit (40/60 jam) → jarak duluan Truk Logistik = 60 × (40/60) = 40 km. Selisih kecepatan = 76 − 60 = 16 km/jam. Waktu menyusul = 40 ÷ 16 = 2,5 jam = 2 jam 30 menit. Jam menyusul = 08.10 + 2 jam 30 menit = 10.40. Rumus Pukul Menyusul (Pecahan Menit): t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁), dengan m = selisih waktu berangkat dalam menit. Jebakan: Menggunakan 07.30 sebagai jam patokan akan mengarah ke pengecoh 10.00. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
       difficulty: "menengah"
     },
     {
@@ -29857,7 +29857,7 @@ const questionBank = {
         "E. 09.40"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 40 menit (40/60 jam) → jarak duluan Mobil A = 60 × (40/60) = 40 km. Selisih kecepatan = 90 − 60 = 30 km/jam. Waktu menyusul = 40 ÷ 30 = 1,33 jam = 1 jam 20 menit. Jam menyusul = 07.50 + 1 jam 20 menit = 09.10. Jebakan: Menggunakan 07.10 sebagai jam patokan akan mengarah ke pengecoh 08.30. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
+      explanation: "Kunci C. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 40 menit (40/60 jam) → jarak duluan Mobil A = 60 × (40/60) = 40 km. Selisih kecepatan = 90 − 60 = 30 km/jam. Waktu menyusul = 40 ÷ 30 = 1,33 jam = 1 jam 20 menit. Jam menyusul = 07.50 + 1 jam 20 menit = 09.10. Rumus Pukul Menyusul (Pecahan Menit): t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁), dengan m = selisih waktu berangkat dalam menit. Jebakan: Menggunakan 07.10 sebagai jam patokan akan mengarah ke pengecoh 08.30. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
       difficulty: "menengah"
     },
     {
@@ -29872,7 +29872,7 @@ const questionBank = {
         "E. 09.10"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 20 menit (20/60 jam) → jarak duluan Bus A = 60 × (20/60) = 20 km. Selisih kecepatan = 84 − 60 = 24 km/jam. Waktu menyusul = 20 ÷ 24 = 0,83 jam = 50 menit. Jam menyusul = 07.50 + 50 menit = 08.40. Jebakan: Menggunakan 07.30 sebagai jam patokan akan mengarah ke pengecoh 08.20. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
+      explanation: "Kunci C. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 20 menit (20/60 jam) → jarak duluan Bus A = 60 × (20/60) = 20 km. Selisih kecepatan = 84 − 60 = 24 km/jam. Waktu menyusul = 20 ÷ 24 = 0,83 jam = 50 menit. Jam menyusul = 07.50 + 50 menit = 08.40. Rumus Pukul Menyusul (Pecahan Menit): t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁), dengan m = selisih waktu berangkat dalam menit. Jebakan: Menggunakan 07.30 sebagai jam patokan akan mengarah ke pengecoh 08.20. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
       difficulty: "menengah"
     },
     {
@@ -29887,7 +29887,7 @@ const questionBank = {
         "E. 09.45"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 45 menit (45/60 jam) → jarak duluan Truk A = 48 × (45/60) = 36 km. Selisih kecepatan = 72 − 48 = 24 km/jam. Waktu menyusul = 36 ÷ 24 = 1,5 jam = 1 jam 30 menit. Jam menyusul = 07.55 + 1 jam 30 menit = 09.25. Jebakan: Menggunakan 07.10 sebagai jam patokan akan mengarah ke pengecoh 08.40. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
+      explanation: "Kunci D. Topik Menyusul Beda Jam (Pecahan Menit). Langkah: Selisih waktu = 45 menit (45/60 jam) → jarak duluan Truk A = 48 × (45/60) = 36 km. Selisih kecepatan = 72 − 48 = 24 km/jam. Waktu menyusul = 36 ÷ 24 = 1,5 jam = 1 jam 30 menit. Jam menyusul = 07.55 + 1 jam 30 menit = 09.25. Rumus Pukul Menyusul (Pecahan Menit): t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁), dengan m = selisih waktu berangkat dalam menit. Jebakan: Menggunakan 07.10 sebagai jam patokan akan mengarah ke pengecoh 08.40. Tips: Cek Cepat Menyusul: Pada jam susul, jarak tempuh kedua kendaraan WAJIB sama persis (v_A × t_A = v_B × t_B).",
       difficulty: "menengah"
     },
     {
@@ -29902,7 +29902,7 @@ const questionBank = {
         "E. 12.15"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Motor A berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Motor A baru berangkat pada pukul 09.15 + 30 menit = 09.45 (tanpa berhenti). Bandingkan jam berangkat efektif: Motor A (09.45) vs Motor B (10.15) → selisih waktu = 30 menit. Susun total jarak hingga pukul T: 48 × (T − 09.45) + 72 × (T − 10.15) = 204 km. Verifikasi: durasi jalan Motor B = 1 jam 30 menit (108 km), durasi jalan efektif Motor A = 2 jam (96 km). Total = 96 + 108 = 204 km. Jam berpapasan = 10.15 + 1 jam 30 menit = 11.45. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 11.33. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Motor A berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Motor A baru berangkat pada pukul 09.15 + 30 menit = 09.45 (tanpa berhenti). Bandingkan jam berangkat efektif: Motor A (09.45) vs Motor B (10.15) → selisih waktu = 30 menit. Susun total jarak hingga pukul T: 48 × (T − 09.45) + 72 × (T − 10.15) = 204 km. Verifikasi: durasi jalan Motor B = 1 jam 30 menit (108 km), durasi jalan efektif Motor A = 2 jam (96 km). Total = 96 + 108 = 204 km. Jam berpapasan = 10.15 + 1 jam 30 menit = 11.45. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 11.33. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -29917,7 +29917,7 @@ const questionBank = {
         "E. 09.30"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Kereta A berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Kereta A baru berangkat pada pukul 07.15 + 30 menit = 07.45 (tanpa berhenti). Bandingkan jam berangkat efektif: Kereta A (07.45) vs Kereta B (07.45) → selisih waktu = 0 menit. Susun total jarak hingga pukul T: 72 × (T − 07.45) + 72 × (T − 07.45) = 180 km. Verifikasi: durasi jalan Kereta B = 1 jam 15 menit (90 km), durasi jalan efektif Kereta A = 1 jam 15 menit (90 km). Total = 90 + 90 = 180 km. Jam berpapasan = 07.45 + 1 jam 15 menit = 09.00. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 08.45. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Kereta A berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Kereta A baru berangkat pada pukul 07.15 + 30 menit = 07.45 (tanpa berhenti). Bandingkan jam berangkat efektif: Kereta A (07.45) vs Kereta B (07.45) → selisih waktu = 0 menit. Susun total jarak hingga pukul T: 72 × (T − 07.45) + 72 × (T − 07.45) = 180 km. Verifikasi: durasi jalan Kereta B = 1 jam 15 menit (90 km), durasi jalan efektif Kereta A = 1 jam 15 menit (90 km). Total = 90 + 90 = 180 km. Jam berpapasan = 07.45 + 1 jam 15 menit = 09.00. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 08.45. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -29932,7 +29932,7 @@ const questionBank = {
         "E. 10.00"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Mobil Dinas berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Mobil Dinas baru berangkat pada pukul 07.00 + 30 menit = 07.30 (tanpa berhenti). Bandingkan jam berangkat efektif: Mobil Dinas (07.30) vs Bus Pariwisata (07.45) → selisih waktu = 15 menit. Susun total jarak hingga pukul T: 48 × (T − 07.30) + 60 × (T − 07.45) = 201 km. Verifikasi: durasi jalan Bus Pariwisata = 1 jam 45 menit (105 km), durasi jalan efektif Mobil Dinas = 2 jam (96 km). Total = 96 + 105 = 201 km. Jam berpapasan = 07.45 + 1 jam 45 menit = 09.30. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 09.17. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Mobil Dinas berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Mobil Dinas baru berangkat pada pukul 07.00 + 30 menit = 07.30 (tanpa berhenti). Bandingkan jam berangkat efektif: Mobil Dinas (07.30) vs Bus Pariwisata (07.45) → selisih waktu = 15 menit. Susun total jarak hingga pukul T: 48 × (T − 07.30) + 60 × (T − 07.45) = 201 km. Verifikasi: durasi jalan Bus Pariwisata = 1 jam 45 menit (105 km), durasi jalan efektif Mobil Dinas = 2 jam (96 km). Total = 96 + 105 = 201 km. Jam berpapasan = 07.45 + 1 jam 45 menit = 09.30. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 09.17. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -29947,7 +29947,7 @@ const questionBank = {
         "E. 12.15"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Kurir A berhenti 15 menit sebelum berpapasan, efeknya sama persis seperti Kurir A baru berangkat pada pukul 09.00 + 15 menit = 09.15 (tanpa berhenti). Bandingkan jam berangkat efektif: Kurir A (09.15) vs Kurir B (10.00) → selisih waktu = 45 menit. Susun total jarak hingga pukul T: 72 × (T − 09.15) + 84 × (T − 10.00) = 366 km. Verifikasi: durasi jalan Kurir B = 2 jam (168 km), durasi jalan efektif Kurir A = 2 jam 45 menit (198 km). Total = 198 + 168 = 366 km. Jam berpapasan = 10.00 + 2 jam = 12.00. Jebakan: Jika lupa menghitung waktu berhenti 15 menit, hasil meleset ke sekitar 11.53. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Kurir A berhenti 15 menit sebelum berpapasan, efeknya sama persis seperti Kurir A baru berangkat pada pukul 09.00 + 15 menit = 09.15 (tanpa berhenti). Bandingkan jam berangkat efektif: Kurir A (09.15) vs Kurir B (10.00) → selisih waktu = 45 menit. Susun total jarak hingga pukul T: 72 × (T − 09.15) + 84 × (T − 10.00) = 366 km. Verifikasi: durasi jalan Kurir B = 2 jam (168 km), durasi jalan efektif Kurir A = 2 jam 45 menit (198 km). Total = 198 + 168 = 366 km. Jam berpapasan = 10.00 + 2 jam = 12.00. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 15 menit, hasil meleset ke sekitar 11.53. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -29962,7 +29962,7 @@ const questionBank = {
         "E. 11.30"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Truk Logistik berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Truk Logistik baru berangkat pada pukul 09.00 + 30 menit = 09.30 (tanpa berhenti). Bandingkan jam berangkat efektif: Truk Logistik (09.30) vs Mobil Box (09.30) → selisih waktu = 0 menit. Susun total jarak hingga pukul T: 60 × (T − 09.30) + 84 × (T − 09.30) = 216 km. Verifikasi: durasi jalan Mobil Box = 1 jam 30 menit (126 km), durasi jalan efektif Truk Logistik = 1 jam 30 menit (90 km). Total = 90 + 126 = 216 km. Jam berpapasan = 09.30 + 1 jam 30 menit = 11.00. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 10.48. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Truk Logistik berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Truk Logistik baru berangkat pada pukul 09.00 + 30 menit = 09.30 (tanpa berhenti). Bandingkan jam berangkat efektif: Truk Logistik (09.30) vs Mobil Box (09.30) → selisih waktu = 0 menit. Susun total jarak hingga pukul T: 60 × (T − 09.30) + 84 × (T − 09.30) = 216 km. Verifikasi: durasi jalan Mobil Box = 1 jam 30 menit (126 km), durasi jalan efektif Truk Logistik = 1 jam 30 menit (90 km). Total = 90 + 126 = 216 km. Jam berpapasan = 09.30 + 1 jam 30 menit = 11.00. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 10.48. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -29977,7 +29977,7 @@ const questionBank = {
         "E. 11.45"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Mobil A berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Mobil A baru berangkat pada pukul 09.30 + 30 menit = 10.00 (tanpa berhenti). Bandingkan jam berangkat efektif: Mobil A (10.00) vs Mobil B (10.00) → selisih waktu = 0 menit. Susun total jarak hingga pukul T: 60 × (T − 10.00) + 72 × (T − 10.00) = 165 km. Verifikasi: durasi jalan Mobil B = 1 jam 15 menit (90 km), durasi jalan efektif Mobil A = 1 jam 15 menit (75 km). Total = 75 + 90 = 165 km. Jam berpapasan = 10.00 + 1 jam 15 menit = 11.15. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 11.01. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Mobil A berhenti 30 menit sebelum berpapasan, efeknya sama persis seperti Mobil A baru berangkat pada pukul 09.30 + 30 menit = 10.00 (tanpa berhenti). Bandingkan jam berangkat efektif: Mobil A (10.00) vs Mobil B (10.00) → selisih waktu = 0 menit. Susun total jarak hingga pukul T: 60 × (T − 10.00) + 72 × (T − 10.00) = 165 km. Verifikasi: durasi jalan Mobil B = 1 jam 15 menit (90 km), durasi jalan efektif Mobil A = 1 jam 15 menit (75 km). Total = 75 + 90 = 165 km. Jam berpapasan = 10.00 + 1 jam 15 menit = 11.15. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 30 menit, hasil meleset ke sekitar 11.01. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -29992,7 +29992,7 @@ const questionBank = {
         "E. 11.50"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Bus A berhenti 20 menit sebelum berpapasan, efeknya sama persis seperti Bus A baru berangkat pada pukul 08.15 + 20 menit = 08.35 (tanpa berhenti). Bandingkan jam berangkat efektif: Bus A (08.35) vs Bus B (09.00) → selisih waktu = 25 menit. Susun total jarak hingga pukul T: 60 × (T − 08.35) + 84 × (T − 09.00) = 385 km. Verifikasi: durasi jalan Bus B = 2 jam 30 menit (210 km), durasi jalan efektif Bus A = 2 jam 55 menit (175 km). Total = 175 + 210 = 385 km. Jam berpapasan = 09.00 + 2 jam 30 menit = 11.30. Jebakan: Jika lupa menghitung waktu berhenti 20 menit, hasil meleset ke sekitar 11.22. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Bus A berhenti 20 menit sebelum berpapasan, efeknya sama persis seperti Bus A baru berangkat pada pukul 08.15 + 20 menit = 08.35 (tanpa berhenti). Bandingkan jam berangkat efektif: Bus A (08.35) vs Bus B (09.00) → selisih waktu = 25 menit. Susun total jarak hingga pukul T: 60 × (T − 08.35) + 84 × (T − 09.00) = 385 km. Verifikasi: durasi jalan Bus B = 2 jam 30 menit (210 km), durasi jalan efektif Bus A = 2 jam 55 menit (175 km). Total = 175 + 210 = 385 km. Jam berpapasan = 09.00 + 2 jam 30 menit = 11.30. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 20 menit, hasil meleset ke sekitar 11.22. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30007,7 +30007,7 @@ const questionBank = {
         "E. 09.35"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Truk A berhenti 20 menit sebelum berpapasan, efeknya sama persis seperti Truk A baru berangkat pada pukul 06.30 + 20 menit = 06.50 (tanpa berhenti). Bandingkan jam berangkat efektif: Truk A (06.50) vs Truk B (07.00) → selisih waktu = 10 menit. Susun total jarak hingga pukul T: 60 × (T − 06.50) + 84 × (T − 07.00) = 334 km. Verifikasi: durasi jalan Truk B = 2 jam 15 menit (189 km), durasi jalan efektif Truk A = 2 jam 25 menit (145 km). Total = 145 + 189 = 334 km. Jam berpapasan = 07.00 + 2 jam 15 menit = 09.15. Jebakan: Jika lupa menghitung waktu berhenti 20 menit, hasil meleset ke sekitar 09.07. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Truk A berhenti 20 menit sebelum berpapasan, efeknya sama persis seperti Truk A baru berangkat pada pukul 06.30 + 20 menit = 06.50 (tanpa berhenti). Bandingkan jam berangkat efektif: Truk A (06.50) vs Truk B (07.00) → selisih waktu = 10 menit. Susun total jarak hingga pukul T: 60 × (T − 06.50) + 84 × (T − 07.00) = 334 km. Verifikasi: durasi jalan Truk B = 2 jam 15 menit (189 km), durasi jalan efektif Truk A = 2 jam 25 menit (145 km). Total = 145 + 189 = 334 km. Jam berpapasan = 07.00 + 2 jam 15 menit = 09.15. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 20 menit, hasil meleset ke sekitar 09.07. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30022,7 +30022,7 @@ const questionBank = {
         "E. 10.05"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Motor A berhenti 20 menit sebelum berpapasan, efeknya sama persis seperti Motor A baru berangkat pada pukul 07.30 + 20 menit = 07.50 (tanpa berhenti). Bandingkan jam berangkat efektif: Motor A (07.50) vs Motor B (08.00) → selisih waktu = 10 menit. Susun total jarak hingga pukul T: 60 × (T − 07.50) + 48 × (T − 08.00) = 199 km. Verifikasi: durasi jalan Motor B = 1 jam 45 menit (84 km), durasi jalan efektif Motor A = 1 jam 55 menit (115 km). Total = 115 + 84 = 199 km. Jam berpapasan = 08.00 + 1 jam 45 menit = 09.45. Jebakan: Jika lupa menghitung waktu berhenti 20 menit, hasil meleset ke sekitar 09.34. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Motor A berhenti 20 menit sebelum berpapasan, efeknya sama persis seperti Motor A baru berangkat pada pukul 07.30 + 20 menit = 07.50 (tanpa berhenti). Bandingkan jam berangkat efektif: Motor A (07.50) vs Motor B (08.00) → selisih waktu = 10 menit. Susun total jarak hingga pukul T: 60 × (T − 07.50) + 48 × (T − 08.00) = 199 km. Verifikasi: durasi jalan Motor B = 1 jam 45 menit (84 km), durasi jalan efektif Motor A = 1 jam 55 menit (115 km). Total = 115 + 84 = 199 km. Jam berpapasan = 08.00 + 1 jam 45 menit = 09.45. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 20 menit, hasil meleset ke sekitar 09.34. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30037,7 +30037,7 @@ const questionBank = {
         "E. 11.05"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Kereta A berhenti 20 menit sebelum berpapasan, efeknya sama persis seperti Kereta A baru berangkat pada pukul 08.30 + 20 menit = 08.50 (tanpa berhenti). Bandingkan jam berangkat efektif: Kereta A (08.50) vs Kereta B (09.30) → selisih waktu = 40 menit. Susun total jarak hingga pukul T: 60 × (T − 08.50) + 84 × (T − 09.30) = 220 km. Verifikasi: durasi jalan Kereta B = 1 jam 15 menit (105 km), durasi jalan efektif Kereta A = 1 jam 55 menit (115 km). Total = 115 + 105 = 220 km. Jam berpapasan = 09.30 + 1 jam 15 menit = 10.45. Jebakan: Jika lupa menghitung waktu berhenti 20 menit, hasil meleset ke sekitar 10.37. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
+      explanation: "Kunci D. Topik Berpapasan Beda Jam + A Berhenti Sejenak. Langkah: Trik Geser Jam Berangkat: Karena Kereta A berhenti 20 menit sebelum berpapasan, efeknya sama persis seperti Kereta A baru berangkat pada pukul 08.30 + 20 menit = 08.50 (tanpa berhenti). Bandingkan jam berangkat efektif: Kereta A (08.50) vs Kereta B (09.30) → selisih waktu = 40 menit. Susun total jarak hingga pukul T: 60 × (T − 08.50) + 84 × (T − 09.30) = 220 km. Verifikasi: durasi jalan Kereta B = 1 jam 15 menit (105 km), durasi jalan efektif Kereta A = 1 jam 55 menit (115 km). Total = 115 + 105 = 220 km. Jam berpapasan = 09.30 + 1 jam 15 menit = 10.45. Rumus Pukul Berpapasan (A Berhenti): t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂), dengan r = lama A berhenti. Jebakan: Jika lupa menghitung waktu berhenti 20 menit, hasil meleset ke sekitar 10.37. Efek berhenti wajib dihitung lewat jam berangkat efektif! Tips: Trik Sakti HOTS Berhenti Sejenak (CPNS 2026): Jika kendaraan berhenti r menit sebelum berpapasan, cukup geser jam berangkatnya maju +r menit, lalu kerjakan persis seperti soal berpapasan biasa!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30052,7 +30052,7 @@ const questionBank = {
         "E. 09.05"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Bus Pariwisata: 06.45 + 20 menit berhenti = 07.05. Selama selisih 06.15 ke 07.05 (50 menit), Mobil Dinas menempuh jarak duluan = 72 × (50/60) = 60 km. Sisa jarak pada pukul 07.05 = 260 − 60 = 200 km. Waktu papasan setelah 07.05 = 200 ÷ (72 + 48) = 200 ÷ 120 = 1 jam 40 menit. Jam papasan = 07.05 + 1 jam 40 menit = 08.45. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
+      explanation: "Kunci D. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Bus Pariwisata: 06.45 + 20 menit berhenti = 07.05. Selama selisih 06.15 ke 07.05 (50 menit), Mobil Dinas menempuh jarak duluan = 72 × (50/60) = 60 km. Sisa jarak pada pukul 07.05 = 260 − 60 = 200 km. Waktu papasan setelah 07.05 = 200 ÷ (72 + 48) = 200 ÷ 120 = 1 jam 40 menit. Jam papasan = 07.05 + 1 jam 40 menit = 08.45. Rumus Pukul Berpapasan (B Berhenti): t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂), dengan r = lama B berhenti. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30067,7 +30067,7 @@ const questionBank = {
         "E. 10.00"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Kurir B: 07.30 + 15 menit berhenti = 07.45. Selama selisih 07.30 ke 07.45 (15 menit), Kurir A menempuh jarak duluan = 60 × (15/60) = 15 km. Sisa jarak pada pukul 07.45 = 279 − 15 = 264 km. Waktu papasan setelah 07.45 = 264 ÷ (60 + 72) = 264 ÷ 132 = 2 jam. Jam papasan = 07.45 + 2 jam = 09.45. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
+      explanation: "Kunci D. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Kurir B: 07.30 + 15 menit berhenti = 07.45. Selama selisih 07.30 ke 07.45 (15 menit), Kurir A menempuh jarak duluan = 60 × (15/60) = 15 km. Sisa jarak pada pukul 07.45 = 279 − 15 = 264 km. Waktu papasan setelah 07.45 = 264 ÷ (60 + 72) = 264 ÷ 132 = 2 jam. Jam papasan = 07.45 + 2 jam = 09.45. Rumus Pukul Berpapasan (B Berhenti): t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂), dengan r = lama B berhenti. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30082,7 +30082,7 @@ const questionBank = {
         "E. 11.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Mobil Box: 09.30 + 30 menit berhenti = 10.00. Selama selisih 09.00 ke 10.00 (60 menit), Truk Logistik menempuh jarak duluan = 60 × (60/60) = 60 km. Sisa jarak pada pukul 10.00 = 168 − 60 = 108 km. Waktu papasan setelah 10.00 = 108 ÷ (60 + 48) = 108 ÷ 108 = 1 jam. Jam papasan = 10.00 + 1 jam = 11.00. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
+      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Mobil Box: 09.30 + 30 menit berhenti = 10.00. Selama selisih 09.00 ke 10.00 (60 menit), Truk Logistik menempuh jarak duluan = 60 × (60/60) = 60 km. Sisa jarak pada pukul 10.00 = 168 − 60 = 108 km. Waktu papasan setelah 10.00 = 108 ÷ (60 + 48) = 108 ÷ 108 = 1 jam. Jam papasan = 10.00 + 1 jam = 11.00. Rumus Pukul Berpapasan (B Berhenti): t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂), dengan r = lama B berhenti. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30097,7 +30097,7 @@ const questionBank = {
         "E. 13.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Mobil B: 10.00 + 20 menit berhenti = 10.20. Selama selisih 09.30 ke 10.20 (50 menit), Mobil A menempuh jarak duluan = 48 × (50/60) = 40 km. Sisa jarak pada pukul 10.20 = 300 − 40 = 260 km. Waktu papasan setelah 10.20 = 260 ÷ (48 + 72) = 260 ÷ 120 = 2 jam 10 menit. Jam papasan = 10.20 + 2 jam 10 menit = 12.30. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
+      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Mobil B: 10.00 + 20 menit berhenti = 10.20. Selama selisih 09.30 ke 10.20 (50 menit), Mobil A menempuh jarak duluan = 48 × (50/60) = 40 km. Sisa jarak pada pukul 10.20 = 300 − 40 = 260 km. Waktu papasan setelah 10.20 = 260 ÷ (48 + 72) = 260 ÷ 120 = 2 jam 10 menit. Jam papasan = 10.20 + 2 jam 10 menit = 12.30. Rumus Pukul Berpapasan (B Berhenti): t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂), dengan r = lama B berhenti. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30112,7 +30112,7 @@ const questionBank = {
         "E. 09.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Bus B: 07.30 + 30 menit berhenti = 08.00. Selama selisih 07.00 ke 08.00 (60 menit), Bus A menempuh jarak duluan = 60 × (60/60) = 60 km. Sisa jarak pada pukul 08.00 = 192 − 60 = 132 km. Waktu papasan setelah 08.00 = 132 ÷ (60 + 72) = 132 ÷ 132 = 1 jam. Jam papasan = 08.00 + 1 jam = 09.00. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
+      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Bus B: 07.30 + 30 menit berhenti = 08.00. Selama selisih 07.00 ke 08.00 (60 menit), Bus A menempuh jarak duluan = 60 × (60/60) = 60 km. Sisa jarak pada pukul 08.00 = 192 − 60 = 132 km. Waktu papasan setelah 08.00 = 132 ÷ (60 + 72) = 132 ÷ 132 = 1 jam. Jam papasan = 08.00 + 1 jam = 09.00. Rumus Pukul Berpapasan (B Berhenti): t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂), dengan r = lama B berhenti. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30127,7 +30127,7 @@ const questionBank = {
         "E. 10.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Truk B: 07.15 + 30 menit berhenti = 07.45. Selama selisih 07.15 ke 07.45 (30 menit), Truk A menempuh jarak duluan = 48 × (30/60) = 24 km. Sisa jarak pada pukul 07.45 = 216 − 24 = 192 km. Waktu papasan setelah 07.45 = 192 ÷ (48 + 48) = 192 ÷ 96 = 2 jam. Jam papasan = 07.45 + 2 jam = 09.45. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
+      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Truk B: 07.15 + 30 menit berhenti = 07.45. Selama selisih 07.15 ke 07.45 (30 menit), Truk A menempuh jarak duluan = 48 × (30/60) = 24 km. Sisa jarak pada pukul 07.45 = 216 − 24 = 192 km. Waktu papasan setelah 07.45 = 192 ÷ (48 + 48) = 192 ÷ 96 = 2 jam. Jam papasan = 07.45 + 2 jam = 09.45. Rumus Pukul Berpapasan (B Berhenti): t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂), dengan r = lama B berhenti. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30142,7 +30142,7 @@ const questionBank = {
         "E. 10.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Motor B: 08.00 + 30 menit berhenti = 08.30. Selama selisih 07.30 ke 08.30 (60 menit), Motor A menempuh jarak duluan = 72 × (60/60) = 72 km. Sisa jarak pada pukul 08.30 = 222 − 72 = 150 km. Waktu papasan setelah 08.30 = 150 ÷ (72 + 48) = 150 ÷ 120 = 1 jam 15 menit. Jam papasan = 08.30 + 1 jam 15 menit = 09.45. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
+      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Motor B: 08.00 + 30 menit berhenti = 08.30. Selama selisih 07.30 ke 08.30 (60 menit), Motor A menempuh jarak duluan = 72 × (60/60) = 72 km. Sisa jarak pada pukul 08.30 = 222 − 72 = 150 km. Waktu papasan setelah 08.30 = 150 ÷ (72 + 48) = 150 ÷ 120 = 1 jam 15 menit. Jam papasan = 08.30 + 1 jam 15 menit = 09.45. Rumus Pukul Berpapasan (B Berhenti): t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂), dengan r = lama B berhenti. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30157,7 +30157,7 @@ const questionBank = {
         "E. 11.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Kereta B: 09.00 + 30 menit berhenti = 09.30. Selama selisih 08.30 ke 09.30 (60 menit), Kereta A menempuh jarak duluan = 48 × (60/60) = 48 km. Sisa jarak pada pukul 09.30 = 192 − 48 = 144 km. Waktu papasan setelah 09.30 = 144 ÷ (48 + 48) = 144 ÷ 96 = 1 jam 30 menit. Jam papasan = 09.30 + 1 jam 30 menit = 11.00. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
+      explanation: "Kunci C. Topik Berpapasan + B Berhenti Sejenak. Langkah: Geser jam berangkat efektif Kereta B: 09.00 + 30 menit berhenti = 09.30. Selama selisih 08.30 ke 09.30 (60 menit), Kereta A menempuh jarak duluan = 48 × (60/60) = 48 km. Sisa jarak pada pukul 09.30 = 192 − 48 = 144 km. Waktu papasan setelah 09.30 = 144 ÷ (48 + 48) = 144 ÷ 96 = 1 jam 30 menit. Jam papasan = 09.30 + 1 jam 30 menit = 11.00. Rumus Pukul Berpapasan (B Berhenti): t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂), dengan r = lama B berhenti. Jebakan: Kesalahan paling sering adalah menghitung seolah-olah keduanya tidak berhenti lalu langsung menambahkan waktu berhenti ke hasil akhir. Selama B berhenti, A tetap melaju! Tips: Trik Geser Jam Efektif: Kapan pun B berhenti r menit sebelum papasan, anggap B berangkat r menit lebih lambat, lalu pakai rumus beda jam standar!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30172,7 +30172,7 @@ const questionBank = {
         "E. 11.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Mobil Dinas: 07.30 + 15 menit berhenti = 07.45. Selisih waktu efektif terhadap Bus Pariwisata (08.15) = 30 menit. Jarak duluan efektif Mobil Dinas = 60 × (30/60) = 30 km. Waktu menyusul = 30 ÷ (75 − 60) = 30 ÷ 15 = 2 jam. Jam menyusul = 08.15 + 2 jam = 10.15. Jebakan: Jika lupa mengurangi waktu berhenti Mobil Dinas, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 11.15. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
+      explanation: "Kunci C. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Mobil Dinas: 07.30 + 15 menit berhenti = 07.45. Selisih waktu efektif terhadap Bus Pariwisata (08.15) = 30 menit. Jarak duluan efektif Mobil Dinas = 60 × (30/60) = 30 km. Waktu menyusul = 30 ÷ (75 − 60) = 30 ÷ 15 = 2 jam. Jam menyusul = 08.15 + 2 jam = 10.15. Rumus Pukul Menyusul (A Berhenti): t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁), dengan r = lama A berhenti. Jebakan: Jika lupa mengurangi waktu berhenti Mobil Dinas, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 11.15. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30187,7 +30187,7 @@ const questionBank = {
         "E. 09.20"
       ],
       correct: 1,
-      explanation: "Kunci B. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Kurir A: 06.00 + 30 menit berhenti = 06.30. Selisih waktu efektif terhadap Kurir B (07.15) = 45 menit. Jarak duluan efektif Kurir A = 40 × (45/60) = 30 km. Waktu menyusul = 30 ÷ (64 − 40) = 30 ÷ 24 = 1 jam 15 menit. Jam menyusul = 07.15 + 1 jam 15 menit = 08.30. Jebakan: Jika lupa mengurangi waktu berhenti Kurir A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 09.20. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
+      explanation: "Kunci B. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Kurir A: 06.00 + 30 menit berhenti = 06.30. Selisih waktu efektif terhadap Kurir B (07.15) = 45 menit. Jarak duluan efektif Kurir A = 40 × (45/60) = 30 km. Waktu menyusul = 30 ÷ (64 − 40) = 30 ÷ 24 = 1 jam 15 menit. Jam menyusul = 07.15 + 1 jam 15 menit = 08.30. Rumus Pukul Menyusul (A Berhenti): t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁), dengan r = lama A berhenti. Jebakan: Jika lupa mengurangi waktu berhenti Kurir A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 09.20. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30202,7 +30202,7 @@ const questionBank = {
         "E. 10.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Truk Logistik: 08.00 + 30 menit berhenti = 08.30. Selisih waktu efektif terhadap Mobil Box (08.45) = 15 menit. Jarak duluan efektif Truk Logistik = 60 × (15/60) = 15 km. Waktu menyusul = 15 ÷ (90 − 60) = 15 ÷ 30 = 30 menit. Jam menyusul = 08.45 + 30 menit = 09.15. Jebakan: Jika lupa mengurangi waktu berhenti Truk Logistik, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 10.15. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
+      explanation: "Kunci C. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Truk Logistik: 08.00 + 30 menit berhenti = 08.30. Selisih waktu efektif terhadap Mobil Box (08.45) = 15 menit. Jarak duluan efektif Truk Logistik = 60 × (15/60) = 15 km. Waktu menyusul = 15 ÷ (90 − 60) = 15 ÷ 30 = 30 menit. Jam menyusul = 08.45 + 30 menit = 09.15. Rumus Pukul Menyusul (A Berhenti): t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁), dengan r = lama A berhenti. Jebakan: Jika lupa mengurangi waktu berhenti Truk Logistik, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 10.15. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30217,7 +30217,7 @@ const questionBank = {
         "E. 13.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Mobil A: 09.15 + 15 menit berhenti = 09.30. Selisih waktu efektif terhadap Mobil B (10.15) = 45 menit. Jarak duluan efektif Mobil A = 60 × (45/60) = 45 km. Waktu menyusul = 45 ÷ (80 − 60) = 45 ÷ 20 = 2 jam 15 menit. Jam menyusul = 10.15 + 2 jam 15 menit = 12.30. Jebakan: Jika lupa mengurangi waktu berhenti Mobil A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 13.15. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
+      explanation: "Kunci C. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Mobil A: 09.15 + 15 menit berhenti = 09.30. Selisih waktu efektif terhadap Mobil B (10.15) = 45 menit. Jarak duluan efektif Mobil A = 60 × (45/60) = 45 km. Waktu menyusul = 45 ÷ (80 − 60) = 45 ÷ 20 = 2 jam 15 menit. Jam menyusul = 10.15 + 2 jam 15 menit = 12.30. Rumus Pukul Menyusul (A Berhenti): t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁), dengan r = lama A berhenti. Jebakan: Jika lupa mengurangi waktu berhenti Mobil A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 13.15. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30232,7 +30232,7 @@ const questionBank = {
         "E. 11.24"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Bus A: 08.15 + 30 menit berhenti = 08.45. Selisih waktu efektif terhadap Bus B (09.00) = 15 menit. Jarak duluan efektif Bus A = 48 × (15/60) = 12 km. Waktu menyusul = 12 ÷ (63 − 48) = 12 ÷ 15 = 48 menit. Jam menyusul = 09.00 + 48 menit = 09.48. Jebakan: Jika lupa mengurangi waktu berhenti Bus A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 11.24. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
+      explanation: "Kunci C. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Bus A: 08.15 + 30 menit berhenti = 08.45. Selisih waktu efektif terhadap Bus B (09.00) = 15 menit. Jarak duluan efektif Bus A = 48 × (15/60) = 12 km. Waktu menyusul = 12 ÷ (63 − 48) = 12 ÷ 15 = 48 menit. Jam menyusul = 09.00 + 48 menit = 09.48. Rumus Pukul Menyusul (A Berhenti): t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁), dengan r = lama A berhenti. Jebakan: Jika lupa mengurangi waktu berhenti Bus A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 11.24. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30247,7 +30247,7 @@ const questionBank = {
         "E. 11.00"
       ],
       correct: 1,
-      explanation: "Kunci B. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Truk A: 08.00 + 15 menit berhenti = 08.15. Selisih waktu efektif terhadap Truk B (08.45) = 30 menit. Jarak duluan efektif Truk A = 60 × (30/60) = 30 km. Waktu menyusul = 30 ÷ (80 − 60) = 30 ÷ 20 = 1 jam 30 menit. Jam menyusul = 08.45 + 1 jam 30 menit = 10.15. Jebakan: Jika lupa mengurangi waktu berhenti Truk A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 11.00. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
+      explanation: "Kunci B. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Truk A: 08.00 + 15 menit berhenti = 08.15. Selisih waktu efektif terhadap Truk B (08.45) = 30 menit. Jarak duluan efektif Truk A = 60 × (30/60) = 30 km. Waktu menyusul = 30 ÷ (80 − 60) = 30 ÷ 20 = 1 jam 30 menit. Jam menyusul = 08.45 + 1 jam 30 menit = 10.15. Rumus Pukul Menyusul (A Berhenti): t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁), dengan r = lama A berhenti. Jebakan: Jika lupa mengurangi waktu berhenti Truk A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 11.00. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30262,7 +30262,7 @@ const questionBank = {
         "E. 12.25"
       ],
       correct: 1,
-      explanation: "Kunci B. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Motor A: 09.30 + 30 menit berhenti = 10.00. Selisih waktu efektif terhadap Motor B (10.45) = 45 menit. Jarak duluan efektif Motor A = 40 × (45/60) = 30 km. Waktu menyusul = 30 ÷ (70 − 40) = 30 ÷ 30 = 1 jam. Jam menyusul = 10.45 + 1 jam = 11.45. Jebakan: Jika lupa mengurangi waktu berhenti Motor A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 12.25. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
+      explanation: "Kunci B. Topik Menyusul + A Berhenti Sejenak. Langkah: Geser jam berangkat efektif Motor A: 09.30 + 30 menit berhenti = 10.00. Selisih waktu efektif terhadap Motor B (10.45) = 45 menit. Jarak duluan efektif Motor A = 40 × (45/60) = 30 km. Waktu menyusul = 30 ÷ (70 − 40) = 30 ÷ 30 = 1 jam. Jam menyusul = 10.45 + 1 jam = 11.45. Rumus Pukul Menyusul (A Berhenti): t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁), dengan r = lama A berhenti. Jebakan: Jika lupa mengurangi waktu berhenti Motor A, jarak duluan dihitung terlalu besar sehingga hasil meleset ke 12.25. Tips: Logika Cepat: Jika kendaraan yang dikejar (A) berhenti r menit, jarak keunggulannya berkurang sebesar v_A × r sehingga lebih cepat tersusul!",
       difficulty: "cukup-sulit"
     },
     {
@@ -30277,7 +30277,7 @@ const questionBank = {
         "E. 09.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 07.00 (Mobil Dinas berubah kecepatan pukul 07.00, Bus Pariwisata berangkat pukul 07.00). Jarak Mobil Dinas hingga pukul 07.00: (90 × 0,5) = 45 km. Jarak Bus Pariwisata hingga pukul 07.00: 0 km (baru berangkat). Sisa jarak pukul 07.00 = 315 − (45 + 0) = 270 km. Waktu papasan setelah 07.00 = 270 ÷ (75 + 60) = 270 ÷ 135 = 2 jam → Pukul 07.00 + 2 jam = 09.00. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 08.48. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 07.00), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 07.00 (Mobil Dinas berubah kecepatan pukul 07.00, Bus Pariwisata berangkat pukul 07.00). Jarak Mobil Dinas hingga pukul 07.00: (90 × 0,5) = 45 km. Jarak Bus Pariwisata hingga pukul 07.00: 0 km (baru berangkat). Sisa jarak pukul 07.00 = 315 − (45 + 0) = 270 km. Waktu papasan setelah 07.00 = 270 ÷ (75 + 60) = 270 ÷ 135 = 2 jam → Pukul 07.00 + 2 jam = 09.00. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 08.48. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 07.00), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30292,7 +30292,7 @@ const questionBank = {
         "E. 12.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 08.30 (Kurir A berubah kecepatan pukul 08.30, Kurir B berangkat pukul 08.00). Jarak Kurir A hingga pukul 08.30: (90 × 1) = 90 km. Jarak Kurir B hingga pukul 08.30: 50 × 0,5 = 25 km. Sisa jarak pukul 08.30 = 490 − (90 + 25) = 375 km. Waktu papasan setelah 08.30 = 375 ÷ (75 + 50) = 375 ÷ 125 = 3 jam → Pukul 08.30 + 3 jam = 11.30. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 11.11. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 08.30), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 08.30 (Kurir A berubah kecepatan pukul 08.30, Kurir B berangkat pukul 08.00). Jarak Kurir A hingga pukul 08.30: (90 × 1) = 90 km. Jarak Kurir B hingga pukul 08.30: 50 × 0,5 = 25 km. Sisa jarak pukul 08.30 = 490 − (90 + 25) = 375 km. Waktu papasan setelah 08.30 = 375 ÷ (75 + 50) = 375 ÷ 125 = 3 jam → Pukul 08.30 + 3 jam = 11.30. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 11.11. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 08.30), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30307,7 +30307,7 @@ const questionBank = {
         "E. 10.45"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 08.15 (Truk Logistik berubah kecepatan pukul 07.45, Mobil Box berangkat pukul 08.15). Jarak Truk Logistik hingga pukul 08.15: (60 × 0,5) + (40 × 0,5) = 50 km. Jarak Mobil Box hingga pukul 08.15: 0 km (baru berangkat). Sisa jarak pukul 08.15 = 270 − (50 + 0) = 220 km. Waktu papasan setelah 08.15 = 220 ÷ (40 + 70) = 220 ÷ 110 = 2 jam → Pukul 08.15 + 2 jam = 10.15. Jebakan: Menggunakan kecepatan awal (60 km/jam) sepanjang jalan akan menghasilkan pengecoh 09.52. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 08.15), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 08.15 (Truk Logistik berubah kecepatan pukul 07.45, Mobil Box berangkat pukul 08.15). Jarak Truk Logistik hingga pukul 08.15: (60 × 0,5) + (40 × 0,5) = 50 km. Jarak Mobil Box hingga pukul 08.15: 0 km (baru berangkat). Sisa jarak pukul 08.15 = 270 − (50 + 0) = 220 km. Waktu papasan setelah 08.15 = 220 ÷ (40 + 70) = 220 ÷ 110 = 2 jam → Pukul 08.15 + 2 jam = 10.15. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (60 km/jam) sepanjang jalan akan menghasilkan pengecoh 09.52. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 08.15), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30322,7 +30322,7 @@ const questionBank = {
         "E. 11.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.15 (Mobil A berubah kecepatan pukul 09.15, Mobil B berangkat pukul 09.15). Jarak Mobil A hingga pukul 09.15: (90 × 1) = 90 km. Jarak Mobil B hingga pukul 09.15: 0 km (baru berangkat). Sisa jarak pukul 09.15 = 315 − (90 + 0) = 225 km. Waktu papasan setelah 09.15 = 225 ÷ (80 + 70) = 225 ÷ 150 = 1 jam 30 menit → Pukul 09.15 + 1 jam 30 menit = 10.45. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 10.39. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.15), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.15 (Mobil A berubah kecepatan pukul 09.15, Mobil B berangkat pukul 09.15). Jarak Mobil A hingga pukul 09.15: (90 × 1) = 90 km. Jarak Mobil B hingga pukul 09.15: 0 km (baru berangkat). Sisa jarak pukul 09.15 = 315 − (90 + 0) = 225 km. Waktu papasan setelah 09.15 = 225 ÷ (80 + 70) = 225 ÷ 150 = 1 jam 30 menit → Pukul 09.15 + 1 jam 30 menit = 10.45. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 10.39. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.15), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30337,7 +30337,7 @@ const questionBank = {
         "E. 11.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 07.30 (Bus A berubah kecepatan pukul 07.30, Bus B berangkat pukul 07.00). Jarak Bus A hingga pukul 07.30: (80 × 1) = 80 km. Jarak Bus B hingga pukul 07.30: 50 × 0,5 = 25 km. Sisa jarak pukul 07.30 = 450 − (80 + 25) = 345 km. Waktu papasan setelah 07.30 = 345 ÷ (65 + 50) = 345 ÷ 115 = 3 jam → Pukul 07.30 + 3 jam = 10.30. Jebakan: Menggunakan kecepatan awal (80 km/jam) sepanjang jalan akan menghasilkan pengecoh 10.09. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 07.30), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 07.30 (Bus A berubah kecepatan pukul 07.30, Bus B berangkat pukul 07.00). Jarak Bus A hingga pukul 07.30: (80 × 1) = 80 km. Jarak Bus B hingga pukul 07.30: 50 × 0,5 = 25 km. Sisa jarak pukul 07.30 = 450 − (80 + 25) = 345 km. Waktu papasan setelah 07.30 = 345 ÷ (65 + 50) = 345 ÷ 115 = 3 jam → Pukul 07.30 + 3 jam = 10.30. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (80 km/jam) sepanjang jalan akan menghasilkan pengecoh 10.09. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 07.30), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30352,7 +30352,7 @@ const questionBank = {
         "E. 11.45"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.15 (Truk A berubah kecepatan pukul 09.15, Truk B berangkat pukul 09.15). Jarak Truk A hingga pukul 09.15: (80 × 1) = 80 km. Jarak Truk B hingga pukul 09.15: 0 km (baru berangkat). Sisa jarak pukul 09.15 = 350 − (80 + 0) = 270 km. Waktu papasan setelah 09.15 = 270 ÷ (65 + 70) = 270 ÷ 135 = 2 jam → Pukul 09.15 + 2 jam = 11.15. Jebakan: Menggunakan kecepatan awal (80 km/jam) sepanjang jalan akan menghasilkan pengecoh 11.03. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.15), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.15 (Truk A berubah kecepatan pukul 09.15, Truk B berangkat pukul 09.15). Jarak Truk A hingga pukul 09.15: (80 × 1) = 80 km. Jarak Truk B hingga pukul 09.15: 0 km (baru berangkat). Sisa jarak pukul 09.15 = 350 − (80 + 0) = 270 km. Waktu papasan setelah 09.15 = 270 ÷ (65 + 70) = 270 ÷ 135 = 2 jam → Pukul 09.15 + 2 jam = 11.15. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (80 km/jam) sepanjang jalan akan menghasilkan pengecoh 11.03. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.15), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30367,7 +30367,7 @@ const questionBank = {
         "E. 12.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.15 (Motor A berubah kecepatan pukul 09.15, Motor B berangkat pukul 09.15). Jarak Motor A hingga pukul 09.15: (90 × 1) = 90 km. Jarak Motor B hingga pukul 09.15: 0 km (baru berangkat). Sisa jarak pukul 09.15 = 440 − (90 + 0) = 350 km. Waktu papasan setelah 09.15 = 350 ÷ (70 + 70) = 350 ÷ 140 = 2 jam 30 menit → Pukul 09.15 + 2 jam 30 menit = 11.45. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 11.26. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.15), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.15 (Motor A berubah kecepatan pukul 09.15, Motor B berangkat pukul 09.15). Jarak Motor A hingga pukul 09.15: (90 × 1) = 90 km. Jarak Motor B hingga pukul 09.15: 0 km (baru berangkat). Sisa jarak pukul 09.15 = 440 − (90 + 0) = 350 km. Waktu papasan setelah 09.15 = 350 ÷ (70 + 70) = 350 ÷ 140 = 2 jam 30 menit → Pukul 09.15 + 2 jam 30 menit = 11.45. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 11.26. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.15), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30382,7 +30382,7 @@ const questionBank = {
         "E. 08.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 07.00 (Kereta A berubah kecepatan pukul 07.00, Kereta B berangkat pukul 06.30). Jarak Kereta A hingga pukul 07.00: (90 × 1) = 90 km. Jarak Kereta B hingga pukul 07.00: 50 × 0,5 = 25 km. Sisa jarak pukul 07.00 = 240 − (90 + 25) = 125 km. Waktu papasan setelah 07.00 = 125 ÷ (75 + 50) = 125 ÷ 125 = 1 jam → Pukul 07.00 + 1 jam = 08.00. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 07.54. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 07.00), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 07.00 (Kereta A berubah kecepatan pukul 07.00, Kereta B berangkat pukul 06.30). Jarak Kereta A hingga pukul 07.00: (90 × 1) = 90 km. Jarak Kereta B hingga pukul 07.00: 50 × 0,5 = 25 km. Sisa jarak pukul 07.00 = 240 − (90 + 25) = 125 km. Waktu papasan setelah 07.00 = 125 ÷ (75 + 50) = 125 ÷ 125 = 1 jam → Pukul 07.00 + 1 jam = 08.00. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 07.54. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 07.00), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30397,7 +30397,7 @@ const questionBank = {
         "E. 10.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.00 (Mobil Dinas berubah kecepatan pukul 09.00, Bus Pariwisata berangkat pukul 08.30). Jarak Mobil Dinas hingga pukul 09.00: (90 × 1) = 90 km. Jarak Bus Pariwisata hingga pukul 09.00: 70 × 0,5 = 35 km. Sisa jarak pukul 09.00 = 270 − (90 + 35) = 145 km. Waktu papasan setelah 09.00 = 145 ÷ (75 + 70) = 145 ÷ 145 = 1 jam → Pukul 09.00 + 1 jam = 10.00. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 09.54. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.00), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.00 (Mobil Dinas berubah kecepatan pukul 09.00, Bus Pariwisata berangkat pukul 08.30). Jarak Mobil Dinas hingga pukul 09.00: (90 × 1) = 90 km. Jarak Bus Pariwisata hingga pukul 09.00: 70 × 0,5 = 35 km. Sisa jarak pukul 09.00 = 270 − (90 + 35) = 145 km. Waktu papasan setelah 09.00 = 145 ÷ (75 + 70) = 145 ÷ 145 = 1 jam → Pukul 09.00 + 1 jam = 10.00. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (90 km/jam) sepanjang jalan akan menghasilkan pengecoh 09.54. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.00), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30412,7 +30412,7 @@ const questionBank = {
         "E. 12.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.30 (Kurir A berubah kecepatan pukul 09.30, Kurir B berangkat pukul 09.30). Jarak Kurir A hingga pukul 09.30: (70 × 1) = 70 km. Jarak Kurir B hingga pukul 09.30: 0 km (baru berangkat). Sisa jarak pukul 09.30 = 300 − (70 + 0) = 230 km. Waktu papasan setelah 09.30 = 230 ÷ (55 + 60) = 230 ÷ 115 = 2 jam → Pukul 09.30 + 2 jam = 11.30. Jebakan: Menggunakan kecepatan awal (70 km/jam) sepanjang jalan akan menghasilkan pengecoh 11.16. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.30), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
+      explanation: "Kunci C. Topik Berpapasan + Kecepatan A Berkurang. Langkah: Tentukan titik waktu patokan (saat semua perubahan sudah terjadi): pukul 09.30 (Kurir A berubah kecepatan pukul 09.30, Kurir B berangkat pukul 09.30). Jarak Kurir A hingga pukul 09.30: (70 × 1) = 70 km. Jarak Kurir B hingga pukul 09.30: 0 km (baru berangkat). Sisa jarak pukul 09.30 = 300 − (70 + 0) = 230 km. Waktu papasan setelah 09.30 = 230 ÷ (55 + 60) = 230 ÷ 115 = 2 jam → Pukul 09.30 + 2 jam = 11.30. Rumus Pukul Berpapasan (Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂), dengan T_s = pukul patokan (snapshot), t₁ = lama A melaju dengan v₁, t_B = lama B sudah melaju sampai T_s. Jebakan: Menggunakan kecepatan awal (70 km/jam) sepanjang jalan akan menghasilkan pengecoh 11.16. Tips: Metode Snapshot (Kunci Soal HOTS CPNS 2026): Ambil satu jam patokan saat kondisi kecepatan sudah stabil (pukul 09.30), hitung sisa jarak pada jam itu, lalu bagi dengan jumlah kecepatan terbaru (v_A2 + v_B)!",
       difficulty: "sulit"
     },
     {
@@ -30427,7 +30427,7 @@ const questionBank = {
         "E. 10.00"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Truk Logistik mulai melaju lagi: 06.15 + 1 jam jalan + 15 menit berhenti = pukul 07.30. Jarak yang sudah ditempuh Truk Logistik = 70 km. Hitung jarak Mobil Box hingga pukul 07.30: melaju selama 30 menit → 80 × (30/60) = 40 km. Sisa jarak pukul 07.30: 390 − (70 + 40) = 280 km. Waktu papasan setelah 07.30: 280 ÷ (60 + 80) = 280 ÷ 140 = 2 jam. Jam papasan: 07.30 + 2 jam = 09.30. Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 07.30 (saat Truk Logistik selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
+      explanation: "Kunci C. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Truk Logistik mulai melaju lagi: 06.15 + 1 jam jalan + 15 menit berhenti = pukul 07.30. Jarak yang sudah ditempuh Truk Logistik = 70 km. Hitung jarak Mobil Box hingga pukul 07.30: melaju selama 30 menit → 80 × (30/60) = 40 km. Sisa jarak pukul 07.30: 390 − (70 + 40) = 280 km. Waktu papasan setelah 07.30: 280 ÷ (60 + 80) = 280 ÷ 140 = 2 jam. Jam papasan: 07.30 + 2 jam = 09.30. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 07.30 (saat Truk Logistik selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
       difficulty: "sulit"
     },
     {
@@ -30442,7 +30442,7 @@ const questionBank = {
         "E. 10.15"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Mobil A mulai melaju lagi: 07.30 + 1 jam jalan + 30 menit berhenti = pukul 09.00. Jarak yang sudah ditempuh Mobil A = 70 km. Hitung jarak Mobil B hingga pukul 09.00: melaju selama 30 menit → 80 × (30/60) = 40 km. Sisa jarak pukul 09.00: 245 − (70 + 40) = 135 km. Waktu papasan setelah 09.00: 135 ÷ (55 + 80) = 135 ÷ 135 = 1 jam. Jam papasan: 09.00 + 1 jam = 10.00. Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 09.00 (saat Mobil A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
+      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Mobil A mulai melaju lagi: 07.30 + 1 jam jalan + 30 menit berhenti = pukul 09.00. Jarak yang sudah ditempuh Mobil A = 70 km. Hitung jarak Mobil B hingga pukul 09.00: melaju selama 30 menit → 80 × (30/60) = 40 km. Sisa jarak pukul 09.00: 245 − (70 + 40) = 135 km. Waktu papasan setelah 09.00: 135 ÷ (55 + 80) = 135 ÷ 135 = 1 jam. Jam papasan: 09.00 + 1 jam = 10.00. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 09.00 (saat Mobil A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
       difficulty: "sulit"
     },
     {
@@ -30457,7 +30457,7 @@ const questionBank = {
         "E. 12.15"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Bus A mulai melaju lagi: 09.30 + 1 jam jalan + 30 menit berhenti = pukul 11.00. Jarak yang sudah ditempuh Bus A = 60 km. Hitung jarak Bus B hingga pukul 11.00: melaju selama 60 menit → 70 × (60/60) = 70 km. Sisa jarak pukul 11.00: 245 − (60 + 70) = 115 km. Waktu papasan setelah 11.00: 115 ÷ (45 + 70) = 115 ÷ 115 = 1 jam. Jam papasan: 11.00 + 1 jam = 12.00. Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 11.00 (saat Bus A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
+      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Bus A mulai melaju lagi: 09.30 + 1 jam jalan + 30 menit berhenti = pukul 11.00. Jarak yang sudah ditempuh Bus A = 60 km. Hitung jarak Bus B hingga pukul 11.00: melaju selama 60 menit → 70 × (60/60) = 70 km. Sisa jarak pukul 11.00: 245 − (60 + 70) = 115 km. Waktu papasan setelah 11.00: 115 ÷ (45 + 70) = 115 ÷ 115 = 1 jam. Jam papasan: 11.00 + 1 jam = 12.00. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 11.00 (saat Bus A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
       difficulty: "sulit"
     },
     {
@@ -30472,7 +30472,7 @@ const questionBank = {
         "E. 09.30"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Truk A mulai melaju lagi: 06.15 + 1 jam jalan + 30 menit berhenti = pukul 07.45. Jarak yang sudah ditempuh Truk A = 60 km. Hitung jarak Truk B hingga pukul 07.45: melaju selama 30 menit → 72 × (30/60) = 36 km. Sisa jarak pukul 07.45: 279 − (60 + 36) = 183 km. Waktu papasan setelah 07.45: 183 ÷ (50 + 72) = 183 ÷ 122 = 1 jam 30 menit. Jam papasan: 07.45 + 1 jam 30 menit = 09.15. Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 07.45 (saat Truk A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
+      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Truk A mulai melaju lagi: 06.15 + 1 jam jalan + 30 menit berhenti = pukul 07.45. Jarak yang sudah ditempuh Truk A = 60 km. Hitung jarak Truk B hingga pukul 07.45: melaju selama 30 menit → 72 × (30/60) = 36 km. Sisa jarak pukul 07.45: 279 − (60 + 36) = 183 km. Waktu papasan setelah 07.45: 183 ÷ (50 + 72) = 183 ÷ 122 = 1 jam 30 menit. Jam papasan: 07.45 + 1 jam 30 menit = 09.15. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 07.45 (saat Truk A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
       difficulty: "sulit"
     },
     {
@@ -30487,7 +30487,7 @@ const questionBank = {
         "E. 11.45"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Motor A mulai melaju lagi: 08.15 + 1 jam jalan + 30 menit berhenti = pukul 09.45. Jarak yang sudah ditempuh Motor A = 80 km. Hitung jarak Motor B hingga pukul 09.45: melaju selama 30 menit → 72 × (30/60) = 36 km. Sisa jarak pukul 09.45: 329 − (80 + 36) = 213 km. Waktu papasan setelah 09.45: 213 ÷ (70 + 72) = 213 ÷ 142 = 1 jam 30 menit. Jam papasan: 09.45 + 1 jam 30 menit = 11.15. Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 09.45 (saat Motor A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
+      explanation: "Kunci C. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Motor A mulai melaju lagi: 08.15 + 1 jam jalan + 30 menit berhenti = pukul 09.45. Jarak yang sudah ditempuh Motor A = 80 km. Hitung jarak Motor B hingga pukul 09.45: melaju selama 30 menit → 72 × (30/60) = 36 km. Sisa jarak pukul 09.45: 329 − (80 + 36) = 213 km. Waktu papasan setelah 09.45: 213 ÷ (70 + 72) = 213 ÷ 142 = 1 jam 30 menit. Jam papasan: 09.45 + 1 jam 30 menit = 11.15. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 09.45 (saat Motor A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
       difficulty: "sulit"
     },
     {
@@ -30502,7 +30502,7 @@ const questionBank = {
         "E. 10.00"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Kereta A mulai melaju lagi: 07.15 + 1 jam jalan + 30 menit berhenti = pukul 08.45. Jarak yang sudah ditempuh Kereta A = 60 km. Hitung jarak Kereta B hingga pukul 08.45: melaju selama 60 menit → 72 × (60/60) = 72 km. Sisa jarak pukul 08.45: 249 − (60 + 72) = 117 km. Waktu papasan setelah 08.45: 117 ÷ (45 + 72) = 117 ÷ 117 = 1 jam. Jam papasan: 08.45 + 1 jam = 09.45. Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 08.45 (saat Kereta A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
+      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Kereta A mulai melaju lagi: 07.15 + 1 jam jalan + 30 menit berhenti = pukul 08.45. Jarak yang sudah ditempuh Kereta A = 60 km. Hitung jarak Kereta B hingga pukul 08.45: melaju selama 60 menit → 72 × (60/60) = 72 km. Sisa jarak pukul 08.45: 249 − (60 + 72) = 117 km. Waktu papasan setelah 08.45: 117 ÷ (45 + 72) = 117 ÷ 117 = 1 jam. Jam papasan: 08.45 + 1 jam = 09.45. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 08.45 (saat Kereta A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
       difficulty: "sulit"
     },
     {
@@ -30517,7 +30517,7 @@ const questionBank = {
         "E. 10.45"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Mobil Dinas mulai melaju lagi: 07.30 + 1 jam jalan + 30 menit berhenti = pukul 09.00. Jarak yang sudah ditempuh Mobil Dinas = 60 km. Hitung jarak Bus Pariwisata hingga pukul 09.00: melaju selama 60 menit → 72 × (60/60) = 72 km. Sisa jarak pukul 09.00: 315 − (60 + 72) = 183 km. Waktu papasan setelah 09.00: 183 ÷ (50 + 72) = 183 ÷ 122 = 1 jam 30 menit. Jam papasan: 09.00 + 1 jam 30 menit = 10.30. Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 09.00 (saat Mobil Dinas selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
+      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Mobil Dinas mulai melaju lagi: 07.30 + 1 jam jalan + 30 menit berhenti = pukul 09.00. Jarak yang sudah ditempuh Mobil Dinas = 60 km. Hitung jarak Bus Pariwisata hingga pukul 09.00: melaju selama 60 menit → 72 × (60/60) = 72 km. Sisa jarak pukul 09.00: 315 − (60 + 72) = 183 km. Waktu papasan setelah 09.00: 183 ÷ (50 + 72) = 183 ÷ 122 = 1 jam 30 menit. Jam papasan: 09.00 + 1 jam 30 menit = 10.30. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 09.00 (saat Mobil Dinas selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
       difficulty: "sulit"
     },
     {
@@ -30532,7 +30532,7 @@ const questionBank = {
         "E. 09.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Kurir A mulai melaju lagi: 06.15 + 1 jam jalan + 15 menit berhenti = pukul 07.30. Jarak yang sudah ditempuh Kurir A = 80 km. Hitung jarak Kurir B hingga pukul 07.30: melaju selama 30 menit → 80 × (30/60) = 40 km. Sisa jarak pukul 07.30: 265 − (80 + 40) = 145 km. Waktu papasan setelah 07.30: 145 ÷ (65 + 80) = 145 ÷ 145 = 1 jam. Jam papasan: 07.30 + 1 jam = 08.30. Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 07.30 (saat Kurir A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
+      explanation: "Kunci C. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang. Langkah: Lacak waktu Kurir A mulai melaju lagi: 06.15 + 1 jam jalan + 15 menit berhenti = pukul 07.30. Jarak yang sudah ditempuh Kurir A = 80 km. Hitung jarak Kurir B hingga pukul 07.30: melaju selama 30 menit → 80 × (30/60) = 40 km. Sisa jarak pukul 07.30: 265 − (80 + 40) = 145 km. Waktu papasan setelah 07.30: 145 ÷ (65 + 80) = 145 ÷ 145 = 1 jam. Jam papasan: 07.30 + 1 jam = 08.30. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Banyak peserta bingung memisahkan fase istirahat dan penurunan kecepatan. Jangan pakai satu rumus langsung — pecah ke satu titik waktu patokan saat keduanya sudah sama-sama bergerak stabil! Tips: Strategi Master HOTS (Metode Garis Waktu): Jadikan pukul 07.30 (saat Kurir A selesai istirahat & ganti kecepatan) sebagai garis start baru, hitung sisa jarak di jam itu, lalu bagi (v_A2 + v_B).",
       difficulty: "sulit"
     },
     {
@@ -30547,7 +30547,7 @@ const questionBank = {
         "E. 11.15"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 07.00 (1 jam setelah 06.00), jarak duluan Truk Logistik = 70 × 1 = 70 km. Mulai pukul 07.00, kecepatan Truk Logistik turun menjadi 50 km/jam sedangkan Mobil Box melaju 70 km/jam. Selisih kecepatan efektif = 70 − 50 = 20 km/jam. Waktu menyusul = 70 ÷ 20 = 3 jam 30 menit. Jam menyusul = 07.00 + 3 jam 30 menit = 10.30. Jebakan: Jika keliru memakai kecepatan lama 70 km/jam untuk menghitung selisih kecepatan (70 − 70), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (70) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (50) untuk menghitung selisih kecepatan menyusul!",
+      explanation: "Kunci C. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 07.00 (1 jam setelah 06.00), jarak duluan Truk Logistik = 70 × 1 = 70 km. Mulai pukul 07.00, kecepatan Truk Logistik turun menjadi 50 km/jam sedangkan Mobil Box melaju 70 km/jam. Selisih kecepatan efektif = 70 − 50 = 20 km/jam. Waktu menyusul = 70 ÷ 20 = 3 jam 30 menit. Jam menyusul = 07.00 + 3 jam 30 menit = 10.30. Rumus Pukul Menyusul (Kecepatan Berubah): t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁'), dengan T_s = pukul saat kecepatan A berubah (jam berangkat B). Jebakan: Jika keliru memakai kecepatan lama 70 km/jam untuk menghitung selisih kecepatan (70 − 70), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (70) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (50) untuk menghitung selisih kecepatan menyusul!",
       difficulty: "sulit"
     },
     {
@@ -30562,7 +30562,7 @@ const questionBank = {
         "E. 12.30"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 08.30 (1 jam setelah 07.30), jarak duluan Mobil A = 70 × 1 = 70 km. Mulai pukul 08.30, kecepatan Mobil A turun menjadi 50 km/jam sedangkan Mobil B melaju 70 km/jam. Selisih kecepatan efektif = 70 − 50 = 20 km/jam. Waktu menyusul = 70 ÷ 20 = 3 jam 30 menit. Jam menyusul = 08.30 + 3 jam 30 menit = 12.00. Jebakan: Jika keliru memakai kecepatan lama 70 km/jam untuk menghitung selisih kecepatan (70 − 70), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (70) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (50) untuk menghitung selisih kecepatan menyusul!",
+      explanation: "Kunci C. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 08.30 (1 jam setelah 07.30), jarak duluan Mobil A = 70 × 1 = 70 km. Mulai pukul 08.30, kecepatan Mobil A turun menjadi 50 km/jam sedangkan Mobil B melaju 70 km/jam. Selisih kecepatan efektif = 70 − 50 = 20 km/jam. Waktu menyusul = 70 ÷ 20 = 3 jam 30 menit. Jam menyusul = 08.30 + 3 jam 30 menit = 12.00. Rumus Pukul Menyusul (Kecepatan Berubah): t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁'), dengan T_s = pukul saat kecepatan A berubah (jam berangkat B). Jebakan: Jika keliru memakai kecepatan lama 70 km/jam untuk menghitung selisih kecepatan (70 − 70), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (70) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (50) untuk menghitung selisih kecepatan menyusul!",
       difficulty: "sulit"
     },
     {
@@ -30577,7 +30577,7 @@ const questionBank = {
         "E. 11.55"
       ],
       correct: 2,
-      explanation: "Kunci C. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 09.15 (1 jam setelah 08.15), jarak duluan Bus A = 65 × 1 = 65 km. Mulai pukul 09.15, kecepatan Bus A turun menjadi 50 km/jam sedangkan Bus B melaju 80 km/jam. Selisih kecepatan efektif = 80 − 50 = 30 km/jam. Waktu menyusul = 65 ÷ 30 = 2 jam 10 menit. Jam menyusul = 09.15 + 2 jam 10 menit = 11.25. Jebakan: Jika keliru memakai kecepatan lama 65 km/jam untuk menghitung selisih kecepatan (80 − 65), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (65) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (50) untuk menghitung selisih kecepatan menyusul!",
+      explanation: "Kunci C. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 09.15 (1 jam setelah 08.15), jarak duluan Bus A = 65 × 1 = 65 km. Mulai pukul 09.15, kecepatan Bus A turun menjadi 50 km/jam sedangkan Bus B melaju 80 km/jam. Selisih kecepatan efektif = 80 − 50 = 30 km/jam. Waktu menyusul = 65 ÷ 30 = 2 jam 10 menit. Jam menyusul = 09.15 + 2 jam 10 menit = 11.25. Rumus Pukul Menyusul (Kecepatan Berubah): t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁'), dengan T_s = pukul saat kecepatan A berubah (jam berangkat B). Jebakan: Jika keliru memakai kecepatan lama 65 km/jam untuk menghitung selisih kecepatan (80 − 65), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (65) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (50) untuk menghitung selisih kecepatan menyusul!",
       difficulty: "sulit"
     },
     {
@@ -30592,7 +30592,7 @@ const questionBank = {
         "E. 13.20"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 10.30 (1 jam setelah 09.30), jarak duluan Truk A = 70 × 1 = 70 km. Mulai pukul 10.30, kecepatan Truk A turun menjadi 55 km/jam sedangkan Truk B melaju 85 km/jam. Selisih kecepatan efektif = 85 − 55 = 30 km/jam. Waktu menyusul = 70 ÷ 30 = 2 jam 20 menit. Jam menyusul = 10.30 + 2 jam 20 menit = 12.50. Jebakan: Jika keliru memakai kecepatan lama 70 km/jam untuk menghitung selisih kecepatan (85 − 70), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (70) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (55) untuk menghitung selisih kecepatan menyusul!",
+      explanation: "Kunci D. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 10.30 (1 jam setelah 09.30), jarak duluan Truk A = 70 × 1 = 70 km. Mulai pukul 10.30, kecepatan Truk A turun menjadi 55 km/jam sedangkan Truk B melaju 85 km/jam. Selisih kecepatan efektif = 85 − 55 = 30 km/jam. Waktu menyusul = 70 ÷ 30 = 2 jam 20 menit. Jam menyusul = 10.30 + 2 jam 20 menit = 12.50. Rumus Pukul Menyusul (Kecepatan Berubah): t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁'), dengan T_s = pukul saat kecepatan A berubah (jam berangkat B). Jebakan: Jika keliru memakai kecepatan lama 70 km/jam untuk menghitung selisih kecepatan (85 − 70), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (70) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (55) untuk menghitung selisih kecepatan menyusul!",
       difficulty: "sulit"
     },
     {
@@ -30607,7 +30607,7 @@ const questionBank = {
         "E. 13.00"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 09.00 (1 jam setelah 08.00), jarak duluan Motor A = 70 × 1 = 70 km. Mulai pukul 09.00, kecepatan Motor A turun menjadi 50 km/jam sedangkan Motor B melaju 70 km/jam. Selisih kecepatan efektif = 70 − 50 = 20 km/jam. Waktu menyusul = 70 ÷ 20 = 3 jam 30 menit. Jam menyusul = 09.00 + 3 jam 30 menit = 12.30. Jebakan: Jika keliru memakai kecepatan lama 70 km/jam untuk menghitung selisih kecepatan (70 − 70), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (70) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (50) untuk menghitung selisih kecepatan menyusul!",
+      explanation: "Kunci D. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 09.00 (1 jam setelah 08.00), jarak duluan Motor A = 70 × 1 = 70 km. Mulai pukul 09.00, kecepatan Motor A turun menjadi 50 km/jam sedangkan Motor B melaju 70 km/jam. Selisih kecepatan efektif = 70 − 50 = 20 km/jam. Waktu menyusul = 70 ÷ 20 = 3 jam 30 menit. Jam menyusul = 09.00 + 3 jam 30 menit = 12.30. Rumus Pukul Menyusul (Kecepatan Berubah): t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁'), dengan T_s = pukul saat kecepatan A berubah (jam berangkat B). Jebakan: Jika keliru memakai kecepatan lama 70 km/jam untuk menghitung selisih kecepatan (70 − 70), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (70) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (50) untuk menghitung selisih kecepatan menyusul!",
       difficulty: "sulit"
     },
     {
@@ -30622,7 +30622,7 @@ const questionBank = {
         "E. 13.09"
       ],
       correct: 3,
-      explanation: "Kunci D. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 10.15 (1 jam setelah 09.15), jarak duluan Kereta A = 60 × 1 = 60 km. Mulai pukul 10.15, kecepatan Kereta A turun menjadi 40 km/jam sedangkan Kereta B melaju 65 km/jam. Selisih kecepatan efektif = 65 − 40 = 25 km/jam. Waktu menyusul = 60 ÷ 25 = 2 jam 24 menit. Jam menyusul = 10.15 + 2 jam 24 menit = 12.39. Jebakan: Jika keliru memakai kecepatan lama 60 km/jam untuk menghitung selisih kecepatan (65 − 60), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (60) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (40) untuk menghitung selisih kecepatan menyusul!",
+      explanation: "Kunci D. Topik Menyusul + Kecepatan A Berkurang. Langkah: Pada pukul 10.15 (1 jam setelah 09.15), jarak duluan Kereta A = 60 × 1 = 60 km. Mulai pukul 10.15, kecepatan Kereta A turun menjadi 40 km/jam sedangkan Kereta B melaju 65 km/jam. Selisih kecepatan efektif = 65 − 40 = 25 km/jam. Waktu menyusul = 60 ÷ 25 = 2 jam 24 menit. Jam menyusul = 10.15 + 2 jam 24 menit = 12.39. Rumus Pukul Menyusul (Kecepatan Berubah): t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁'), dengan T_s = pukul saat kecepatan A berubah (jam berangkat B). Jebakan: Jika keliru memakai kecepatan lama 60 km/jam untuk menghitung selisih kecepatan (65 − 60), waktu menyusul akan jauh meleset! Tips: Kunci Menyusul Kecepatan Berubah: Gunakan kecepatan lama (60) untuk menghitung jarak duluan, lalu gunakan kecepatan baru (40) untuk menghitung selisih kecepatan menyusul!",
       difficulty: "sulit"
     },
     // === BATCH TRYOUT 110 SOAL (TIU: 29 soal) ===
@@ -30999,7 +30999,7 @@ const questionBank = {
         "E. 10.00"
       ],
       correct: 2,
-      explanation: "Kunci C. • Selisih waktu berangkat = 07.30 − 07.00 = 0,5 jam. • Jarak duluan Mobil X = 60 × 0,5 = 30 km. • Sisa jarak pukul 07.30 = 310 − 30 = 280 km. • Waktu papasan = 280 ÷ (60 + 80) = 280 ÷ 140 = 2 jam. • Jam papasan = 07.30 + 2 jam = 09.30. (310 − 30) ÷ (60 + 80) = 280 ÷ 140 = 2 jam → tambahkan ke jam KEDUA (07.30 + 2 jam = 09.30). Jangan terjebak menambahkan 2 jam ke pukul 07.00 (Opsi A = 09.00)!",
+      explanation: "Kunci C. Topik Berpapasan Beda Jam. Langkah: Selisih waktu berangkat = 07.30 − 07.00 = 0,5 jam. Jarak duluan Mobil X = 60 × 0,5 = 30 km. Sisa jarak pukul 07.30 = 310 − 30 = 280 km. Waktu papasan = 280 ÷ (60 + 80) = 280 ÷ 140 = 2 jam. Jam papasan = 07.30 + 2 jam = 09.30. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂). Jebakan: Jangan terjebak menambahkan 2 jam ke pukul 07.00 (Opsi A = 09.00) — tambahkan ke jam berangkat KEDUA (07.30 + 2 jam = 09.30)! Tips: Kurangi jarak duluan (v₁ × Δt), bagi dengan jumlah kecepatan, lalu tambahkan ke jam berangkat kendaraan kedua.",
       difficulty: "menengah"
     },
     {
@@ -31185,8 +31185,8 @@ const questionBank = {
       explanation: "Kunci D. Topik Untung–Rugi (Mencari Harga Beli). Langkah: Rugi 10% berarti harga jual = 90% dari harga beli. Maka 90% × harga beli = 90.000 → harga beli = 90.000 ÷ 0,9 = Rp100.000. Rumus Rugi: harga beli = harga jual ÷ (100% − %rugi). Jebakan: Mengalikan 90.000 × 0,9 = 81.000 itu salah — persentase dihitung dari harga BELI (yang belum diketahui), maka harga jual harus DIVIDI pengali! Tips: Rugi 10% → pengali 90%; untung 25% → pengali 125%.",
       difficulty: "menengah"
     },
-    // === HAFALAN RUMUS TIU (27 soal duplikat, opsi berupa rumus — 2026-12-30) ===
-    // Berpapasan (8) · Menyusul (6) · Pekerjaan Selesai (8) · Kecepatan Rata-Rata (5)
+    // === HAFALAN RUMUS TIU (40 soal duplikat, opsi berupa rumus — 2026-12-30) ===
+    // Berpapasan (8) · Menyusul (6) · Pekerjaan Selesai (8) · Kecepatan Rata-Rata (5) · Pukul Berpapasan (7) · Pukul Menyusul (4) · Proyek Terhenti (2)
     {
       category: "TIU",
       subCategory: "Soal Cerita",
@@ -31617,6 +31617,215 @@ const questionBank = {
       correct: 1,
       explanation: "Kunci B. Topik Jarak–Kecepatan–Waktu (Kecepatan). Langkah: Kecepatan = jarak ÷ waktu → v = s ÷ t = 140 ÷ 2 = 70 km/jam. Rumus Kecepatan: v = s ÷ t. Jebakan: Opsi A (s × t) adalah rumus jarak; opsi C (t ÷ s) terbalik dan satuannya jam/km (kebalikan kecepatan)! Tips: Segitiga JKW: tutup huruf yang dicari — v = s ÷ t; s = v × t; t = s ÷ v.",
       difficulty: "mudah",
+      formulaDrill: true
+    },
+    // --- Varian pukul berapa (11) + proyek terhenti (2) — 2026-12-30 ---
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota A – Kota B = 220 km. Pukul 08.30, Bus A berangkat dari Kota A (50 km/jam) dan pada saat yang sama Bus B berangkat dari Kota B (60 km/jam) saling mendekat. Jika t₀ = jam berangkat, s = jarak total, dan v₁, v₂ = kecepatan kedua kendaraan, rumus pukul berpapasan (t_p) adalah ...",
+      options: [
+        "A. t_p = t₀ − s ÷ (v₁ + v₂)",
+        "B. t_p = t₀ + s ÷ (v₂ − v₁)",
+        "C. t_p = t₀ + s ÷ (v₁ + v₂)",
+        "D. t_p = t₀ + s × (v₁ + v₂)",
+        "E. t_p = s ÷ (v₁ + v₂) − t₀"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Pukul Berpapasan (Jam Sama). Langkah: Karena berangkat bersamaan dan saling mendekat, kecepatan dijumlahkan: v_total = 50 + 60 = 110 km/jam. Lama perjalanan sampai bertemu = s ÷ (v₁ + v₂) = 220 ÷ 110 = 2 jam. Pukul berpapasan = 08.30 + 2 jam = 10.30, sehingga t_p = t₀ + s ÷ (v₁ + v₂). Rumus Pukul Berpapasan (Jam Sama): t_p = t₀ + s ÷ (v₁ + v₂). Jebakan: Opsi B memakai selisih kecepatan (khusus menyusul searah); opsi D mengalikan jarak dengan jumlah kecepatan; opsi E mengurangkan t₀ dari durasi, padahal durasi harus DITAMBAHKAN ke jam berangkat! Tips: Hitung dulu lama perjalanan (s ÷ jumlah kecepatan), baru tambahkan ke jam berangkat.",
+      difficulty: "mudah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota P – Kota Q = 290 km. Pukul 07.30 Mobil A berangkat dari Kota P (60 km/jam). Pukul 08.00 Mobil B berangkat dari Kota Q menuju Kota P (70 km/jam). Jika t₀(A) dan t₀(B) = jam berangkat A dan B, Δt = selisih waktu berangkat, s = jarak total, serta v₁ dan v₂ = kecepatan A dan B, rumus pukul berpapasan (t_p) adalah ...",
+      options: [
+        "A. t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂)",
+        "B. t_p = t₀(A) + [s − v₁ × Δt] ÷ (v₁ + v₂)",
+        "C. t_p = t₀(B) + [s + v₁ × Δt] ÷ (v₁ + v₂)",
+        "D. t_p = t₀(B) + s ÷ (v₁ + v₂)",
+        "E. t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₂ − v₁)"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Pukul Berpapasan (Beda Jam). Langkah: Selisih waktu berangkat Δt = 08.00 − 07.30 = 0,5 jam. Jarak duluan Mobil A = v₁ × Δt = 60 × 0,5 = 30 km. Sisa jarak saat B berangkat = s − v₁ × Δt = 290 − 30 = 260 km. Lama perjalanan sejak B berangkat = 260 ÷ (v₁ + v₂) = 260 ÷ 130 = 2 jam. Pukul berpapasan = t₀(B) + 2 jam = 08.00 + 2 jam = 10.00. Rumus Pukul Berpapasan (Beda Jam): t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂). Jebakan: Opsi B menambahkan 2 jam ke jam berangkat A (07.30 → 09.30) padahal waktu 2 jam dihitung sejak B berangkat; opsi C salah tanda (jarak duluan harus DIKURANGI); opsi E memakai selisih kecepatan! Tips: Waktu papasan selalu ditambahkan ke jam berangkat kendaraan KEDUA (yang belakangan).",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota R – Kota S = 265 km. Pukul 08.20 Truk A berangkat dari Kota R (60 km/jam). Pukul 08.40 Truk B berangkat dari Kota S menuju Kota R (80 km/jam). Jika t₀(A) dan t₀(B) = jam berangkat A dan B, m = selisih waktu berangkat dalam menit, serta v₁ dan v₂ = kecepatan A dan B, rumus pukul berpapasan (t_p) adalah ...",
+      options: [
+        "A. t_p = t₀(B) + [s − v₁ × m] ÷ (v₁ + v₂)",
+        "B. t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₂ − v₁)",
+        "C. t_p = t₀(A) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂)",
+        "D. t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂)",
+        "E. t_p = t₀(B) + [s + v₁ × (m ÷ 60)] ÷ (v₁ + v₂)"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Pukul Berpapasan (Pecahan Menit). Langkah: Selisih waktu berangkat m = 08.40 − 08.20 = 20 menit → m ÷ 60 = 20/60 = 1/3 jam. Jarak duluan Truk A = v₁ × (m ÷ 60) = 60 × 1/3 = 20 km. Sisa jarak pukul 08.40 = 265 − 20 = 245 km. Lama perjalanan sejak B berangkat = 245 ÷ (v₁ + v₂) = 245 ÷ 140 = 1,75 jam = 1 jam 45 menit. Pukul berpapasan = 08.40 + 1 jam 45 menit = 10.25. Rumus Pukul Berpapasan (Pecahan Menit): t_p = t₀(B) + [s − v₁ × (m ÷ 60)] ÷ (v₁ + v₂). Jebakan: Opsi A memakai m langsung (20) tanpa dibagi 60 sehingga jarak duluan salah besar; satuan kecepatan km/jam mewajibkan menit dikonversi ke jam! Opsi C menambahkan durasi ke jam berangkat A (08.20). Tips: Hafalkan 15 mnt = 1/4 jam, 20 mnt = 1/3 jam, 40 mnt = 2/3 jam, 45 mnt = 3/4 jam.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Malang – Kediri = 204 km. Pukul 09.15 Motor A berangkat dari Malang (48 km/jam) dan sempat berhenti 30 menit di perjalanan. Pukul 10.15 Motor B berangkat dari Kediri (72 km/jam) tanpa berhenti. Jika t₀(B) = jam berangkat B, Δt = selisih jam berangkat, r = lama berhenti A, dan s = jarak total, rumus pukul berpapasan (t_p) adalah ...",
+      options: [
+        "A. t_p = t₀(B) + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂)",
+        "B. t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂)",
+        "C. t_p = t₀(B) + [s − v₁ × Δt] ÷ (v₁ + v₂)",
+        "D. t_p = t₀(B) + [s + v₁ × (Δt − r)] ÷ (v₁ + v₂)",
+        "E. t_p = t₀(B) + [s − v₂ × (Δt − r)] ÷ (v₁ + v₂)"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Pukul Berpapasan + A Berhenti Sejenak. Langkah: Δt = 10.15 − 09.15 = 1 jam; r = 30 menit = 0,5 jam. Selama berhenti Motor A tidak menambah jarak, jadi keunggulan waktu efektifnya = Δt − r = 0,5 jam. Jarak duluan efektif = v₁ × (Δt − r) = 48 × 0,5 = 24 km. Sisa jarak pukul 10.15 = 204 − 24 = 180 km. Lama perjalanan sejak B berangkat = 180 ÷ (v₁ + v₂) = 180 ÷ 120 = 1,5 jam. Pukul berpapasan = 10.15 + 1 jam 30 menit = 11.45. Rumus Pukul Berpapasan + A Berhenti: t_p = t₀(B) + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂). Jebakan: Opsi A menjumlahkan r (seolah A makin jauh mendahului); opsi C mengabaikan waktu berhenti sama sekali; opsi E memakai kecepatan B untuk jarak duluan A! Tips: A yang berhenti → keunggulannya berkurang; Δt − r sama dengan memundurkan jam berangkat efektif A selama r.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota A – Kota B = 260 km. Pukul 06.15 Mobil Dinas berangkat dari Kota A (72 km/jam) tanpa berhenti. Pukul 06.45 Bus Pariwisata berangkat dari Kota B (48 km/jam) dan sempat berhenti 20 menit di perjalanan. Jika t₀(B) = jam berangkat B, Δt = selisih jam berangkat, r = lama berhenti B, dan s = jarak total, rumus pukul berpapasan (t_p) adalah ...",
+      options: [
+        "A. t_p = t₀(B) + r + [s − v₁ × (Δt − r)] ÷ (v₁ + v₂)",
+        "B. t_p = t₀(B) − r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂)",
+        "C. t_p = t₀(B) + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂)",
+        "D. t_p = t₀(B) + r + [s − v₁ × Δt] ÷ (v₁ + v₂)",
+        "E. t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂)"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Pukul Berpapasan + B Berhenti Sejenak. Langkah: Δt = 30 menit = 0,5 jam; r = 20 menit = 1/3 jam. Karena B berhenti r, anggap B berangkat r menit lebih lambat: jam berangkat efektif B = 06.45 + 20 menit = 07.05. Selisih efektif dari A = 06.15 ke 07.05 = 50 menit = 5/6 jam, sama dengan Δt + r. Jarak duluan A = 72 × 5/6 = 60 km. Sisa jarak pukul 07.05 = 260 − 60 = 200 km. Lama perjalanan sejak 07.05 = 200 ÷ (72 + 48) = 1 jam 40 menit. Pukul berpapasan = 07.05 + 1 jam 40 menit = 08.45, yaitu t₀(B) + r + t. Rumus Pukul Berpapasan + B Berhenti: t_p = t₀(B) + r + [s − v₁ × (Δt + r)] ÷ (v₁ + v₂). Jebakan: B yang berhenti r membuat selisih efektif BERTAMBAH r (Δt + r), dan r juga menunda jam berangkat efektif B — opsi C lupa menambahkan r pada jam, opsi A salah tanda, opsi D mengabaikan r di dalam kurung! Tips: Geser jam berangkat B maju r menit, hitung seperti soal beda jam biasa, lalu tambahkan lagi r menit ke jam hasil.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota X – Kota Y = 365 km. Pukul 06.00 Kereta A berangkat dari Kota X dengan kecepatan 90 km/jam. Setelah melaju 1 jam, kecepatannya berkurang menjadi 75 km/jam. Pukul 06.30 Kereta B berangkat dari Kota Y menuju Kota X (50 km/jam). Jika T_s = pukul 07.00 (saat A mulai melaju dengan kecepatan baru v₁' = 75 km/jam), t₁ = lama A melaju dengan kecepatan lama v₁, t_B = lama B sudah melaju sampai T_s, dan v₂ = kecepatan B, rumus pukul berpapasan (t_p) adalah ...",
+      options: [
+        "A. t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂)",
+        "B. t_p = T_s + [s − (v₁' × t₁ + v₂ × t_B)] ÷ (v₁ + v₂)",
+        "C. t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁ + v₂)",
+        "D. t_p = T_s + [s + (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂)",
+        "E. t_p = T_s − [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂)"
+      ],
+      correct: 0,
+      explanation: "Kunci A. Topik Pukul Berpapasan + Kecepatan A Berkurang (Metode Snapshot). Langkah: Ambil patokan T_s = 07.00, saat kecepatan Kereta A sudah berubah menjadi v₁' = 75 km/jam. Sampai 07.00 Kereta A sudah menempuh v₁ × t₁ = 90 × 1 = 90 km. Kereta B berangkat 06.30, jadi sudah melaju t_B = 0,5 jam → v₂ × t_B = 50 × 0,5 = 25 km. Sisa jarak pukul 07.00 = 365 − (90 + 25) = 250 km. Setelah 07.00 kecepatan yang dipakai adalah kecepatan terbaru: 75 + 50 = 125 km/jam → t = 250 ÷ 125 = 2 jam. Pukul berpapasan = 07.00 + 2 jam = 09.00. Rumus Pukul Berpapasan (Snapshot Kecepatan Berubah): t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Opsi B keliru memakai kecepatan baru v₁' untuk menghitung jarak yang sudah ditempuh dengan kecepatan lama; opsi C memakai v₁ (90) di penyebut padahal setelah T_s kecepatannya sudah v₁' (75); opsi D menambahkan jarak yang sudah ditempuh (harus dikurangi)! Tips: Jarak SEBELUM T_s pakai kecepatan lama (v₁), sisa perjalanan SETELAH T_s pakai kecepatan baru (v₁').",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Jarak Kota R – Kota S = 390 km. Pukul 06.15 Truk A berangkat dari Kota R (70 km/jam). Setelah 1 jam melaju, Truk A berhenti 15 menit, lalu melanjutkan perjalanan dengan kecepatan 60 km/jam. Pukul 07.00 Mobil B berangkat dari Kota S menuju Kota R (80 km/jam) tanpa berhenti. Jika T_s = pukul saat A mulai melaju lagi (t₀(A) + t₁ + r), t_B = lama B sudah melaju sampai T_s, v₁ = kecepatan awal A, v₁' = kecepatan baru A, dan v₂ = kecepatan B, pasangan rumus yang benar adalah ...",
+      options: [
+        "A. T_s = t₀(A) + t₁ − r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂)",
+        "B. T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁ + v₂)",
+        "C. T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁' × t₁ + v₂ × t_B)] ÷ (v₁' + v₂)",
+        "D. T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂)",
+        "E. T_s = t₀(A) + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂)"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Kombinasi: Beda Jam + Berhenti + Kecepatan Berkurang (Metode Garis Waktu). Langkah: Lacak waktu Truk A mulai melaju lagi: T_s = t₀(A) + t₁ + r = 06.15 + 1 jam + 15 menit = 07.30. Jarak Truk A sampai T_s = v₁ × t₁ = 70 × 1 = 70 km (dihitung dengan kecepatan LAMA; selama berhenti r Truk A tidak menambah jarak). Mobil B sudah melaju 07.00 → 07.30, jadi t_B = 0,5 jam → v₂ × t_B = 80 × 0,5 = 40 km. Sisa jarak pukul 07.30 = 390 − (70 + 40) = 280 km. Setelah T_s, kecepatan A sudah v₁' = 60: t = 280 ÷ (60 + 80) = 2 jam. Pukul berpapasan = 07.30 + 2 jam = 09.30. Rumus Kombinasi HOTS (Garis Waktu): T_s = t₀(A) + t₁ + r; t_p = T_s + [s − (v₁ × t₁ + v₂ × t_B)] ÷ (v₁' + v₂). Jebakan: Opsi A mengurangkan r (padahal berhenti MENAMBAH waktu); opsi C memakai v₁' untuk jarak yang ditempuh dengan kecepatan lama v₁; opsi B membagi dengan jumlah kecepatan lama; opsi E lupa menjumlahkan t₁ pada T_s! Tips: Buat garis waktu: berangkat → t₁ jam jalan → berhenti r → T_s mulai lagi dengan v₁'. Jarak A dihitung dari waktu JALAN saja (v₁ × t₁).",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 08.00 Mobil Dinas berangkat dari Kota M menuju Kota N (60 km/jam). Pukul 09.00 Bus Pariwisata berangkat dari Kota M pada rute searah (75 km/jam). Jika t₀(A) dan t₀(B) = jam berangkat Mobil Dinas dan Bus, Δt = selisih waktu berangkat, v₁ = kecepatan yang dikejar, dan v₂ = kecepatan penyusul, rumus pukul Bus menyusul Mobil Dinas (t_s) adalah ...",
+      options: [
+        "A. t_s = t₀(B) + (v₂ × Δt) ÷ (v₂ − v₁)",
+        "B. t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁)",
+        "C. t_s = t₀(B) + (v₁ × Δt) ÷ (v₁ + v₂)",
+        "D. t_s = t₀(A) + (v₁ × Δt) ÷ (v₂ − v₁)",
+        "E. t_s = t₀(B) + (v₂ − v₁) ÷ (v₁ × Δt)"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Pukul Menyusul (Beda Jam). Langkah: Selisih waktu berangkat Δt = 09.00 − 08.00 = 1 jam. Jarak duluan Mobil Dinas (yang dikejar) = v₁ × Δt = 60 × 1 = 60 km. Karena searah, kecepatan pengejar mendekat = v₂ − v₁ = 75 − 60 = 15 km/jam. Lama Bus menyusul = 60 ÷ 15 = 4 jam. Pukul menyusul = 09.00 + 4 jam = 13.00, yaitu t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁). Rumus Pukul Menyusul (Beda Jam): t_s = t₀(B) + (v₁ × Δt) ÷ (v₂ − v₁). Jebakan: Opsi D menambahkan 4 jam ke jam berangkat Mobil Dinas (08.00 → 12.00); opsi C menjumlahkan kecepatan (itu untuk berpapasan berlawanan arah); opsi A memakai v₂ untuk jarak duluan! Tips: Jarak duluan = v_yang_dikejar × Δt; tambahkan lama menyusul ke jam berangkat PENYUSUL (yang belakangan).",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 07.00 Kereta A berangkat dari Kota R menuju Kota S (48 km/jam). Pukul 07.45 Kereta B menyusul dari Kota R (68 km/jam). Jika t₀(A) dan t₀(B) = jam berangkat A dan B, m = selisih waktu berangkat dalam menit, v₁ = kecepatan A, dan v₂ = kecepatan B, rumus pukul Kereta B menyusul Kereta A (t_s) adalah ...",
+      options: [
+        "A. t_s = t₀(B) + [v₁ × m] ÷ (v₂ − v₁)",
+        "B. t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₁ + v₂)",
+        "C. t_s = t₀(B) + [v₂ × (m ÷ 60)] ÷ (v₂ − v₁)",
+        "D. t_s = t₀(A) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁)",
+        "E. t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁)"
+      ],
+      correct: 4,
+      explanation: "Kunci E. Topik Pukul Menyusul (Pecahan Menit). Langkah: Selisih waktu m = 45 menit → m ÷ 60 = 45/60 = 0,75 jam. Jarak duluan Kereta A = v₁ × (m ÷ 60) = 48 × 0,75 = 36 km. Selisih kecepatan = v₂ − v₁ = 68 − 48 = 20 km/jam. Lama Kereta B menyusul = 36 ÷ 20 = 1,8 jam = 1 jam 48 menit. Pukul menyusul = 07.45 + 1 jam 48 menit = 09.33. Rumus Pukul Menyusul (Pecahan Menit): t_s = t₀(B) + [v₁ × (m ÷ 60)] ÷ (v₂ − v₁). Jebakan: Opsi A memakai m langsung tanpa membagi 60 (jarak duluan seolah 2.160 km!); opsi B menjumlahkan kecepatan; opsi D menambahkan 1 jam 48 menit ke 07.00 (08.48)! Tips: 45 menit = 3/4 jam; setelah dapat 1,8 jam, ubah 0,8 × 60 = 48 menit.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 08.15 Bus A berangkat dari Padang menuju Bukittinggi (48 km/jam) dan sempat berhenti 30 menit di perjalanan. Pukul 09.00 Bus B berangkat dari Padang searah (63 km/jam) tanpa berhenti. Jika t₀(A) dan t₀(B) = jam berangkat A dan B, Δt = selisih jam berangkat, r = lama berhenti A, v₁ = kecepatan A, dan v₂ = kecepatan B, rumus pukul Bus B menyusul Bus A (t_s) adalah ...",
+      options: [
+        "A. t_s = t₀(B) + [v₁ × (Δt + r)] ÷ (v₂ − v₁)",
+        "B. t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ + v₁)",
+        "C. t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁)",
+        "D. t_s = t₀(B) + [v₂ × (Δt − r)] ÷ (v₂ − v₁)",
+        "E. t_s = t₀(A) + [v₁ × (Δt − r)] ÷ (v₂ − v₁)"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Pukul Menyusul + A Berhenti Sejenak. Langkah: Δt = 09.00 − 08.15 = 45 menit = 0,75 jam; r = 30 menit = 0,5 jam. Karena Bus A (yang dikejar) berhenti r, keunggulan waktu efektifnya = Δt − r = 0,25 jam. Jarak duluan efektif Bus A = v₁ × (Δt − r) = 48 × 0,25 = 12 km. Selisih kecepatan = v₂ − v₁ = 63 − 48 = 15 km/jam. Lama Bus B menyusul = 12 ÷ 15 = 0,8 jam = 48 menit. Pukul menyusul = 09.00 + 48 menit = 09.48. Rumus Pukul Menyusul + A Berhenti: t_s = t₀(B) + [v₁ × (Δt − r)] ÷ (v₂ − v₁). Jebakan: Opsi A menjumlahkan r sehingga jarak duluan seolah 48 × 1,25 = 60 km (jawaban meleset ke 13.00); padahal A yang berhenti justru KEHILANGAN keunggulan v₁ × r! Opsi E menambahkan ke jam berangkat A (08.15). Tips: A berhenti r → jarak duluan berkurang v₁ × r; makin lama A berhenti, makin cepat B menyusul.",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Pukul 06.00 Truk A berangkat dari Padang menuju Bukittinggi (70 km/jam). Tepat pukul 07.00, kecepatannya berkurang menjadi 50 km/jam. Pada pukul 07.00 pula, Mobil B berangkat dari Padang menyusul dengan kecepatan 70 km/jam. Jika T_s = pukul saat kecepatan A berubah (= jam berangkat B), t₁ = lama A melaju dengan kecepatan lama v₁, v₁' = kecepatan baru A, dan v₂ = kecepatan B, rumus pukul Mobil B menyusul Truk A (t_s) adalah ...",
+      options: [
+        "A. t_s = T_s + (v₁' × t₁) ÷ (v₂ − v₁')",
+        "B. t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁)",
+        "C. t_s = T_s + (v₁ × t₁) ÷ (v₂ + v₁')",
+        "D. t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁')",
+        "E. t_s = T_s − (v₁ × t₁) ÷ (v₂ − v₁')"
+      ],
+      correct: 3,
+      explanation: "Kunci D. Topik Pukul Menyusul + Kecepatan A Berkurang. Langkah: Sampai pukul 07.00 (t₁ = 1 jam), Truk A sudah menempuh v₁ × t₁ = 70 × 1 = 70 km. Mulai 07.00, kecepatan Truk A turun menjadi v₁' = 50 km/jam sedangkan Mobil B melaju v₂ = 70 km/jam. Selisih kecepatan efektif = v₂ − v₁' = 70 − 50 = 20 km/jam. Lama Mobil B menyusul = 70 ÷ 20 = 3,5 jam. Pukul menyusul = T_s + 3 jam 30 menit = 07.00 + 3 jam 30 menit = 10.30. Rumus Pukul Menyusul + Kecepatan A Berkurang: t_s = T_s + (v₁ × t₁) ÷ (v₂ − v₁'). Jebakan: Opsi B memakai selisih kecepatan lama (70 − 70 = 0) seolah A tidak pernah tersusul; opsi A keliru menghitung jarak duluan dengan kecepatan baru v₁'; opsi E mengurangkan waktu! Tips: Jarak duluan → kecepatan LAMA (v₁ × t₁); selisih kecepatan → kecepatan BARU (v₂ − v₁').",
+      difficulty: "sulit",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah proyek direncanakan selesai dalam T hari oleh P pekerja. Setelah berjalan h_kerja hari, proyek terhenti selama h_berhenti hari. Agar proyek selesai tepat waktu sesuai rencana awal, jika sisa_hari = T − h_kerja − h_berhenti, rumus banyak pekerja TAMBAHAN yang diperlukan adalah ...",
+      options: [
+        "A. Tambahan = (P × h_kerja) ÷ sisa_hari",
+        "B. Tambahan = (P × h_berhenti) ÷ sisa_hari",
+        "C. Tambahan = (P × h_berhenti) ÷ (T − h_kerja)",
+        "D. Tambahan = (P × sisa_hari) ÷ h_berhenti",
+        "E. Tambahan = sisa_hari ÷ (P × h_berhenti)"
+      ],
+      correct: 1,
+      explanation: "Kunci B. Topik Proyek Terhenti (Tambahan Pekerja). Langkah: Ambil contoh T = 24 hari, P = 15 pekerja, h_kerja = 8 hari, h_berhenti = 4 hari. Sisa hari = T − h_kerja − h_berhenti = 24 − 8 − 4 = 12 hari. Beban kerja yang tertunda karena berhenti = P × h_berhenti = 15 × 4 = 60 orang-hari. Karena harus dikejar dalam sisa_hari = 12 hari, tambahan pekerja = 60 ÷ 12 = 5 pekerja (total menjadi 15 + 5 = 20 pekerja; opsi 20 adalah TOTAL, bukan tambahan!). Rumus Tambahan Pekerja Proyek Terhenti: Tambahan = (P × h_berhenti) ÷ sisa_hari. Jebakan: Opsi C memakai penyebut T − h_kerja = 16 (lupa mengurangi h_berhenti) → 60 ÷ 16 = 3,75 pekerja; opsi A memakai h_kerja; opsi D/E membalik pembagian. Selalu baca kata \"TAMBAHAN\", bukan total! Tips: Beban yang hilang = P × h_berhenti; bagi dengan sisa hari efektif T − h_kerja − h_berhenti.",
+      difficulty: "menengah",
+      formulaDrill: true
+    },
+    {
+      category: "TIU",
+      subCategory: "Soal Cerita",
+      question: "Sebuah proyek direncanakan selesai dalam T hari oleh P pekerja. Setelah berjalan h_kerja hari, proyek terhenti selama h_berhenti hari. Agar proyek selesai tepat waktu sesuai rencana awal, jika sisa_hari = T − h_kerja − h_berhenti, rumus TOTAL pekerja yang diperlukan untuk menyelesaikan sisa pekerjaan (P') adalah ...",
+      options: [
+        "A. P' = P × h_berhenti ÷ sisa_hari",
+        "B. P' = P × (T − h_berhenti) ÷ sisa_hari",
+        "C. P' = P × (T − h_kerja) ÷ sisa_hari",
+        "D. P' = P × sisa_hari ÷ (T − h_kerja)",
+        "E. P' = P + (P × h_berhenti) ÷ (T − h_kerja)"
+      ],
+      correct: 2,
+      explanation: "Kunci C. Topik Proyek Terhenti (Total Pekerja Baru). Langkah: Ambil contoh T = 24 hari, P = 15 pekerja, h_kerja = 8 hari, h_berhenti = 4 hari. Sisa hari = 24 − 8 − 4 = 12 hari. Beban kerja yang BELUM dikerjakan = P × (T − h_kerja) = 15 × 16 = 240 orang-hari. Total pekerja yang diperlukan untuk sisa pekerjaan = 240 ÷ sisa_hari = 240 ÷ 12 = 20 pekerja. Ini sama dengan P + tambahan = 15 + (15 × 4 ÷ 12) = 15 + 5 = 20. Rumus Total Pekerja Baru Proyek Terhenti: P' = P × (T − h_kerja) ÷ sisa_hari = P + (P × h_berhenti) ÷ sisa_hari. Jebakan: Opsi A hanya menghitung tambahan (5 pekerja), lupa menambahkan P; opsi B memakai T − h_berhenti (20) sehingga hasilnya salah; opsi E memakai penyebut T − h_kerja (16) sehingga tambahannya kurang (3,75 pekerja); opsi D membalik pembagian! Tips: Beban yang belum dikerjakan = P × (T − h_kerja); bagi dengan sisa_hari untuk mendapat total pekerja baru; pastikan P' > P.",
+      difficulty: "sulit",
       formulaDrill: true
     }
   ],
@@ -41964,7 +42173,7 @@ function startCalibratedQuiz(cat) {
   renderQuestion();
 }
 
-// ---------- DRILL HAFALAN RUMUS TIU (27 soal pilihan rumus) ----------
+// ---------- DRILL HAFALAN RUMUS TIU (40 soal pilihan rumus) ----------
 function startFormulaDrill() {
   if (typeof questionBank === 'undefined' || !questionBank.TIU) return;
   const pool = questionBank.TIU.filter(q => q && q.formulaDrill);
