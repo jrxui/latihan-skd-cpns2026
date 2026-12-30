@@ -1,0 +1,184 @@
+
+[181] ANS=D | Mobil melaju dengan kecepatan rata-rata 70 km/jam selama 2 jam. Jarak yang ditempuh adalah...
+   OPS: A. 134 km || B. 136 km || C. 144 km || D. 140 km || E. 146 km
+   EXP: Jarak = kecepatan × waktu = 70 × 2 = 140 km.
+
+[182] ANS=D | Mobil melaju dengan kecepatan rata-rata 80 km/jam selama 4 jam. Jarak yang ditempuh adalah...
+   OPS: A. 290 km || B. 350 km || C. 280 km || D. 320 km || E. 360 km
+   EXP: Jarak = kecepatan × waktu = 80 × 4 = 320 km.
+
+[183] ANS=A | Mobil melaju dengan kecepatan rata-rata 60 km/jam selama 3 jam. Jarak yang ditempuh adalah...
+   OPS: A. 180 km || B. 200 km || C. 160 km || D. 240 km || E. 120 km
+   EXP: Jarak = kecepatan × waktu = 60 × 3 = 180 km.
+
+[184] ANS=D | Mobil melaju dengan kecepatan rata-rata 70 km/jam selama 2 jam. Jarak yang ditempuh adalah...
+   OPS: A. 190 km || B. 90 km || C. 144 km || D. 140 km || E. 136 km
+   EXP: Jarak = kecepatan × waktu = 70 × 2 = 140 km.
+
+[185] ANS=A | Mobil melaju dengan kecepatan rata-rata 80 km/jam selama 4 jam. Jarak yang ditempuh adalah...
+   OPS: A. 320 km || B. 360 km || C. 280 km || D. 300 km || E. 340 km
+   EXP: Jarak = kecepatan × waktu = 80 × 4 = 320 km.
+
+[186] ANS=C | Mobil melaju dengan kecepatan rata-rata 80 km/jam selama 3 jam. Jarak yang ditempuh adalah...
+   OPS: A. 236 km || B. 238 km || C. 240 km || D. 242 km || E. 244 km
+   EXP: Jarak = kecepatan × waktu = 80 × 3 = 240 km.
+
+[187] ANS=A | Mobil melaju dengan kecepatan rata-rata 80 km/jam selama 4 jam. Jarak yang ditempuh adalah...
+   OPS: A. 320 km || B. 400 km || C. 260 km || D. 240 km || E. 380 km
+   EXP: Jarak = kecepatan × waktu = 80 × 4 = 320 km.
+
+[188] ANS=E | Mobil melaju dengan kecepatan rata-rata 80 km/jam selama 4 jam. Jarak yang ditempuh adalah...
+   OPS: A. 330 km || B. 314 km || C. 310 km || D. 326 km || E. 320 km
+   EXP: Jarak = kecepatan × waktu = 80 × 4 = 320 km.
+
+[189] ANS=E | Mobil melaju dengan kecepatan rata-rata 40 km/jam selama 3 jam. Jarak yang ditempuh adalah...
+   OPS: A. 110 km || B. 130 km || C. 114 km || D. 126 km || E. 120 km
+   EXP: Jarak = kecepatan × waktu = 40 × 3 = 120 km.
+
+[190] ANS=C | Mobil melaju dengan kecepatan rata-rata 50 km/jam selama 3 jam. Jarak yang ditempuh adalah...
+   OPS: A. 190 km || B. 110 km || C. 150 km || D. 210 km || E. 90 km
+   EXP: Jarak = kecepatan × waktu = 50 × 3 = 150 km.
+
+[191] ANS=D | Mobil melaju dengan kecepatan rata-rata 50 km/jam selama 4 jam. Jarak yang ditempuh adalah...
+   OPS: A. 225 km || B. 198 km || C. 175 km || D. 200 km || E. 202 km
+   EXP: Jarak = kecepatan × waktu = 50 × 4 = 200 km.
+
+[192] ANS=A | Mobil melaju dengan kecepatan rata-rata 70 km/jam selama 2 jam. Jarak yang ditempuh adalah...
+   OPS: A. 140 km || B. 60 km || C. 136 km || D. 220 km || E. 144 km
+   EXP: Jarak = kecepatan × waktu = 70 × 2 = 140 km.
+
+[193] ANS=B | Mobil melaju dengan kecepatan rata-rata 70 km/jam selama 4 jam. Jarak yang ditempuh adalah...
+   OPS: A. 320 km || B. 280 km || C. 285 km || D. 275 km || E. 240 km
+   EXP: Jarak = kecepatan × waktu = 70 × 4 = 280 km.
+
+[194] ANS=A | Mobil melaju dengan kecepatan rata-rata 40 km/jam selama 2 jam. Jarak yang ditempuh adalah...
+   OPS: A. 80 km || B. 55 km || C. 105 km || D. 70 km || E. 90 km
+   EXP: Jarak = kecepatan × waktu = 40 × 2 = 80 km.
+
+[195] ANS=C | Mobil melaju dengan kecepatan rata-rata 80 km/jam selama 3 jam. Jarak yang ditempuh adalah...
+   OPS: A. 215 km || B. 160 km || C. 240 km || D. 265 km || E. 320 km
+   EXP: Jarak = kecepatan × waktu = 80 × 3 = 240 km.
+
+[196] ANS=A | Mobil melaju dengan kecepatan rata-rata 40 km/jam selama 4 jam. Jarak yang ditempuh adalah...
+   OPS: A. 160 km || B. 150 km || C. 170 km || D. 172 km || E. 148 km
+   EXP: Jarak = kecepatan × waktu = 40 × 4 = 160 km.
+
+[197] ANS=E | Umur Rina sekarang 15 tahun. Umur Rina 9 tahun yang akan datang adalah...
+   OPS: A. 20 tahun || B. 28 tahun || C. 9 tahun || D. 39 tahun || E. 24 tahun
+   EXP: Umur sekarang 15 tahun, maka 9 tahun yang akan datang adalah 15 + 9 = 24 tahun.
+
+[198] ANS=E | Umur Rina sekarang 25 tahun. Umur Rina 5 tahun yang akan datang adalah...
+   OPS: A. 27 tahun || B. 33 tahun || C. 0 tahun || D. 60 tahun || E. 30 tahun
+   EXP: Umur sekarang 25 tahun, maka 5 tahun yang akan datang adalah 25 + 5 = 30 tahun.
+
+[199] ANS=E | Umur Rina sekarang 16 tahun. Umur Rina 7 tahun yang akan datang adalah...
+   OPS: A. 8 tahun || B. 38 tahun || C. 3 tahun || D. 43 tahun || E. 23 tahun
+   EXP: Umur sekarang 16 tahun, maka 7 tahun yang akan datang adalah 16 + 7 = 23 tahun.
+
+[200] ANS=A | Umur Rina sekarang 9 tahun. Umur Rina 2 tahun yang akan datang adalah...
+   OPS: A. 11 tahun || B. 14 tahun || C. 17 tahun || D. 5 tahun || E. 31 tahun
+   EXP: Umur sekarang 9 tahun, maka 2 tahun yang akan datang adalah 9 + 2 = 11 tahun.
+
+[201] ANS=E | Umur Rina sekarang 22 tahun. Umur Rina 10 tahun yang akan datang adalah...
+   OPS: A. 72 tahun || B. 34 tahun || C. 92 tahun || D. 30 tahun || E. 32 tahun
+   EXP: Umur sekarang 22 tahun, maka 10 tahun yang akan datang adalah 22 + 10 = 32 tahun.
+
+[202] ANS=A | Umur Rina sekarang 14 tahun. Umur Rina 6 tahun yang akan datang adalah...
+   OPS: A. 20 tahun || B. 35 tahun || C. 22 tahun || D. 18 tahun || E. 5 tahun
+   EXP: Umur sekarang 14 tahun, maka 6 tahun yang akan datang adalah 14 + 6 = 20 tahun.
+
+[203] ANS=B | Umur Rina sekarang 5 tahun. Umur Rina 4 tahun yang akan datang adalah...
+   OPS: A. 34 tahun || B. 9 tahun || C. 19 tahun || D. 29 tahun || E. 14 tahun
+   EXP: Umur sekarang 5 tahun, maka 4 tahun yang akan datang adalah 5 + 4 = 9 tahun.
+
+[204] ANS=E | Umur Rina sekarang 16 tahun. Umur Rina 4 tahun yang akan datang adalah...
+   OPS: A. 30 tahun || B. 26 tahun || C. 14 tahun || D. 80 tahun || E. 20 tahun
+   EXP: Umur sekarang 16 tahun, maka 4 tahun yang akan datang adalah 16 + 4 = 20 tahun.
+
+[205] ANS=B | Umur Rina sekarang 13 tahun. Umur Rina 10 tahun yang akan datang adalah...
+   OPS: A. 21 tahun || B. 23 tahun || C. 53 tahun || D. 25 tahun || E. 83 tahun
+   EXP: Umur sekarang 13 tahun, maka 10 tahun yang akan datang adalah 13 + 10 = 23 tahun.
+
+[206] ANS=B | Umur Rina sekarang 25 tahun. Umur Rina 2 tahun yang akan datang adalah...
+   OPS: A. 15 tahun || B. 27 tahun || C. 26 tahun || D. 39 tahun || E. 28 tahun
+   EXP: Umur sekarang 25 tahun, maka 2 tahun yang akan datang adalah 25 + 2 = 27 tahun.
+
+[207] ANS=A | Umur Rina sekarang 10 tahun. Umur Rina 4 tahun yang akan datang adalah...
+   OPS: A. 14 tahun || B. 13 tahun || C. 15 tahun || D. 34 tahun || E. 44 tahun
+   EXP: Umur sekarang 10 tahun, maka 4 tahun yang akan datang adalah 10 + 4 = 14 tahun.
+
+[208] ANS=C | Umur Rina sekarang 16 tahun. Umur Rina 6 tahun yang akan datang adalah...
+   OPS: A. 24 tahun || B. 17 tahun || C. 22 tahun || D. 27 tahun || E. 20 tahun
+   EXP: Umur sekarang 16 tahun, maka 6 tahun yang akan datang adalah 16 + 6 = 22 tahun.
+
+[209] ANS=C | Umur Rina sekarang 11 tahun. Umur Rina 7 tahun yang akan datang adalah...
+   OPS: A. 20 tahun || B. 58 tahun || C. 18 tahun || D. 16 tahun || E. 48 tahun
+   EXP: Umur sekarang 11 tahun, maka 7 tahun yang akan datang adalah 11 + 7 = 18 tahun.
+
+[210] ANS=D | Umur Rina sekarang 5 tahun. Umur Rina 9 tahun yang akan datang adalah...
+   OPS: A. 9 tahun || B. 74 tahun || C. 114 tahun || D. 14 tahun || E. 19 tahun
+   EXP: Umur sekarang 5 tahun, maka 9 tahun yang akan datang adalah 5 + 9 = 14 tahun.
+
+[211] ANS=B | Permen seharga Rp8.000/kg sebanyak 3 kg dicampur dengan permen seharga Rp6.000/kg sebanyak 2 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp7.212 || B. Rp7.200 || C. Rp7.197 || D. Rp7.203 || E. Rp7.188
+   EXP: Total biaya = (3×8000) + (2×6000) = Rp36.000 untuk 5 kg. Rata-rata = Rp7.200.
+
+[212] ANS=C | Permen seharga Rp8.000/kg sebanyak 2 kg dicampur dengan permen seharga Rp10.000/kg sebanyak 2 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp8.997 || B. Rp8.950 || C. Rp9.000 || D. Rp9.003 || E. Rp9.050
+   EXP: Total biaya = (2×8000) + (2×10000) = Rp36.000 untuk 4 kg. Rata-rata = Rp9.000.
+
+[213] ANS=D | Permen seharga Rp5.000/kg sebanyak 4 kg dicampur dengan permen seharga Rp4.000/kg sebanyak 4 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp4.504 || B. Rp4.580 || C. Rp4.496 || D. Rp4.500 || E. Rp4.420
+   EXP: Total biaya = (4×5000) + (4×4000) = Rp36.000 untuk 8 kg. Rata-rata = Rp4.500.
+
+[214] ANS=A | Permen seharga Rp8.000/kg sebanyak 3 kg dicampur dengan permen seharga Rp4.000/kg sebanyak 3 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp6.000 || B. Rp5.995 || C. Rp6.005 || D. Rp6.012 || E. Rp5.988
+   EXP: Total biaya = (3×8000) + (3×4000) = Rp36.000 untuk 6 kg. Rata-rata = Rp6.000.
+
+[215] ANS=E | Permen seharga Rp3.000/kg sebanyak 4 kg dicampur dengan permen seharga Rp4.000/kg sebanyak 4 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp3.475 || B. Rp3.525 || C. Rp3.496 || D. Rp3.504 || E. Rp3.500
+   EXP: Total biaya = (4×3000) + (4×4000) = Rp28.000 untuk 8 kg. Rata-rata = Rp3.500.
+
+[216] ANS=E | Permen seharga Rp3.000/kg sebanyak 4 kg dicampur dengan permen seharga Rp6.000/kg sebanyak 4 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp4.530 || B. Rp4.502 || C. Rp4.470 || D. Rp4.498 || E. Rp4.500
+   EXP: Total biaya = (4×3000) + (4×6000) = Rp36.000 untuk 8 kg. Rata-rata = Rp4.500.
+
+[217] ANS=D | Permen seharga Rp3.000/kg sebanyak 2 kg dicampur dengan permen seharga Rp10.000/kg sebanyak 3 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp7.202 || B. Rp7.198 || C. Rp7.300 || D. Rp7.200 || E. Rp7.100
+   EXP: Total biaya = (2×3000) + (3×10000) = Rp36.000 untuk 5 kg. Rata-rata = Rp7.200.
+
+[218] ANS=D | Permen seharga Rp3.000/kg sebanyak 4 kg dicampur dengan permen seharga Rp4.000/kg sebanyak 4 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp3.440 || B. Rp3.495 || C. Rp3.505 || D. Rp3.500 || E. Rp3.560
+   EXP: Total biaya = (4×3000) + (4×4000) = Rp28.000 untuk 8 kg. Rata-rata = Rp3.500.
+
+[219] ANS=E | Permen seharga Rp8.000/kg sebanyak 2 kg dicampur dengan permen seharga Rp10.000/kg sebanyak 2 kg. Harga rata-rata per kg campuran adalah...
+   OPS: A. Rp8.980 || B. Rp8.988 || C. Rp9.020 || D. Rp9.012 || E. Rp9.000
+   EXP: Total biaya = (2×8000) + (2×10000) = Rp36.000 untuk 4 kg. Rata-rata = Rp9.000.
+
+[247] ANS=A | Harga sebuah laptop diskon 20%, lalu mendapat tambahan diskon 10% dari harga setelah diskon pertama. Jika harga awal Rp8.000.000, berapa harga akhir?
+   OPS: A. Rp5.760.000 || B. Rp5.600.000 || C. Rp6.400.000 || D. Rp6.000.000 || E. Rp5.400.000
+   EXP: Diskon 1: 8.000.000 × 0.8 = 6.400.000. Diskon 2: 6.400.000 × 0.9 = 5.760.000.
+
+[770] ANS=E | Sebuah koperasi membeli 40 dus buku seharga Rp4.000.000. Sebanyak 30 dus dijual dengan keuntungan 25%, sedangkan 10 dus sisanya dijual dengan harga Rp90.000 per dus karena sedikit lecet. Berapakah persentase keuntungan bersih total yang diperoleh koperasi tersebut?
+   OPS: A. 12,5% || B. 15% || C. 18% || D. 20% || E. 16,25%
+   EXP: Kunci E. • Harga beli per dus = Rp4.000.000 ÷ 40 = Rp100.000. • Penjualan 30 dus (+25%) = 30 × Rp125.000 = Rp3.750.000. • Penjualan 10 dus = 10 × Rp90.000 = Rp900.000. • Total penjualan = Rp3.750.000 + Rp900.000 = Rp4.650.000. • Untung bersih = Rp4.650.000 − Rp4.000.000 = Rp650.000. • Persentase untung = (650.000 / 4.000.000) × 100% = 16,25%. Rumus Aritmetika Sosial: % Untung = (Total Jual − Total Beli) ÷ Total Beli × 100%. Hitung dulu harga beli per satuan agar tidak keliru.
+
+[905] ANS=C | Sebuah koperasi membeli 50 paket sembako seharga total Rp5.000.000. Sebanyak 40 paket dijual dengan keuntungan 20%, sedangkan 10 paket sisanya dijual Rp90.000 per paket karena kemasan rusak ringan. Berapa persentase keuntungan bersih total koperasi tersebut?
+   OPS: A. 10% || B. 12% || C. 14% || D. 15% || E. 18%
+   EXP: Kunci C. • Harga beli/paket = Rp5.000.000 ÷ 50 = Rp100.000. • Penjualan 40 paket (+20%) = 40 × Rp120.000 = Rp4.800.000. • Penjualan 10 paket = 10 × Rp90.000 = Rp900.000. • Total penjualan = Rp5.700.000 → Untung = Rp700.000. • % Untung = (700.000 ÷ 5.000.000) × 100% = 14%. Rata-rata tertimbang persen: 40 paket (+20%) dan 10 paket (−10%) → (40×20 + 10×(−10)) ÷ 50 = 700 ÷ 50 = +14%! Trik rata-rata tertimbang persen sangat menghemat waktu karena tidak perlu menghitung jutaan rupiah!
+
+[911] ANS=C | Umur ayah sekarang 40 tahun dan umur anak 10 tahun. Berapa tahun lagi umur ayah tepat dua kali umur anak?
+   OPS: A. 10 tahun || B. 15 tahun || C. 20 tahun || D. 30 tahun || E. 40 tahun
+   EXP: Kunci C. Topik Soal Usia (Perbandingan Umur). Langkah: Selisih umur selalu tetap = 40 − 10 = 30 tahun. Ketika umur ayah = 2 × umur anak, selisih keduanya sama dengan umur anak saat itu → umur anak nanti = 30 tahun. Tahun yang dibutuhkan = 30 − 10 = 20 tahun. Rumus Usia (rasio n×): umur anak nanti = selisih ÷ (n − 1); tahun = umur anak nanti − umur anak sekarang. Jebakan: Menjawab 30 tahun (umur anak nanti) padahal yang ditanya berapa tahun lagi (20)! Tips: Selisih umur tidak pernah berubah — jadikan selisih jangkar
+
+[912] ANS=B | Seorang kurir dinas berangkat dari kota X ke kota Y dengan kecepatan 60 km/jam, lalu pulang melalui rute yang sama dengan kecepatan 40 km/jam. Kecepatan rata-rata untuk perjalanan pergi-pulang adalah...
+   OPS: A. 45 km/jam || B. 48 km/jam || C. 50 km/jam || D. 52 km/jam || E. 55 km/jam
+   EXP: Kunci B. Topik Kecepatan Rata-Rata (Jarak Sama). Langkah: Karena jarak pergi = jarak pulang, kecepatan rata-rata BUKAN (60 + 40) ÷ 2. Gunakan rata-rata harmonis = 2 × 60 × 40 ÷ (60 + 40) = 4.800 ÷ 100 = 48 km/jam. Rumus Rata-Rata (jarak sama): v = 2 × v1 × v2 ÷ (v1 + v2). Jebakan: Opsi 50 km/jam adalah jebakan klasik — rata-rata hitung (v1+v2)÷2 hanya sah jika WAKTUnya sama, bukan jaraknya! Tips: Jarak sama → harmonis; waktu sama → hitung biasa.
+
+[913] ANS=D | Kran A dapat mengisi bak penuh dalam 6 jam, sedangkan kran B dapat mengosongkan bak penuh dalam 12 jam. Jika kedua kran dibuka bersamaan saat bak masih kosong, bak akan penuh dalam...
+   OPS: A. 4 jam || B. 6 jam || C. 8 jam || D. 12 jam || E. 18 jam
+   EXP: Kunci D. Topik Campuran (Isi–Kuras). Langkah: Laju mengisi A = 1/6 bak per jam; laju mengosongkan B = 1/12 bak per jam. Yang mengosongkan DIKURANGKAN: laju bersih = 1/6 − 1/12 = 2/12 − 1/12 = 1/12 bak per jam. Waktu penuh = kebalikan laju bersih = 12 jam. Rumus Isi–Kuras: laju bersih = 1/t_isi − 1/t_kuras; waktu = 1 ÷ laju bersih. Jebakan: Menjumlahkan kedua laju (1/6 + 1/12 = 1/4 → 4 jam) itu salah karena kran B menguras, bukan mengisi! Tips: Tandai kran mengisi (+) dan menguras/membocorkan (−) sebelum menghitung.
+
+[914] ANS=D | Seorang pedagang menjual sepasang sepatu seharga Rp90.000 dan mengalami kerugian 10%. Harga beli sepatu tersebut adalah...
+   OPS: A. Rp81.000 || B. Rp90.000 || C. Rp99.000 || D. Rp100.000 || E. Rp110.000
+   EXP: Kunci D. Topik Untung–Rugi (Mencari Harga Beli). Langkah: Rugi 10% berarti harga jual = 90% dari harga beli. Maka 90% × harga beli = 90.000 → harga beli = 90.000 ÷ 0,9 = Rp100.000. Rumus Rugi: harga beli = harga jual ÷ (100% − %rugi). Jebakan: Mengalikan 90.000 × 0,9 = 81.000 itu salah — persentase dihitung dari harga BELI (yang belum diketahui), maka harga jual harus DIVIDI pengali! Tips: Rugi 10% → pengali 90%; untung 25% → pengali 125%.
