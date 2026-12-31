@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tips Mengerjakan TKP Pelayanan Publik — SKD CPNS 2026</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #d4d4d8;
+      --dark: #18181b;
+      --cream: #fef7d6;
+      --cream-border: #caad5c;
+      --row-alt: #f8f7f2;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.58;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Hero Cover (Slide 1) */
+    header.hero {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 6px solid var(--dark);
+      border-radius: 16px;
+      padding: 30px 28px 26px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(24, 24, 27, 0.06);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--cream);
+      border: 1.5px solid #44403c;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 12px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    header.hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      margin: 0 0 10px;
+      line-height: 1.18;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    header.hero p.lead {
+      max-width: 560px;
+      margin: 0 auto 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .chip-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .outline-pill {
+      border: 1.3px solid #52525b;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    /* Sticky Section Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(243, 244, 246, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+    }
+
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn:hover { background: #f4f4f5; border-color: #71717a; }
+    .tab-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .tab-btn.print-btn { margin-left: auto; border-color: #71717a; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1.4px solid #52525b;
+      border-radius: 999px;
+      padding: 5px 14px;
+      background: #fff;
+    }
+    .back-link:hover { background: #f4f4f5; }
+
+    .section-group { display: none; }
+    .section-group.active { display: block; }
+
+    /* Slide Card */
+    .slide {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(24, 24, 27, 0.04);
+      page-break-inside: avoid;
+    }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e4e4e7;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .slide-center-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .slide-badge {
+      display: inline-block;
+      background: var(--cream);
+      border: 1.4px solid #3f3f46;
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .slide h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      margin: 0;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .slide .sub-desc {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Editorial Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    th, td {
+      border: 1px solid #d4d4d8;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    tbody tr:nth-child(odd) td { background: var(--row-alt); }
+    tbody tr:nth-child(even) td { background: #ffffff; }
+
+    /* Score Circle Badges */
+    .sc-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .sc-5 { background: #18181b; color: #fff; }
+    .sc-4 { background: #52525b; color: #fff; }
+    .sc-3 { background: #a1a1aa; color: #fff; }
+    .sc-2 { background: #fff; color: #18181b; border: 1.6px solid #18181b; }
+    .sc-1 { background: #fff; color: #52525b; border: 1.6px solid #a1a1aa; }
+
+    /* Step Rows (Slide 4 & 16) */
+    .step-list { display: grid; gap: 10px; margin-top: 8px; }
+    .step-card {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      border: 1.4px solid #3f3f46;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body strong { display: block; font-size: 0.96rem; margin-bottom: 2px; }
+    .step-body span { font-size: 0.88rem; color: #3f3f46; }
+
+    /* Cream Callout Note */
+    .note-box {
+      margin-top: 14px;
+      background: var(--cream);
+      border: 1.4px solid #52525b;
+      padding: 11px 14px;
+      font-size: 0.89rem;
+      color: var(--ink);
+    }
+
+    /* Interactive Sample Question (Slide 17 & 18) */
+    .soal-box {
+      border: 1.5px solid #3f3f46;
+      padding: 14px 16px;
+      background: #fafafa;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .opt-list { display: grid; gap: 8px; margin-bottom: 12px; }
+    .opt-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1.5px solid #d4d4d8;
+      border-radius: 9px;
+      padding: 9px 12px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.91rem;
+      transition: all 0.13s ease;
+    }
+    .opt-item:hover { background: #f4f4f5; border-color: #71717a; }
+    .opt-item.selected { background: #eff6ff; border-color: #1d4ed8; }
+    .opt-item.correct { background: var(--ok-bg); border-color: var(--ok-border); font-weight: 700; }
+    .opt-item.wrong { background: var(--err-bg); border-color: var(--err-border); }
+    .opt-key { font-weight: 800; min-width: 22px; }
+    .opt-score {
+      margin-left: auto;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e4e4e7;
+      color: #27272a;
+      white-space: nowrap;
+    }
+    .opt-score.s5 { background: #bbf7d0; color: #166534; }
+
+    .btn-action {
+      border: 1.5px solid var(--dark);
+      background: var(--dark);
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-action.outline { background: #fff; color: var(--dark); margin-left: 6px; }
+    .btn-action:hover { opacity: 0.9; }
+
+    .pembahasan-wrap {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px dashed #a1a1aa;
+    }
+    .pembahasan-wrap.show { display: block; }
+
+    @media (max-width: 600px) {
+      header.hero { padding: 22px 16px; }
+      header.hero h1 { font-size: 1.6rem; }
+      .slide { padding: 18px 15px; }
+      .tab-btn.print-btn { margin-left: 0; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .tabs, .btn-action { display: none !important; }
+      .section-group { display: block !important; }
+      .pembahasan-wrap { display: block !important; }
+      .slide { box-shadow: none; border: 1px solid #a1a1aa; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; Kembali ke Menu Simulasi SKD</a>
+    <!-- SLIDE 1: COVER -->
+    <header class="hero">
+      <div class="tag-pill">SKD CPNS 2026 &middot; TKP</div>
+      <h1>TIPS MENGERJAKAN TKP PELAYANAN PUBLIK</h1>
+      <p class="lead">Semua pilihan kelihatan ramah dan benar? Pakai <strong>3 langkah coret</strong> ini untuk menemukan pilihan yang nilainya 5.</p>
+      <div class="chip-row">
+        <span class="outline-pill">3 langkah coret</span>
+        <span class="outline-pill">5 jenis hambatan</span>
+        <span class="outline-pill">5 pola wajib tahu</span>
+        <span class="outline-pill">1 contoh soal</span>
+      </div>
+      <div class="note-box" style="max-width:640px;margin:0 auto;">
+        Pelajari pelan-pelan dari Prinsip Dasar hingga Rangkuman 1 Halaman. Di tab <strong>Contoh Soal</strong>, coba jawab sendiri dulu sebelum membuka pembahasannya.
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-target="all">Semua Materi (19 Slide)</button>
+      <button class="tab-btn" data-target="prinsip">1. Prinsip &amp; 3 Langkah</button>
+      <button class="tab-btn" data-target="hambatan">2. 4 Jenis Hambatan</button>
+      <button class="tab-btn" data-target="pola">3. 5 Pola &amp; 4 Jebakan</button>
+      <button class="tab-btn" data-target="soal">4. Contoh Soal</button>
+      <button class="tab-btn" data-target="rangkuman">5. Rangkuman 1 Halaman</button>
+      <button class="tab-btn print-btn" onclick="window.print()">Cetak / PDF</button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- GROUP 1: PRINSIP & ALUR 3 LANGKAH (SLIDE 2 - 7)                     -->
+    <!-- =================================================================== -->
+    <section class="section-group active" data-group="prinsip">
+      <!-- Slide 2 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 2 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Prinsip Dasar</div>
+          <h2>Yang dinilai: urusan warga, bukan tugasmu selesai</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:20%">Aspek</th><th style="width:40%">Profesionalisme</th><th style="width:40%">Pelayanan Publik</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fokus</strong></td>
+                <td>Tanggung jawab tugasmu</td>
+                <td><strong>Kebutuhan warga di depanmu</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Pertanyaan kunci</strong></td>
+                <td>Apakah tugasnya tuntas dan jujur?</td>
+                <td><strong>Apakah warga pulang dengan urusan beres?</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Kapan lapor atasan bernilai tinggi?</strong></td>
+                <td>Saat masalahnya <strong>di luar wewenangmu</strong> atau mengganggu tugas tim. Contoh: target terancam molor, atasan perlu tahu.</td>
+                <td>Hanya saat yang perlu diubah <strong>SOP atau aturan</strong>. Kalau urusan warga masih bisa kamu kerjakan, selesaikan sendiri. Jangan sampai warga dibuat menunggu.</td>
+              </tr>
+              <tr>
+                <td><strong>Syarat wajib</strong></td>
+                <td>Sesuai aturan</td>
+                <td><strong>Tetap sesuai aturan (sah)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          Ingat satu kalimat ini: <strong>warga pulang dengan kebutuhannya terjawab, lewat cara yang sah</strong>. Pilihan yang paling dekat dengan kalimat itu biasanya bernilai 5.
+        </div>
+      </article>
+
+      <!-- Slide 3 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 3 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Tangga Nilai</div>
+          <h2>Bedanya nilai 5 sampai 1</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:68px;text-align:center;">Nilai</th><th>Ciri pilihannya</th><th>Contoh singkat</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-5">5</span></td>
+                <td><strong>Kebutuhan warga beres sekarang, hambatannya ditembus, caranya sah</strong></td>
+                <td>Mengisikan formulir sesuai keterangan warga, lalu diproses</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-4">4</span></td>
+                <td><strong>Benar dan sah, tapi kurang satu unsur</strong></td>
+                <td>Menjelaskan ulang dengan lebih sabar</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-3">3</span></td>
+                <td>Sesuai aturan, <strong>tapi pasif atau melempar</strong></td>
+                <td>Mengarahkan ke petugas lain</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-2">2</span></td>
+                <td>Terlihat melayani, <strong>tapi keliru</strong></td>
+                <td>Menjanjikan hal yang belum pasti</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-1">1</span></td>
+                <td><strong>Melanggar</strong> atau <strong>abai</strong></td>
+                <td>Menyuruh datang lagi tanpa dibantu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          Nilai 5 dan 4 sering hanya beda satu hal: <strong>apakah hambatan di cerita benar-benar diatasi.</strong>
+        </div>
+      </article>
+
+      <!-- Slide 4 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 4 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Alur 3 Langkah</div>
+          <h2>Coret, coret, lalu pilih</h2>
+        </div>
+        <div class="step-list">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong>Coret yang melanggar atau abai</strong>
+              <span>imbalan, minta didahulukan, menolak warga</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong>Coret yang melempar tanggung jawab</strong>
+              <span>ke petugas lain, ke atasan, &ldquo;datang lagi besok&rdquo;</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong>Pilih yang menembus hambatan</strong>
+              <span>hambatan apa yang disebut di cerita? Siapa yang mengatasinya dengan cara sah?</span>
+            </div>
+          </div>
+        </div>
+        <div class="note-box">
+          Biasanya langkah 1 dan 2 sudah menghapus 3 pilihan. Tinggal membandingkan 2 pilihan yang mirip, dan di situlah langkah 3 bekerja.
+        </div>
+      </article>
+
+      <!-- Slide 5 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 5 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Langkah 1</div>
+          <h2>Coret yang melanggar atau abai</h2>
+          <p class="sub-desc">(nilainya hampir pasti 1&ndash;2)</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kalau pilihannya...</th><th>Kenapa dicoret</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Menerima hadiah atau uang terima kasih</td><td>Layanan publik tidak dipungut imbalan</td></tr>
+              <tr><td>Mendahulukan kenalan, keluarga, atau orang penting</td><td>Tidak adil bagi warga yang antre</td></tr>
+              <tr><td>Membuka data warga kepada yang tidak berhak</td><td>Melanggar kerahasiaan data</td></tr>
+              <tr><td>Menolak, mengusir, atau menyalahkan warga</td><td>Warga pulang tanpa hasil</td></tr>
+              <tr><td>Menyuruh cari sendiri atau bawa keluarga</td><td>Hambatannya dibebankan ke warga</td></tr>
+              <tr><td>&ldquo;Sebenarnya ingin membantu, tetapi...&rdquo;</td><td>Sadar, tapi tidak berbuat apa-apa</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Slide 6 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 6 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Langkah 2</div>
+          <h2>Coret yang melempar tanggung jawab</h2>
+          <p class="sub-desc">(nilainya biasanya 2&ndash;3)</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kalau pilihannya...</th><th>Masalahnya</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mengarahkan ke petugas atau loket lain, padahal kamu bisa menangani</td><td>Warga harus antre ulang</td></tr>
+              <tr><td>Minta izin atasan untuk hal yang masih wewenangmu</td><td>Urusan warga tertunda</td></tr>
+              <tr><td>Hanya menyampaikan aturan tanpa membantu</td><td>Aturannya benar, warga tetap bingung</td></tr>
+              <tr><td>Meminta warga menunggu tanpa kepastian waktu</td><td>Warga tidak tahu harus apa</td></tr>
+              <tr><td>Mencatat keluhan lalu diteruskan saja</td><td>Tidak dipastikan sampai selesai</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Pengecualian:</strong> kalau yang perlu diubah adalah SOP atau aturan, lapor atasan dengan data dan usulan justru bernilai tinggi. Mengubah sendiri bernilai rendah.
+        </div>
+      </article>
+
+      <!-- Slide 7 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 7 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Langkah 3</div>
+          <h2>Sebut hambatannya, lalu cari yang menembusnya</h2>
+          <p class="sub-desc">Setiap cerita Pelayanan Publik hampir selalu punya satu hambatan spesifik. Temukan dulu, baru baca pilihan.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Hambatan di cerita</th><th>Pilihan bernilai 5 biasanya...</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Warga sulit mendengar atau melihat</td><td>Pakai cara yang bisa ia terima</td></tr>
+              <tr><td>Warga lansia atau bingung istilah</td><td>Bahasa sederhana, dicontohkan, didampingi</td></tr>
+              <tr><td>Sistem atau aplikasi sedang mati</td><td>Kondisi + perkiraan waktu, atau jalur manual resmi</td></tr>
+              <tr><td>Dokumen kurang atau rusak</td><td>Jalan pengganti yang diatur ketentuan</td></tr>
+              <tr><td>Datang mepet jam tutup</td><td>Lihat dulu: loket sudah tutup atau belum</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          Kalau sebuah pilihan <strong>tidak menyentuh hambatan itu sama sekali</strong>, nilainya paling tinggi 4.
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GROUP 2: 4 JENIS HAMBATAN (SLIDE 8 - 11)                            -->
+    <!-- =================================================================== -->
+    <section class="section-group active" data-group="hambatan">
+      <!-- Slide 8 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 8 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Hambatan 1 &middot; Komunikasi</div>
+          <h2>Sesuaikan cara, jangan mengulang cara yang gagal</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Situasi</th><th>Nilai besar</th><th>Nilai kecil</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Warga Tuli bertanya</td>
+                <td><strong>Pakai tulisan atau gambar</strong></td>
+                <td>Bicara lebih keras, atau minta bawa pendamping</td>
+              </tr>
+              <tr>
+                <td>Lansia tidak paham alur</td>
+                <td><strong>Bahasa sederhana, lalu dicontohkan</strong></td>
+                <td>Memberi brosur untuk dibaca sendiri</td>
+              </tr>
+              <tr>
+                <td>Warga bingung istilah teknis</td>
+                <td><strong>Ganti dengan kata sehari-hari</strong></td>
+                <td>Mengulang istilah yang sama</td>
+              </tr>
+              <tr>
+                <td>Warga memakai bahasa daerah</td>
+                <td><strong>Pakai bahasa yang ia pahami atau rekan yang bisa</strong></td>
+                <td>Meminta warga pakai bahasa resmi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Kuncinya:</strong> petugas yang menyesuaikan diri, bukan warganya.
+        </div>
+      </article>
+
+      <!-- Slide 9 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 9 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Hambatan 2 &middot; Jam Layanan</div>
+          <h2>Datang mepet jam tutup? Lihat jamnya baik-baik</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kondisi</th><th>Nilai besar</th><th>Nilai kecil</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Loket belum tutup</strong></td>
+                <td><strong>Layani sampai selesai</strong></td>
+                <td>Minta datang besok, atau minta izin dulu ke koordinator</td>
+              </tr>
+              <tr>
+                <td><strong>Loket sudah tutup, sistem dikunci</strong></td>
+                <td><strong>Bantu yang tidak melanggar: cek berkas, jelaskan langkah besok</strong></td>
+                <td>Memproses penuh di luar jam, atau menegur warga</td>
+              </tr>
+              <tr>
+                <td><strong>Warga datang dari jauh</strong></td>
+                <td><strong>Pastikan berkasnya lengkap agar besok tidak bolak-balik</strong></td>
+                <td>Menyuruh pulang tanpa penjelasan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Belum tutup = tetap hak warga.</strong> Sudah tutup = bantu sebatas yang sah, supaya kedatangan berikutnya langsung beres.
+        </div>
+      </article>
+
+      <!-- Slide 10 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 10 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Hambatan 3 &middot; Sistem Mati</div>
+          <h2>Sistem mati? Yang dibutuhkan warga adalah kepastian</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:68px;text-align:center;">Nilai</th><th>Pilihannya seperti ini</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-5">5</span></td>
+                <td><strong>Menjelaskan kondisinya dan perkiraan kapan pulih, atau memakai jalur manual yang resmi</strong></td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-4">4</span></td>
+                <td>Mencatat data warga, lalu menghubunginya setelah sistem pulih</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-3">3</span></td>
+                <td>Menyarankan warga mencoba lewat layanan daring di rumah</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-2">2</span></td>
+                <td>Minta maaf dan bilang &ldquo;belum pasti kapan selesai&rdquo;</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-1">1</span></td>
+                <td>Menutup loket tanpa penjelasan, atau menyuruh pulang saja</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          Kalau aturan menyediakan <strong>cara cadangan</strong> (antrean manual, berkas dititipkan dengan tanda terima), pilihan yang memakainya biasanya bernilai 5.
+        </div>
+      </article>
+
+      <!-- Slide 11 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 11 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Hambatan 4 &middot; Dokumen</div>
+          <h2>Dokumen kurang atau rusak? Cari jalan resmi penggantinya</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:68px;text-align:center;">Nilai</th><th>Pilihannya seperti ini</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-5">5</span></td>
+                <td><strong>Memakai dokumen pengganti yang diizinkan ketentuan, lalu membantu prosesnya</strong></td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-4">4</span></td>
+                <td>Menjelaskan dokumen pengganti apa yang bisa dibawa</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-3">3</span></td>
+                <td>Menegaskan bahwa dokumen asli wajib dibawa</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-2">2</span></td>
+                <td>Menjanjikan akan &ldquo;diusahakan&rdquo; tanpa dasar aturan</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;"><span class="sc-circle sc-1">1</span></td>
+                <td>Memaklumi dan memproses tanpa dokumen yang sah</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Membantu tidak sama dengan melonggarkan aturan.</strong> Memproses tanpa dokumen sah justru bernilai 1, walau terlihat baik hati.
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GROUP 3: 5 POLA WAJIB TAHU & 4 JEBAKAN (SLIDE 12 - 16)              -->
+    <!-- =================================================================== -->
+    <section class="section-group active" data-group="pola">
+      <!-- Slide 12 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 12 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Pola 1 &middot; Verifikasi Dulu</div>
+          <h2>Soal uang, data, atau tuduhan: cek dulu, baru bertindak</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Situasi</th><th>Nilai besar</th><th>Nilai kecil</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Warga minta uangnya dikembalikan</td>
+                <td><strong>Cocokkan bukti bayar dengan catatan transaksi</strong></td>
+                <td>Langsung mengganti dari uang loket</td>
+              </tr>
+              <tr>
+                <td>Orang lain minta info data seseorang</td>
+                <td><strong>Cek identitas dan surat kuasa</strong></td>
+                <td>Langsung memberi karena kasihan</td>
+              </tr>
+              <tr>
+                <td>Warga menuduh petugas curang</td>
+                <td><strong>Dengarkan, catat hal yang bisa dicek</strong></td>
+                <td>Langsung menegur rekan di depan warga</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          Cepat itu baik, tapi <strong>cepat tanpa cek</strong> bisa merugikan warga lain atau kantor. Pilihan yang memeriksa dulu biasanya menang.
+        </div>
+      </article>
+
+      <!-- Slide 13 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 13 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Pola 2 &middot; Tepat Sasaran</div>
+          <h2>Bantu secukupnya, tidak kurang, tidak berlebihan</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Situasi</th><th>Nilai besar</th><th>Nilai kecil</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Satu halaman berkas salah cetak</td>
+                <td><strong>Cetak ulang halaman yang salah</strong></td>
+                <td>Cetak ulang semua berkas</td>
+              </tr>
+              <tr>
+                <td>Warga bertanya banyak hal</td>
+                <td><strong>Jawab yang terkait layanan, arahkan sisanya</strong></td>
+                <td>Menjawab semuanya sampai antrean menumpuk</td>
+              </tr>
+              <tr>
+                <td>Ada tugas bertenggat dan warga datang</td>
+                <td><strong>Layani intinya, lalu lanjut tugas</strong></td>
+                <td>Menghentikan semua pekerjaan sampai lama</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Ingat:</strong> di belakang warga ini masih ada warga lain yang menunggu. Pelayanan yang baik juga adil untuk mereka.
+        </div>
+      </article>
+
+      <!-- Slide 14 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 14 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Pola 3 &middot; Atasi Penyebab</div>
+          <h2>Kalau masih wewenangmu, perbaiki sumber masalahnya</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Situasi</th><th>Nilai besar</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Banyak warga salah membaca papan alur</td><td><strong>Bantu warga, lalu perbaiki atau laporkan papannya</strong></td></tr>
+              <tr><td>Pulpen di meja layanan habis</td><td><strong>Pinjamkan, lalu sediakan pulpen baru</strong></td></tr>
+              <tr><td>Banner menutupi papan informasi</td><td><strong>Pindahkan banner agar informasi terbaca</strong></td></tr>
+              <tr><td>Alur pelayanan (SOP) dirasa lambat</td><td><strong>Lapor atasan dengan data + usulan</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          Membantu satu warga itu bagus. <strong>Mencegah warga berikutnya mengalami hal yang sama itu lebih bagus.</strong> Tapi SOP bukan wewenangmu: ubah lewat atasan, bukan sendiri.
+        </div>
+      </article>
+
+      <!-- Slide 15 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 15 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Pola 4 &amp; 5 &middot; Setara dan Netral</div>
+          <h2>Semua warga sama, petugas tetap netral</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Situasi</th><th>Nilai besar</th><th>Nilai kecil</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Warga berpakaian lusuh atau kotor</td>
+                <td><strong>Dilayani langsung apa adanya</strong></td>
+                <td>Disuruh merapikan diri dulu</td>
+              </tr>
+              <tr>
+                <td>Warga mengajak bicara politik</td>
+                <td><strong>Dengarkan sebentar, kembali ke layanan</strong></td>
+                <td>Memberi pendapat pribadi atau mengiyakan</td>
+              </tr>
+              <tr>
+                <td>Warga memberi bingkisan setelah dilayani</td>
+                <td><strong>Menolak sopan, jelaskan layanan tidak dipungut biaya</strong></td>
+                <td>Menerima, atau menyuruh disumbangkan</td>
+              </tr>
+              <tr>
+                <td>Kenalan minta didahulukan</td>
+                <td><strong>Tetap sesuai nomor antrean</strong></td>
+                <td>Menyelipkan di sela antrean</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Slide 16 -->
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 16 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Jebakan</div>
+          <h2>4 jebakan yang sering membuat nilai turun</h2>
+        </div>
+        <div class="step-list">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong>Menilai dari panjang pendek kalimat</strong>
+              <span>Pilihan bernilai 5 bisa panjang, bisa pendek. Yang menentukan adalah isinya: hambatan warga diatasi dengan cara sah.</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong>&ldquo;Lapor atasan&rdquo; dikira paling aman</strong>
+              <span>Kalau urusan warga masih wewenangmu, lapor dulu = warga menunggu tanpa hasil. Nilainya 2&ndash;3.</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong>&ldquo;Sambil...&rdquo; dikira lebih cekatan</strong>
+              <span>Contoh: memproses berkas sambil menanyakan data warga. Data yang belum dicek bisa membuat berkasnya salah, jadi cek dulu.</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <strong>Terlalu baik hati</strong>
+              <span>Melonggarkan aturan demi warga bernilai 1. Membantu harus tetap sah.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GROUP 4: CONTOH SOAL INTERAKTIF & PEMBAHASAN (SLIDE 17 - 18)        -->
+    <!-- =================================================================== -->
+    <section class="section-group active" data-group="soal">
+      <article class="slide">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 17&ndash;18 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Contoh Soal &middot; Coba Jawab Dulu</div>
+          <h2>Tutup jawabannya, kerjakan dulu</h2>
+        </div>
+
+        <div class="soal-box">
+          Kamu petugas loket layanan perizinan. Seorang warga tunanetra datang untuk memperpanjang izin usahanya, tetapi formulirnya hanya tersedia dalam bentuk cetak. Ketentuan membolehkan petugas mengisikan formulir sesuai keterangan pemohon, asalkan isinya dibacakan ulang sebelum ditandatangani. Antrean sedang sepi. <strong>Sikap kamu adalah ...</strong>
+        </div>
+
+        <div class="opt-list" id="sampleOpts">
+          <div class="opt-item" data-k="A" data-s="3"><span class="opt-key">A.</span><span>Mengantar warga ke meja informasi agar petugas di sana membantu mengisi formulirnya.</span></div>
+          <div class="opt-item" data-k="B" data-s="4"><span class="opt-key">B.</span><span>Mengisikan formulir sesuai keterangan warga, lalu memintanya segera menandatangani formulir itu.</span></div>
+          <div class="opt-item" data-k="C" data-s="1"><span class="opt-key">C.</span><span>Meminta warga datang lagi bersama anggota keluarga yang dapat membantu membaca formulir.</span></div>
+          <div class="opt-item" data-k="D" data-s="5"><span class="opt-key">D.</span><span>Mengisikan formulir sesuai keterangan warga, membacakan ulang isinya, lalu memproses permohonannya.</span></div>
+          <div class="opt-item" data-k="E" data-s="2"><span class="opt-key">E.</span><span>Menjelaskan isi formulir dengan perlahan agar warga dapat mengisi sendiri bagian yang penting.</span></div>
+        </div>
+
+        <div>
+          <button class="btn-action" id="btnRevealSample">Lihat Pembahasan (Slide 18)</button>
+          <button class="btn-action outline" id="btnResetSample">Reset Pilihan</button>
+        </div>
+
+        <div class="pembahasan-wrap" id="sampleExp">
+          <div class="slide-center-head" style="margin-bottom:12px;">
+            <div class="slide-badge">Pembahasan Contoh Soal</div>
+            <h2>Jawabannya D. Kenapa bukan B?</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th style="width:72px;">Pilihan</th><th style="width:68px;text-align:center;">Nilai</th><th>Alasannya</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>D</strong></td>
+                  <td style="text-align:center;"><span class="sc-circle sc-5">5</span></td>
+                  <td><strong>Hambatan (tidak bisa membaca formulir) ditembus dengan cara yang diizinkan, dan permohonannya selesai hari itu.</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>B</strong></td>
+                  <td style="text-align:center;"><span class="sc-circle sc-4">4</span></td>
+                  <td>Sudah membantu mengisi, tetapi <strong>tidak dibacakan ulang</strong>. Syarat sahnya kurang satu.</td>
+                </tr>
+                <tr>
+                  <td><strong>A</strong></td>
+                  <td style="text-align:center;"><span class="sc-circle sc-3">3</span></td>
+                  <td>Diantar dengan baik, tetapi <strong>dilempar ke petugas lain</strong> padahal kamu bisa menangani.</td>
+                </tr>
+                <tr>
+                  <td><strong>E</strong></td>
+                  <td style="text-align:center;"><span class="sc-circle sc-2">2</span></td>
+                  <td>Terlihat sabar, tetapi <strong>tidak menyentuh hambatannya</strong>: warga tetap tidak bisa mengisi.</td>
+                </tr>
+                <tr>
+                  <td><strong>C</strong></td>
+                  <td style="text-align:center;"><span class="sc-circle sc-1">1</span></td>
+                  <td>Warga disuruh pulang dan hambatannya dibebankan ke keluarga.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box">
+            <strong>Cara cepat:</strong> coret C (langkah 1), coret A (langkah 2). E tidak menembus hambatan. Tinggal B dan D: <strong>D lengkap dan sah.</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- GROUP 5: RANGKUMAN 1 HALAMAN (SLIDE 19)                             -->
+    <!-- =================================================================== -->
+    <section class="section-group active" data-group="rangkuman">
+      <article class="slide" style="border:2px solid #18181b;">
+        <div class="slide-top"><span>Tips TKP Pelayanan Publik</span><span>Slide 19 / 19</span></div>
+        <div class="slide-center-head">
+          <div class="slide-badge">Rangkuman &middot; Simpan Slide Ini</div>
+          <h2>Tips Pelayanan Publik dalam 1 halaman</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:28%;">Langkah</th><th>Lakukan ini</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Coret</strong></td>
+                <td>Yang melanggar atau abai: imbalan, didahulukan, menolak, menyalahkan, membuka data</td>
+              </tr>
+              <tr>
+                <td><strong>2. Coret lagi</strong></td>
+                <td>Yang melempar: ke petugas lain, ke atasan, &ldquo;datang lagi besok&rdquo;, menunggu tanpa kepastian</td>
+              </tr>
+              <tr>
+                <td><strong>3. Sebut hambatannya</strong></td>
+                <td>Komunikasi, jam tutup, sistem mati, dokumen, atau lainnya</td>
+              </tr>
+              <tr>
+                <td><strong>4. Pilih</strong></td>
+                <td>Yang menembus hambatan itu dengan <strong>cara sah</strong> dan urusan warga <strong>beres hari itu</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Tiga kata kunci nilai 5: dilayani, diatasi, sah.</strong> Kalau satu pilihan memenuhi ketiganya, kemungkinan besar itulah jawabannya.
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('#tabs .tab-btn[data-target]');
+    const groups = document.querySelectorAll('.section-group');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.target;
+        groups.forEach(g => {
+          g.classList.toggle('active', target === 'all' || g.dataset.group === target);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Interactive sample question
+    const opts = document.querySelectorAll('#sampleOpts .opt-item');
+    const expBox = document.getElementById('sampleExp');
+    const btnReveal = document.getElementById('btnRevealSample');
+    const btnReset = document.getElementById('btnResetSample');
+    let chosenKey = null;
+    let revealed = false;
+
+    function updateSampleUI() {
+      opts.forEach(el => {
+        const k = el.dataset.k;
+        const s = Number(el.dataset.s);
+        el.classList.remove('selected', 'correct', 'wrong');
+        const oldTag = el.querySelector('.opt-score');
+        if (oldTag) oldTag.remove();
+
+        if (revealed) {
+          if (s === 5) el.classList.add('correct');
+          else if (chosenKey === k && s <= 2) el.classList.add('wrong');
+          else if (chosenKey === k) el.classList.add('selected');
+
+          const tag = document.createElement('span');
+          tag.className = 'opt-score' + (s === 5 ? ' s5' : '');
+          tag.textContent = 'Nilai ' + s;
+          el.appendChild(tag);
+        } else if (chosenKey === k) {
+          el.classList.add('selected');
+        }
+      });
+      expBox.classList.toggle('show', revealed);
+      btnReveal.textContent = revealed ? 'Sembunyikan Pembahasan' : 'Lihat Pembahasan (Slide 18)';
+    }
+
+    opts.forEach(el => {
+      el.addEventListener('click', () => {
+        chosenKey = el.dataset.k;
+        updateSampleUI();
+      });
+    });
+
+    btnReveal.addEventListener('click', () => {
+      revealed = !revealed;
+      updateSampleUI();
+    });
+
+    btnReset.addEventListener('click', () => {
+      chosenKey = null;
+      revealed = false;
+      updateSampleUI();
+    });
+  </script>
+</body>
+</html>
