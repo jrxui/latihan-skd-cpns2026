@@ -1263,7 +1263,7 @@
         </div>
       </div>
       <div class="header-badges">
-        <div class="badge">🎯 2478 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
+        <div class="badge">🎯 2493 Soal | ⏱️ Simulasi | 📊 Penilaian Real | 🖼️ Figural Visual</div>
         <div class="badge" id="headerCountdown">⏳ Hitung mundur SKD…</div>
       </div>
     </div>
@@ -1278,10 +1278,10 @@
         <p>Pilih kategori soal yang ingin dilatih. Setiap kategori mencakup semua poin kisi-kisi resmi 2026.</p>
       </div>
       <div class="menu-facts" aria-label="Ringkasan bank soal">
-        <div class="menu-fact"><strong>2.478</strong><span>total soal</span></div>
+        <div class="menu-fact"><strong>2.493</strong><span>total soal</span></div>
         <div class="menu-fact"><strong>924</strong><span>TWK</span></div>
         <div class="menu-fact"><strong>976</strong><span>TIU</span></div>
-        <div class="menu-fact"><strong>378</strong><span>TKP</span></div>
+        <div class="menu-fact"><strong>393</strong><span>TKP</span></div>
         <div class="menu-fact"><strong>200</strong><span>SKB</span></div>
       </div>
     </div>
@@ -1349,7 +1349,7 @@
           <div class="menu-body">
             <h3>TKP</h3>
             <p>Tes Karakteristik Pribadi</p>
-            <div class="stat">6 sub-kategori | 378 soal | Max 1890 poin</div>
+            <div class="stat">6 sub-kategori | 393 soal | Max 1965 poin</div>
           </div>
         </div>
         <div class="menu-item cat-skb" onclick="showSubCategories('SKB')" role="button" tabindex="0">
@@ -1365,7 +1365,7 @@
           <div class="menu-body">
             <h3 id="rollingMenuTitle">CAT Rolling 21 Putaran</h3>
             <p>Mudah → sulit, utamakan soal yang belum keluar</p>
-            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.278 soal</div>
+            <div class="stat" id="rollingMenuStat">21 putaran × 110 soal | bank SKD 2.293 soal</div>
           </div>
         </div>
         <div class="menu-item" onclick="startSKBSim()" role="button" tabindex="0">
@@ -37781,6 +37781,233 @@ const questionBank = {
       ],
       correct: 1,
       explanation: "Kunci B (skor 5). Memutus rantai hoaks SARA adalah langkah krusial mencegah konflik horizontal dan radikalisasi berbasis kebencian. Hoaks SARA berantai → Stop sebaran + Cek fakta resmi + Ingatkan pengirim secara bijak. Meneruskan pesan hanya untuk 'bertanya benar atau tidak' tetap berisiko memicu kepanikan dan provokasi. Skor tiap opsi: A=3, B=5, C=1, D=2, E=4.",
+      difficulty: "menengah"
+    },
+
+    // --- TKP Anti Radikalisme — Paket 15 (15 soal berpeta skor 1–5; kunci & bobot dari sumber) — 2026-12-31 ---
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Dalam pertemuan rutin bapak-bapak di pos ronda, seorang warga menuduh keluarga yang baru pindah ke dekat rumah Arman sebagai anggota kelompok terlarang. Alasannya, keluarga itu jarang bergaul dan selalu menutup pagar. Beberapa warga mulai mengusulkan agar keluarga itu diminta pindah. Belum ada satu pun bukti yang mendukung tuduhan tersebut.\nSikap yang paling tepat dilakukan Arman adalah ...",
+      options: [
+        "A. Memilih diam dan tidak ikut menanggapi tuduhan itu agar tidak terlibat dalam perselisihan antarwarga.",
+        "B. Mendukung usulan agar keluarga itu diminta pindah supaya lingkungan tetap terasa aman bagi semua warga.",
+        "C. Mengawasi kegiatan keluarga itu diam-diam untuk mencari bukti apakah tuduhan warga memang benar.",
+        "D. Mengingatkan warga agar tidak menuduh tanpa bukti dan mengajak pengurus lingkungan menyapa keluarga itu.",
+        "E. Mengingatkan warga yang hadir di pos ronda agar tidak menyebarkan tuduhan tanpa bukti terhadap keluarga yang baru pindah itu."
+      ],
+      correct: 3,
+      explanation: "Kunci D (skor 5). Bijak: menolak tuduhan tanpa bukti dan menempuh jalur resmi — mengingatkan warga agar tidak menuduh tanpa bukti, sekaligus mengajak pengurus lingkungan menyapa keluarga pendatang supaya tuduhan tidak menyebar dan keluarga itu tidak dikucilkan. Opsi E (4) sudah tepat mengingatkan, tetapi hanya warga yang hadir di pos ronda dan tanpa melibatkan pengurus lingkungan. B (1) tidak adil karena mendukung permintaan pindah; C (2) menyimpang dari jalur resmi karena mengawasi diam-diam; A (3) diam sehingga tuduhan terus berkembang. Skor tiap opsi: A=3, B=1, C=2, D=5, E=4. [Anti Radikalisme Paket 15 Q1 — Berpikir dan bertindak bijak; kunci & bobot dari sumber]",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Kantor Bella mengundang penceramah tamu dalam kegiatan pembinaan rohani bulanan. Dalam ceramahnya, penceramah itu menyatakan bahwa menghormati bendera negara merupakan perbuatan yang terlarang. Beberapa pegawai terlihat mengangguk setuju. Dalam kegiatan bulanan itu, Bella menjadi salah satu panitia yang bertanggung jawab atas acara.\nSikap yang paling tepat dilakukan Bella adalah ...",
+      options: [
+        "A. Melaporkan isi ceramah itu kepada pimpinan panitia dan mengusulkan evaluasi narasumber agar kegiatan berikutnya tidak menyimpang.",
+        "B. Menyampaikan kepada rekan-rekan panitia bahwa isi ceramah tadi tidak sesuai dengan nilai kebangsaan tanpa mengusulkan tindak lanjut apa pun.",
+        "C. Menghentikan ceramah itu secara langsung di depan peserta agar paham tersebut tidak tersebar lebih jauh.",
+        "D. Membiarkan ceramah selesai karena isi ceramah merupakan tanggung jawab penceramah, bukan panitia kegiatan.",
+        "E. Mengunggah potongan video ceramah itu ke media sosial dengan komentar yang menyerang pribadi penceramah."
+      ],
+      correct: 0,
+      explanation: "Kunci A (skor 5). Bijak: menindak lewat jalur panitia — melaporkan isi ceramah yang menyimpang dari nilai kebangsaan kepada pimpinan panitia dan mengusulkan evaluasi narasumber agar kegiatan berikutnya tidak menyimpang. B (4) menyampaikan ke rekan panitia tanpa usulan tindak lanjut; C (3) menghentikan ceramah di depan peserta — tegas, tetapi berisiko memperkeruh acara; D (2) membiarkan karena menganggap bukan tanggung jawab panitia; E (1) justru mengunggah potongan video dan menyerang pribadi penceramah di media sosial. Skor tiap opsi: A=5, B=4, C=3, D=2, E=1. [Anti Radikalisme Paket 15 Q2 — Berpikir dan bertindak bijak; kunci & bobot dari sumber]",
+      difficulty: "sulit"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Menjelang pemilihan kepala daerah, Candra melihat spanduk bernada kebencian terhadap kelompok etnis tertentu terpasang di gang rumahnya. Spanduk itu dipasang oleh sekelompok pemuda kampung. Sebagian warga dari etnis tersebut merasa takut keluar rumah. Candra cukup dikenal oleh para pemuda itu.\nSikap yang paling tepat dilakukan Candra adalah ...",
+      options: [
+        "A. Memasang spanduk tandingan yang membalas pesan kebencian itu dengan sindiran kepada kelompok pemuda tersebut.",
+        "B. Melaporkan keberadaan spanduk itu kepada pengurus lingkungan agar segera diturunkan tanpa berbicara lebih dulu dengan para pemuda yang memasangnya.",
+        "C. Mengajak para pemuda itu berbicara baik-baik agar menurunkan spanduk, lalu melibatkan pengurus lingkungan untuk menenangkan warga.",
+        "D. Menurunkan spanduk itu sendiri pada malam hari agar tidak terjadi perdebatan dengan para pemuda.",
+        "E. Membiarkan spanduk itu karena menjelang pemilihan memang banyak spanduk dengan berbagai pesan dipasang."
+      ],
+      correct: 2,
+      explanation: "Kunci C (skor 5). Bijak: menurunkan ujaran kebencian lewat dialog — berbicara baik-baik kepada pemuda pemasang spanduk agar mau menurunkannya, lalu melibatkan pengurus lingkungan untuk menenangkan warga yang takut. B (4) hanya melapor ke pengurus tanpa lebih dulu bicara dengan pemuda; D (3) menurunkannya diam-diam pada malam hari — tanpa dialog dan berisiko perdebatan; E (2) membiarkan spanduk kebencian terpasang; A (1) memasang spanduk tandingan yang menyindir — menambah kebencian baru. Skor tiap opsi: A=1, B=4, C=5, D=3, E=2. [Anti Radikalisme Paket 15 Q3 — Berpikir dan bertindak bijak; kunci & bobot dari sumber]",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Di grup percakapan kantornya, seorang rekan mengirim gambar lelucon yang menertawakan korban ledakan bom di tempat ibadah. Beberapa anggota grup membalas dengan emoji tertawa. Dewi merasa lelucon itu menyakitkan bagi keluarga korban. Grup percakapan itu beranggotakan lebih dari seratus pegawai dari berbagai bagian.\nSikap yang paling tepat dilakukan Dewi adalah ...",
+      options: [
+        "A. Mengirim pesan pribadi kepada rekan pengirim agar menghapus gambar itu karena dapat melukai perasaan keluarga korban dan pegawai lain.",
+        "B. Keluar dari grup percakapan kantor itu agar tidak lagi melihat kiriman yang dianggapnya tidak pantas.",
+        "C. Ikut membalas dengan emoji tertawa agar tidak dianggap terlalu serius oleh rekan-rekan di grup.",
+        "D. Diam saja karena menganggap lelucon itu hanya candaan dan tidak dimaksudkan untuk menyakiti siapa pun.",
+        "E. Mengingatkan dengan santun di grup bahwa lelucon itu tidak pantas dan meminta pengelola grup menghapusnya."
+      ],
+      correct: 4,
+      explanation: "Kunci E (skor 5). Bijak: menegur dengan santun di tempat kejadian — di grup tempat lelucon itu disebarkan, mengingatkan bahwa konten menertawakan korban kekerasan tidak pantas dan meminta pengelola grup menghapusnya, sehingga seluruh anggota grup terlindungi. A (4) mengirim pesan pribadi ke pengirim, tetapi konten yang melukai sudah tersebar di grup; B (3) keluar dari grup — menghindari masalah; D (2) diam saja; C (1) ikut menertawakan — turut merendahkan korban. Skor tiap opsi: A=4, B=3, C=1, D=2, E=5. [Anti Radikalisme Paket 15 Q4 — Berpikir dan bertindak bijak; kunci & bobot dari sumber]",
+      difficulty: "sulit"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Seorang pengendara mobil tidak sengaja menyerempet anak yang sedang bersepeda di jalan kompleks. Anak itu hanya lecet, tetapi warga langsung mengepung mobil dan mulai memukul kaca. Pengendara itu ketakutan dan tidak berani keluar. Saat itu Erwin kebetulan berada tidak jauh dari lokasi kejadian.\nSikap yang paling tepat dilakukan Erwin adalah ...",
+      options: [
+        "A. Meminta pengendara itu keluar dari mobil agar warga yang marah bisa berbicara langsung dengannya.",
+        "B. Menenangkan warga agar berhenti memukul, memastikan anak diobati, dan mengajak semua pihak menyelesaikannya baik-baik.",
+        "C. Menghubungi aparat keamanan setempat agar segera datang ke lokasi sambil memotret kejadian itu sebagai bukti tanpa berusaha menenangkan warga yang sedang marah.",
+        "D. Membawa anak itu ke klinik terdekat dan membiarkan warga menyelesaikan urusan dengan pengendara.",
+        "E. Ikut memukul kaca mobil karena kesal pengendara itu kurang berhati-hati di jalan kompleks."
+      ],
+      correct: 1,
+      explanation: "Kunci B (skor 5). Menolak kekerasan: hentikan main hakim sendiri saat itu juga — tenangkan warga agar berhenti memukul, pastikan anak yang lecet diobati, dan mengajak semua pihak menyelesaikannya baik-baik (melalui aparat atau keluarga, bukan massa). C (4) menghubungi aparat dan memotret bukti, tetapi tidak menenangkan warga yang sedang marah sehingga kekerasan terus berlanjut; D (3) hanya membawa anak ke klinik dan membiarkan massa; A (2) menyuruh pengendara keluar saat massa masih marah — berisiko memicu kekerasan baru; E (1) ikut memukul kaca mobil. Skor tiap opsi: A=2, B=5, C=4, D=3, E=1. [Anti Radikalisme Paket 15 Q5 — Menolak kekerasan; kunci & bobot dari sumber]",
+      difficulty: "mudah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Fani melihat adik laki-lakinya yang masih pelajar sibuk membalas pesan di grup sekolah. Ia membaca bahwa grup itu merencanakan tawuran dengan sekolah lain sepulang sekolah besok. Beberapa anggota grup menyebut akan membawa benda tajam. Orang tua mereka sedang berada di luar kota.\nSikap yang paling tepat dilakukan Fani adalah ...",
+      options: [
+        "A. Melarang adiknya ikut tawuran dan mengawasinya sepulang sekolah tanpa memberi tahu pihak sekolah tentang rencana tersebut.",
+        "B. Menunggu orang tua pulang dari luar kota sebelum memutuskan langkah yang perlu diambil.",
+        "C. Membiarkan adiknya ikut asalkan ia tidak membawa benda tajam dan segera pulang setelahnya.",
+        "D. Menyita ponsel adiknya agar ia tidak bisa berkomunikasi lagi dengan anggota grup itu.",
+        "E. Menasihati adiknya agar tidak ikut, mengabari orang tua, dan melaporkan rencana itu kepada pihak sekolah agar dicegah."
+      ],
+      correct: 4,
+      explanation: "Kunci E (skor 5). Menolak kekerasan: cegah tawuran dari tiga arah — menasihati adik agar tidak ikut, mengabari orang tua, dan melaporkan rencana itu kepada pihak sekolah supaya bisa dicegah sebelum terjadi. A (4) melarang dan mengawasinya, tetapi sekolah tidak diberi tahu sehingga rencana terhadap sekolah lain tetap berjalan; D (3) menyita ponsel — medianya saja yang diselesaikan, grup dan rencananya tetap ada; B (2) menunggu orang tua pulang padahal tawuran besok terjadi; C (1) membiarkan adik ikut. Skor tiap opsi: A=4, B=2, C=1, D=3, E=5. [Anti Radikalisme Paket 15 Q6 — Menolak kekerasan; kunci & bobot dari sumber]",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Seorang warga mengkritik pelayanan kantor Galang dengan nada kasar di media sosial. Rekan Galang marah dan mengajak beberapa pegawai mendatangi rumah warga itu untuk memberinya pelajaran. Rekan itu mengaku sudah mengetahui alamat warga tersebut. Kantor Galang memiliki petugas khusus pengelola pengaduan.\nSikap yang paling tepat dilakukan Galang adalah ...",
+      options: [
+        "A. Tidak mau ikut, tetapi juga tidak berusaha mencegah rekannya karena merasa itu urusan pribadi rekannya.",
+        "B. Menolak ajakan itu, menenangkan rekannya, dan menyerahkan kritik warga kepada petugas pengaduan untuk ditanggapi secara resmi.",
+        "C. Ikut mendatangi rumah warga itu karena kritiknya dianggap sudah merendahkan nama baik kantor.",
+        "D. Bersedia ikut ke rumah warga itu hanya untuk memastikan rekannya tidak berbuat berlebihan.",
+        "E. Tidak bersedia ikut ke rumah warga itu dan menyarankan rekannya membalas kritik tersebut dengan tanggapan yang sopan di media sosial pribadinya."
+      ],
+      correct: 1,
+      explanation: "Kunci B (skor 5). Menolak kekerasan: tolak ajakan itu, tenangkan rekan yang marah, dan serahkan kritik warga kepada petugas pengaduan resmi kantor agar ditanggapi secara resmi. E (4) menolak dan menyarankan balasan sopan di media sosial pribadi, tetapi tidak melibatkan jalur resmi pengaduan; A (3) tidak ikut namun tidak mencegah — lepas tangan; D (2) ikut dengan alasan memastikan rekan tidak berlebihan — tetap berada di lokasi intimidasi; C (1) ikut mendatangi rumah warga — melakukan kekerasan. Skor tiap opsi: A=3, B=5, C=1, D=2, E=4. [Anti Radikalisme Paket 15 Q7 — Menolak kekerasan; kunci & bobot dari sumber]",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Menjelang bulan puasa, sebuah kelompok di lingkungan Hasan mengajak warga melakukan razia ke warung makan yang tetap buka siang hari. Mereka berencana menutup paksa warung-warung itu. Beberapa pemilik warung adalah warga yang menganut agama berbeda. Hasan diajak bergabung oleh tetangganya.\nSikap yang paling tepat dilakukan Hasan adalah ...",
+      options: [
+        "A. Ikut bergabung dan mengajak warga lain karena menganggap razia itu bentuk penghormatan terhadap bulan puasa.",
+        "B. Menolak ajakan tetangganya dengan sopan dan menjelaskan bahwa menutup paksa warung orang lain dapat melanggar hukum.",
+        "C. Ikut bergabung tetapi berjanji tidak akan merusak barang apa pun di warung-warung tersebut.",
+        "D. Menolak ajakan itu, mengingatkan bahwa penertiban adalah wewenang pihak berwenang, dan melaporkan rencana itu.",
+        "E. Menyarankan agar razia dilakukan dengan cara yang lebih halus, misalnya dengan meminta warung menutup tirai."
+      ],
+      correct: 3,
+      explanation: "Kunci D (skor 5). Menolak kekerasan: tolak ajakan razia dengan sopan, ingatkan bahwa penertiban adalah wewenang pihak berwenang, dan laporkan rencana penutupan paksa warung milik warga (termasuk yang berbeda agama). B (4) menolak dan menjelaskan pelanggaran hukumnya, tetapi tidak melaporkan rencana razia sehingga razia tetap bisa terjadi; E (3) justru menyarankan razia dengan cara lebih halus — tetap mendukung main hakim sendiri; C (2) ikut bergabung dengan janji tidak merusak barang; A (1) ikut dan mengajak warga lain. Skor tiap opsi: A=1, B=4, C=2, D=5, E=3. [Anti Radikalisme Paket 15 Q8 — Menolak kekerasan; kunci & bobot dari sumber]",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Menjelang perayaan hari besar agama yang dianutnya, ketua lingkungan tempat Irma tinggal mewajibkan semua rumah memasang hiasan bernuansa agama tersebut. Warga yang menolak diancam tidak akan dilayani urusan administrasinya. Sebagian warga menganut agama lain. Irma menganut agama yang sama dengan ketua lingkungan.\nSikap yang paling tepat dilakukan Irma adalah ...",
+      options: [
+        "A. Menyampaikan kepada ketua lingkungan bahwa pemasangan hiasan harus sukarela dan ancaman itu tidak boleh diberlakukan.",
+        "B. Mendukung aturan itu karena perayaan hari besar dianggap sebagai kegiatan bersama seluruh warga lingkungan.",
+        "C. Memasang hiasan di rumahnya sendiri dan memberi tahu tetangga yang berbeda agama bahwa mereka tidak perlu takut terhadap ancaman itu.",
+        "D. Menyarankan warga yang berbeda agama memasang hiasan sederhana saja agar tidak dipersulit urusan administrasinya.",
+        "E. Ikut mendata warga yang tidak memasang hiasan untuk dilaporkan kepada ketua lingkungan tempat tinggalnya."
+      ],
+      correct: 0,
+      explanation: "Kunci A (skor 5). Menolak pemaksaan: sampaikan kepada ketua lingkungan bahwa pemasangan hiasan bernuansa agama harus sukarela dan ancaman tidak melayani urusan administrasi tidak boleh diberlakukan — keyakinan tidak boleh dipaksakan, termasuk oleh kelompok sendiri. C (4) menenangkan tetangga yang berbeda agama, tetapi tidak menindak akar masalah yaitu aturan pemaksaan ketua lingkungan; D (3) menyarankan hiasan sederhana agar tidak dipersulit — tetap tunduk pada ancaman; B (2) mendukung aturan itu; E (1) ikut mendata warga yang menolak — membantu memaksa. Skor tiap opsi: A=5, B=2, C=4, D=3, E=1. [Anti Radikalisme Paket 15 Q9 — Menolak pemaksaan kehendak; kunci & bobot dari sumber]",
+      difficulty: "mudah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Johan tergabung dalam grup alumni sekolahnya yang beranggotakan ratusan orang. Pengurus grup mewajibkan semua anggota mendukung satu calon kepala daerah. Anggota yang menyatakan pilihan berbeda dikeluarkan dari grup. Grup itu awalnya dibuat untuk menjaga silaturahmi dan berbagi informasi lowongan kerja.\nSikap yang paling tepat dilakukan Johan adalah ...",
+      options: [
+        "A. Keluar dari grup alumni itu karena merasa tidak nyaman dengan aturan yang dibuat pengurus.",
+        "B. Menyatakan dukungan kepada calon yang ditentukan pengurus agar tetap bisa berada di grup.",
+        "C. Menyampaikan bahwa pilihan politik adalah hak masing-masing dan mengusulkan grup kembali ke tujuan awalnya.",
+        "D. Tetap berada di grup tanpa menyatakan pilihan politiknya agar tidak ikut dikeluarkan oleh pengurus.",
+        "E. Ikut mengusulkan agar anggota yang berbeda pilihan dikeluarkan dari grup supaya grup alumni terlihat lebih kompak."
+      ],
+      correct: 2,
+      explanation: "Kunci C (skor 5). Menolak pemaksaan: nyatakan bahwa pilihan politik adalah hak masing-masing dan usulkan grup kembali ke tujuan awalnya — menjaga silaturahmi dan berbagi info lowongan, bukan memaksakan dukungan calon. D (4) tetap di grup tanpa menyatakan pilihan — aman, tetapi tidak membela hak dan tidak memperbaiki aturan grup; A (3) keluar dari grup — lari tanpa memperjuangkan hak; B (2) menyatakan dukungan kepada calon yang ditentukan pengurus — menyerah pada pemaksaan; E (1) mengusulkan pengeluaran anggota yang berbeda pilihan — turut memaksa. Skor tiap opsi: A=3, B=2, C=5, D=4, E=1. [Anti Radikalisme Paket 15 Q10 — Menolak pemaksaan kehendak; kunci & bobot dari sumber]",
+      difficulty: "menengah"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Dalam rapat warga, sekelompok warga lama mengusulkan aturan bahwa pendatang tidak boleh membuka usaha di lingkungan itu. Usulan itu didukung suara terbanyak karena warga lama lebih banyak hadir. Pendatang yang hadir tidak diberi kesempatan berbicara. Kiki adalah warga lama yang ikut hadir dalam rapat.\nSikap yang paling tepat dilakukan Kiki adalah ...",
+      options: [
+        "A. Mendukung usulan itu karena sudah disetujui oleh suara terbanyak dalam rapat warga malam itu.",
+        "B. Meminta pendatang diberi kesempatan bicara dan mengingatkan bahwa aturan itu tidak adil bagi warga.",
+        "C. Mengusulkan agar keputusan ditunda sampai lebih banyak pendatang dapat hadir dalam rapat warga berikutnya.",
+        "D. Tidak ikut memberikan suara dalam rapat karena merasa tidak enak menentang warga lama lainnya.",
+        "E. Ikut mengusulkan agar pendatang yang sudah telanjur membuka usaha segera diminta menutup usahanya dalam waktu dekat oleh pengurus lingkungan."
+      ],
+      correct: 1,
+      explanation: "Kunci B (skor 5). Menolak pemaksaan: dalam rapat, minta pendatang diberi kesempatan bicara dan ingatkan bahwa suara terbanyak tidak boleh merampas hak pihak lain — aturan itu tidak adil karena pihak yang terdampak tidak sempat didengar. C (4) menunda keputusan hingga lebih banyak pendatang hadir — lebih baik, tetapi belum menegaskan hak untuk bicara; D (3) tidak memberi suara karena merasa tidak enak — pasif; A (2) mendukung aturan tidak adil itu; E (1) mengusulkan pendatang dipaksa menutup usahanya. Skor tiap opsi: A=2, B=5, C=4, D=3, E=1. [Anti Radikalisme Paket 15 Q11 — Menolak pemaksaan kehendak; kunci & bobot dari sumber]",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Lina menjadi panitia masa orientasi mahasiswa baru di kampusnya. Sebuah kelompok kajian meminta panitia mewajibkan semua mahasiswa baru mengikuti kajian mereka sebagai syarat lulus orientasi. Kelompok itu dikenal hanya menerima satu pandangan keagamaan. Mahasiswa baru berasal dari latar belakang yang beragam.\nSikap yang paling tepat dilakukan Lina adalah ...",
+      options: [
+        "A. Menyerahkan keputusan kepada ketua panitia karena permintaan itu datang dari kelompok yang berpengaruh di kampus.",
+        "B. Mengusulkan agar kajian itu diwajibkan hanya bagi mahasiswa baru yang menganut agama yang sama.",
+        "C. Tidak menyetujui permintaan itu dalam rapat panitia, tetapi tidak menjelaskan alasannya kepada kelompok kajian yang mengajukan permintaan tersebut sama sekali.",
+        "D. Menyetujui permintaan itu agar mahasiswa baru memiliki pegangan keagamaan sejak awal masa kuliah.",
+        "E. Menolak permintaan itu dan menjelaskan bahwa kegiatan kajian boleh ditawarkan, tetapi tidak boleh diwajibkan kepada mahasiswa baru."
+      ],
+      correct: 4,
+      explanation: "Kunci E (skor 5). Menolak pemaksaan: tolak permintaan itu dan jelaskan alasannya — kegiatan kajian boleh ditawarkan kepada mahasiswa baru, tetapi tidak boleh diwajibkan sebagai syarat lulus orientasi di kampus yang beragam. C (4) menolak dalam rapat panitia, tetapi sama sekali tidak menjelaskan alasan kepada kelompok peminta sehingga prinsipnya tidak tersampaikan; B (3) mewajibkan hanya bagi mahasiswa seagama — diskriminatif; A (2) menyerahkan keputusan karena kelompok itu berpengaruh — tunduk pada tekanan; D (1) menyetujui — memaksa seluruh mahasiswa baru mengikuti kajian satu pandangan. Skor tiap opsi: A=2, B=3, C=4, D=1, E=5. [Anti Radikalisme Paket 15 Q12 — Menolak pemaksaan kehendak; kunci & bobot dari sumber]",
+      difficulty: "cukup-sulit"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Dalam sebuah pelatihan pegawai, seorang peserta menyatakan bahwa Pancasila sudah tidak relevan dan sebaiknya diganti. Ia mengajak peserta lain mendukung gagasannya melalui grup percakapan pelatihan. Beberapa peserta mulai ikut berdebat dengan nada tinggi. Mario duduk satu kelompok dengan peserta tersebut.\nSikap yang paling tepat dilakukan Mario adalah ...",
+      options: [
+        "A. Membalas pesan peserta itu di grup dengan nada keras dan menyebutnya sebagai pengkhianat bangsa.",
+        "B. Ikut mendukung gagasan peserta itu karena menganggap setiap orang bebas mengusulkan pergantian dasar negara.",
+        "C. Menyampaikan kepada fasilitator pelatihan bahwa ada peserta yang mengajak mengganti dasar negara melalui grup percakapan pelatihan.",
+        "D. Mengajak peserta itu berdiskusi tenang tentang Pancasila sebagai pemersatu dan menyampaikannya kepada fasilitator.",
+        "E. Menghindari peserta itu selama pelatihan agar tidak terlibat dalam perdebatan yang semakin memanas."
+      ],
+      correct: 3,
+      explanation: "Kunci D (skor 5). Ideologi: teguh pada Pancasila tanpa provokasi — ajak peserta itu berdiskusi tenang tentang Pancasila sebagai pemersatu, dan sampaikan kepada fasilitator pelatihan agar perdebatan tidak makin panas. C (4) menyampaikan ke fasilitator (jalur benar), tetapi tanpa langkah dialog kepada peserta yang mengajak; E (3) menghindari peserta itu — perdebatan berjalan tanpa penanganan; A (2) membalas dengan nada keras dan melabeli pengkhianat bangsa — memprovokasi; B (1) mendukung gagasan mengganti dasar negara — paling berbahaya. Skor tiap opsi: A=2, B=1, C=4, D=5, E=3. [Anti Radikalisme Paket 15 Q13 — Menerima perbedaan ideologi; kunci & bobot dari sumber]",
+      difficulty: "sulit"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Rekan kerja Nadia sering memuji sistem pemerintahan negara lain dan menyebutnya lebih baik daripada sistem di Indonesia. Pendapat itu ia sampaikan dalam diskusi santai saat makan siang. Beberapa rekan mulai menjauhinya dan menyebutnya tidak cinta tanah air. Rekan itu tidak pernah mengajak orang lain melanggar hukum.\nSikap yang paling tepat dilakukan Nadia adalah ...",
+      options: [
+        "A. Bergaul baik dengan rekan itu, menanggapi pendapatnya secara santun, dan mengingatkan rekan lain agar tidak mengucilkannya.",
+        "B. Menyarankan rekan itu tidak lagi membicarakan sistem pemerintahan negara lain agar tidak dijauhi rekan-rekan.",
+        "C. Tetap bergaul baik dengan rekan itu tetapi memilih tidak menanggapi pendapatnya tentang sistem pemerintahan negara lain.",
+        "D. Melaporkan rekan itu kepada atasan sebagai pegawai yang dianggap tidak cinta tanah air.",
+        "E. Ikut menjauhi rekan itu karena pendapatnya dianggap tidak sesuai dengan nilai-nilai kebangsaan Indonesia."
+      ],
+      correct: 0,
+      explanation: "Kunci A (skor 5). Ideologi: hargai perbedaan pendapat — tetap bergaul baik dengan rekan itu, tanggapinya pendapatnya secara santun, dan ingatkan rekan lain agar tidak mengucilkannya; pendapat yang tidak melanggar hukum tidak layak dihukum secara sosial. C (4) tetap bergaul tetapi memilih tidak menanggapi — kehilangan kesempatan meluruskan dengan argumen; B (3) meminta rekan itu berhenti membicarakan — mengekang; E (2) ikut menjauhi — terjerumus pengucilan; D (1) melaporkan rekan ke atasan — tidak proporsional untuk pendapat yang tidak melanggar hukum. Skor tiap opsi: A=5, B=3, C=4, D=1, E=2. [Anti Radikalisme Paket 15 Q14 — Menerima perbedaan ideologi; kunci & bobot dari sumber]",
+      difficulty: "sulit"
+    },
+    {
+      category: "TKP",
+      subCategory: "Anti Radikalisme",
+      question: "Oka aktif dalam arisan warga di perumahannya. Seorang anggota arisan dikenal aktif dalam partai politik yang berbeda dengan pilihan kebanyakan warga. Beberapa anggota mulai tidak mengajaknya bicara dan mengusulkan agar ia tidak diundang lagi. Anggota tersebut tidak pernah membawa urusan partainya ke dalam arisan.\nSikap yang paling tepat dilakukan Oka adalah ...",
+      options: [
+        "A. Mendukung usulan agar anggota itu tidak diundang lagi supaya suasana arisan lebih nyaman.",
+        "B. Menyerahkan keputusan mengundang atau tidak kepada ketua arisan agar tidak ada perselisihan antaranggota.",
+        "C. Mengingatkan anggota lain bahwa perbedaan pilihan politik adalah hal wajar dan tetap mengajak anggota itu terlibat dalam arisan.",
+        "D. Tetap mengajak anggota itu berbicara dalam setiap pertemuan arisan tanpa menanggapi usulan anggota lain untuk tidak mengundangnya.",
+        "E. Ikut menyindir pilihan politik anggota itu di depan anggota lain dalam pertemuan arisan berikutnya."
+      ],
+      correct: 2,
+      explanation: "Kunci C (skor 5). Ideologi: perbedaan pilihan politik hal wajar — ingatkan anggota lain bahwa orang itu tidak pernah membawa urusan partainya ke arisan, dan tetap ajak ia terlibat dalam kegiatan arisan. D (4) tetap mengajak berbicara dalam setiap pertemuan, tetapi tidak menanggapi usulan agar ia tidak diundang lagi — akar pengucilan tidak diluruskan; B (3) menyerahkan keputusan mengundang atau tidak kepada ketua arisan — menghindari; A (2) mendukung usulan tidak mengundang agar suasana nyaman; E (1) ikut menyindir pilihan politik anggota di depan umum. Skor tiap opsi: A=2, B=3, C=5, D=4, E=1. [Anti Radikalisme Paket 15 Q15 — Menerima perbedaan ideologi; kunci & bobot dari sumber]",
       difficulty: "menengah"
     }
   ],
